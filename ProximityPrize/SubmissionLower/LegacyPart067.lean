@@ -4,12 +4,12 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace BezoutianSpan4Cap7014
+namespace lxW
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators Classical
-open MvPolynomial BezoutianSpan7000
-def Cap4_3 (d t u w:ℕ):Set (Fin 3 →₀ ℕ) :=
+open MvPolynomial lxo
+def lxX (d t u w:ℕ):Set (Fin 3 →₀ ℕ) :=
   {e | e 2≤u∧e 1+e 2≤t∧e 1+2*e 2≤w∧e 0+e 1+e 2≤d}
 section SupportBounds
 variable {K:Type*} [CommRing K]
@@ -26,20 +26,20 @@ private lemma support_C_mul_X_pow_subset {A:Type*} [CommRing A] (c:A) (e₀ e₁
   have heq:α=Finsupp.single 0 e₀+Finsupp.single 1 e₁+Finsupp.single 2 e₂ :=
     Finset.mem_singleton.mp (support_monomial_subset hα)
   rw [heq]; simp
-private lemma support_C_eq_zero {A:Type*} [CommRing A] {c:A} {β:Fin 3 →₀ ℕ}
+private lemma lx3 {A:Type*} [CommRing A] {c:A} {β:Fin 3 →₀ ℕ}
     (hβ:β∈(C c:MvPolynomial (Fin 3) A).support):β=0:=by
   rw [C_apply] at hβ
   exact Finset.mem_singleton.mp (support_monomial_subset hβ)
-lemma nCz0 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
-    (hP : ∀ m∈P.support,m∈Cap4_3 d t u w) {α:Fin 3 →₀ ℕ} (hα:α∈(divDiff P 0).support) :
-    1≤d∧α∈Cap4_3 (d-1) 0 0 0:=by
-  unfold divDiff at hα
+lemma lx0 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
+    (hP : ∀ m∈P.support,m∈lxX d t u w) {α:Fin 3 →₀ ℕ} (hα:α∈(lxz P 0).support) :
+    1≤d∧α∈lxX (d-1) 0 0 0:=by
+  unfold lxz at hα
   obtain ⟨m,hm,hαm⟩:=Finset.mem_biUnion.mp (support_sum hα)
-  have hαm':α∈(monomDivDiff (K:=K) m 0).support:=by
+  have hαm':α∈(lxP (K:=K) m 0).support:=by
     obtain ⟨β,hβ,γ,hγ,hadd⟩:=Finset.mem_add.mp (support_mul _ _ hαm)
-    have hβ0:β=0:=support_C_eq_zero (A:=MvPolynomial (Fin 3) K) hβ
+    have hβ0:β=0:=lx3 (A:=MvPolynomial (Fin 3) K) hβ
     subst hβ0; rw [zero_add] at hadd; exact hadd ▸ hγ
-  dsimp only [monomDivDiff] at hαm'
+  dsimp only [lxP] at hαm'
   obtain ⟨k,hk,hαk⟩:=Finset.mem_biUnion.mp (support_sum hαm')
   have hk_lt:k< m 0:=Finset.mem_range.mp hk
   have hterm:C (X 0^(m 0-1-k)*X 1^m 1*X 2^m 2:MvPolynomial (Fin 3) K) *
@@ -54,16 +54,16 @@ lemma nCz0 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
   · omega
   · omega
   · have:=hm_cap.2.2.2; omega
-lemma nCz1 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
-    (hP : ∀ m∈P.support,m∈Cap4_3 d t u w) {α:Fin 3 →₀ ℕ} (hα:α∈(divDiff P 1).support) :
-    1≤d∧1≤t∧1≤w∧α∈Cap4_3 (d-1) (t-1) 0 (w-1):=by
-  unfold divDiff at hα
+lemma lx1 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
+    (hP : ∀ m∈P.support,m∈lxX d t u w) {α:Fin 3 →₀ ℕ} (hα:α∈(lxz P 1).support) :
+    1≤d∧1≤t∧1≤w∧α∈lxX (d-1) (t-1) 0 (w-1):=by
+  unfold lxz at hα
   obtain ⟨m,hm,hαm⟩:=Finset.mem_biUnion.mp (support_sum hα)
-  have hαm':α∈(monomDivDiff (K:=K) m 1).support:=by
+  have hαm':α∈(lxP (K:=K) m 1).support:=by
     obtain ⟨β,hβ,γ,hγ,hadd⟩:=Finset.mem_add.mp (support_mul _ _ hαm)
-    have hβ0:β=0:=support_C_eq_zero (A:=MvPolynomial (Fin 3) K) hβ
+    have hβ0:β=0:=lx3 (A:=MvPolynomial (Fin 3) K) hβ
     subst hβ0; rw [zero_add] at hadd; exact hadd ▸ hγ
-  dsimp only [monomDivDiff] at hαm'
+  dsimp only [lxP] at hαm'
   obtain ⟨k,hk,hαk⟩:=Finset.mem_biUnion.mp (support_sum hαm')
   have hk_lt:k< m 1:=Finset.mem_range.mp hk
   have hterm:C (X 1^(m 1-1-k)*X 2^m 2:MvPolynomial (Fin 3) K) *
@@ -79,16 +79,16 @@ lemma nCz1 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
   · have:=hm_cap.2.1; omega
   · have:=hm_cap.2.2.1; omega
   · have:=hm_cap.2.2.2; omega
-lemma nCz2 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
-    (hP : ∀ m∈P.support,m∈Cap4_3 d t u w) {α:Fin 3 →₀ ℕ} (hα:α∈(divDiff P 2).support) :
-    1≤d∧1≤t∧1≤u∧2≤w∧α∈Cap4_3 (d-1) (t-1) (u-1) (w-2):=by
-  unfold divDiff at hα
+lemma lx2 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
+    (hP : ∀ m∈P.support,m∈lxX d t u w) {α:Fin 3 →₀ ℕ} (hα:α∈(lxz P 2).support) :
+    1≤d∧1≤t∧1≤u∧2≤w∧α∈lxX (d-1) (t-1) (u-1) (w-2):=by
+  unfold lxz at hα
   obtain ⟨m,hm,hαm⟩:=Finset.mem_biUnion.mp (support_sum hα)
-  have hαm':α∈(monomDivDiff (K:=K) m 2).support:=by
+  have hαm':α∈(lxP (K:=K) m 2).support:=by
     obtain ⟨β,hβ,γ,hγ,hadd⟩:=Finset.mem_add.mp (support_mul _ _ hαm)
-    have hβ0:β=0:=support_C_eq_zero (A:=MvPolynomial (Fin 3) K) hβ
+    have hβ0:β=0:=lx3 (A:=MvPolynomial (Fin 3) K) hβ
     subst hβ0; rw [zero_add] at hadd; exact hadd ▸ hγ
-  dsimp only [monomDivDiff] at hαm'
+  dsimp only [lxP] at hαm'
   obtain ⟨k,hk,hαk⟩:=Finset.mem_biUnion.mp (support_sum hαm')
   have hk_lt:k< m 2:=Finset.mem_range.mp hk
   obtain ⟨h0,h1,h2⟩:=support_C_mul_X_pow_subset _ (m 0) (m 1) k α hαk
@@ -99,36 +99,36 @@ lemma nCz2 {P:MvPolynomial (Fin 3) K} {d t u w:ℕ}
   · have:=hm_cap.2.1; omega
   · have:=hm_cap.2.2.1; omega
   · have:=hm_cap.2.2.2; omega
-lemma support4_bezoutian {L0:ℕ×ℕ×ℕ×ℕ} {s:Fin 3→ℕ×ℕ×ℕ×ℕ}
+lemma lxZ {L0:ℕ×ℕ×ℕ×ℕ} {s:Fin 3→ℕ×ℕ×ℕ×ℕ}
     {Q:Fin 3→MvPolynomial (Fin 3) K}
     (hs1:(s 0).1+(s 1).1+(s 2).1≤L0.1+3)
     (hs2:(s 0).2.1+(s 1).2.1+(s 2).2.1≤L0.2.1+2)
     (hs3:(s 0).2.2.1+(s 1).2.2.1+(s 2).2.2.1≤L0.2.2.1+1)
     (hs4:(s 0).2.2.2+(s 1).2.2.2+(s 2).2.2.2≤L0.2.2.2+3)
-    (hQ : ∀ i, ∀ m∈(Q i).support,m∈Cap4_3 (s i).1 (s i).2.1 (s i).2.2.1 (s i).2.2.2) :
-    ∀ α∈(bezoutian Q).support,α∈Cap4_3 L0.1 L0.2.1 L0.2.2.1 L0.2.2.2:=by
+    (hQ : ∀ i, ∀ m∈(Q i).support,m∈lxX (s i).1 (s i).2.1 (s i).2.2.1 (s i).2.2.2) :
+    ∀ α∈(lxp Q).support,α∈lxX L0.1 L0.2.1 L0.2.2.1 L0.2.2.2:=by
   intro α hα
-  have hdet_eq:bezoutian Q = ∑ σ:Equiv.Perm (Fin 3),
-      (Equiv.Perm.sign σ:ℤ) • ∏ i:Fin 3,divDiff (Q (σ i)) i:=by
-    unfold bezoutian; exact Matrix.det_apply (Matrix.of fun i j => divDiff (Q i) j)
+  have hdet_eq:lxp Q = ∑ σ:Equiv.Perm (Fin 3),
+      (Equiv.Perm.sign σ:ℤ) • ∏ i:Fin 3,lxz (Q (σ i)) i:=by
+    unfold lxp; exact Matrix.det_apply (Matrix.of fun i j => lxz (Q i) j)
   rw [hdet_eq] at hα
   obtain ⟨σ,_,hασ⟩:=Finset.mem_biUnion.mp (support_sum hα)
-  have hαprod:α∈(∏ i:Fin 3,divDiff (Q (σ i)) i).support:=by
-    have hsmul:(Equiv.Perm.sign σ:ℤ)•(∏ i:Fin 3,divDiff (Q (σ i)) i) =
+  have hαprod:α∈(∏ i:Fin 3,lxz (Q (σ i)) i).support:=by
+    have hsmul:(Equiv.Perm.sign σ:ℤ)•(∏ i:Fin 3,lxz (Q (σ i)) i) =
         C ((Equiv.Perm.sign σ:ℤ):MvPolynomial (Fin 3) K) *
-          (∏ i:Fin 3,divDiff (Q (σ i)) i):=by
+          (∏ i:Fin 3,lxz (Q (σ i)) i):=by
       rw [zsmul_eq_mul,map_intCast]
     rw [hsmul] at hασ
     obtain ⟨β,hβ,γ,hγ,hadd⟩:=Finset.mem_add.mp (support_mul _ _ hασ)
-    have hβ0:β=0:=support_C_eq_zero (A:=MvPolynomial (Fin 3) K) hβ
+    have hβ0:β=0:=lx3 (A:=MvPolynomial (Fin 3) K) hβ
     subst hβ0; rw [zero_add] at hadd; exact hadd ▸ hγ
   rw [Fin.prod_univ_three] at hαprod
   obtain ⟨α01,hα01,α2,hα2,hadd2⟩:=Finset.mem_add.mp (support_mul _ _ hαprod)
   obtain ⟨α0,hα0,α1,hα1,hadd1⟩:=Finset.mem_add.mp (support_mul _ _ hα01)
   have hα_eq:α=α0+α1+α2:=by rw [← hadd2, ← hadd1]
-  obtain ⟨hd0,hcap0⟩:=nCz0 (hQ (σ 0)) hα0
-  obtain ⟨hd1,ht1,hw1,hcap1⟩:=nCz1 (hQ (σ 1)) hα1
-  obtain ⟨hd2,ht2,hu2,hw2,hcap2⟩:=nCz2 (hQ (σ 2)) hα2
+  obtain ⟨hd0,hcap0⟩:=lx0 (hQ (σ 0)) hα0
+  obtain ⟨hd1,ht1,hw1,hcap1⟩:=lx1 (hQ (σ 1)) hα1
+  obtain ⟨hd2,ht2,hu2,hw2,hcap2⟩:=lx2 (hQ (σ 2)) hα2
   have hsum1:(s (σ 0)).1+(s (σ 1)).1+(s (σ 2)).1=(s 0).1+(s 1).1+(s 2).1:=by
     have:=Equiv.sum_comp σ (fun i => (s i).1)
     simpa [Fin.sum_univ_three] using this
@@ -145,11 +145,11 @@ lemma support4_bezoutian {L0:ℕ×ℕ×ℕ×ℕ} {s:Fin 3→ℕ×ℕ×ℕ×ℕ}
     have:=Equiv.sum_comp σ (fun i => (s i).2.2.2)
     simpa [Fin.sum_univ_three] using this
   rw [hα_eq]
-  simp only [Cap4_3,Set.mem_ofPred_eq,Finsupp.coe_add,Pi.add_apply] at hcap0 hcap1 hcap2 ⊢
+  simp only [lxX,Set.mem_ofPred_eq,Finsupp.coe_add,Pi.add_apply] at hcap0 hcap1 hcap2 ⊢
   refine ⟨by omega,by omega,by omega,by omega⟩
 end SupportBounds
 section MainTheorem
-theorem neq3 {E:Type*} [Field E]
+theorem lxY {E:Type*} [Field E]
     (m:Ideal (MvPolynomial (Fin 3) E)) [m.IsMaximal]
     [Module.Finite E (MvPolynomial (Fin 3) E ⧸ m)]
     [Algebra.IsSeparable E (MvPolynomial (Fin 3) E ⧸ m)]
@@ -159,16 +159,16 @@ theorem neq3 {E:Type*} [Field E]
     (hs2:(s 0).2.1+(s 1).2.1+(s 2).2.1≤L0.2.1+2)
     (hs3:(s 0).2.2.1+(s 1).2.2.1+(s 2).2.2.1≤L0.2.2.1+1)
     (hs4:(s 0).2.2.2+(s 1).2.2.2+(s 2).2.2.2≤L0.2.2.2+3)
-    (hP : ∀ i, ∀ α∈(P i).support,α∈Cap4_3 (s i).1 (s i).2.1 (s i).2.2.1 (s i).2.2.2)
+    (hP : ∀ i, ∀ α∈(P i).support,α∈lxX (s i).1 (s i).2.1 (s i).2.2.1 (s i).2.2.2)
     (hmin:(Ideal.span ({P 0,P 1,P 2}:Set (MvPolynomial (Fin 3) E))).IsMinimalPrime m) :
     Submodule.span E
       ((fun α => Ideal.Quotient.mk m (monomial α (1:E))) ''
-        Cap4_3 L0.1 L0.2.1 L0.2.2.1 L0.2.2.2) = ⊤ := by
+        lxX L0.1 L0.2.1 L0.2.2.1 L0.2.2.2) = ⊤ := by
   let A:=MvPolynomial (Fin 3) E ⧸ m
   let:Field A:=Ideal.Quotient.field m
   let S:Submodule E A :=
     Submodule.span E ((fun α => Ideal.Quotient.mk m (monomial α (1:E))) ''
-      Cap4_3 L0.1 L0.2.1 L0.2.2.1 L0.2.2.2)
+      lxX L0.1 L0.2.1 L0.2.2.1 L0.2.2.2)
   by_contra hS_ne_top
   obtain ⟨W,hW⟩:=Submodule.exists_isCompl S
   have hW_ne_bot:W ≠ ⊥ := fun hbot =>
@@ -196,7 +196,7 @@ theorem neq3 {E:Type*} [Field E]
     exact hj₀
   let K:=AlgebraicClosure E
   let d:=Module.finrank E A
-  obtain ⟨σ,hσ_inj,hσ_decomp⟩:=exists_algHom_decomp (E:=E) (A:=A)
+  obtain ⟨σ,hσ_inj,hσ_decomp⟩:=lxG (E:=E) (A:=A)
   obtain ⟨c,hc⟩:=hσ_decomp ℓ
   have hex_c : ∃ i₀:Fin d,c i₀≠0:=by
     by_contra h; push Not at h
@@ -207,7 +207,7 @@ theorem neq3 {E:Type*} [Field E]
   let φ:MvPolynomial (Fin 3) E →+* MvPolynomial (Fin 3) K:=MvPolynomial.map (algebraMap E K)
   let Q:Fin 3→MvPolynomial (Fin 3) K:=fun l => φ (P l)
   have hQ_supp : ∀ l, ∀ α∈(Q l).support,
-      α∈Cap4_3 (s l).1 (s l).2.1 (s l).2.2.1 (s l).2.2.2:=fun l α hα =>
+      α∈lxX (s l).1 (s l).2.1 (s l).2.2.1 (s l).2.2.2:=fun l α hα =>
     hP l α (MvPolynomial.support_map_subset (algebraMap E K) (P l) hα)
   let a:Fin d→(Fin 3→K):=fun i j => σ i (Ideal.Quotient.mk m (X j))
   have ha_inj:Function.Injective a:=fun i j hij => by
@@ -243,22 +243,22 @@ theorem neq3 {E:Type*} [Field E]
     rw [hev]
     have hPl_m:P l∈m:=hmin.1.2 (Ideal.subset_span (by fin_cases l <;> simp))
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr hPl_m,map_zero]
-  have hmin_K:=isMinimalPrime_eval_ker_of_isMinimalPrime m P hmin (σ i₀)
-  obtain ⟨N,sw,C_mat,hN,hsw_ne,hC_eq⟩:=minimal_prime_local_power Q (a i₀) hmin_K
-  let B:=bezoutian Q
-  have hB_supp:=support4_bezoutian hs1 hs2 hs3 hs4 hQ_supp
+  have hmin_K:=lxK m P hmin (σ i₀)
+  obtain ⟨N,sw,C_mat,hN,hsw_ne,hC_eq⟩:=lxO Q (a i₀) hmin_K
+  let B:=lxp Q
+  have hB_supp:=lxZ hs1 hs2 hs3 hs4 hQ_supp
   let Ψ:MvPolynomial (Fin 3) K →ₗ[K] K :=
-    (extractTopCoeff (a i₀) N).comp (LinearMap.mulLeft K C_mat.det)
+    (lxH (a i₀) N).comp (LinearMap.mulLeft K C_mat.det)
   have hΨ_eval : ∀ i:Fin d,
       Ψ (eval (fun k => C (a i k)) B)=if i=i₀ then (eval (a i₀) sw)^3 else 0:=by
     intro i
     let D_mat:Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) K) :=
-      Matrix.of fun l j => eval (fun k => C (a i k)) (divDiff (Q l) j)
+      Matrix.of fun l j => eval (fun k => C (a i k)) (lxz (Q l) j)
     let A_mat:Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) K):=C_mat*D_mat
     have hdet_eq:C_mat.det*eval (fun k => C (a i k)) B=A_mat.det:=by
-      rw [eval_bezoutian]
+      rw [lxC]
       exact (Matrix.det_mul C_mat D_mat).symm
-    change extractTopCoeff (a i₀) N (C_mat.det*eval (fun k => C (a i k)) B)=_
+    change lxH (a i₀) N (C_mat.det*eval (fun k => C (a i k)) B)=_
     rw [hdet_eq]
     have hA_mulVec : ∀ r:Fin 3,
         ∑ j:Fin 3,A_mat r j*(X j-C (a i j))=sw*(X r-C (a i₀ r))^N:=fun r => by
@@ -266,7 +266,7 @@ theorem neq3 {E:Type*} [Field E]
       rw [Finset.sum_comm]
       have hinner : ∀ l:Fin 3,
           ∑ j:Fin 3,C_mat r l*D_mat l j*(X j-C (a i j))=C_mat r l*Q l:=fun l => by
-        have hid:=eval_divDiff_identity (Q l) (a i)
+        have hid:=lxD (Q l) (a i)
         rw [hQ_zero i l,map_zero,sub_zero] at hid
         calc ∑ j:Fin 3,C_mat r l*D_mat l j*(X j-C (a i j))
             = C_mat r l * ∑ j:Fin 3,(X j-C (a i j))*D_mat l j:=by
@@ -288,7 +288,7 @@ theorem neq3 {E:Type*} [Field E]
           rw [mul_assoc, ← pow_succ,Nat.sub_add_cancel hN]
         · intro j _ hjr; simp [M₂,Matrix.diagonal_apply_ne _ hjr.symm]
         · intro hnot; exact absurd (Finset.mem_univ r) hnot
-      have hdiff_mem:=det_sub_det_mem_span_of_mulVec_eq (a i) A_mat M₂
+      have hdiff_mem:=lxy (a i) A_mat M₂
         (fun r => (hA_mulVec r).trans (hM₂_mul r).symm)
       have hspan_le:Ideal.span ({∑ j:Fin 3,M₂ 0 j*y j, ∑ j:Fin 3,M₂ 1 j*y j,
           ∑ j:Fin 3,M₂ 2 j*y j}:Set (MvPolynomial (Fin 3) K)) ≤
@@ -298,18 +298,18 @@ theorem neq3 {E:Type*} [Field E]
         · rw [hM₂_mul 0]; exact Ideal.mul_mem_left _ sw (Ideal.subset_span (by simp))
         · rw [hM₂_mul 1]; exact Ideal.mul_mem_left _ sw (Ideal.subset_span (by simp))
         · rw [hM₂_mul 2]; exact Ideal.mul_mem_left _ sw (Ideal.subset_span (by simp))
-      have hdiff0:extractTopCoeff (a i) N (A_mat.det-M₂.det)=0 :=
-        extractTopCoeff_eq_zero_of_mem_J (a i) hN (hspan_le hdiff_mem)
+      have hdiff0:lxH (a i) N (A_mat.det-M₂.det)=0 :=
+        lxI (a i) hN (hspan_le hdiff_mem)
       have hM₂_det:M₂.det=sw^3*(y 0*y 1*y 2)^(N-1):=by
         rw [Matrix.det_diagonal,Fin.prod_univ_three,mul_pow,mul_pow]; ring
-      have heq_ext:extractTopCoeff (a i) N A_mat.det=extractTopCoeff (a i) N M₂.det :=
+      have heq_ext:lxH (a i) N A_mat.det=lxH (a i) N M₂.det :=
         sub_eq_zero.mp (by rw [← map_sub]; exact hdiff0)
       rw [heq_ext,hM₂_det]
-      exact extractTopCoeff_s_pow_mul (a i) sw
+      exact lxJ (a i) sw
     · rw [ite_eq_right hi]
       have hne:a i≠a i₀:=fun h => hi (ha_inj h)
-      exact extractTopCoeff_eq_zero_of_mem_J (a i₀) hN
-        (det_mem_J_of_ne (a i₀) (a i) hne A_mat sw hA_mulVec)
+      exact lxI (a i₀) hN
+        (lxw (a i₀) (a i) hne A_mat sw hA_mulVec)
   have hsum_zero : ∑ α∈B.support,
       Ψ (B.coeff α)*algebraMap E K (ℓ (Ideal.Quotient.mk m (monomial α 1)))=0:=by
     refine Finset.sum_eq_zero fun α hα => ?_
@@ -350,4 +350,4 @@ theorem neq3 {E:Type*} [Field E]
   exact mul_ne_zero hi₀ (pow_ne_zero 3 hsw_ne) hsum_nonzero.symm
 end MainTheorem
 end
-end BezoutianSpan4Cap7014
+end lxW

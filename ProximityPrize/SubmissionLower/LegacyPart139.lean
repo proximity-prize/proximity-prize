@@ -8,11 +8,11 @@ section
 set_option autoImplicit true
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7
+namespace lNu
 noncomputable section
-open K1 K1_14 K1_14_2 K1_14_2_2
+open K1 a6C dHs lEQ
 open scoped Classical
-private theorem lift_prime_chain
+private theorem lTN
   {B A:Type*} [CommRing B][CommRing A][Algebra B A]
   [Algebra.IsIntegral B A][FaithfulSMul B A](l:LTSeries (PrimeSpectrum B)):
   ∃L:LTSeries (PrimeSpectrum A),
@@ -41,7 +41,7 @@ private theorem lift_prime_chain
    have heq':=congrArg (fun x:PrimeSpectrum A=>x.asIdeal.under B) heq
    exact hlt.ne (PrimeSpectrum.ext_iff.mpr (hlast.symm.trans (heq'.trans hQq)))
   exact⟨L.snoc ⟨Q,hQ⟩ hnext,by simp[RelSeries.snoc,hlen],by simpa using hQq⟩
-private theorem dim_eq_of_integral
+private theorem lSc
   {B A:Type*} [CommRing B][CommRing A][Algebra B A]
   [Algebra.IsIntegral B A][FaithfulSMul B A]
   {d:ℕ}(hdim:ringKrullDim B=(d:WithBot ℕ∞)):
@@ -52,9 +52,9 @@ private theorem dim_eq_of_integral
    intro a b hab
    exact Ideal.IsIntegral.under_lt_under (R:=B) (show a.asIdeal<b.asIdeal from hab)
  · obtain⟨l,hlen⟩:=Order.le_krullDim_iff.mp hdim.ge
-   obtain⟨L,hL,_⟩:=lift_prime_chain (A:=A) l
+   obtain⟨L,hL,_⟩:=lTN (A:=A) l
    exact Order.le_krullDim_iff.mpr ⟨L,hL.trans hlen⟩
-private theorem dim_eq_of_normalization{k A:Type*} [Field k][CommRing A]
+private theorem lSd{k A:Type*} [Field k][CommRing A]
   [Algebra k A]{d:ℕ}
   (g:MvPolynomial (Fin d) k →ₐ[k] A)(hg_inj:Function.Injective g)(hg_fin:g.Finite):
   ringKrullDim A=(d:WithBot ℕ∞):=by
@@ -66,8 +66,8 @@ private theorem dim_eq_of_normalization{k A:Type*} [Field k][CommRing A]
  have hdim:ringKrullDim B=(d:WithBot ℕ∞):=by
   simp[B,MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite,
    ringKrullDim_eq_zero_of_field]
- exact dim_eq_of_integral (A:=A) hdim
-private theorem dim_eq_hilbert_degree{k σ:Type*} [Field k][Finite σ]
+ exact lSc (A:=A) hdim
+private theorem lSb{k σ:Type*} [Field k][Finite σ]
   (I:Ideal (MvPolynomial σ k))[I.IsPrime]:
   ringKrullDim (MvPolynomial σ k ⧸ I) =
    ((MvPolynomial.affineHilbertPolynomial I).natDegree:WithBot ℕ∞):=by
@@ -77,142 +77,142 @@ private theorem dim_eq_hilbert_degree{k σ:Type*} [Field k][Finite σ]
   g hg_fin hg_inj
  rw[Nat.card_fin] at hdeg
  rw[hdeg]
- exact dim_eq_of_normalization g hg_inj hg_fin
-theorem cutComponent_curve{I:Ideal Ambient}{P:Jet}(hI:Active I)
-  (hP:toJet P∉I){Q:Ideal Ambient}(hQ:Q∈cutComponents I P):
+ exact lSd g hg_inj hg_fin
+theorem lR2{I:Ideal dJB}{P:Jet}(hI:Active I)
+  (hP:toJet P∉I){Q:Ideal dJB}(hQ:Q∈lNx I P):
   Q.IsPrime∧ringKrullDim (CoordinateRing Q)=1:=by
  have:=hI.prime
  have hmin:Q∈(I⊔Ideal.span {toJet P}).minimalPrimes:=
   Ideal.mem_minimalPrimesFinset.mp hQ
  have:=hmin.isPrime
  refine⟨hmin.isPrime, ?_⟩
- have hdim:=dim_eq_hilbert_degree I
+ have hdim:=lSb I
  rw[hI.dimension] at hdim
  have hd:(MvPolynomial.affineHilbertPolynomial I).natDegree=2:=by
   exact_mod_cast hdim.symm
  have hcut:=MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hP hmin
  rw[hd] at hcut
  have hdegree:(MvPolynomial.affineHilbertPolynomial Q).natDegree=1:=by omega
- rw[dim_eq_hilbert_degree Q,hdegree,Nat.cast_one]
-private def markEvaluation{Q:Ideal Ambient}{z:K}{S:Polynomial K}
-  (h:OnJet Q z S):CoordinateRing Q →ₐ[FX] FX:=
+ rw[lSb Q,hdegree,Nat.cast_one]
+private def lUg{Q:Ideal dJB}{z:K}{S:Polynomial K}
+  (h:lEV Q z S):CoordinateRing Q →ₐ[FX] FX:=
  Ideal.Quotient.liftₐ Q
-  (MvPolynomial.aeval ![seedEmbedding z,(seedEmbedding z)^p,atX S,atX S.derivative])
+  (MvPolynomial.aeval ![dLt z,(dLt z)^p,atX S,atX S.derivative])
   (fun _ ha=>RingHom.mem_ker.mp (h ha))
-private theorem markEvaluation_first{Q:Ideal Ambient}{z:K}{S:Polynomial K}
-  (h:OnJet Q z S):
-  markEvaluation h (Ideal.Quotient.mk Q (MvPolynomial.X 0))=seedEmbedding z:=by
+private theorem lUh{Q:Ideal dJB}{z:K}{S:Polynomial K}
+  (h:lEV Q z S):
+  lUg h (Ideal.Quotient.mk Q (MvPolynomial.X 0))=dLt z:=by
  change MvPolynomial.aeval
-  ![seedEmbedding z,(seedEmbedding z)^p,atX S,atX S.derivative]
+  ![dLt z,(dLt z)^p,atX S,atX S.derivative]
    (MvPolynomial.X 0)=_
  simp[MvPolynomial.aeval_X]
-theorem seed_value_eq{Q:Ideal Ambient} [Q.IsPrime](hQ:ConstantSeed Q)
-  {z:K}{S:Polynomial K}(h:OnJet Q z S):
-  algebraMap FX (CoordinateRing Q) (seedEmbedding z) =
+theorem lWI{Q:Ideal dJB} [Q.IsPrime](hQ:lNr Q)
+  {z:K}{S:Polynomial K}(h:lEV Q z S):
+  algebraMap FX (CoordinateRing Q) (dLt z) =
    Ideal.Quotient.mk Q (MvPolynomial.X 0):=by
- let x:=Ideal.Quotient.mk Q ((MvPolynomial.X 0):Ambient)
+ let x:=Ideal.Quotient.mk Q ((MvPolynomial.X 0):dJB)
  have hx:IsIntegral FX x:=(hQ 0).isIntegral
  apply minpoly.root hx
- have hw:=congrArg (markEvaluation h) (minpoly.aeval FX x)
+ have hw:=congrArg (lUg h) (minpoly.aeval FX x)
  rw[←Polynomial.aeval_algHom_apply,map_zero] at hw
- have hvalue:markEvaluation h x=seedEmbedding z:=markEvaluation_first h
+ have hvalue:lUg h x=dLt z:=lUh h
  rw[hvalue] at hw
  simpa[Polynomial.IsRoot,Polynomial.aeval_def] using hw
 end
-end K1_14_2_2_7
+end lNu
 end
 section
-namespace K1_14_2_2_7
+namespace lNu
 noncomputable section
-open K1 K1_14 K1_14_2 K1_14_2_2
+open K1 a6C dHs lEQ
 open scoped Classical
 def c1:Prop:=
- ∀(Q:Ideal Ambient),Q.IsPrime→ ringKrullDim (CoordinateRing Q)=1 →
-  ¬ ConstantSeed Q →
-  Module.Finite SeedField (JetSeedSection Q) ∧
-  0<Module.finrank SeedField (JetSeedSection Q) ∧
-  Module.Finite SeedField (JetYSection Q)
+ ∀(Q:Ideal dJB),Q.IsPrime→ ringKrullDim (CoordinateRing Q)=1 →
+  ¬ lNr Q →
+  Module.Finite SeedField (dJM Q) ∧
+  0<Module.finrank SeedField (dJM Q) ∧
+  Module.Finite SeedField (dJN Q)
 def c2:Prop:=
- ∀(s:Shape) (I:Ideal Ambient) (P:Jet),
-  s.J≤ s.B→ Active I→RowCaps P s→toJet P∉I →
-  curveSeedMass (movingComponents I P)≤dot (weight s 0) (sectionDegree I)
+ ∀(s:Shape) (I:Ideal dJB) (P:Jet),
+  s.J≤ s.B→Active I→lE5 P s→toJet P∉I →
+  lFg (lNB I P)≤dot (weight s 0) (lF2 I)
 def c3:Prop:=
- ∀(s:Shape) (I:Ideal Ambient) (P:Jet),
-  s.J≤ s.B→ Active I→RowCaps P s→toJet P∉I →
-  curveYMass (movingComponents I P)≤dot (weight s 1) (sectionDegree I)
+ ∀(s:Shape) (I:Ideal dJB) (P:Jet),
+  s.J≤ s.B→Active I→lE5 P s→toJet P∉I →
+  lFh (lNB I P)≤dot (weight s 1) (lF2 I)
 def c4:Prop:=
- ∀(s:Shape) (I:Ideal Ambient) (P:Jet),
-  s.J≤ s.B→ Active I→RowCaps P s→toJet P∉I →
-  (constantComponents I P).card≤dot (weight s 2) (sectionDegree I)
+ ∀(s:Shape) (I:Ideal dJB) (P:Jet),
+  s.J≤ s.B→Active I→lE5 P s→toJet P∉I →
+  (lNw I P).card≤dot (weight s 2) (lF2 I)
 end
-end K1_14_2_2_7
+end lNu
 end
 section
-namespace K1_14_2_2_7_2
+namespace lQj
 noncomputable section
-open K1_14 K1_14_2
+open a6C dHs
 open scoped RatFunc
 attribute [local instance] Polynomial.algebra
-abbrev SeedAmbient:=MvPolynomial (Fin 4) SeedField
-def seedBase:Ambient →+* SeedAmbient:=
+abbrev lQY:=MvPolynomial (Fin 4) SeedField
+def lWd:dJB →+* lQY:=
  MvPolynomial.map (algebraMap FX SeedField)
-abbrev seedIdeal(I:Ideal Ambient):Ideal SeedAmbient:=
- I.map seedBase⊔Ideal.span {seedLine 0 1}
-def seedRestrict(I:Ideal Ambient):Ambient →+* JetSeedSection I:=
- (Ideal.Quotient.mk (seedIdeal I)).comp seedBase
-def seedCoord(I:Ideal Ambient)(i:Fin 4):JetSeedSection I:=
- Ideal.Quotient.mk (seedIdeal I) (MvPolynomial.X i)
+abbrev lWr(I:Ideal dJB):Ideal lQY:=
+ I.map lWd⊔Ideal.span {lF8 0 1}
+def lWC(I:Ideal dJB):dJB →+* dJM I:=
+ (Ideal.Quotient.mk (lWr I)).comp lWd
+def lWk(I:Ideal dJB)(i:Fin 4):dJM I:=
+ Ideal.Quotient.mk (lWr I) (MvPolynomial.X i)
 abbrev PrincipalCut{A:Type} [CommRing A] (f:A):=
  A ⧸ Ideal.span {f}
-def functionDegree(k E:Type)[Field k][Field E][Algebra k E](f:E):ℕ:=by
+def lSL(k E:Type)[Field k][Field E][Algebra k E](f:E):ℕ:=by
  classical
  exact if Transcendental k f then
   Module.finrank (IntermediateField.adjoin k ({f}:Set E)) E
  else 0
-def coordinateDegree(k A:Type)[Field k][CommRing A][Algebra k A][IsDomain A]
+def lRZ(k A:Type)[Field k][CommRing A][Algebra k A][IsDomain A]
   (f:A):ℕ:=
- functionDegree k (FractionRing A) (algebraMap A (FractionRing A) f)
-def lineDegree(k A:Type)[Field k][CommRing A][Algebra k A][IsDomain A]
+ lSL k (FractionRing A) (algebraMap A (FractionRing A) f)
+def lTO(k A:Type)[Field k][CommRing A][Algebra k A][IsDomain A]
   (y v:A):ℕ:=
- functionDegree (RatFunc k) (RatFunc (FractionRing A))
+ lSL (RatFunc k) (RatFunc (FractionRing A))
   (RatFunc.C (algebraMap A (FractionRing A) y) +
    RatFunc.X*RatFunc.C (algebraMap A (FractionRing A) v))
-structure PoleOrder(k A:Type) [Field k] [CommRing A] [Algebra k A] where
+structure lQS(k A:Type) [Field k] [CommRing A] [Algebra k A] where
  order:A→ℕ
  constant:∀c:k,order (algebraMap k A c)=0
  add_le:∀a b,order (a+b)≤ max (order a) (order b)
  mul_le:∀a b,order (a*b)≤order a+order b
-structure CurvePoles(k A:Type) [Field k] [CommRing A] [Algebra k A] [IsDomain A]
+structure lP0(k A:Type) [Field k] [CommRing A] [Algebra k A] [IsDomain A]
   (y v:A) where
  count:ℕ
- place:Fin count→ PoleOrder k A
+ place:Fin count→lQS k A
  residueDegree:Fin count→ℕ
- degree_eq:∀f:A,coordinateDegree k A f =
+ degree_eq:∀f:A,lRZ k A f =
   ∑q,(place q).order f*residueDegree q
- line_eq:lineDegree k A y v =
+ aij:lTO k A y v =
   ∑q,max ((place q).order y) ((place q).order v)*residueDegree q
 end
-end K1_14_2_2_7_2
+end lQj
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_2
+namespace lQj
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 Polynomial
+open a6C dHs lEQ Polynomial
 open scoped BigOperators
 variable{k A:Type} [Field k][CommRing A][Algebra k A]
-private theorem PoleOrder.zero(d:PoleOrder k A):d.order 0=0:=by
+private theorem lQS.zero(d:lQS k A):d.order 0=0:=by
  simpa using d.constant (0:k)
-private theorem PoleOrder.one(d:PoleOrder k A):d.order 1=0:=by
+private theorem lQS.one(d:lQS k A):d.order 1=0:=by
  simpa using d.constant (1:k)
-private theorem PoleOrder.pow_le(d:PoleOrder k A)(a:A)(n:ℕ):
+private theorem lQS.pow_le(d:lQS k A)(a:A)(n:ℕ):
   d.order (a^n)≤n*d.order a:=by
  induction n with
  | zero=>simp[d.one]
  | succ n ih=>
   rw[pow_succ,Nat.succ_mul]
   exact(d.mul_le _ _).trans (Nat.add_le_add_right ih _)
-private theorem PoleOrder.sum_le(d:PoleOrder k A){ι:Type*}
+private theorem lQS.sum_le(d:lQS k A){ι:Type*}
   (t:Finset ι)(f:ι→ A)(N:ℕ)(h:∀i∈t,d.order (f i)≤N):
   d.order (∑i∈t,f i)≤N:=by
  classical
@@ -222,66 +222,66 @@ private theorem PoleOrder.sum_le(d:PoleOrder k A){ι:Type*}
   rw[Finset.sum_insert hi]
   exact(d.add_le _ _).trans (max_le
    (h i (Finset.mem_insert_self _ _)) (ih fun j hj=>h j (Finset.mem_insert_of_mem hj)))
-private theorem seedCoord_eq(I:Ideal Ambient):
-  seedCoord I 0 =
-   algebraMap SeedField (JetSeedSection I) (generic 1) -
-    algebraMap SeedField (JetSeedSection I) (generic 0)*seedCoord I 1:=by
- let q:=Ideal.Quotient.mk (seedIdeal I)
- have h:q (seedLine 0 1)=0:=Ideal.Quotient.eq_zero_iff_mem.mpr
+private theorem lWl(I:Ideal dJB):
+  lWk I 0 =
+   algebraMap SeedField (dJM I) (dIt 1) -
+    algebraMap SeedField (dJM I) (dIt 0)*lWk I 1:=by
+ let q:=Ideal.Quotient.mk (lWr I)
+ have h:q (lF8 0 1)=0:=Ideal.Quotient.eq_zero_iff_mem.mpr
   (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
- change q (MvPolynomial.X 0+MvPolynomial.C (generic 0)*MvPolynomial.X 1 -
-  MvPolynomial.C (generic 1))=0 at h
+ change q (MvPolynomial.X 0+MvPolynomial.C (dIt 0)*MvPolynomial.X 1 -
+  MvPolynomial.C (dIt 1))=0 at h
  rw[RingHom.map_sub,RingHom.map_add,RingHom.map_mul,sub_eq_zero] at h
  exact eq_sub_of_add_eq h
-private theorem seedCoord_order_le(I:Ideal Ambient)
-  (d:PoleOrder SeedField (JetSeedSection I)):
-  d.order (seedCoord I 0)≤d.order (seedCoord I 1):=by
- have hneg:algebraMap SeedField (JetSeedSection I) (-generic 0)*seedCoord I 1 =
-   -(algebraMap SeedField (JetSeedSection I) (generic 0)*seedCoord I 1):=by
+private theorem lWm(I:Ideal dJB)
+  (d:lQS SeedField (dJM I)):
+  d.order (lWk I 0)≤d.order (lWk I 1):=by
+ have hneg:algebraMap SeedField (dJM I) (-dIt 0)*lWk I 1 =
+   -(algebraMap SeedField (dJM I) (dIt 0)*lWk I 1):=by
   rw[RingHom.map_neg,neg_mul]
- rw[seedCoord_eq,sub_eq_add_neg, ←hneg]
+ rw[lWl,sub_eq_add_neg, ←hneg]
  apply(d.add_le _ _).trans
  apply max_le
  · simp[d.constant]
  · exact(d.mul_le _ _).trans_eq (by rw[d.constant,zero_add])
-private def seedCoefficient(I:Ideal Ambient):Seeds →+* JetSeedSection I:=
+private def lWg(I:Ideal dJB):Seeds →+* dJM I:=
  MvPolynomial.eval₂Hom
-  ((algebraMap SeedField (JetSeedSection I)).comp (algebraMap FX SeedField))
-  ![seedCoord I 0,seedCoord I 1]
-private theorem seed_eval(I:Ideal Ambient)(P:Jet):
-  seedRestrict I (toJet P) =
-   P.eval₂ (Polynomial.eval₂RingHom (seedCoefficient I) (seedCoord I 2)) (seedCoord I 3):=by
- have hbase:(seedRestrict I).comp MvPolynomial.C =
-   (algebraMap SeedField (JetSeedSection I)).comp (algebraMap FX SeedField):=by
+  ((algebraMap SeedField (dJM I)).comp (algebraMap FX SeedField))
+  ![lWk I 0,lWk I 1]
+private theorem lWG(I:Ideal dJB)(P:Jet):
+  lWC I (toJet P) =
+   P.eval₂ (Polynomial.eval₂RingHom (lWg I) (lWk I 2)) (lWk I 3):=by
+ have hbase:(lWC I).comp MvPolynomial.C =
+   (algebraMap SeedField (dJM I)).comp (algebraMap FX SeedField):=by
   apply RingHom.ext
   intro a
-  change Ideal.Quotient.mk (seedIdeal I)
-    (MvPolynomial.map (algebraMap FX SeedField) (MvPolynomial.C a:Ambient)) =
-   Ideal.Quotient.mk (seedIdeal I) (MvPolynomial.C (algebraMap FX SeedField a))
+  change Ideal.Quotient.mk (lWr I)
+    (MvPolynomial.map (algebraMap FX SeedField) (MvPolynomial.C a:dJB)) =
+   Ideal.Quotient.mk (lWr I) (MvPolynomial.C (algebraMap FX SeedField a))
   rw[MvPolynomial.map_C]
- have hx (i:Fin 4):seedRestrict I (MvPolynomial.X i)=seedCoord I i:=by
-  change Ideal.Quotient.mk (seedIdeal I)
-    (MvPolynomial.map (algebraMap FX SeedField) (MvPolynomial.X i:Ambient)) =
-   Ideal.Quotient.mk (seedIdeal I) (MvPolynomial.X i)
+ have hx (i:Fin 4):lWC I (MvPolynomial.X i)=lWk I i:=by
+  change Ideal.Quotient.mk (lWr I)
+    (MvPolynomial.map (algebraMap FX SeedField) (MvPolynomial.X i:dJB)) =
+   Ideal.Quotient.mk (lWr I) (MvPolynomial.X i)
   rw[MvPolynomial.map_X]
- have hseed:((seedRestrict I).comp rootIncl).comp rootSeeds=seedCoefficient I:=by
+ have hseed:((lWC I).comp dLk).comp dLl=lWg I:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simpa[rootSeeds,rootIncl,seedCoefficient] using RingHom.congr_fun hbase a
+    simpa[dLl,dLk,lWg] using RingHom.congr_fun hbase a
   · intro i
-    fin_cases i<;>simp[rootSeeds,rootIncl,seedCoefficient,hx]
- have hroot:((seedRestrict I).comp rootIncl).comp toRoot =
-   Polynomial.eval₂RingHom (seedCoefficient I) (seedCoord I 2):=by
+    fin_cases i<;>simp[dLl,dLk,lWg,hx]
+ have hroot:((lWC I).comp dLk).comp toRoot =
+   Polynomial.eval₂RingHom (lWg I) (lWk I 2):=by
   apply Polynomial.ringHom_ext
   · intro f
     simpa[toRoot] using RingHom.congr_fun hseed f
-  · simp[toRoot,rootIncl,hx]
- change seedRestrict I (P.eval₂ _ _)=_
+  · simp[toRoot,dLk,hx]
+ change lWC I (P.eval₂ _ _)=_
  rw[Polynomial.hom_eval₂, ←RingHom.comp_assoc,hroot,hx]
-private theorem coefficient_order_le(I:Ideal Ambient)
-  (d:PoleOrder SeedField (JetSeedSection I))(g:Seeds){u:ℕ}
+private theorem lRK(I:Ideal dJB)
+  (d:lQS SeedField (dJM I))(g:Seeds){u:ℕ}
   (hg:g.totalDegree≤u):
-  d.order (seedCoefficient I g)≤u*d.order (seedCoord I 1):=by
+  d.order (lWg I g)≤u*d.order (lWk I 1):=by
  classical
  change d.order (g.eval₂ _ _)≤_
  rw[MvPolynomial.eval₂_eq']
@@ -294,13 +294,13 @@ private theorem coefficient_order_le(I:Ideal Ambient)
  apply(d.mul_le _ _).trans
  simp only[RingHom.comp_apply,d.constant,zero_add,Matrix.cons_val_zero,Matrix.cons_val_one]
  calc
-  _≤d.order (seedCoord I 0^m 0)+d.order (seedCoord I 1^m 1):=d.mul_le _ _
-  _≤ m 0*d.order (seedCoord I 0)+m 1*d.order (seedCoord I 1):=
+  _≤d.order (lWk I 0^m 0)+d.order (lWk I 1^m 1):=d.mul_le _ _
+  _≤ m 0*d.order (lWk I 0)+m 1*d.order (lWk I 1):=
    Nat.add_le_add (d.pow_le _ _) (d.pow_le _ _)
-  _≤ m 0*d.order (seedCoord I 1)+m 1*d.order (seedCoord I 1):=
-   Nat.add_le_add_right (Nat.mul_le_mul_left _ (seedCoord_order_le I d)) _
-  _≤_:=by simpa only[Nat.add_mul] using Nat.mul_le_mul_right (d.order (seedCoord I 1)) hm'
-private theorem jet_monomial_le{B J i j a b:ℕ}
+  _≤ m 0*d.order (lWk I 1)+m 1*d.order (lWk I 1):=
+   Nat.add_le_add_right (Nat.mul_le_mul_left _ (lWm I d)) _
+  _≤_:=by simpa only[Nat.add_mul] using Nat.mul_le_mul_right (d.order (lWk I 1)) hm'
+private theorem lTK{B J i j a b:ℕ}
   (hJB:J≤B)(hij:i+j≤B)(hj:j≤J):
   i*a+j*b≤(B-J)*a+J*max a b:=by
  have hi:i≤B-j:=by omega
@@ -313,107 +313,107 @@ private theorem jet_monomial_le{B J i j a b:ℕ}
    Nat.add_le_add_left (Nat.add_le_add (Nat.mul_le_mul_left _ (le_max_left _ _))
     (Nat.mul_le_mul_left _ (le_max_right _ _))) _
   _=_:=by rw[←Nat.add_mul,Nat.sub_add_cancel hj]
-theorem row_pole_le(I:Ideal Ambient)(d:PoleOrder SeedField (JetSeedSection I))
-  {s:Shape}{P:Jet}(hJB:s.J≤ s.B)(hcaps:RowCaps P s):
-  d.order (seedRestrict I (toJet P)) ≤
-   s.U*d.order (seedCoord I 1)+(s.B-s.J)*d.order (seedCoord I 2) +
-    s.J*max (d.order (seedCoord I 2)) (d.order (seedCoord I 3)):=by
- let x:=d.order (seedCoord I 1)
- let y:=d.order (seedCoord I 2)
- let v:=d.order (seedCoord I 3)
- rw[seed_eval,Polynomial.eval₂_eq_sum,Polynomial.sum]
+theorem lV9(I:Ideal dJB)(d:lQS SeedField (dJM I))
+  {s:Shape}{P:Jet}(hJB:s.J≤ s.B)(hcaps:lE5 P s):
+  d.order (lWC I (toJet P)) ≤
+   s.U*d.order (lWk I 1)+(s.B-s.J)*d.order (lWk I 2) +
+    s.J*max (d.order (lWk I 2)) (d.order (lWk I 3)):=by
+ let x:=d.order (lWk I 1)
+ let y:=d.order (lWk I 2)
+ let v:=d.order (lWk I 3)
+ rw[lWG,Polynomial.eval₂_eq_sum,Polynomial.sum]
  apply d.sum_le
  intro j _
- have hsum:d.order ((P.coeff j).eval₂ (seedCoefficient I) (seedCoord I 2) *
-   seedCoord I 3^j)≤ s.U*x+(s.B-s.J)*y+s.J*max y v:=by
+ have hsum:d.order ((P.coeff j).eval₂ (lWg I) (lWk I 2) *
+   lWk I 3^j)≤ s.U*x+(s.B-s.J)*y+s.J*max y v:=by
   rw[Polynomial.eval₂_eq_sum,Polynomial.sum,Finset.sum_mul]
   apply d.sum_le
   intro i hi
   obtain⟨hij,hj,hdeg⟩:=hcaps j i (Polynomial.mem_support_iff.mp hi)
   calc
-   _≤(d.order (seedCoefficient I ((P.coeff j).coeff i)) +
-      d.order (seedCoord I 2^i))+d.order (seedCoord I 3^j):=
+   _≤(d.order (lWg I ((P.coeff j).coeff i)) +
+      d.order (lWk I 2^i))+d.order (lWk I 3^j):=
     (d.mul_le _ _).trans (Nat.add_le_add_right (d.mul_le _ _) _)
    _≤(s.U*x+i*y)+j*v:=
-    Nat.add_le_add (Nat.add_le_add (coefficient_order_le I d _ hdeg) (d.pow_le _ _))
+    Nat.add_le_add (Nat.add_le_add (lRK I d _ hdeg) (d.pow_le _ _))
      (d.pow_le _ _)
    _≤_:=by
     rw[Nat.add_assoc,Nat.add_assoc]
-    exact Nat.add_le_add_left (jet_monomial_le hJB hij hj) _
+    exact Nat.add_le_add_left (lTK hJB hij hj) _
  exact hsum
 end
-end K1_14_2_2_7_2
+end lQj
 end
 section
-namespace K1_14_2_2_7_2
+namespace lQj
 noncomputable section
-open K1 K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7
+open K1 a6C dHs lEQ lNu
 open scoped BigOperators Classical Function nonZeroDivisors
 def c1:Prop:=
- ∀I:Ideal Ambient,Active I →
-  seedIdeal I≠ ⊤ ∧ ringKrullDim (JetSeedSection I)=1
+ ∀I:Ideal dJB,Active I →
+  lWr I≠ ⊤ ∧ ringKrullDim (dJM I)=1
 def c2:Prop:=
- ∀(I:Ideal Ambient) [IsDomain (JetSeedSection I)],Active I →
-  coordinateDegree SeedField (JetSeedSection I) (seedCoord I 1)=sectionDegree I 0 ∧
-  coordinateDegree SeedField (JetSeedSection I) (seedCoord I 2)=sectionDegree I 1 ∧
-  lineDegree SeedField (JetSeedSection I) (seedCoord I 2) (seedCoord I 3) =
-   sectionDegree I 2
+ ∀(I:Ideal dJB) [IsDomain (dJM I)],Active I →
+  lRZ SeedField (dJM I) (lWk I 1)=lF2 I 0 ∧
+  lRZ SeedField (dJM I) (lWk I 2)=lF2 I 1 ∧
+  lTO SeedField (dJM I) (lWk I 2) (lWk I 3) =
+   lF2 I 2
 def c3:Prop:=
  ∀(ell:ℕ) (k A:Type) [Field k] [CharP k ell] [CommRing A] [Algebra k A] [IsDomain A]
   [Algebra.FiniteType k A],ringKrullDim A=1 →
-  ∀x y v:A,0<coordinateDegree k A x→coordinateDegree k A x<ell →
-  Nonempty (CurvePoles k A y v)
+  ∀x y v:A,0<lRZ k A x→lRZ k A x<ell →
+  Nonempty (lP0 k A y v)
 def c4:Prop:=
  ∀(k A:Type) [Field k] [CommRing A] [Algebra k A] [IsDomain A]
   [Algebra.FiniteType k A],ringKrullDim A=1 →
   ∀f:A,f≠0 →
-  Module.finrank k (PrincipalCut f)≤coordinateDegree k A f
+  Module.finrank k (PrincipalCut f)≤lRZ k A f
 def c5:Prop:=
- ∀Q:Ideal Ambient,Q.IsPrime→seedIdeal Q≠ ⊤ →
-  (seedIdeal Q).IsPrime∧(seedIdeal Q).comap seedBase=Q
-private theorem seedCut_le{I:Ideal Ambient}{P:Jet}{Q:Ideal Ambient}
-  (hQ:Q∈cutComponents I P):
-  seedIdeal I⊔Ideal.span {seedBase (toJet P)}≤ seedIdeal Q:=by
+ ∀Q:Ideal dJB,Q.IsPrime→lWr Q≠ ⊤ →
+  (lWr Q).IsPrime∧(lWr Q).comap lWd=Q
+private theorem lWn{I:Ideal dJB}{P:Jet}{Q:Ideal dJB}
+  (hQ:Q∈lNx I P):
+  lWr I⊔Ideal.span {lWd (toJet P)}≤lWr Q:=by
  have h:=(Ideal.mem_minimalPrimesFinset.mp hQ).le
  refine sup_le (sup_le_sup_right (Ideal.map_mono (le_sup_left.trans h)) _) ?_
  apply(Ideal.span_singleton_le_iff_mem _).mpr
  exact Ideal.mem_sup_left (Ideal.mem_map_of_mem _
   (h (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))))
-private theorem component_mass_le(h5:c5)(I:Ideal Ambient)(P:Jet)
-  [Module.Finite SeedField (PrincipalCut (seedRestrict I (toJet P)))]:
-  curveSeedMass (movingComponents I P) ≤
-   Module.finrank SeedField (PrincipalCut (seedRestrict I (toJet P))):=by
+private theorem lRW(h5:c5)(I:Ideal dJB)(P:Jet)
+  [Module.Finite SeedField (PrincipalCut (lWC I (toJet P)))]:
+  lFg (lNB I P) ≤
+   Module.finrank SeedField (PrincipalCut (lWC I (toJet P))):=by
  classical
- let S:=(movingComponents I P).filter (fun Q=>seedIdeal Q≠ ⊤)
- let G:S→Ideal SeedAmbient:=fun Q=>seedIdeal Q.val
- let J:Ideal SeedAmbient:=seedIdeal I⊔Ideal.span {seedBase (toJet P)}
- have he:PrincipalCut (seedRestrict I (toJet P)) ≃ₐ[SeedField] (SeedAmbient ⧸ J):=by
+ let S:=(lNB I P).filter (fun Q=>lWr Q≠ ⊤)
+ let G:S→Ideal lQY:=fun Q=>lWr Q.val
+ let J:Ideal lQY:=lWr I⊔Ideal.span {lWd (toJet P)}
+ have he:PrincipalCut (lWC I (toJet P)) ≃ₐ[SeedField] (lQY ⧸ J):=by
   have hm:
-    (Ideal.span {seedBase (toJet P)}).map (Ideal.Quotient.mkₐ SeedField (seedIdeal I)) =
-     Ideal.span {seedRestrict I (toJet P)}:=by
+    (Ideal.span {lWd (toJet P)}).map (Ideal.Quotient.mkₐ SeedField (lWr I)) =
+     Ideal.span {lWC I (toJet P)}:=by
    rw[Ideal.map_span,Set.image_singleton]
    rfl
-  let C (L:Ideal (JetSeedSection I)):=
-   (JetSeedSection I ⧸ L) ≃ₐ[SeedField] (SeedAmbient ⧸ J)
-  exact(congrArg C hm).mp (DoubleQuot.quotQuotEquivQuotSupₐ SeedField (seedIdeal I)
-   (Ideal.span {seedBase (toJet P)}))
- have:Module.Finite SeedField (SeedAmbient ⧸ J):=
+  let C (L:Ideal (dJM I)):=
+   (dJM I ⧸ L) ≃ₐ[SeedField] (lQY ⧸ J)
+  exact(congrArg C hm).mp (DoubleQuot.quotQuotEquivQuotSupₐ SeedField (lWr I)
+   (Ideal.span {lWd (toJet P)}))
+ have:Module.Finite SeedField (lQY ⧸ J):=
   Module.Finite.of_surjective he.toLinearEquiv.toLinearMap he.surjective
- have hcut (Q:S):Q.val∈cutComponents I P:=
+ have hcut (Q:S):Q.val∈lNx I P:=
   (Finset.mem_filter.mp (Finset.mem_filter.mp Q.property).1).1
- have hsurv (Q:S):seedIdeal Q.val≠ ⊤ := (Finset.mem_filter.mp Q.property).2
+ have hsurv (Q:S):lWr Q.val≠ ⊤ := (Finset.mem_filter.mp Q.property).2
  have hprime (Q:S):Q.val.IsPrime:=(Ideal.mem_minimalPrimesFinset.mp (hcut Q)).isPrime
- have hcomp (Q:S):J≤G Q:=seedCut_le (hcut Q)
+ have hcomp (Q:S):J≤G Q:=lWn (hcut Q)
  let project (Q:S):=Ideal.Quotient.factorₐ SeedField (hcomp Q)
- let:∀Q:S,Module.Finite SeedField (SeedAmbient ⧸ G Q):=fun Q=>
+ let:∀Q:S,Module.Finite SeedField (lQY ⧸ G Q):=fun Q=>
   Module.Finite.of_surjective (project Q).toLinearMap (Ideal.Quotient.factor_surjective (hcomp Q))
- let:∀Q:S,Module.Free SeedField (SeedAmbient ⧸ G Q):=fun _=>inferInstance
+ let:∀Q:S,Module.Free SeedField (lQY ⧸ G Q):=fun _=>inferInstance
  have hmax (Q:S):(G Q).IsMaximal:=by
   have:(G Q).IsPrime:=(h5 Q.val (hprime Q) (hsurv Q)).1
-  have:Algebra.IsIntegral SeedField (SeedAmbient ⧸ G Q):=
+  have:Algebra.IsIntegral SeedField (lQY ⧸ G Q):=
    Algebra.IsIntegral.of_finite ..
   exact Ideal.Quotient.maximal_of_isField (G Q)
-   (isField_of_isIntegral_of_isField' (S:=SeedAmbient ⧸ G Q) (Field.toIsField SeedField))
+   (isField_of_isIntegral_of_isField' (S:=lQY ⧸ G Q) (Field.toIsField SeedField))
  have hpairs:Pairwise (IsCoprime on G):=by
   intro Q R hne
   have:=hmax Q
@@ -423,8 +423,8 @@ private theorem component_mass_le(h5:c5)(I:Ideal Ambient)(P:Jet)
   apply hne
   apply Subtype.ext
   calc
-   Q.val=(G Q).comap seedBase:=(h5 Q.val (hprime Q) (hsurv Q)).2.symm
-   _=(G R).comap seedBase:=by rw[h]
+   Q.val=(G Q).comap lWd:=(h5 Q.val (hprime Q) (hsurv Q)).2.symm
+   _=(G R).comap lWd:=by rw[h]
    _=R.val:=(h5 R.val (hprime R) (hsurv R)).2
  let f:=LinearMap.pi fun Q:S=>(project Q).toLinearMap
  have hf:Function.Surjective f:=by
@@ -435,25 +435,25 @@ private theorem component_mass_le(h5:c5)(I:Ideal Ambient)(P:Jet)
  have hdim:=LinearMap.finrank_le_finrank_of_surjective (f:=f) hf
  rw[Module.finrank_pi_fintype] at hdim
  rw[he.toLinearEquiv.finrank_eq]
- have hmass:curveSeedMass (movingComponents I P) =
-   ∑Q:S,Module.finrank SeedField (SeedAmbient ⧸ G Q):=by
+ have hmass:lFg (lNB I P) =
+   ∑Q:S,Module.finrank SeedField (lQY ⧸ G Q):=by
   calc
-   _= ∑Q∈S,Module.finrank SeedField (JetSeedSection Q):=by
-    unfold curveSeedMass
+   _= ∑Q∈S,Module.finrank SeedField (dJM Q):=by
+    unfold lFg
     symm
     apply Finset.sum_subset (Finset.filter_subset ..)
     intro Q hQ hmissing
-    have htop:seedIdeal Q= ⊤ := by simpa[S,hQ] using hmissing
-    change Module.finrank SeedField (SeedAmbient ⧸ seedIdeal Q)=0
+    have htop:lWr Q= ⊤ := by simpa[S,hQ] using hmissing
+    change Module.finrank SeedField (lQY ⧸ lWr Q)=0
     rw[htop]
-    have:Subsingleton (SeedAmbient ⧸ (⊤ : Ideal SeedAmbient)):=
+    have:Subsingleton (lQY ⧸ (⊤ : Ideal lQY)):=
      Ideal.Quotient.subsingleton_iff.mpr rfl
     exact Module.finrank_eq_zero_of_subsingleton _ _
    _=_:=(Finset.sum_attach S
-    (fun Q=>Module.finrank SeedField (JetSeedSection Q))).symm
+    (fun Q=>Module.finrank SeedField (dJM Q))).symm
  rw[hmass]
  exact hdim
-private theorem finite_principalCut(k A:Type)[Field k][CommRing A]
+private theorem lSA(k A:Type)[Field k][CommRing A]
   [Algebra k A][IsDomain A][Algebra.FiniteType k A]
   (hdim:ringKrullDim A=1){f:A}(hf:f≠0):
   Module.Finite k (PrincipalCut f):=by
@@ -462,130 +462,130 @@ private theorem finite_principalCut(k A:Type)[Field k][CommRing A]
   ←ENat.WithBot.add_le_add_one_right_iff,zero_add]
  exact(ringKrullDim_quotient_succ_le_of_nonZeroDivisor
   (mem_nonZeroDivisors_iff_ne_zero.mpr hf)).trans_eq hdim
-theorem of_children(h1:c1)(h2:c2)(h3:c3)(h4:c4)(h5:c5):
-  K1_14_2_2_7.c2:=by
+theorem dIQ(h1:c1)(h2:c2)(h3:c3)(h4:c4)(h5:c5):
+  lNu.c2:=by
  classical
  intro s I P hJB hI hcaps hP
  obtain⟨hn,hdim⟩:=h1 I hI
  obtain⟨hp,hc⟩:=h5 I hI.prime hn
- have:(seedIdeal I).IsPrime:=hp
- have:IsDomain (JetSeedSection I):=
-  inferInstanceAs (IsDomain (SeedAmbient ⧸ seedIdeal I))
- let f:=seedRestrict I (toJet P)
+ have:(lWr I).IsPrime:=hp
+ have:IsDomain (dJM I):=
+  inferInstanceAs (IsDomain (lQY ⧸ lWr I))
+ let f:=lWC I (toJet P)
  have hf:f≠0:=by
   intro h
   apply hP
   rw[←hc]
-  change seedBase (toJet P)∈seedIdeal I
+  change lWd (toJet P)∈lWr I
   exact Ideal.Quotient.eq_zero_iff_mem.mp h
  obtain⟨ha,hy,hz⟩:=h2 I hI
  have:CharP SeedField p:=charP_of_injective_ringHom
-  ((algebraMap FX SeedField).comp seedEmbedding).injective p
- obtain⟨D⟩:=h3 p SeedField (JetSeedSection I) hdim
-  (seedCoord I 1) (seedCoord I 2) (seedCoord I 3)
-  (by rw[ha];exact hI.seed_size.1) (by rw[ha];exact hI.seed_size.2)
- have hlength:=h4 SeedField (JetSeedSection I) hdim f hf
+  ((algebraMap FX SeedField).comp dLt).injective p
+ obtain⟨D⟩:=h3 p SeedField (dJM I) hdim
+  (lWk I 1) (lWk I 2) (lWk I 3)
+  (by rw[ha];exact hI.lGc.1) (by rw[ha];exact hI.lGc.2)
+ have hlength:=h4 SeedField (dJM I) hdim f hf
  have:Module.Finite SeedField (PrincipalCut f):=
-  finite_principalCut SeedField (JetSeedSection I) hdim hf
- have hpoles:coordinateDegree SeedField (JetSeedSection I) f ≤
-   s.U*sectionDegree I 0+(s.B-s.J)*sectionDegree I 1 +
-    s.J*sectionDegree I 2:=by
-  rw[←ha, ←hy, ←hz,D.degree_eq f,D.degree_eq (seedCoord I 1),
-   D.degree_eq (seedCoord I 2),D.line_eq]
+  lSA SeedField (dJM I) hdim hf
+ have hpoles:lRZ SeedField (dJM I) f ≤
+   s.U*lF2 I 0+(s.B-s.J)*lF2 I 1 +
+    s.J*lF2 I 2:=by
+  rw[←ha, ←hy, ←hz,D.degree_eq f,D.degree_eq (lWk I 1),
+   D.degree_eq (lWk I 2),D.aij]
   simp only[Finset.mul_sum, ←Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro q _
   have hrow:=Nat.mul_le_mul_right (D.residueDegree q)
-   (row_pole_le I (D.place q) hJB hcaps)
+   (lV9 I (D.place q) hJB hcaps)
   simpa only[Nat.add_mul,Nat.mul_assoc] using hrow
- refine(component_mass_le h5 I P).trans (hlength.trans (hpoles.trans_eq ?_))
+ refine(lRW h5 I P).trans (hlength.trans (hpoles.trans_eq ?_))
  simp[dot,weight,Fin.sum_univ_succ,Nat.add_assoc]
 end
-end K1_14_2_2_7_2
+end lQj
 end
 section
-namespace K1_14_2_2_7_4
+namespace lQs
 noncomputable section
-open K1_14 K1_14_2
+open a6C dHs
 open MvPolynomial
-abbrev CurvePoly(k:Type) [Field k]:=MvPolynomial (Option (Fin 2)) k
-abbrev LineField(k:Type) [Field k]:=FractionRing (MvPolynomial (Fin 2) k)
-def lineParameter(k:Type)[Field k](i:Fin 2):LineField k:=
- algebraMap (MvPolynomial (Fin 2) k) (LineField k) (MvPolynomial.X i)
-def jetSliceMap:Ambient →+* CurvePoly SeedField:=
+abbrev lP1(k:Type) [Field k]:=MvPolynomial (Option (Fin 2)) k
+abbrev lQD(k:Type) [Field k]:=FractionRing (MvPolynomial (Fin 2) k)
+def lTY(k:Type)[Field k](i:Fin 2):lQD k:=
+ algebraMap (MvPolynomial (Fin 2) k) (lQD k) (MvPolynomial.X i)
+def lTF:dJB →+* lP1 SeedField:=
  MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap FX SeedField))
   ![MvPolynomial.X (some 0),MvPolynomial.X (some 1),
-   MvPolynomial.C (generic 1)-MvPolynomial.C (generic 0)*MvPolynomial.X none,
+   MvPolynomial.C (dIt 1)-MvPolynomial.C (dIt 0)*MvPolynomial.X none,
    MvPolynomial.X none]
-def jetSliceIdeal(I:Ideal Ambient):Ideal (CurvePoly SeedField):=I.map jetSliceMap
-abbrev JetSlice(I:Ideal Ambient):=CoordinateRing (jetSliceIdeal I)
-def ambientCoord(I:Ideal Ambient)(i:Fin 4):CoordinateRing I:=
+def lTE(I:Ideal dJB):Ideal (lP1 SeedField):=I.map lTF
+abbrev lQc(I:Ideal dJB):=CoordinateRing (lTE I)
+def lRh(I:Ideal dJB)(i:Fin 4):CoordinateRing I:=
  Ideal.Quotient.mk I (MvPolynomial.X i)
-def seedFibreIdeal{k:Type} [Field k](D:Ideal (CurvePoly k)):
-  Ideal (CurvePoly (LineField k)):=
- D.map (MvPolynomial.map (algebraMap k (LineField k)))⊔Ideal.span
-  {MvPolynomial.X (some 0)+MvPolynomial.C (lineParameter k 0) *
-   MvPolynomial.X (some 1)-MvPolynomial.C (lineParameter k 1)}
-abbrev SeedFibre{k:Type} [Field k] (D:Ideal (CurvePoly k)):=
- CoordinateRing (seedFibreIdeal D)
-abbrev VField(k:Type) [Field k]:=FractionRing (Polynomial k)
-def vFibreMap(k:Type)[Field k]:CurvePoly k →+* MvPolynomial (Fin 2) (VField k):=
- MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap k (VField k)))
+def lWp{k:Type} [Field k](D:Ideal (lP1 k)):
+  Ideal (lP1 (lQD k)):=
+ D.map (MvPolynomial.map (algebraMap k (lQD k)))⊔Ideal.span
+  {MvPolynomial.X (some 0)+MvPolynomial.C (lTY k 0) *
+   MvPolynomial.X (some 1)-MvPolynomial.C (lTY k 1)}
+abbrev lQZ{k:Type} [Field k] (D:Ideal (lP1 k)):=
+ CoordinateRing (lWp D)
+abbrev lQ8(k:Type) [Field k]:=FractionRing (Polynomial k)
+def lXI(k:Type)[Field k]:lP1 k →+* MvPolynomial (Fin 2) (lQ8 k):=
+ MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap k (lQ8 k)))
   (fun i=>i.elim
-   (MvPolynomial.C (algebraMap (Polynomial k) (VField k) Polynomial.X)) MvPolynomial.X)
-abbrev VFibre{k:Type} [Field k] (D:Ideal (CurvePoly k)):=
- CoordinateRing (D.map (vFibreMap k))
+   (MvPolynomial.C (algebraMap (Polynomial k) (lQ8 k) Polynomial.X)) MvPolynomial.X)
+abbrev lQ7{k:Type} [Field k] (D:Ideal (lP1 k)):=
+ CoordinateRing (D.map (lXI k))
 end
-end K1_14_2_2_7_4
+end lQs
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4
+namespace lQs
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7
+open a6C dHs lEQ lNu
 open MvPolynomial
-private def seedCoeffMap:Seeds →+* CurvePoly SeedField:=
+private def lWe:Seeds →+* lP1 SeedField:=
  (MvPolynomial.rename (Option.some:Fin 2→Option (Fin 2))).toRingHom.comp
   (MvPolynomial.map (algebraMap FX SeedField))
-private abbrev slicedY:CurvePoly SeedField:=
- MvPolynomial.C (generic 1)-MvPolynomial.C (generic 0)*MvPolynomial.X none
-private abbrev slicedV:CurvePoly SeedField:=MvPolynomial.X none
-private theorem slicedRoot(q:Equation):
-  jetSliceMap (rootIncl (toRoot q))=q.eval₂ seedCoeffMap slicedY:=by
- have hseed:(jetSliceMap.comp rootIncl).comp rootSeeds=seedCoeffMap:=by
+private abbrev lW3:lP1 SeedField:=
+ MvPolynomial.C (dIt 1)-MvPolynomial.C (dIt 0)*MvPolynomial.X none
+private abbrev lW2:lP1 SeedField:=MvPolynomial.X none
+private theorem lW1(q:Equation):
+  lTF (dLk (toRoot q))=q.eval₂ lWe lW3:=by
+ have hseed:(lTF.comp dLk).comp dLl=lWe:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp[jetSliceMap,rootIncl,rootSeeds,seedCoeffMap,RingHom.comp_apply]
+    simp[lTF,dLk,dLl,lWe,RingHom.comp_apply]
   · intro i
-    fin_cases i<;>simp[jetSliceMap,rootIncl,rootSeeds,seedCoeffMap,RingHom.comp_apply]
- change (jetSliceMap.comp rootIncl) (q.eval₂ rootSeeds (MvPolynomial.X 2))=_
+    fin_cases i<;>simp[lTF,dLk,dLl,lWe,RingHom.comp_apply]
+ change (lTF.comp dLk) (q.eval₂ dLl (MvPolynomial.X 2))=_
  rw[Polynomial.hom_eval₂,hseed]
- simp[jetSliceMap,rootIncl,RingHom.comp_apply]
+ simp[lTF,dLk,RingHom.comp_apply]
 private abbrev Bidegree(b u:ℕ):=MvPolynomial.restrictBidegree (Fin 2) SeedField b u
-private theorem C_bidegree(x:SeedField){b u:ℕ}:MvPolynomial.C x∈Bidegree b u:=by
+private theorem lPY(x:SeedField){b u:ℕ}:MvPolynomial.C x∈Bidegree b u:=by
  rw[mem_restrictBidegree_iff_weightedTotalDegree_le]
  simp
-private theorem X_bidegree(i:Option (Fin 2)):
+private theorem lRa(i:Option (Fin 2)):
   MvPolynomial.X i∈Bidegree (i.elim 1 fun _=>0) (i.elim 0 fun _=>1):=by
  rw[mem_restrictBidegree]
  intro m hm
  rw[support_X,Finset.mem_singleton] at hm
  subst m
  cases i<;>simp[Finsupp.some_single_none,Finsupp.some_single_some]
-private theorem slicedY_bidegree:slicedY∈Bidegree 1 0:=by
- apply(Bidegree 1 0).sub_mem (C_bidegree _)
- exact mul_mem_restrictBidegree (C_bidegree (b:=0) (u:=0) _) (X_bidegree none)
-private theorem pow_bidegree{f:CurvePoly SeedField}{b u:ℕ}
+private theorem lW4:lW3∈Bidegree 1 0:=by
+ apply(Bidegree 1 0).sub_mem (lPY _)
+ exact mul_mem_restrictBidegree (lPY (b:=0) (u:=0) _) (lRa none)
+private theorem lVv{f:lP1 SeedField}{b u:ℕ}
   (hf:f∈Bidegree b u)(i:ℕ):f^i∈Bidegree (i*b) (i*u):=by
  induction i with
  | zero=>simpa only[pow_zero,Nat.zero_mul, ←MvPolynomial.C_1] using
-   (C_bidegree (b:=0) (u:=0) 1)
+   (lPY (b:=0) (u:=0) 1)
  | succ i ih=>
   rw[pow_succ,Nat.succ_mul,Nat.succ_mul]
   exact mul_mem_restrictBidegree ih hf
-private theorem seedCoeff_bidegree(a:Seeds):seedCoeffMap a∈Bidegree 0 a.totalDegree:=by
+private theorem lWf(a:Seeds):lWe a∈Bidegree 0 a.totalDegree:=by
  rw[mem_restrictBidegree_iff_weightedTotalDegree_le]
- unfold seedCoeffMap
+ unfold lWe
  rw[RingHom.comp_apply]
  let q:=MvPolynomial.map (algebraMap FX SeedField) a
  change weightedTotalDegree _ (MvPolynomial.rename Option.some q)≤0 ∧
@@ -598,40 +598,40 @@ private theorem seedCoeff_bidegree(a:Seeds):seedCoeffMap a∈Bidegree 0 a.totalD
  · change weightedTotalDegree (1:Fin 2→ℕ) (MvPolynomial.map (algebraMap FX SeedField) a)≤_
    rw[weightedTotalDegree_one]
    exact Finset.sup_mono (MvPolynomial.support_map_subset _ _)
-theorem sliced_row_bidegree{P:Jet}{s:Shape}(hcaps:RowCaps P s):
-  jetSliceMap (toJet P)∈MvPolynomial.restrictBidegree (Fin 2) SeedField s.B s.U:=by
+theorem lW5{P:Jet}{s:Shape}(hcaps:lE5 P s):
+  lTF (toJet P)∈MvPolynomial.restrictBidegree (Fin 2) SeedField s.B s.U:=by
  classical
- change jetSliceMap (P.eval₂ (rootIncl.comp toRoot) (MvPolynomial.X 3))∈_
- have hV:jetSliceMap (MvPolynomial.X 3)=slicedV:=by simp[jetSliceMap]
+ change lTF (P.eval₂ (dLk.comp toRoot) (MvPolynomial.X 3))∈_
+ have hV:lTF (MvPolynomial.X 3)=lW2:=by simp[lTF]
  rw[Polynomial.hom_eval₂,hV,Polynomial.eval₂_eq_sum]
  apply(Bidegree s.B s.U).sum_mem
  intro j _
- simp only[RingHom.comp_apply,slicedRoot,Polynomial.eval₂_eq_sum,Polynomial.sum,Finset.sum_mul]
+ simp only[RingHom.comp_apply,lW1,Polynomial.eval₂_eq_sum,Polynomial.sum,Finset.sum_mul]
  apply(Bidegree s.B s.U).sum_mem
  intro i hi
  let a:=(P.coeff j).coeff i
  obtain⟨hB,_,hU⟩:=hcaps j i (Polynomial.mem_support_iff.mp hi)
  have hterm:=mul_mem_restrictBidegree
-  (mul_mem_restrictBidegree (seedCoeff_bidegree a) (pow_bidegree slicedY_bidegree i))
-  (pow_bidegree (X_bidegree none) j)
- have hsmall:seedCoeffMap a*slicedY^i*slicedV^j∈Bidegree (i+j) a.totalDegree:=by
+  (mul_mem_restrictBidegree (lWf a) (lVv lW4 i))
+  (lVv (lRa none) j)
+ have hsmall:lWe a*lW3^i*lW2^j∈Bidegree (i+j) a.totalDegree:=by
   simpa using hterm
  exact mem_restrictBidegree_mono hsmall hB hU
-theorem active_ordinate{I:Ideal Ambient}(hI:Active I):
-  ¬ IsAlgebraic FX (ambientCoord I 2):=by
+theorem lRb{I:Ideal dJB}(hI:Active I):
+  ¬ IsAlgebraic FX (lRh I 2):=by
  apply transcendental_iff_injective.mpr
- have h:(Polynomial.aeval (ambientCoord I 2):Polynomial FX →ₐ[FX] CoordinateRing I).toRingHom =
-   (Ideal.Quotient.mk I).comp ordinateIncl:=by
+ have h:(Polynomial.aeval (lRh I 2):Polynomial FX →ₐ[FX] CoordinateRing I).toRingHom =
+   (Ideal.Quotient.mk I).comp lFW:=by
   apply Polynomial.ringHom_ext
   · intro a
-    simp[ordinateIncl,RingHom.comp_apply]
+    simp[lFW,RingHom.comp_apply]
     exact(Ideal.Quotient.mk_algebraMap (R₁:=FX) I a).symm
-  · simp[ambientCoord,ordinateIncl,RingHom.comp_apply]
+  · simp[lRh,lFW,RingHom.comp_apply]
  change Function.Injective
-  (Polynomial.aeval (ambientCoord I 2):Polynomial FX →ₐ[FX] CoordinateRing I).toRingHom
+  (Polynomial.aeval (lRh I 2):Polynomial FX →ₐ[FX] CoordinateRing I).toRingHom
  rw[h]
- exact hI.ordinate_dominant
-private theorem dim_zero_of_algebraic_coordinates{k σ:Type} [Field k]
+ exact hI.lFX
+private theorem lSe{k σ:Type} [Field k]
   (Q:Ideal (MvPolynomial σ k))[Q.IsPrime]
   (halg:∀i,IsAlgebraic k (Ideal.Quotient.mk Q (MvPolynomial.X i))):
   ringKrullDim (CoordinateRing Q)=0:=by
@@ -650,19 +650,19 @@ private theorem dim_zero_of_algebraic_coordinates{k σ:Type} [Field k]
   exact halg i
  exact ringKrullDim_eq_zero_of_isField
   (isField_of_isIntegral_of_isField' (S:=CoordinateRing Q) (Field.toIsField k))
-theorem constant_curve_jets{Q:Ideal Ambient} [Q.IsPrime]
-  (hdim:ringKrullDim (CoordinateRing Q)=1)(hseed:ConstantSeed Q):
-  ¬ IsAlgebraic FX (ambientCoord Q 2)∨ ¬ IsAlgebraic FX (ambientCoord Q 3):=by
+theorem lRX{Q:Ideal dJB} [Q.IsPrime]
+  (hdim:ringKrullDim (CoordinateRing Q)=1)(hseed:lNr Q):
+  ¬ IsAlgebraic FX (lRh Q 2)∨ ¬ IsAlgebraic FX (lRh Q 3):=by
  by_contra! h
- have halg (i:Fin 4):IsAlgebraic FX (ambientCoord Q i):=by
+ have halg (i:Fin 4):IsAlgebraic FX (lRh Q i):=by
   fin_cases i
   · exact hseed 0
   · exact hseed 1
   · exact h.1
   · exact h.2
- have hzero:ringKrullDim (CoordinateRing Q)=0:=dim_zero_of_algebraic_coordinates Q halg
+ have hzero:ringKrullDim (CoordinateRing Q)=0:=lSe Q halg
  exact one_ne_zero (hdim.symm.trans hzero)
-theorem card_le_cut_finrank{k R ι:Type} [Field k][CommRing R][Algebra k R][Fintype ι]
+theorem lRv{k R ι:Type} [Field k][CommRing R][Algebra k R][Fintype ι]
   (C:Ideal R)[Module.Finite k (R ⧸ C)](M:ι→Ideal R)(hM:∀i,(M i).IsMaximal)
   (hCM:∀i,C≤M i)(hDistinct:Function.Injective M):
   Fintype.card ι≤Module.finrank k (R ⧸ C):=by
@@ -686,40 +686,40 @@ theorem card_le_cut_finrank{k R ι:Type} [Field k][CommRing R][Algebra k R][Fint
   (LinearMap.finrank_le_finrank_of_surjective hsurj)
  simpa only[Module.finrank_fintype_fun_eq_card] using hle
 end
-end K1_14_2_2_7_4
+end lQs
 end
 section
 set_option autoImplicit false
 section
-namespace K1_14_2_2_7_2_2
-open K1_14_2 K1_14_2_2 K1_14_2_2_7_2
+namespace lQk
+open dHs lEQ lQj
 open scoped Polynomial RatFunc TensorProduct
 noncomputable section
 attribute [local instance] Polynomial.algebra
-abbrev GenericFibre(k A:Type) [Field k] [CommRing A] [Algebra k A] (x:A):=
+abbrev dHq(k A:Type) [Field k] [CommRing A] [Algebra k A] (x:A):=
  letI:Algebra (Polynomial k) A:=(Polynomial.aeval x:(Polynomial k) →ₐ[k] A).toRingHom.toAlgebra
  RatFunc k ⊗[(Polynomial k)] A
-abbrev RationalBaseChange(k A:Type) [Field k] [CommRing A] [Algebra k A]:=
+abbrev lQV(k A:Type) [Field k] [CommRing A] [Algebra k A]:=
  RatFunc k ⊗[k] A
-abbrev SlopeRing(I:Ideal Ambient):=RationalBaseChange SeedField (JetSeedSection I)
-def rationalLine(k A:Type)[Field k][CommRing A][Algebra k A](y v:A):
-  RationalBaseChange k A:=
+abbrev lQ3(I:Ideal dJB):=lQV SeedField (dJM I)
+def lV4(k A:Type)[Field k][CommRing A][Algebra k A](y v:A):
+  lQV k A:=
  (1 ⊗ₜ[k] y)+(RatFunc.X ⊗ₜ[k] v)
-abbrev jetForm(I:Ideal Ambient):SlopeRing I:=
- rationalLine SeedField (JetSeedSection I) (seedCoord I 2) (seedCoord I 3)
+abbrev lTo(I:Ideal dJB):lQ3 I:=
+ lV4 SeedField (dJM I) (lWk I 2) (lWk I 3)
 open Algebra.TensorProduct in
-def rationalBaseChangeMap(k A E:Type)[Field k][CommRing A][Algebra k A]
+def lVY(k A E:Type)[Field k][CommRing A][Algebra k A]
   [Field E][Algebra k E][Algebra A E][IsScalarTower k A E]:
-  RationalBaseChange k A →ₐ[RatFunc k] RatFunc E:=
+  lQV k A →ₐ[RatFunc k] RatFunc E:=
  lift (Algebra.ofId _ _) (IsScalarTower.toAlgHom k A _) fun _ _=>Commute.all _ _
-theorem rationalBaseChangeMap_tmul(k A E:Type)[Field k][CommRing A][Algebra k A]
+theorem lV0(k A E:Type)[Field k][CommRing A][Algebra k A]
   [Field E][Algebra k E][Algebra A E][IsScalarTower k A E](r:RatFunc k)(a:A):
-  rationalBaseChangeMap k A E (r ⊗ₜ[k] a) =
+  lVY k A E (r ⊗ₜ[k] a) =
    algebraMap (RatFunc k) (RatFunc E) r*RatFunc.C (algebraMap A E a):=by
- simp only[rationalBaseChangeMap,Algebra.TensorProduct.lift_tmul,Algebra.ofId_apply,
+ simp only[lVY,Algebra.TensorProduct.lift_tmul,Algebra.ofId_apply,
   IsScalarTower.toAlgHom_apply,IsScalarTower.algebraMap_apply A E (RatFunc E),
   RatFunc.algebraMap_eq_C]
-theorem rationalBaseChange_scalar_X(k E:Type)[Field k][Field E][Algebra k E]:
+theorem lV3(k E:Type)[Field k][Field E][Algebra k E]:
   algebraMap (RatFunc k) (RatFunc E) RatFunc.X=RatFunc.X:=by
  change IsFractionRing.lift (FaithfulSMul.algebraMap_injective (Polynomial k) (RatFunc E))
   (algebraMap (Polynomial k) (RatFunc k) Polynomial.X)=_
@@ -727,43 +727,43 @@ theorem rationalBaseChange_scalar_X(k E:Type)[Field k][Field E][Algebra k E]:
  change algebraMap (Polynomial E) (RatFunc E) (Polynomial.map (algebraMap k E) Polynomial.X)=_
  rw[Polynomial.map_X,RatFunc.algebraMap_X]
 end
-end K1_14_2_2_7_2_2
+end lQk
 end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option maxSynthPendingDepth 8
-namespace K1_14_2_2_7_2_2
+namespace lQk
 open scoped Polynomial RatFunc TensorProduct nonZeroDivisors
 open IsScalarTower
 noncomputable section
 attribute [local instance] MvPolynomial.algebraMvPolynomial Polynomial.algebra
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-private abbrev OnePoly(R:Type)[CommRing R]:=MvPolynomial Unit R
-private local instance (priority:=high) onePolyToRatFunc (R:Type)[CommRing R][IsDomain R]:
-  Algebra (OnePoly R) (RatFunc R):=
+private abbrev lQJ(R:Type)[CommRing R]:=MvPolynomial Unit R
+private local instance (priority:=high) lUu (R:Type)[CommRing R][IsDomain R]:
+  Algebra (lQJ R) (RatFunc R):=
  Algebra.compHom _ (MvPolynomial.uniqueAlgEquiv R Unit).toRingEquiv.toRingHom
 private local instance (priority:=high) (R:Type)[CommRing R][IsDomain R]:
-  SMul (OnePoly R) (RatFunc R):=(onePolyToRatFunc R).toSMul
-private theorem onePoly_C(R:Type)[CommRing R][IsDomain R](a:R):
-  algebraMap (OnePoly R) (RatFunc R) (MvPolynomial.C a)=RatFunc.C a:=by
+  SMul (lQJ R) (RatFunc R):=(lUu R).toSMul
+private theorem lUv(R:Type)[CommRing R][IsDomain R](a:R):
+  algebraMap (lQJ R) (RatFunc R) (MvPolynomial.C a)=RatFunc.C a:=by
  change algebraMap (Polynomial R) (RatFunc R) (MvPolynomial.uniqueAlgEquiv R Unit (MvPolynomial.C a))=_
  simp[MvPolynomial.uniqueAlgEquiv_apply]
-private theorem onePoly_X(R:Type)[CommRing R][IsDomain R]:
-  algebraMap (OnePoly R) (RatFunc R) (MvPolynomial.X ())=RatFunc.X:=by
+private theorem lUw(R:Type)[CommRing R][IsDomain R]:
+  algebraMap (lQJ R) (RatFunc R) (MvPolynomial.X ())=RatFunc.X:=by
  change algebraMap (Polynomial R) (RatFunc R) (MvPolynomial.uniqueAlgEquiv R Unit (MvPolynomial.X ()))=_
  simp[MvPolynomial.uniqueAlgEquiv_apply]
 private local instance (R:Type)[CommRing R][IsDomain R]:
-  IsScalarTower R (OnePoly R) (RatFunc R):=
- IsScalarTower.of_algebraMap_eq fun a=>(onePoly_C R a).symm
-private local instance (R:Type)[CommRing R][IsDomain R]:IsFractionRing (OnePoly R) (RatFunc R):=
+  IsScalarTower R (lQJ R) (RatFunc R):=
+ IsScalarTower.of_algebraMap_eq fun a=>(lUv R a).symm
+private local instance (R:Type)[CommRing R][IsDomain R]:IsFractionRing (lQJ R) (RatFunc R):=
  IsFractionRing.of_ringEquiv_left (MvPolynomial.uniqueAlgEquiv R Unit).toRingEquiv fun _=>rfl
-private theorem fraction_polynomial_coefficients(A E:Type)[CommRing A][IsDomain A]
+private theorem lSI(A E:Type)[CommRing A][IsDomain A]
   [Field E][Algebra A E][IsFractionRing A E]:
-  let:Algebra (OnePoly A) (RatFunc E):=Algebra.compHom _ (algebraMap (OnePoly A) (OnePoly E))
-  IsFractionRing (OnePoly A) (RatFunc E):=by
- let P:=OnePoly A
- let Q:=OnePoly E
+  let:Algebra (lQJ A) (RatFunc E):=Algebra.compHom _ (algebraMap (lQJ A) (lQJ E))
+  IsFractionRing (lQJ A) (RatFunc E):=by
+ let P:=lQJ A
+ let Q:=lQJ E
  let M:Submonoid P:=(nonZeroDivisors A).map MvPolynomial.C
  let:IsLocalization M Q:=inferInstance
  let:Algebra P (RatFunc E):=Algebra.compHom _ (algebraMap P Q)
@@ -777,16 +777,16 @@ private theorem fraction_polynomial_coefficients(A E:Type)[CommRing A][IsDomain 
  rw[←hm]
  exact IsLocalization.localization_localization_isLocalization_of_has_all_units M Q⁰ (RatFunc E)
   (fun _ hu=>hu.mem_nonZeroDivisors)
-theorem rationalBaseChange_fractionRing(k A E:Type)[Field k][CommRing A][IsDomain A]
+theorem lV1(k A E:Type)[Field k][CommRing A][IsDomain A]
   [Algebra k A][Field E][Algebra A E][Algebra k E][IsScalarTower k A E][IsFractionRing A E]
-  (f:RationalBaseChange k A →ₐ[RatFunc k] RatFunc E)
+  (f:lQV k A →ₐ[RatFunc k] RatFunc E)
   (hf:∀a:A,f (1 ⊗ₜ[k] a)=RatFunc.C (algebraMap A E a)):
-  let:Algebra (RationalBaseChange k A) (RatFunc E):=f.toRingHom.toAlgebra
-  IsFractionRing (RationalBaseChange k A) (RatFunc E):=by
- let S:=RationalBaseChange k A
+  let:Algebra (lQV k A) (RatFunc E):=f.toRingHom.toAlgebra
+  IsFractionRing (lQV k A) (RatFunc E):=by
+ let S:=lQV k A
  let N:=RatFunc E
- let P:=OnePoly A
- let R:=OnePoly k
+ let P:=lQJ A
+ let R:=lQJ k
  let B:=RatFunc k
  let:Algebra A S:=Algebra.TensorProduct.rightAlgebra
  let:IsScalarTower k A S:=Algebra.TensorProduct.right_isScalarTower
@@ -803,104 +803,104 @@ theorem rationalBaseChange_fractionRing(k A E:Type)[Field k][CommRing A][IsDomai
     rw[RingHom.comp_apply,MvPolynomial.algebraMap_def,MvPolynomial.map_C]
     change algebraMap B S (algebraMap R B (MvPolynomial.C c)) =
      toS (MvPolynomial.C (algebraMap k A c))
-    rw[onePoly_C, ←RatFunc.algebraMap_eq_C, ←algebraMap_apply k B S]
+    rw[lUv, ←RatFunc.algebraMap_eq_C, ←algebraMap_apply k B S]
     change algebraMap k S c=toS (algebraMap A P (algebraMap k A c))
     rw[toS.commutes, ←algebraMap_apply k A S]
   · intro i
     cases i
     rw[RingHom.comp_apply,MvPolynomial.algebraMap_def,MvPolynomial.map_X]
     change algebraMap B S (algebraMap R B (MvPolynomial.X ()))=toS (MvPolynomial.X ())
-    rw[onePoly_X,show toS (MvPolynomial.X ())=_ from MvPolynomial.aeval_X _ _]
+    rw[lUw,show toS (MvPolynomial.X ())=_ from MvPolynomial.aeval_X _ _]
  let:Algebra.IsPushout R P B S:=
   ((Algebra.IsPushout.comp_iff (T:=B) k R A P).mp inferInstance).symm
  let M:=Algebra.algebraMapSubmonoid P (nonZeroDivisors R)
  let:IsLocalization M S:=
   (Algebra.isLocalization_iff_isPushout (nonZeroDivisors R) B).mpr inferInstance
  let:Algebra S N:=f.toRingHom.toAlgebra
- let:Algebra P N:=Algebra.compHom N (algebraMap P (OnePoly E))
- let:IsFractionRing P N:=fraction_polynomial_coefficients A E
+ let:Algebra P N:=Algebra.compHom N (algebraMap P (lQJ E))
+ let:IsFractionRing P N:=lSI A E
  let:=IsScalarTower.of_algebraMap_eq' (R:=P) (S:=S) (A:=N) <| by
   apply MvPolynomial.ringHom_ext
   · intro a
     simp only[RingHom.comp_apply]
-    change algebraMap (OnePoly E) N (MvPolynomial.map (algebraMap A E) (MvPolynomial.C a)) =
+    change algebraMap (lQJ E) N (MvPolynomial.map (algebraMap A E) (MvPolynomial.C a)) =
      f (toS (MvPolynomial.C a))
     rw[MvPolynomial.map_C]
-    change algebraMap (OnePoly E) N (MvPolynomial.C (algebraMap A E a))=f (toS (MvPolynomial.C a))
-    rw[onePoly_C,show toS (MvPolynomial.C a)=1 ⊗ₜ[k] a from toS.commutes a,hf]
+    change algebraMap (lQJ E) N (MvPolynomial.C (algebraMap A E a))=f (toS (MvPolynomial.C a))
+    rw[lUv,show toS (MvPolynomial.C a)=1 ⊗ₜ[k] a from toS.commutes a,hf]
   · intro i
     cases i
     simp only[RingHom.comp_apply]
-    change algebraMap (OnePoly E) N (MvPolynomial.map (algebraMap A E) (MvPolynomial.X ())) =
+    change algebraMap (lQJ E) N (MvPolynomial.map (algebraMap A E) (MvPolynomial.X ())) =
      f (toS (MvPolynomial.X ()))
     rw[MvPolynomial.map_X]
-    change algebraMap (OnePoly E) N (MvPolynomial.X ())=f (toS (MvPolynomial.X ()))
-    rw[onePoly_X,show toS (MvPolynomial.X ())=_ from MvPolynomial.aeval_X _ _,f.commutes,
-     rationalBaseChange_scalar_X]
+    change algebraMap (lQJ E) N (MvPolynomial.X ())=f (toS (MvPolynomial.X ()))
+    rw[lUw,show toS (MvPolynomial.X ())=_ from MvPolynomial.aeval_X _ _,f.commutes,
+     lV3]
  exact IsFractionRing.isFractionRing_of_isDomain_of_isLocalization M S N
 end
-end K1_14_2_2_7_2_2
+end lQk
 end
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4
+namespace lQs
 noncomputable section
-open K1 K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7
+open K1 a6C dHs lEQ lNu
 def c1:Prop:=
- ∀(I:Ideal Ambient) (d:ℕ),I.IsPrime →
+ ∀(I:Ideal dJB) (d:ℕ),I.IsPrime →
   ringKrullDim (CoordinateRing I)=((d+1:ℕ):WithBot ℕ∞) →
-  (¬ IsAlgebraic FX (ambientCoord I 2)∨ ¬ IsAlgebraic FX (ambientCoord I 3)) →
-  (jetSliceIdeal I).IsPrime ∧
-  ringKrullDim (JetSlice I)=(d:WithBot ℕ∞) ∧
-  (jetSliceIdeal I).comap jetSliceMap=I
+  (¬ IsAlgebraic FX (lRh I 2)∨ ¬ IsAlgebraic FX (lRh I 3)) →
+  (lTE I).IsPrime ∧
+  ringKrullDim (lQc I)=(d:WithBot ℕ∞) ∧
+  (lTE I).comap lTF=I
 def c2:Prop:=
- ∀(I:Ideal Ambient),Module.Finite SectionField (OverMixed I) →
-  Module.Finite (LineField SeedField) (SeedFibre (jetSliceIdeal I)) ∧
-  Module.finrank (LineField SeedField) (SeedFibre (jetSliceIdeal I))≤ sectionDegree I 2
+ ∀(I:Ideal dJB),Module.Finite lE7 (lEZ I) →
+  Module.Finite (lQD SeedField) (lQZ (lTE I)) ∧
+  Module.finrank (lQD SeedField) (lQZ (lTE I))≤lF2 I 2
 def c3:Prop:=
- ∀(I:Ideal Ambient),Module.Finite SeedField (OverJets I) →
-  Module.Finite (VField SeedField) (VFibre (jetSliceIdeal I)) ∧
-  Module.finrank (VField SeedField) (VFibre (jetSliceIdeal I))≤ sectionDegree I 3
+ ∀(I:Ideal dJB),Module.Finite SeedField (lEY I) →
+  Module.Finite (lQ8 SeedField) (lQ7 (lTE I)) ∧
+  Module.finrank (lQ8 SeedField) (lQ7 (lTE I))≤lF2 I 3
 def c4:Prop:=
- ∀(k:Type) [Field k] (q:ℕ) [CharP k q] (D:Ideal (CurvePoly k)) (f:CurvePoly k) (u b:ℕ),
+ ∀(k:Type) [Field k] (q:ℕ) [CharP k q] (D:Ideal (lP1 k)) (f:lP1 k) (u b:ℕ),
   D.IsPrime→ ringKrullDim (CoordinateRing D)=1→f∉D →
   f∈MvPolynomial.restrictBidegree (Fin 2) k b u →
-  Module.Finite (LineField k) (SeedFibre D)→Module.Finite (VField k) (VFibre D) →
-  Module.finrank (LineField k) (SeedFibre D)<q →
-  Module.finrank (VField k) (VFibre D)<q →
+  Module.Finite (lQD k) (lQZ D)→Module.Finite (lQ8 k) (lQ7 D) →
+  Module.finrank (lQD k) (lQZ D)<q →
+  Module.finrank (lQ8 k) (lQ7 D)<q →
   Module.Finite k (CoordinateRing (D⊔Ideal.span {f})) ∧
   Module.finrank k (CoordinateRing (D⊔Ideal.span {f})) ≤
-   u*Module.finrank (LineField k) (SeedFibre D) +
-   b*Module.finrank (VField k) (VFibre D)
-theorem of_children(h1:c1)(h2:c2)(h3:c3)(h4:c4):K1_14_2_2_7.c4:=by
+   u*Module.finrank (lQD k) (lQZ D) +
+   b*Module.finrank (lQ8 k) (lQ7 D)
+theorem dIQ(h1:c1)(h2:c2)(h3:c3)(h4:c4):lNu.c4:=by
  classical
  intro s I P _ hI hcaps hP
- obtain⟨hprime,hdim,hcomap⟩:=h1 I 1 hI.prime hI.dimension (Or.inl (active_ordinate hI))
- let f:=jetSliceMap (toJet P)
- let C:=jetSliceIdeal I⊔Ideal.span {f}
- have hf:f∉jetSliceIdeal I:=by
+ obtain⟨hprime,hdim,hcomap⟩:=h1 I 1 hI.prime hI.dimension (Or.inl (lRb hI))
+ let f:=lTF (toJet P)
+ let C:=lTE I⊔Ideal.span {f}
+ have hf:f∉lTE I:=by
   intro h
   apply hP
   rw[←hcomap]
   exact h
- obtain⟨hseedFinite,hseed⟩:=h2 I hI.mixed_finite
- obtain⟨hvFinite,hv⟩:=h3 I hI.jet_finite
+ obtain⟨hseedFinite,hseed⟩:=h2 I hI.lFR
+ obtain⟨hvFinite,hv⟩:=h3 I hI.lFE
  have:CharP SeedField p:=charP_of_injective_ringHom
-  ((algebraMap FX SeedField).comp seedEmbedding).injective p
- obtain⟨hfinite,hlength⟩:=h4 SeedField p (jetSliceIdeal I) f s.U s.B hprime hdim hf
-  (sliced_row_bidegree hcaps) hseedFinite hvFinite
-  (hseed.trans_lt hI.mixed_lt) (hv.trans_lt hI.jet_lt)
+  ((algebraMap FX SeedField).comp dLt).injective p
+ obtain⟨hfinite,hlength⟩:=h4 SeedField p (lTE I) f s.U s.B hprime hdim hf
+  (lW5 hcaps) hseedFinite hvFinite
+  (hseed.trans_lt hI.lFS) (hv.trans_lt hI.lFF)
  have:Module.Finite SeedField (CoordinateRing C):=hfinite
- let S:=constantComponents I P
- let M (Q:S):=jetSliceIdeal Q.val
- have hmem (Q:S):Q.val∈cutComponents I P∧ConstantSeed Q.val:=
+ let S:=lNw I P
+ let M (Q:S):=lTE Q.val
+ have hmem (Q:S):Q.val∈lNx I P∧lNr Q.val:=
   Finset.mem_filter.mp Q.property
  have hgeom (Q:S):(M Q).IsPrime ∧
-   ringKrullDim (CoordinateRing (M Q))=0∧(M Q).comap jetSliceMap=Q.val:=by
-  obtain⟨hp,hd⟩:=cutComponent_curve hI hP (hmem Q).1
+   ringKrullDim (CoordinateRing (M Q))=0∧(M Q).comap lTF=Q.val:=by
+  obtain⟨hp,hd⟩:=lR2 hI hP (hmem Q).1
   have:Q.val.IsPrime:=hp
-  exact h1 Q.val 0 hp hd (constant_curve_jets hd (hmem Q).2)
+  exact h1 Q.val 0 hp hd (lRX hd (hmem Q).2)
  have hmax (Q:S):(M Q).IsMaximal:=by
   obtain⟨hp,hd,_⟩:=hgeom Q
   have:(M Q).IsPrime:=hp
@@ -913,42 +913,42 @@ theorem of_children(h1:c1)(h2:c2)(h3:c3)(h4:c4):K1_14_2_2_7.c4:=by
   apply sup_le
   · exact Ideal.map_mono (le_sup_left.trans hmin.le)
   · have hPQ:toJet P∈Q.val:=hmin.le (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
-    exact(Ideal.span_singleton_le_iff_mem _).mpr (Ideal.mem_map_of_mem jetSliceMap hPQ)
+    exact(Ideal.span_singleton_le_iff_mem _).mpr (Ideal.mem_map_of_mem lTF hPQ)
  have hinj:Function.Injective M:=by
   intro Q R h
   apply Subtype.ext
   exact(hgeom Q).2.2.symm.trans
-   ((congrArg (Ideal.comap jetSliceMap) h).trans (hgeom R).2.2)
+   ((congrArg (Ideal.comap lTF) h).trans (hgeom R).2.2)
  calc
   S.card=Fintype.card S:=(Fintype.card_coe S).symm
-  _≤Module.finrank SeedField (CoordinateRing C):=card_le_cut_finrank C M hmax hle hinj
-  _≤ s.U*Module.finrank (LineField SeedField) (SeedFibre (jetSliceIdeal I)) +
-    s.B*Module.finrank (VField SeedField) (VFibre (jetSliceIdeal I)):=hlength
-  _≤ s.U*sectionDegree I 2+s.B*sectionDegree I 3:=
+  _≤Module.finrank SeedField (CoordinateRing C):=lRv C M hmax hle hinj
+  _≤ s.U*Module.finrank (lQD SeedField) (lQZ (lTE I)) +
+    s.B*Module.finrank (lQ8 SeedField) (lQ7 (lTE I)):=hlength
+  _≤ s.U*lF2 I 2+s.B*lF2 I 3:=
    Nat.add_le_add (Nat.mul_le_mul_left _ hseed) (Nat.mul_le_mul_left _ hv)
-  _=dot (weight s 2) (sectionDegree I):=by
+  _=dot (weight s 2) (lF2 I):=by
    simp[dot,weight,Fin.sum_univ_four]
 end
-end K1_14_2_2_7_4
+end lQs
 end
 section
 set_option autoImplicit false
 section
 set_option backward.isDefEq.respectTransparency false
 section
-namespace K1_14_2_2_7_2_2
-open K1_14_2_2_7_2 Polynomial
+namespace lQk
+open lQj Polynomial
 open scoped Polynomial TensorProduct nonZeroDivisors
 open scoped IntermediateField.algebraAdjoinAdjoin
 noncomputable section
-private theorem functionDegree_eq_polynomial_finrank
+private theorem lSM
   (k E:Type)[Field k][Field E][Algebra k E](x:E):
   let:Algebra (Polynomial k) E:=(aeval x:(Polynomial k) →ₐ[k] E).toRingHom.toAlgebra
-  functionDegree k E x=Module.finrank (Polynomial k) E:=by
+  lSL k E x=Module.finrank (Polynomial k) E:=by
  classical
  let:Algebra (Polynomial k) E:=(aeval x:(Polynomial k) →ₐ[k] E).toRingHom.toAlgebra
  by_cases hx:Transcendental k x
- · rw[functionDegree,ite_eq_left hx]
+ · rw[lSL,ite_eq_left hx]
    let B:=Algebra.adjoin k ({x}:Set E)
    let F:=IntermediateField.adjoin k ({x}:Set E)
    calc
@@ -961,129 +961,129 @@ private theorem functionDegree_eq_polynomial_finrank
      intro p
      change ((Polynomial.algEquivOfTranscendental k x hx) p:E)=aeval x p
      simp
- · rw[functionDegree,ite_eq_right hx]
+ · rw[lSL,ite_eq_right hx]
    obtain⟨p,hp,hpx⟩:=not_not.mp hx
    have hz:Module.rank (Polynomial k) E=0:=rank_eq_zero_iff.mpr fun z=>
     ⟨p,hp,by change aeval x p*z=0;rw[hpx,zero_mul]⟩
    simp[Module.finrank,hz]
-theorem genericFibre_length
+theorem lSO
   (k A E:Type)[Field k][CommRing A][Algebra k A][Field E]
   [Algebra A E][Algebra k E][IsScalarTower k A E][IsFractionRing A E](x:A):
-  functionDegree k E (algebraMap A E x)=Module.finrank (RatFunc k) (GenericFibre k A x):=by
+  lSL k E (algebraMap A E x)=Module.finrank (RatFunc k) (dHq k A x):=by
  let:Algebra (Polynomial k) A:=(aeval x:(Polynomial k) →ₐ[k] A).toRingHom.toAlgebra
  let:Algebra (Polynomial k) E:=(aeval (algebraMap A E x):(Polynomial k) →ₐ[k] E).toRingHom.toAlgebra
  let:IsScalarTower (Polynomial k) A E:=IsScalarTower.of_algebraMap_eq fun p=>
   aeval_algebraMap_apply E x p
- let G:=GenericFibre k A x
+ let G:=dHq k A x
  let:Algebra A G:=Algebra.TensorProduct.rightAlgebra
  calc
-  functionDegree k E (algebraMap A E x)=Module.finrank (Polynomial k) E:=
-   functionDegree_eq_polynomial_finrank k E _
+  lSL k E (algebraMap A E x)=Module.finrank (Polynomial k) E:=
+   lSM k E _
   _=Module.finrank (Polynomial k) A:=(IsFractionRing.finrank_left_eq (Polynomial k) A E).symm
   _=Module.finrank (Polynomial k) G:=
    (IsLocalizedModule.finrank_eq (Polynomial k)⁰ (IsScalarTower.toAlgHom (Polynomial k) A G).toLinearMap le_rfl).symm
   _=Module.finrank (RatFunc k) G:=(IsFractionRing.finrank_right_eq (Polynomial k) (RatFunc k) G).symm
 end
-end K1_14_2_2_7_2_2
+end lQk
 end
 section
 set_option maxHeartbeats 1200000
-namespace K1_14_2_2_7_2_2
-open K1_14_2 K1_14_2_2 K1_14_2_2_7_2
+namespace lQk
+open dHs lEQ lQj
 open scoped Polynomial RatFunc TensorProduct
 noncomputable section
 attribute [local instance] Polynomial.algebra
 def c1:Prop:=
- ∀I:Ideal Ambient,
-  Module.finrank (RatFunc SeedField) (GenericFibre SeedField (JetSeedSection I) (seedCoord I 1)) =
-   Module.finrank SeedField (OverSeeds I)
+ ∀I:Ideal dJB,
+  Module.finrank (RatFunc SeedField) (dHq SeedField (dJM I) (lWk I 1)) =
+   Module.finrank SeedField (lE1 I)
 def c2:Prop:=
- ∀I:Ideal Ambient,
+ ∀I:Ideal dJB,
   Module.finrank (RatFunc (RatFunc SeedField))
-   (RationalBaseChange (RatFunc SeedField)
-    (GenericFibre SeedField (JetSeedSection I) (seedCoord I 2))) =
-   Module.finrank SectionField (OverOrdinate I)
+   (lQV (RatFunc SeedField)
+    (dHq SeedField (dJM I) (lWk I 2))) =
+   Module.finrank lE7 (lE0 I)
 def c3:Prop:=
- ∀I:Ideal Ambient,
+ ∀I:Ideal dJB,
   Module.finrank (RatFunc (RatFunc SeedField))
-   (GenericFibre (RatFunc SeedField) (SlopeRing I) (jetForm I)) =
-   Module.finrank SectionField (OverMixed I)
-private theorem rationalBaseChangeMap_line(k A E:Type)[Field k][CommRing A][Algebra k A]
+   (dHq (RatFunc SeedField) (lQ3 I) (lTo I)) =
+   Module.finrank lE7 (lEZ I)
+private theorem lVZ(k A E:Type)[Field k][CommRing A][Algebra k A]
   [Field E][Algebra k E][Algebra A E][IsScalarTower k A E](y v:A):
-  rationalBaseChangeMap k A E (rationalLine k A y v) =
+  lVY k A E (lV4 k A y v) =
    RatFunc.C (algebraMap A E y)+RatFunc.X*RatFunc.C (algebraMap A E v):=by
- simp only[rationalLine,map_add,rationalBaseChangeMap_tmul,rationalBaseChange_scalar_X,
+ simp only[lV4,map_add,lV0,lV3,
   map_one,one_mul]
-private theorem genericLine_length(k A E:Type)[Field k][CommRing A][IsDomain A]
+private theorem lSP(k A E:Type)[Field k][CommRing A][IsDomain A]
   [Algebra k A][Field E][Algebra k E][Algebra A E][IsScalarTower k A E]
   [IsFractionRing A E](y v:A):
-  functionDegree (RatFunc k) (RatFunc E)
+  lSL (RatFunc k) (RatFunc E)
    (RatFunc.C (algebraMap A E y)+RatFunc.X*RatFunc.C (algebraMap A E v)) =
   Module.finrank (RatFunc (RatFunc k))
-   (GenericFibre (RatFunc k) (RationalBaseChange k A) (rationalLine k A y v)):=by
- let:Algebra (RationalBaseChange k A) (RatFunc E):=
-  (rationalBaseChangeMap k A E).toRingHom.toAlgebra
- let:=IsScalarTower.of_algHom (rationalBaseChangeMap k A E)
- let:IsFractionRing (RationalBaseChange k A) (RatFunc E):=
-  rationalBaseChange_fractionRing k A E (rationalBaseChangeMap k A E) (fun a=>by
-   simp only[rationalBaseChangeMap_tmul,map_one,one_mul])
- have h:=genericFibre_length (RatFunc k) (RationalBaseChange k A) (RatFunc E) (rationalLine k A y v)
- change functionDegree (RatFunc k) (RatFunc E)
-  (rationalBaseChangeMap k A E (rationalLine k A y v))=_ at h
- rwa[rationalBaseChangeMap_line] at h
-private theorem rationalBaseChange_length(k A:Type)[Field k][CommRing A][Algebra k A]:
-  Module.finrank (RatFunc k) (RationalBaseChange k A)=Module.finrank k A:=
+   (dHq (RatFunc k) (lQV k A) (lV4 k A y v)):=by
+ let:Algebra (lQV k A) (RatFunc E):=
+  (lVY k A E).toRingHom.toAlgebra
+ let:=IsScalarTower.of_algHom (lVY k A E)
+ let:IsFractionRing (lQV k A) (RatFunc E):=
+  lV1 k A E (lVY k A E) (fun a=>by
+   simp only[lV0,map_one,one_mul])
+ have h:=lSO (RatFunc k) (lQV k A) (RatFunc E) (lV4 k A y v)
+ change lSL (RatFunc k) (RatFunc E)
+  (lVY k A E (lV4 k A y v))=_ at h
+ rwa[lVZ] at h
+private theorem lV2(k A:Type)[Field k][CommRing A][Algebra k A]:
+  Module.finrank (RatFunc k) (lQV k A)=Module.finrank k A:=
  Module.finrank_baseChange
-theorem of_children(h1:c1)(h2:c2)(h3:c3):
-  K1_14_2_2_7_2.c2:=by
+theorem dIQ(h1:c1)(h2:c2)(h3:c3):
+  lQj.c2:=by
  intro I _ _
- let A:=JetSeedSection I
+ let A:=dJM I
  let E:=FractionRing A
  refine⟨?_, ?_, ?_⟩
- · exact(genericFibre_length SeedField A E (seedCoord I 1)).trans (h1 I)
- · exact(genericFibre_length SeedField A E (seedCoord I 2)).trans
-    ((rationalBaseChange_length (RatFunc SeedField)
-     (GenericFibre SeedField A (seedCoord I 2))).symm.trans (h2 I))
- · exact(genericLine_length SeedField A E (seedCoord I 2) (seedCoord I 3)).trans (h3 I)
+ · exact(lSO SeedField A E (lWk I 1)).trans (h1 I)
+ · exact(lSO SeedField A E (lWk I 2)).trans
+    ((lV2 (RatFunc SeedField)
+     (dHq SeedField A (lWk I 2))).symm.trans (h2 I))
+ · exact(lSP SeedField A E (lWk I 2) (lWk I 3)).trans (h3 I)
 end
-end K1_14_2_2_7_2_2
+end lQk
 end
 section
-namespace K1_14_2_2_7_4_4
+namespace lQv
 noncomputable section
-open K1_14_2 K1_14_2_2_7_4
+open dHs lQs
 open scoped TensorProduct WithZero
-abbrev SlopeField(k:Type) [Field k]:=FractionRing (Polynomial k)
-def slopeMap(k:Type)[Field k]:CurvePoly k →+* CurvePoly (SlopeField k):=
- MvPolynomial.map (algebraMap k (SlopeField k))
-def slopeIdeal{k:Type} [Field k](D:Ideal (CurvePoly k)):
-  Ideal (CurvePoly (SlopeField k)):=
- D.map (slopeMap k)
-abbrev SlopedCurve{k:Type} [Field k] (D:Ideal (CurvePoly k)):=
- CoordinateRing (slopeIdeal D)
-abbrev CurveField{k:Type} [Field k] (D:Ideal (CurvePoly k)):=
- FractionRing (SlopedCurve D)
-def extendElement{k:Type} [Field k](D:Ideal (CurvePoly k))(f:CurvePoly k):
-  SlopedCurve D:=
- Ideal.Quotient.mk (slopeIdeal D) (slopeMap k f)
-def fieldEval{k:Type} [Field k](D:Ideal (CurvePoly k)):
-  CurvePoly k →+* CurveField D:=
- (algebraMap (SlopedCurve D) (CurveField D)).comp
-  ((Ideal.Quotient.mk (slopeIdeal D)).comp (slopeMap k))
-def fieldCoord{k:Type} [Field k](D:Ideal (CurvePoly k))(i:Option (Fin 2)):
-  CurveField D:=
- fieldEval D (MvPolynomial.X i)
-def genericSlope(k:Type)[Field k]:SlopeField k:=
- algebraMap (Polynomial k) (SlopeField k) Polynomial.X
-def seedParameter{k:Type} [Field k](D:Ideal (CurvePoly k)):CurveField D:=
- let line:CurvePoly (SlopeField k):=
-  MvPolynomial.X (some 0)+MvPolynomial.C (genericSlope k)*MvPolynomial.X (some 1)
- algebraMap (SlopedCurve D) (CurveField D) (Ideal.Quotient.mk (slopeIdeal D) line)
-def Separating(F K:Type)[Field F][Field K][Algebra F K](x:K):Prop:=
+abbrev dJ1(k:Type) [Field k]:=FractionRing (Polynomial k)
+def lXb(k:Type)[Field k]:lP1 k →+* lP1 (dJ1 k):=
+ MvPolynomial.map (algebraMap k (dJ1 k))
+def lXa{k:Type} [Field k](D:Ideal (lP1 k)):
+  Ideal (lP1 (dJ1 k)):=
+ D.map (lXb k)
+abbrev lQ4{k:Type} [Field k] (D:Ideal (lP1 k)):=
+ CoordinateRing (lXa D)
+abbrev lPZ{k:Type} [Field k] (D:Ideal (lP1 k)):=
+ FractionRing (lQ4 D)
+def lSi{k:Type} [Field k](D:Ideal (lP1 k))(f:lP1 k):
+  lQ4 D:=
+ Ideal.Quotient.mk (lXa D) (lXb k f)
+def lSw{k:Type} [Field k](D:Ideal (lP1 k)):
+  lP1 k →+* lPZ D:=
+ (algebraMap (lQ4 D) (lPZ D)).comp
+  ((Ideal.Quotient.mk (lXa D)).comp (lXb k))
+def lSv{k:Type} [Field k](D:Ideal (lP1 k))(i:Option (Fin 2)):
+  lPZ D:=
+ lSw D (MvPolynomial.X i)
+def lSQ(k:Type)[Field k]:dJ1 k:=
+ algebraMap (Polynomial k) (dJ1 k) Polynomial.X
+def lWu{k:Type} [Field k](D:Ideal (lP1 k)):lPZ D:=
+ let line:lP1 (dJ1 k):=
+  MvPolynomial.X (some 0)+MvPolynomial.C (lSQ k)*MvPolynomial.X (some 1)
+ algebraMap (lQ4 D) (lPZ D) (Ideal.Quotient.mk (lXa D) line)
+def lQ2(F K:Type)[Field F][Field K][Algebra F K](x:K):Prop:=
  Transcendental F x ∧
   Module.Finite (IntermediateField.adjoin F {x}) K ∧
   Algebra.IsSeparable (IntermediateField.adjoin F {x}) K
-def ProjectionWithin(F K:Type)[Field F][Field K][Algebra F K](x:K)(n:ℕ):Prop:=
+def lQU(F K:Type)[Field F][Field K][Algebra F K](x:K)(n:ℕ):Prop:=
  IsAlgebraic F x∨(Transcendental F x∧Module.Finite (IntermediateField.adjoin F {x}) K ∧
   Module.finrank (IntermediateField.adjoin F {x}) K≤n)
 structure Place(F K:Type) [Field F] [Field K] [Algebra F K] where
@@ -1100,48 +1100,48 @@ instance (w:Place F K):Algebra F w.val.valuationSubring:=
   · rw[w.trivial c hc]).toAlgebra
 def residueDegree(w:Place F K):ℕ:=
  Module.finrank F (IsLocalRing.ResidueField w.val.valuationSubring)
-def poleOrder(w:Place F K)(x:K):ℕ:=(WithZero.log (w.val x)).toNat
-def zeroOrder(w:Place F K)(x:K):ℕ:=(-WithZero.log (w.val x)).toNat
-def poleDegree(S:Finset (Place F K))(x:K):ℕ:=
- ∑w∈S,residueDegree w*poleOrder w x
-def zeroDegree(S:Finset (Place F K))(x:K):ℕ:=
- ∑w∈S,residueDegree w*zeroOrder w x
+def lVn(w:Place F K)(x:K):ℕ:=(WithZero.log (w.val x)).toNat
+def boN(w:Place F K)(x:K):ℕ:=(-WithZero.log (w.val x)).toNat
+def lVk(S:Finset (Place F K))(x:K):ℕ:=
+ ∑w∈S,residueDegree w*lVn w x
+def lXM(S:Finset (Place F K))(x:K):ℕ:=
+ ∑w∈S,residueDegree w*boN w x
 end
-end K1_14_2_2_7_4_4
+end lQv
 end
 section
-namespace K1_14_2_2_7_2_2_3
-open K1_14 K1_14_2 K1_14_2_2 MvPolynomial
+namespace lQm
+open a6C dHs lEQ MvPolynomial
 open scoped nonZeroDivisors
 noncomputable section
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 private abbrev One(A:Type)[CommRing A]:=MvPolynomial Unit A
-private local instance singleAlgebra (A:Type)[CommRing A][IsDomain A]:
+private local instance lWQ (A:Type)[CommRing A][IsDomain A]:
   Algebra (One A) (RatFunc A):=
  Algebra.compHom _ (uniqueAlgEquiv A Unit).toRingEquiv.toRingHom
-private local instance singleFraction (A:Type)[CommRing A][IsDomain A]:
+private local instance lWR (A:Type)[CommRing A][IsDomain A]:
   IsFractionRing (One A) (RatFunc A):=
  IsFractionRing.of_ringEquiv_left (uniqueAlgEquiv A Unit).toRingEquiv fun _=>rfl
-private theorem single_C(A:Type)[CommRing A][IsDomain A](a:A):
+private theorem lWS(A:Type)[CommRing A][IsDomain A](a:A):
   algebraMap (One A) (RatFunc A) (C a)=RatFunc.C a:=by
  change algebraMap (Polynomial A) (RatFunc A) (uniqueAlgEquiv A Unit (C a))=_
  simp[uniqueAlgEquiv_apply]
-private theorem single_X(A:Type)[CommRing A][IsDomain A]:
+private theorem lWT(A:Type)[CommRing A][IsDomain A]:
   algebraMap (One A) (RatFunc A) (MvPolynomial.X ())=RatFunc.X:=by
  change algebraMap (Polynomial A) (RatFunc A) (uniqueAlgEquiv A Unit (MvPolynomial.X ()))=_
  simp[uniqueAlgEquiv_apply]
-private abbrev extendAlgebra(A E:Type)[CommRing A][Field E][Algebra A E]:
+private abbrev lSg(A E:Type)[CommRing A][Field E][Algebra A E]:
   Algebra (One A) (RatFunc E):=
  Algebra.compHom _ (algebraMap (One A) (One E))
-private theorem extendFraction(A E:Type)[CommRing A][IsDomain A]
+private theorem lSj(A E:Type)[CommRing A][IsDomain A]
   [Field E][Algebra A E][IsFractionRing A E]:
-  letI:=extendAlgebra A E
+  letI:=lSg A E
   IsFractionRing (One A) (RatFunc E):=by
  let P:=One A
  let Q:=One E
  let M:Submonoid P:=A⁰.map MvPolynomial.C
  let:IsLocalization M Q:=inferInstance
- let:Algebra P (RatFunc E):=extendAlgebra A E
+ let:Algebra P (RatFunc E):=lSg A E
  let:=IsScalarTower.of_algebraMap_eq' (R:=P) (S:=Q) (A:=RatFunc E) rfl
  have hinj:Function.Injective (algebraMap P Q):=
   MvPolynomial.map_injective _ (IsFractionRing.injective A E)
@@ -1152,155 +1152,155 @@ private theorem extendFraction(A E:Type)[CommRing A][IsDomain A]
  rw[←hm]
  exact IsLocalization.localization_localization_isLocalization_of_has_all_units M Q⁰ (RatFunc E)
   (fun _ hu=>hu.mem_nonZeroDivisors)
-private theorem extend_C(A E:Type)[CommRing A][Field E][Algebra A E](a:A):
-  letI:=extendAlgebra A E
+private theorem lSl(A E:Type)[CommRing A][Field E][Algebra A E](a:A):
+  letI:=lSg A E
   algebraMap (One A) (RatFunc E) (C a)=RatFunc.C (algebraMap A E a):=by
  change algebraMap (One E) (RatFunc E) (MvPolynomial.map (algebraMap A E) (C a))=_
- rw[map_C,single_C]
-private theorem extend_X(A E:Type)[CommRing A][Field E][Algebra A E]:
-  letI:=extendAlgebra A E
+ rw[map_C,lWS]
+private theorem lSm(A E:Type)[CommRing A][Field E][Algebra A E]:
+  letI:=lSg A E
   algebraMap (One A) (RatFunc E) (MvPolynomial.X ())=RatFunc.X:=by
  change algebraMap (One E) (RatFunc E) (MvPolynomial.map (algebraMap A E) (MvPolynomial.X ()))=_
- rw[map_X,single_X]
+ rw[map_X,lWT]
 private abbrev Parameters:=MvPolynomial (Fin 4) FX
-private abbrev Nested:=One (One Seeds)
-private abbrev SlopeField:=RatFunc SeedField
-private abbrev InterceptField:=RatFunc SlopeField
-private local instance innerAlgebra:Algebra (One Seeds) SlopeField:=extendAlgebra Seeds SeedField
-private local instance innerFraction:IsFractionRing (One Seeds) SlopeField:=
- extendFraction Seeds SeedField
-private local instance outerAlgebra:Algebra Nested InterceptField:=
- extendAlgebra (One Seeds) SlopeField
-private local instance outerFraction:IsFractionRing Nested InterceptField:=
- extendFraction (One Seeds) SlopeField
+private abbrev lQH:=One (One Seeds)
+private abbrev dJ1:=RatFunc SeedField
+private abbrev lP5:=RatFunc dJ1
+private local instance lSY:Algebra (One Seeds) dJ1:=lSg Seeds SeedField
+private local instance lSZ:IsFractionRing (One Seeds) dJ1:=
+ lSj Seeds SeedField
+private local instance lUM:Algebra lQH lP5:=
+ lSg (One Seeds) dJ1
+private local instance lUN:IsFractionRing lQH lP5:=
+ lSj (One Seeds) dJ1
 private def positions:Fin 4 ≃ Unit ⊕ (Unit ⊕ Fin 2):=
  Equiv.ofBijective
   ![Sum.inr (Sum.inr 0),Sum.inr (Sum.inl ()),Sum.inr (Sum.inr 1),Sum.inl ()]
   (by decide)
-private def nest:Parameters ≃+* Nested:=
+private def nest:Parameters ≃+* lQH:=
  (renameEquiv FX positions).toRingEquiv.trans
   ((sumRingEquiv FX Unit (Unit ⊕ Fin 2)).trans
    (MvPolynomial.mapEquiv Unit (sumRingEquiv FX Unit (Fin 2))))
-def coefficients:InterceptField ≃+* SectionField:=
+def coefficients:lP5 ≃+* lE7:=
  IsFractionRing.ringEquivOfRingEquiv nest.symm
-private theorem coefficients_polynomial(p:Parameters):
-  coefficients (algebraMap Nested InterceptField (nest p)) =
-   algebraMap Parameters SectionField p:=by
+private theorem lRS(p:Parameters):
+  coefficients (algebraMap lQH lP5 (nest p)) =
+   algebraMap Parameters lE7 p:=by
  rw[coefficients,IsFractionRing.ringEquivOfRingEquiv_algebraMap,RingEquiv.symm_apply_apply]
-theorem coefficients_seed(i:Fin 2):
-  coefficients (RatFunc.C (RatFunc.C (generic i))) =
-   sliceParameter (![0,2] i):=by
+theorem lRT(i:Fin 2):
+  coefficients (RatFunc.C (RatFunc.C (dIt i))) =
+   lGe (![0,2] i):=by
  have h (j:Fin 2):positions (![0,2] j)=Sum.inr (Sum.inr j):=by
   fin_cases j<;>rfl
  have hn:nest (MvPolynomial.X (![0,2] i))=C (C (MvPolynomial.X i)):=by
   simp[nest,renameEquiv_apply,h,mapEquiv_apply]
- have hp:=coefficients_polynomial (MvPolynomial.X (![0,2] i))
- rwa[hn,extend_C,extend_C] at hp
-theorem coefficients_slope:
-  coefficients (RatFunc.C RatFunc.X)=sliceParameter 1:=by
+ have hp:=lRS (MvPolynomial.X (![0,2] i))
+ rwa[hn,lSl,lSl] at hp
+theorem lRU:
+  coefficients (RatFunc.C RatFunc.X)=lGe 1:=by
  have hn:nest (MvPolynomial.X 1)=C (MvPolynomial.X ()):=by
   simp[nest,renameEquiv_apply,show positions 1=Sum.inr (Sum.inl ()) from rfl,mapEquiv_apply]
- have hp:=coefficients_polynomial (MvPolynomial.X 1)
- rwa[hn,extend_C,extend_X] at hp
-theorem coefficients_intercept:
-  coefficients RatFunc.X=sliceParameter 3:=by
+ have hp:=lRS (MvPolynomial.X 1)
+ rwa[hn,lSl,lSm] at hp
+theorem lRO:
+  coefficients RatFunc.X=lGe 3:=by
  have hn:nest (MvPolynomial.X 3)=MvPolynomial.X ():=by
   simp[nest,renameEquiv_apply,show positions 3=Sum.inl () from rfl,mapEquiv_apply]
- have hp:=coefficients_polynomial (MvPolynomial.X 3)
- rwa[hn,extend_X] at hp
-theorem coefficients_ground(x:FX):
+ have hp:=lRS (MvPolynomial.X 3)
+ rwa[hn,lSm] at hp
+theorem lRM(x:FX):
   coefficients (RatFunc.C (RatFunc.C (algebraMap FX SeedField x))) =
-   algebraMap FX SectionField x:=by
+   algebraMap FX lE7 x:=by
  have hn:nest (C x)=C (C (C x)):=by
   simp[nest,renameEquiv_apply,mapEquiv_apply]
- have hp:=coefficients_polynomial (C x)
- rwa[hn,extend_C,extend_C] at hp
+ have hp:=lRS (C x)
+ rwa[hn,lSl,lSl] at hp
 end
-end K1_14_2_2_7_2_2_3
+end lQm
 end
-namespace K1_14_2_2_7_4_4
+namespace lQv
 noncomputable section
-open K1_14_2 K1_14_2_2_7_4
+open dHs lQs
 section
 open scoped TensorProduct WithZero
 variable{k:Type} [Field k]
-variable{D:Ideal (CurvePoly k)}
-def slopeBaseChange(D:Ideal (CurvePoly k)):
-  (SlopeField k ⊗[k] CoordinateRing D) ≃ₐ[SlopeField k] SlopedCurve D:=by
- let B:=SlopeField k
- let e:B ⊗[k] CurvePoly k ≃ₐ[B] CurvePoly B:=MvPolynomial.algebraTensorAlgEquiv k B
- let i:CurvePoly k →+* B ⊗[k] CurvePoly k:=
+variable{D:Ideal (lP1 k)}
+def lW7(D:Ideal (lP1 k)):
+  (dJ1 k ⊗[k] CoordinateRing D) ≃ₐ[dJ1 k] lQ4 D:=by
+ let B:=dJ1 k
+ let e:B ⊗[k] lP1 k ≃ₐ[B] lP1 B:=MvPolynomial.algebraTensorAlgEquiv k B
+ let i:lP1 k →+* B ⊗[k] lP1 k:=
   (Algebra.TensorProduct.includeRight (A:=B) (R:=k)).toRingHom
- have he:e.toAlgHom.toRingHom.comp i=slopeMap k:=by
+ have he:e.toAlgHom.toRingHom.comp i=lXb k:=by
   apply RingHom.ext
   intro p
   change e (1 ⊗ₜ[k] p)=MvPolynomial.map (algebraMap k B) p
   simpa only[e,one_smul] using MvPolynomial.algebraTensorAlgEquiv_tmul k B 1 p
- refine(Algebra.TensorProduct.tensorQuotientEquiv (R:=k) B (CurvePoly k) B D).trans
+ refine(Algebra.TensorProduct.tensorQuotientEquiv (R:=k) B (lP1 k) B D).trans
   (Ideal.quotientEquivAlg (D.map i) _ e ?_)
- change slopeIdeal D=(D.map i).map e.toAlgHom.toRingHom
+ change lXa D=(D.map i).map e.toAlgHom.toRingHom
  rw[Ideal.map_map i e.toAlgHom.toRingHom,he]
  rfl
-@[simp] theorem slopeBaseChange_mk (D:Ideal (CurvePoly k)) (f:CurvePoly k):
-  slopeBaseChange D (1 ⊗ₜ[k] Ideal.Quotient.mk D f)=extendElement D f:=by
- unfold slopeBaseChange
+@[simp] theorem lW8 (D:Ideal (lP1 k)) (f:lP1 k):
+  lW7 D (1 ⊗ₜ[k] Ideal.Quotient.mk D f)=lSi D f:=by
+ unfold lW7
  rw[AlgEquiv.trans_apply,Algebra.TensorProduct.tensorQuotientEquiv_apply_tmul]
- change Ideal.Quotient.mk (slopeIdeal D) (MvPolynomial.algebraTensorAlgEquiv k
-  (SlopeField k) (1 ⊗ₜ[k] f))=_
+ change Ideal.Quotient.mk (lXa D) (MvPolynomial.algebraTensorAlgEquiv k
+  (dJ1 k) (1 ⊗ₜ[k] f))=_
  rw[MvPolynomial.algebraTensorAlgEquiv_tmul,one_smul]
  rfl
-theorem fieldEval_ne_zero[IsDomain (SlopedCurve D)]{f:CurvePoly k}
-  (hf:f∉D):fieldEval D f≠0:=by
+theorem lSx[IsDomain (lQ4 D)]{f:lP1 k}
+  (hf:f∉D):lSw D f≠0:=by
  have hinj:Function.Injective (Algebra.TensorProduct.includeRight (R:=k)
-   (A:=SlopeField k) (B:=CoordinateRing D)):=
-  Algebra.TensorProduct.includeRight_injective (algebraMap k (SlopeField k)).injective
+   (A:=dJ1 k) (B:=CoordinateRing D)):=
+  Algebra.TensorProduct.includeRight_injective (algebraMap k (dJ1 k)).injective
  intro hz
- have hx:extendElement D f=0:=by
-  apply IsFractionRing.injective (SlopedCurve D) (CurveField D)
+ have hx:lSi D f=0:=by
+  apply IsFractionRing.injective (lQ4 D) (lPZ D)
   rw[map_zero]
   exact hz
- have hy:(1 ⊗ₜ[k] Ideal.Quotient.mk D f:SlopeField k ⊗[k] CoordinateRing D)=0:=
-  (slopeBaseChange D).injective ((slopeBaseChange_mk D f).trans (hx.trans (map_zero _).symm))
+ have hy:(1 ⊗ₜ[k] Ideal.Quotient.mk D f:dJ1 k ⊗[k] CoordinateRing D)=0:=
+  (lW7 D).injective ((lW8 D f).trans (hx.trans (map_zero _).symm))
  exact hf (Ideal.Quotient.eq_zero_iff_mem.mp (hinj (by
   simpa only[Algebra.TensorProduct.includeRight_apply,TensorProduct.tmul_zero] using hy)))
-private theorem fieldEval_eq_eval₂(f:CurvePoly k):
-  fieldEval D f =
-   f.eval₂ ((algebraMap (SlopeField k) (CurveField D)).comp (algebraMap k (SlopeField k)))
-    (fieldCoord D):=by
- change fieldEval D f=MvPolynomial.eval₂Hom _ (fieldCoord D) f
+private theorem fieldEval_eq_eval₂(f:lP1 k):
+  lSw D f =
+   f.eval₂ ((algebraMap (dJ1 k) (lPZ D)).comp (algebraMap k (dJ1 k)))
+    (lSv D):=by
+ change lSw D f=MvPolynomial.eval₂Hom _ (lSv D) f
  congr 1
  apply MvPolynomial.ringHom_ext
  · intro c
-   simp only[fieldEval,RingHom.comp_apply,MvPolynomial.eval₂Hom_C,slopeMap,
+   simp only[lSw,RingHom.comp_apply,MvPolynomial.eval₂Hom_C,lXb,
     MvPolynomial.map_C]
-   change algebraMap (SlopedCurve D) (CurveField D)
-    (algebraMap (SlopeField k) (SlopedCurve D) (algebraMap k (SlopeField k) c))=_
-   exact(IsScalarTower.algebraMap_apply (SlopeField k) (SlopedCurve D) (CurveField D) _).symm
+   change algebraMap (lQ4 D) (lPZ D)
+    (algebraMap (dJ1 k) (lQ4 D) (algebraMap k (dJ1 k) c))=_
+   exact(IsScalarTower.algebraMap_apply (dJ1 k) (lQ4 D) (lPZ D) _).symm
  · intro i
-   simp only[fieldCoord,MvPolynomial.eval₂Hom_X']
-private theorem poleOrder_le_iff{F K:Type} [Field F][Field K][Algebra F K]
+   simp only[lSv,MvPolynomial.eval₂Hom_X']
+private theorem lVp{F K:Type} [Field F][Field K][Algebra F K]
   (w:Place F K)(x:K)(n:ℕ):
-  poleOrder w x≤n↔w.val x≤WithZero.exp (n:ℤ):=by
+  lVn w x≤n↔w.val x≤WithZero.exp (n:ℤ):=by
  by_cases h:w.val x=0
- · simp[poleOrder,h]
+ · simp[lVn,h]
  · rw[←WithZero.log_le_iff_le_exp h]
-   unfold poleOrder
+   unfold lVn
    omega
-theorem poleDegree_algebraic{F K:Type} [Field F][Field K][Algebra F K]
+theorem lVl{F K:Type} [Field F][Field K][Algebra F K]
   {x:K}(hx:IsAlgebraic F x)(S:Finset (Place F K)):
-  poleDegree S x=0:=by
- have h (w:Place F K):poleOrder w x=0:=by
+  lVk S x=0:=by
+ have h (w:Place F K):lVn w x=0:=by
   let O:=w.val.valuationSubring
   let _:IsScalarTower F O K:=IsScalarTower.of_algebraMap_eq' rfl
   have hi:IsIntegral O x:=hx.isIntegral.tower_top
-  exact Nat.eq_zero_of_le_zero <| (poleOrder_le_iff w x 0).mpr (by
+  exact Nat.eq_zero_of_le_zero <| (lVp w x 0).mpr (by
    simpa using ((Valuation.valuationSubring.integers w.val).isIntegral_iff_v_le_one.mp hi))
- simp[poleDegree,h]
-theorem sep_of_small_projection{F K:Type} [Field F][Field K][Algebra F K]
+ simp[lVk,h]
+theorem lWJ{F K:Type} [Field F][Field K][Algebra F K]
   {q:ℕ} [CharP F q]{x:K}(hx:Transcendental F x)
   [Module.Finite (IntermediateField.adjoin F {x}) K]
   (hsize:Module.finrank (IntermediateField.adjoin F {x}) K<q):
-  Separating F K x:=by
+  lQ2 F K x:=by
  let E:=IntermediateField.adjoin F {x}
  let _:CharP E q:=charP_of_injective_ringHom (algebraMap F E).injective q
  refine⟨hx,inferInstance,⟨fun a=> ?_⟩⟩
@@ -1322,44 +1322,44 @@ theorem sep_of_small_projection{F K:Type} [Field F][Field K][Algebra F K]
  rw[Polynomial.coeff_derivative,Polynomial.coeff_zero, ←Nat.cast_succ,
   ←hn,hmonic,one_mul] at hcoeff
  exact hcast hcoeff
-theorem projection_separable{F K:Type} [Field F][Field K][Algebra F K]
-  {q:ℕ} [CharP F q]{x:K}{n:ℕ}(h:ProjectionWithin F K x n)(hn:n<q):
+theorem lVT{F K:Type} [Field F][Field K][Algebra F K]
+  {q:ℕ} [CharP F q]{x:K}{n:ℕ}(h:lQU F K x n)(hn:n<q):
   IsAlgebraic F x ∨
-   (Separating F K x∧Module.finrank (IntermediateField.adjoin F {x}) K≤n):=by
+   (lQ2 F K x∧Module.finrank (IntermediateField.adjoin F {x}) K≤n):=by
  rcases h with halg | ⟨ht,hfinite,hrank⟩
  · exact Or.inl halg
  · let _:=hfinite
-   exact Or.inr ⟨sep_of_small_projection ht (hrank.trans_lt hn),hrank⟩
-theorem projection_budget{F K:Type} [Field F][Field K][Algebra F K]
+   exact Or.inr ⟨lWJ ht (hrank.trans_lt hn),hrank⟩
+theorem lVS{F K:Type} [Field F][Field K][Algebra F K]
   {x:K}{n:ℕ}(S:Finset (Place F K))
   (h:IsAlgebraic F x ∨
-   (Separating F K x∧Module.finrank (IntermediateField.adjoin F {x}) K≤n))
-  (hsep:Separating F K x→poleDegree S x≤Module.finrank (IntermediateField.adjoin F {x}) K):
-  poleDegree S x≤n:=by
+   (lQ2 F K x∧Module.finrank (IntermediateField.adjoin F {x}) K≤n))
+  (hsep:lQ2 F K x→lVk S x≤Module.finrank (IntermediateField.adjoin F {x}) K):
+  lVk S x≤n:=by
  rcases h with halg | ⟨hx,hrank⟩
- · rw[poleDegree_algebraic halg]
+ · rw[lVl halg]
    exact Nat.zero_le _
  · exact(hsep hx).trans hrank
-private theorem poleOrder_bidegree(D:Ideal (CurvePoly k))[IsDomain (SlopedCurve D)]
-  {f:CurvePoly k}{u b:ℕ}(hf:f∈MvPolynomial.restrictBidegree (Fin 2) k b u)
-  (w:Place (SlopeField k) (CurveField D))
-  (hw:max (poleOrder w (fieldCoord D (some 0))) (poleOrder w (fieldCoord D (some 1))) ≤
-   poleOrder w (seedParameter D)):
-  poleOrder w (fieldEval D f) ≤
-   u*poleOrder w (seedParameter D)+b*poleOrder w (fieldCoord D none):=by
+private theorem lVo(D:Ideal (lP1 k))[IsDomain (lQ4 D)]
+  {f:lP1 k}{u b:ℕ}(hf:f∈MvPolynomial.restrictBidegree (Fin 2) k b u)
+  (w:Place (dJ1 k) (lPZ D))
+  (hw:max (lVn w (lSv D (some 0))) (lVn w (lSv D (some 1))) ≤
+   lVn w (lWu D)):
+  lVn w (lSw D f) ≤
+   u*lVn w (lWu D)+b*lVn w (lSv D none):=by
  classical
- let U:=poleOrder w (seedParameter D)
- let B:=poleOrder w (fieldCoord D none)
- have hnone:=(poleOrder_le_iff w (fieldCoord D none) B).mp le_rfl
- have hzero:=(poleOrder_le_iff w (fieldCoord D (some 0)) U).mp ((max_le_iff.mp hw).1)
- have hone:=(poleOrder_le_iff w (fieldCoord D (some 1)) U).mp ((max_le_iff.mp hw).2)
- apply(poleOrder_le_iff w _ _).mpr
+ let U:=lVn w (lWu D)
+ let B:=lVn w (lSv D none)
+ have hnone:=(lVp w (lSv D none) B).mp le_rfl
+ have hzero:=(lVp w (lSv D (some 0)) U).mp ((max_le_iff.mp hw).1)
+ have hone:=(lVp w (lSv D (some 1)) U).mp ((max_le_iff.mp hw).2)
+ apply(lVp w _ _).mpr
  rw[fieldEval_eq_eval₂,MvPolynomial.eval₂_eq']
  apply w.val.map_sum_le
  intro m hm
  obtain⟨hb,hu⟩:=MvPolynomial.mem_restrictBidegree.mp hf m hm
  rw[Finsupp.degree_eq_sum,Fin.sum_univ_two,Finsupp.some_apply,Finsupp.some_apply] at hu
- have hc (c:SlopeField k):w.val (algebraMap (SlopeField k) (CurveField D) c)≤1:=by
+ have hc (c:dJ1 k):w.val (algebraMap (dJ1 k) (lPZ D) c)≤1:=by
   by_cases h:c=0
   · simp[h]
   · rw[w.trivial c h]
@@ -1375,40 +1375,40 @@ private theorem poleOrder_bidegree(D:Ideal (CurvePoly k))[IsDomain (SlopedCurve 
   _≤_:=by
    rw[WithZero.exp_le_exp]
    exact_mod_cast Nat.add_le_add (Nat.mul_le_mul_right U hu) (Nat.mul_le_mul_right B hb)
-theorem poleDegree_bidegree(D:Ideal (CurvePoly k))[IsDomain (SlopedCurve D)]
-  {f:CurvePoly k}{u b:ℕ}(hf:f∈MvPolynomial.restrictBidegree (Fin 2) k b u)
-  (S:Finset (Place (SlopeField k) (CurveField D)))
-  (hw:∀w:Place (SlopeField k) (CurveField D),
-   max (poleOrder w (fieldCoord D (some 0))) (poleOrder w (fieldCoord D (some 1))) ≤
-    poleOrder w (seedParameter D)):
-  poleDegree S (fieldEval D f) ≤
-   u*poleDegree S (seedParameter D)+b*poleDegree S (fieldCoord D none):=by
- unfold poleDegree
+theorem lVm(D:Ideal (lP1 k))[IsDomain (lQ4 D)]
+  {f:lP1 k}{u b:ℕ}(hf:f∈MvPolynomial.restrictBidegree (Fin 2) k b u)
+  (S:Finset (Place (dJ1 k) (lPZ D)))
+  (hw:∀w:Place (dJ1 k) (lPZ D),
+   max (lVn w (lSv D (some 0))) (lVn w (lSv D (some 1))) ≤
+    lVn w (lWu D)):
+  lVk S (lSw D f) ≤
+   u*lVk S (lWu D)+b*lVk S (lSv D none):=by
+ unfold lVk
  rw[Finset.mul_sum,Finset.mul_sum, ←Finset.sum_add_distrib]
  apply Finset.sum_le_sum
  intro w _
  calc
   _≤residueDegree w *
-    (u*poleOrder w (seedParameter D)+b*poleOrder w (fieldCoord D none)):=
-   Nat.mul_le_mul_left _ (poleOrder_bidegree D hf w (hw w))
+    (u*lVn w (lWu D)+b*lVn w (lSv D none)):=
+   Nat.mul_le_mul_left _ (lVo D hf w (hw w))
   _=_:=by ring
-theorem cut_descend(D:Ideal (CurvePoly k))(f:CurvePoly k){n:ℕ}
-  (hfinite:Module.Finite (SlopeField k) (SlopedCurve D ⧸ Ideal.span {extendElement D f}))
-  (hbound:Module.finrank (SlopeField k) (SlopedCurve D ⧸ Ideal.span {extendElement D f})≤n):
+theorem lR4(D:Ideal (lP1 k))(f:lP1 k){n:ℕ}
+  (hfinite:Module.Finite (dJ1 k) (lQ4 D ⧸ Ideal.span {lSi D f}))
+  (hbound:Module.finrank (dJ1 k) (lQ4 D ⧸ Ideal.span {lSi D f})≤n):
   Module.Finite k (CoordinateRing (D⊔Ideal.span {f})) ∧
    Module.finrank k (CoordinateRing (D⊔Ideal.span {f}))≤n:=by
- let F:=SlopeField k
- let J:Ideal (CurvePoly k):=D⊔Ideal.span {f}
- let L:Ideal (CurvePoly F):=Ideal.span {slopeMap k f}
- have hJ:slopeIdeal J=slopeIdeal D⊔L:=by
-  simp[slopeIdeal,J,L,Ideal.map_sup,Ideal.map_span]
+ let F:=dJ1 k
+ let J:Ideal (lP1 k):=D⊔Ideal.span {f}
+ let L:Ideal (lP1 F):=Ideal.span {lXb k f}
+ have hJ:lXa J=lXa D⊔L:=by
+  simp[lXa,J,L,Ideal.map_sup,Ideal.map_span]
   rfl
- have hL:L.map (Ideal.Quotient.mkₐ F (slopeIdeal D))=Ideal.span {extendElement D f}:=by
+ have hL:L.map (Ideal.Quotient.mkₐ F (lXa D))=Ideal.span {lSi D f}:=by
   rw[Ideal.map_span,Set.image_singleton]
   rfl
- let E:(F ⊗[k] CoordinateRing J) ≃ₐ[F] (SlopedCurve D ⧸ Ideal.span {extendElement D f}):=
-  (slopeBaseChange J).trans ((Ideal.quotientEquivAlgOfEq F hJ).trans
-   ((DoubleQuot.quotQuotEquivQuotSupₐ F (slopeIdeal D) L).symm.trans
+ let E:(F ⊗[k] CoordinateRing J) ≃ₐ[F] (lQ4 D ⧸ Ideal.span {lSi D f}):=
+  (lW7 J).trans ((Ideal.quotientEquivAlgOfEq F hJ).trans
+   ((DoubleQuot.quotQuotEquivQuotSupₐ F (lXa D) L).symm.trans
     (Ideal.quotientEquivAlgOfEq F hL)))
  let _:=hfinite
  let _:=Module.Finite.of_surjective E.symm.toLinearEquiv.toLinearMap E.symm.surjective
@@ -1424,30 +1424,30 @@ theorem cut_descend(D:Ideal (CurvePoly k))(f:CurvePoly k){n:ℕ}
 end
 section
 def c1:Prop:=
- ∀(k:Type) [Field k] (D:Ideal (CurvePoly k)),
+ ∀(k:Type) [Field k] (D:Ideal (lP1 k)),
   D.IsPrime→ ringKrullDim (CoordinateRing D)=1 →
-   ∃h:IsDomain (SlopedCurve D),letI:=h
-    Transcendental (SlopeField k) (seedParameter D) ∨
-     Transcendental (SlopeField k) (fieldCoord D none)
+   ∃h:IsDomain (lQ4 D),letI:=h
+    Transcendental (dJ1 k) (lWu D) ∨
+     Transcendental (dJ1 k) (lSv D none)
 def c2:Prop:=
- ∀(k:Type) [Field k] (D:Ideal (CurvePoly k)) [IsDomain (SlopedCurve D)],
-  Module.Finite (LineField k) (SeedFibre D) →
-  ProjectionWithin (SlopeField k) (CurveField D) (seedParameter D)
-   (Module.finrank (LineField k) (SeedFibre D))
+ ∀(k:Type) [Field k] (D:Ideal (lP1 k)) [IsDomain (lQ4 D)],
+  Module.Finite (lQD k) (lQZ D) →
+  lQU (dJ1 k) (lPZ D) (lWu D)
+   (Module.finrank (lQD k) (lQZ D))
 def c3:Prop:=
- ∀(k:Type) [Field k] (D:Ideal (CurvePoly k)) [IsDomain (SlopedCurve D)],
-  Module.Finite (VField k) (VFibre D) →
-  ProjectionWithin (SlopeField k) (CurveField D) (fieldCoord D none)
-   (Module.finrank (VField k) (VFibre D))
+ ∀(k:Type) [Field k] (D:Ideal (lP1 k)) [IsDomain (lQ4 D)],
+  Module.Finite (lQ8 k) (lQ7 D) →
+  lQU (dJ1 k) (lPZ D) (lSv D none)
+   (Module.finrank (lQ8 k) (lQ7 D))
 def c4:Prop:=
- ∀(k:Type) [Field k] (D:Ideal (CurvePoly k)) [IsDomain (SlopedCurve D)],
+ ∀(k:Type) [Field k] (D:Ideal (lP1 k)) [IsDomain (lQ4 D)],
   D.IsPrime→ ringKrullDim (CoordinateRing D)=1 →
-  ∀w:Place (SlopeField k) (CurveField D),
-   max (poleOrder w (fieldCoord D (some 0))) (poleOrder w (fieldCoord D (some 1))) ≤
-    poleOrder w (seedParameter D)
+  ∀w:Place (dJ1 k) (lPZ D),
+   max (lVn w (lSv D (some 0))) (lVn w (lSv D (some 1))) ≤
+    lVn w (lWu D)
 def c5:Prop:=
  ∀(F A:Type) [Field F] [CommRing A] [IsDomain A] [Algebra F A] [Algebra.FiniteType F A],
-  (∃t:FractionRing A,Separating F (FractionRing A) t) →
+  (∃t:FractionRing A,lQ2 F (FractionRing A) t) →
   Module.Finite A (integralClosure A (FractionRing A)) ∧
    IsDedekindDomain (integralClosure A (FractionRing A))
 def c6:Prop:=
@@ -1457,70 +1457,70 @@ def c6:Prop:=
   ∀f:A,f≠0 →
    Module.Finite F (A ⧸ Ideal.span {f}) ∧
    ∃S:Finset (Place F (FractionRing A)),
-    Module.finrank F (A ⧸ Ideal.span {f})≤zeroDegree S (algebraMap A (FractionRing A) f)
+    Module.finrank F (A ⧸ Ideal.span {f})≤lXM S (algebraMap A (FractionRing A) f)
 def c7:Prop:=
  ∀(F K:Type) [Field F] [Field K] [Algebra F K],
-  (∃t:K,Separating F K t) →
+  (∃t:K,lQ2 F K t) →
   ∀(g:K),g≠0→ ∀S:Finset (Place F K),
-   ∃T:Finset (Place F K),zeroDegree S g≤poleDegree T g
+   ∃T:Finset (Place F K),lXM S g≤lVk T g
 def c8:Prop:=
  ∀(F K:Type) [Field F] [Field K] [Algebra F K]
   (x:K)(S:Finset (Place F K)),
-  Separating F K x→poleDegree S x≤Module.finrank (IntermediateField.adjoin F {x}) K
+  lQ2 F K x→lVk S x≤Module.finrank (IntermediateField.adjoin F {x}) K
 set_option maxHeartbeats 1000000 in
-theorem of_children(h1:c1)(h2:c2)(h3:c3)(h4:c4)
-  (h5:c5)(h6:c6)(h7:c7)(h8:c8):K1_14_2_2_7_4.c4:=by
+theorem dIQ(h1:c1)(h2:c2)(h3:c3)(h4:c4)
+  (h5:c5)(h6:c6)(h7:c7)(h8:c8):lQs.c4:=by
  classical
  intro k _ q _ D f u b hprime hdim hf hdeg hsFinite hvFinite hsSize hvSize
  obtain⟨hDomain,hVary⟩:=h1 k D hprime hdim
  let _:=hDomain
- let F:=SlopeField k
- let K:=CurveField D
- let A:=SlopedCurve D
- let x:=seedParameter D
- let v:=fieldCoord D none
- let g:=fieldEval D f
- let s:=Module.finrank (LineField k) (SeedFibre D)
- let e:=Module.finrank (VField k) (VFibre D)
+ let F:=dJ1 k
+ let K:=lPZ D
+ let A:=lQ4 D
+ let x:=lWu D
+ let v:=lSv D none
+ let g:=lSw D f
+ let s:=Module.finrank (lQD k) (lQZ D)
+ let e:=Module.finrank (lQ8 k) (lQ7 D)
  let _:CharP F q:=charP_of_injective_ringHom (algebraMap k F).injective q
- have hx:ProjectionWithin F K x s:=h2 k D hsFinite
- have hv:ProjectionWithin F K v e:=h3 k D hvFinite
- have hs:=projection_separable (F:=F) (K:=K) hx hsSize
- have he:=projection_separable (F:=F) (K:=K) hv hvSize
- have hsep:∃t:K,Separating F K t:=by
+ have hx:lQU F K x s:=h2 k D hsFinite
+ have hv:lQU F K v e:=h3 k D hvFinite
+ have hs:=lVT (F:=F) (K:=K) hx hsSize
+ have he:=lVT (F:=F) (K:=K) hv hvSize
+ have hsep:∃t:K,lQ2 F K t:=by
   rcases hVary with ht | ht
   · exact⟨x,(hs.resolve_left ht).1⟩
   · exact⟨v,(he.resolve_left ht).1⟩
- have hg:g≠0:=fieldEval_ne_zero hf
- have hf':extendElement D f≠0:=fun h=>hg (by
-  change algebraMap A K (extendElement D f)=0
+ have hg:g≠0:=lSx hf
+ have hf':lSi D f≠0:=fun h=>hg (by
+  change algebraMap A K (lSi D f)=0
   rw[h,map_zero])
  obtain⟨hnorm,hDedekind⟩:=h5 F A hsep
- obtain⟨hfinite,S,hzeros⟩:=h6 F A hnorm hDedekind (extendElement D f) hf'
+ obtain⟨hfinite,S,hzeros⟩:=h6 F A hnorm hDedekind (lSi D f) hf'
  obtain⟨T,hpoles⟩:=h7 F K hsep g hg S
- have hsBudget:=projection_budget (F:=F) (K:=K) T hs (h8 F K x T)
- have heBudget:=projection_budget (F:=F) (K:=K) T he (h8 F K v T)
- refine cut_descend D f hfinite ?_
+ have hsBudget:=lVS (F:=F) (K:=K) T hs (h8 F K x T)
+ have heBudget:=lVS (F:=F) (K:=K) T he (h8 F K v T)
+ refine lR4 D f hfinite ?_
  calc
-  Module.finrank F (A ⧸ Ideal.span {extendElement D f})≤zeroDegree S g:=hzeros
-  _≤poleDegree T g:=hpoles
-  _≤u*poleDegree T x+b*poleDegree T v:=
-   poleDegree_bidegree D hdeg T (h4 k D hprime hdim)
+  Module.finrank F (A ⧸ Ideal.span {lSi D f})≤lXM S g:=hzeros
+  _≤lVk T g:=hpoles
+  _≤u*lVk T x+b*lVk T v:=
+   lVm D hdeg T (h4 k D hprime hdim)
   _≤u*s+b*e:=
    Nat.add_le_add (Nat.mul_le_mul_left _ hsBudget)
     (Nat.mul_le_mul_left _ heBudget)
 end
 end
-end K1_14_2_2_7_4_4
+end lQv
 end
 section
 set_option maxHeartbeats 800000
-namespace K1_14_2_2_7_4_4_5
+namespace lQz
 noncomputable section
 open Polynomial KaehlerDifferential
 open scoped TensorProduct IntermediateField.algebraAdjoinAdjoin
-private theorem basis_of_separating{F K:Type} [Field F][Field K][Algebra F K]
-  {t:K}(ht:K1_14_2_2_7_4_4.Separating F K t):
+private theorem lRk{F K:Type} [Field F][Field K][Algebra F K]
+  {t:K}(ht:lQv.lQ2 F K t):
   IsTranscendenceBasis F (fun _:Fin 1=>t):=by
  let B:=Algebra.adjoin F {t}
  let E:=IntermediateField.adjoin F {t}
@@ -1530,9 +1530,9 @@ private theorem basis_of_separating{F K:Type} [Field F][Field K][Algebra F K]
  apply(algebraicIndependent_unique_type_iff.mpr ht.1).isTranscendenceBasis_iff_isAlgebraic.mpr
  rw[Set.range_const]
  exact ‹Algebra.IsAlgebraic B K›
-private theorem noether_parameter(F A:Type)[Field F][CommRing A][IsDomain A]
+private theorem lUn(F A:Type)[Field F][CommRing A][IsDomain A]
   [Algebra F A][Algebra.FiniteType F A]{t:FractionRing A}
-  (ht:K1_14_2_2_7_4_4.Separating F (FractionRing A) t):
+  (ht:lQv.lQ2 F (FractionRing A) t):
   ∃r:A,Algebra.IsIntegral (Algebra.adjoin F {r}) A:=by
  obtain⟨n,g,hg,hInt⟩:=exists_integral_inj_algHom_of_fg F A
  let P:=MvPolynomial (Fin n) F
@@ -1544,7 +1544,7 @@ private theorem noether_parameter(F A:Type)[Field F][CommRing A][IsDomain A]
   IsLocalization.isAlgebraic _ (nonZeroDivisors A)
  have h:=((IsTranscendenceBasis.mvPolynomial (Fin n) F).algebraMap_comp
   (S:=P) (A:=A)).algebraMap_comp (A:=FractionRing A)
- have hc:=h.cardinalMk_eq (basis_of_separating ht)
+ have hc:=h.cardinalMk_eq (lRk ht)
  have hn:n=1:=by simpa using hc
  subst n
  let e:(Polynomial F) ≃ₐ[F] MvPolynomial (Fin 1) F:=(MvPolynomial.uniqueAlgEquiv F (Fin 1)).symm
@@ -1566,7 +1566,7 @@ private theorem noether_parameter(F A:Type)[Field F][CommRing A][IsDomain A]
  rw[hEq',hEq]
  exact(RingHom.isIntegral_of_surjective e.toRingEquiv.toRingHom e.surjective).trans
   _ _ hInt
-private theorem span_differential{F K:Type} [Field F][Field K][Algebra F K]
+private theorem lXf{F K:Type} [Field F][Field K][Algebra F K]
   (t:K)[Algebra.IsSeparable (IntermediateField.adjoin F {t}) K]:
   Submodule.span K {D F K t}= ⊤ := by
  let E:=IntermediateField.adjoin F {t}
@@ -1604,7 +1604,7 @@ private theorem span_differential{F K:Type} [Field F][Field K][Algebra F K]
  induction z with
  | tmul c v=>rw[mapBaseChange_tmul];exact S.smul_mem c (hm v)
  | add z w hz hw=>rw[map_add];exact S.add_mem hz hw
-private theorem separating_of_differential{F K:Type} [Field F][Field K][Algebra F K]
+private theorem lWL{F K:Type} [Field F][Field K][Algebra F K]
   [Algebra.EssFiniteType F K]{t s:K}(hspan:Submodule.span K {D F K t}= ⊤)
   (hs:D F K s≠0):Algebra.IsSeparable (IntermediateField.adjoin F {s}) K:=by
  let E:=IntermediateField.adjoin F {s}
@@ -1631,7 +1631,7 @@ private theorem separating_of_differential{F K:Type} [Field F][Field K][Algebra 
  have:Algebra.EssFiniteType E K:=Algebra.EssFiniteType.of_comp F E K
  have:Algebra.FormallyUnramified E K:=⟨inferInstance⟩
  exact Algebra.FormallyUnramified.isSeparable E K
-private theorem perturb_parameter{F A:Type} [Field F][CommRing A][IsDomain A]
+private theorem lVh{F A:Type} [Field F][CommRing A][IsDomain A]
   [Algebra F A](r a:A)[Algebra.IsIntegral (Algebra.adjoin F {r}) A]:
   ∃m:ℕ,Algebra.IsIntegral (Algebra.adjoin F {r^m-a}) A:=by
  classical
@@ -1692,7 +1692,7 @@ private theorem perturb_parameter{F A:Type} [Field F][CommRing A][IsDomain A]
   (fun x hx=>Set.mem_singleton_iff.mp hx ▸ hInt)
  have:Algebra.IsIntegral S A:=Algebra.IsIntegral.tower_top R
  exact⟨m,Algebra.IsIntegral.trans S⟩
-private theorem normalization_of_parameter(F A:Type)[Field F][CommRing A][IsDomain A]
+private theorem lUo(F A:Type)[Field F][CommRing A][IsDomain A]
   [Algebra F A][Algebra.FiniteType F A](s:A)(hs:Transcendental F s)
   [Algebra.IsIntegral (Algebra.adjoin F {s}) A]
   [Algebra.IsSeparable (IntermediateField.adjoin F {algebraMap A (FractionRing A) s})
@@ -1731,14 +1731,14 @@ private theorem normalization_of_parameter(F A:Type)[Field F][CommRing A][IsDoma
   exact⟨IsIntegral.tower_top (R:=B),isIntegral_trans (R:=B) x⟩
  have:Module.Finite B C:=IsIntegralClosure.finite B E K C
  exact⟨Module.Finite.of_restrictScalars_finite B A C,IsIntegralClosure.isDedekindDomain B E K C⟩
-theorem proof:K1_14_2_2_7_4_4.c5:=by
+theorem proof:lQv.c5:=by
  intro F A _ _ _ _ _ h
  let K:=FractionRing A
  obtain⟨t,ht,hfin,hsep⟩:=h
  let:Algebra.IsSeparable (IntermediateField.adjoin F {t}) K:=hsep
  have:Algebra.EssFiniteType A K:=Algebra.EssFiniteType.of_isLocalization _ (nonZeroDivisors A)
  have:Algebra.EssFiniteType F K:=Algebra.EssFiniteType.comp F A K
- have hspan:=span_differential (F:=F) t
+ have hspan:=lXf (F:=F) t
  have hDt:D F K t≠0:=by
   intro hz
   have:Subsingleton (KaehlerDifferential F K):=by
@@ -1749,12 +1749,12 @@ theorem proof:K1_14_2_2_7_4_4.c5:=by
   have:Algebra.FormallyUnramified F K:=⟨inferInstance⟩
   have:Algebra.IsSeparable F K:=Algebra.FormallyUnramified.isSeparable F K
   exact ht (Algebra.IsAlgebraic.isAlgebraic t)
- obtain⟨r,hr⟩:=noether_parameter F A (t:=t) ⟨ht,hfin,hsep⟩
+ obtain⟨r,hr⟩:=lUn F A (t:=t) ⟨ht,hfin,hsep⟩
  have hparam (s:A) (hInt:Algebra.IsIntegral (Algebra.adjoin F {s}) A)
    (hds:D F K (algebraMap A K s)≠0):
    Module.Finite A (integralClosure A K)∧IsDedekindDomain (integralClosure A K):=by
   have:=hInt
-  have:=separating_of_differential hspan hds
+  have:=lWL hspan hds
   have hs:Transcendental F s:=by
    intro hs
    let B:=Algebra.adjoin F {s}
@@ -1764,7 +1764,7 @@ theorem proof:K1_14_2_2_7_4_4.c5:=by
    have:Algebra.IsAlgebraic A K:=IsLocalization.isAlgebraic _ (nonZeroDivisors A)
    have:Algebra.IsAlgebraic F K:=Algebra.IsAlgebraic.trans F A K
    exact ht (Algebra.IsAlgebraic.isAlgebraic t)
-  exact normalization_of_parameter F A s hs
+  exact lUo F A s hs
  by_cases hdr:D F K (algebraMap A K r)=0
  · have ha:∃a:A,D F K (algebraMap A K a)≠0:=by
     by_contra! hz
@@ -1774,174 +1774,174 @@ theorem proof:K1_14_2_2_7_4_4.c5:=by
     simp
    obtain⟨a,ha⟩:=ha
    have:=hr
-   obtain⟨m,hm⟩:=perturb_parameter (F:=F) r a
+   obtain⟨m,hm⟩:=lVh (F:=F) r a
    apply hparam _ hm
    rwa[map_sub,map_pow,map_sub,Derivation.leibniz_pow,hdr,smul_zero,smul_zero,
     zero_sub,neg_ne_zero]
  · exact hparam r hr hdr
 end
-end K1_14_2_2_7_4_4_5
+end lQz
 end
 end
 section
-namespace K1_14_2_2_7_3
+namespace lQp
 noncomputable section
-open K1_14 K1_14_2
-abbrev PlaneField(k:Type) [Field k]:=FractionRing (MvPolynomial (Fin 2) k)
-def planeScalar(k:Type)[Field k](i:Fin 2):PlaneField k:=
- algebraMap (MvPolynomial (Fin 2) k) (PlaneField k) (MvPolynomial.X i)
-def genericBase(k:Type)[Field k]:
-  MvPolynomial (Fin 4) k →+* MvPolynomial (Fin 4) (PlaneField k):=
- MvPolynomial.map (algebraMap k (PlaneField k))
-abbrev SeedFibre{k:Type} [Field k] (H:Ideal (MvPolynomial (Fin 4) k)):=
- CoordinateRing (H.map (genericBase k)⊔Ideal.span
-  {MvPolynomial.X 0+MvPolynomial.C (planeScalar k 0)*MvPolynomial.X 1 -
-   MvPolynomial.C (planeScalar k 1)})
-abbrev VFibre{k:Type} [Field k] (H:Ideal (MvPolynomial (Fin 4) k)):=
- CoordinateRing (H.map (genericBase k)⊔Ideal.span
-  {MvPolynomial.X 3-MvPolynomial.C (planeScalar k 1)})
-abbrev OrdinateAmbient:=MvPolynomial (Fin 4) SeedField
-def ordinateIdeal(I:Ideal Ambient):Ideal OrdinateAmbient:=
- I.map (genericBase FX)⊔Ideal.span {ySection 2}
-def blockEval{k:Type} [Field k]:
+open a6C dHs
+abbrev lQP(k:Type) [Field k]:=FractionRing (MvPolynomial (Fin 2) k)
+def lVj(k:Type)[Field k](i:Fin 2):lQP k:=
+ algebraMap (MvPolynomial (Fin 2) k) (lQP k) (MvPolynomial.X i)
+def lSN(k:Type)[Field k]:
+  MvPolynomial (Fin 4) k →+* MvPolynomial (Fin 4) (lQP k):=
+ MvPolynomial.map (algebraMap k (lQP k))
+abbrev lQZ{k:Type} [Field k] (H:Ideal (MvPolynomial (Fin 4) k)):=
+ CoordinateRing (H.map (lSN k)⊔Ideal.span
+  {MvPolynomial.X 0+MvPolynomial.C (lVj k 0)*MvPolynomial.X 1 -
+   MvPolynomial.C (lVj k 1)})
+abbrev lQ7{k:Type} [Field k] (H:Ideal (MvPolynomial (Fin 4) k)):=
+ CoordinateRing (H.map (lSN k)⊔Ideal.span
+  {MvPolynomial.X 3-MvPolynomial.C (lVj k 1)})
+abbrev lQK:=MvPolynomial (Fin 4) SeedField
+def lUE(I:Ideal dJB):Ideal lQK:=
+ I.map (lSN FX)⊔Ideal.span {dJA 2}
+def lRs{k:Type} [Field k]:
   Polynomial (MvPolynomial (Fin 2) k) →+* MvPolynomial (Fin 4) k:=
  Polynomial.eval₂RingHom
   (MvPolynomial.rename (Fin.castLE (by decide:2≤4))).toRingHom (MvPolynomial.X 3)
-def specializeJet(P:Jet):Polynomial (MvPolynomial (Fin 2) SeedField):=
+def lXg(P:Jet):Polynomial (MvPolynomial (Fin 2) SeedField):=
  P.map (Polynomial.eval₂RingHom (MvPolynomial.map (algebraMap FX SeedField))
-  (MvPolynomial.C (generic 1)))
+  (MvPolynomial.C (dIt 1)))
 end
-end K1_14_2_2_7_3
+end lQp
 end
 section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 section
-namespace K1_14_2_2_7_4_4_2
+namespace lQx
 noncomputable section
-open K1_14_2 K1_14_2_2_7_4 K1_14_2_2_7_4_4
-private abbrev LinePoly(k:Type)[Field k]:=MvPolynomial (Fin 2) k
+open dHs lQs lQv
+private abbrev lQE(k:Type)[Field k]:=MvPolynomial (Fin 2) k
 variable{k:Type} [Field k]
-private def interceptChart(k:Type)[Field k]:
-  LinePoly k ≃ₐ[k] Polynomial (MvPolynomial (Fin 1) k):=
+private def lS4(k:Type)[Field k]:
+  lQE k ≃ₐ[k] Polynomial (MvPolynomial (Fin 1) k):=
  (MvPolynomial.renameEquiv k (Equiv.swap (0:Fin 2) 1)).trans (MvPolynomial.finSuccEquiv k 1)
-private def slopeCoefficients(k:Type)[Field k]:MvPolynomial (Fin 1) k →+* SlopeField k:=
- (algebraMap (Polynomial k) (SlopeField k)).comp (MvPolynomial.uniqueAlgEquiv k (Fin 1)).toRingHom
-private def linePolynomial(k:Type)[Field k]:LinePoly k →+* Polynomial (SlopeField k):=
- (Polynomial.mapRingHom (slopeCoefficients k)).comp (interceptChart k).toRingHom
-private theorem linePolynomial_injective(k:Type)[Field k]:
+private def lW9(k:Type)[Field k]:MvPolynomial (Fin 1) k →+* dJ1 k:=
+ (algebraMap (Polynomial k) (dJ1 k)).comp (MvPolynomial.uniqueAlgEquiv k (Fin 1)).toRingHom
+private def linePolynomial(k:Type)[Field k]:lQE k →+* Polynomial (dJ1 k):=
+ (Polynomial.mapRingHom (lW9 k)).comp (lS4 k).toRingHom
+private theorem lT0(k:Type)[Field k]:
   Function.Injective (linePolynomial k):=by
- have hs:Function.Injective (slopeCoefficients k):=by
+ have hs:Function.Injective (lW9 k):=by
   intro p q heq
   apply(MvPolynomial.uniqueAlgEquiv k (Fin 1)).injective
-  exact IsFractionRing.injective (Polynomial k) (SlopeField k) heq
+  exact IsFractionRing.injective (Polynomial k) (dJ1 k) heq
  intro p q heq
- apply(interceptChart k).injective
+ apply(lS4 k).injective
  exact Polynomial.map_injective _ hs heq
-private theorem linePolynomial_slope:
-  linePolynomial k (MvPolynomial.X 0)=Polynomial.C (genericSlope k):=by
- change Polynomial.map (slopeCoefficients k)
+private theorem lT2:
+  linePolynomial k (MvPolynomial.X 0)=Polynomial.C (lSQ k):=by
+ change Polynomial.map (lW9 k)
   (MvPolynomial.finSuccEquiv k 1
    (MvPolynomial.renameEquiv k (Equiv.swap (0:Fin 2) 1) (MvPolynomial.X 0)))=_
  rw[MvPolynomial.renameEquiv_apply,MvPolynomial.rename_X,Equiv.swap_apply_left]
  rw[show(1:Fin 2)=(0:Fin 1).succ from rfl,MvPolynomial.finSuccEquiv_X_succ]
- simp[slopeCoefficients,genericSlope]
-private theorem linePolynomial_intercept:
+ simp[lW9,lSQ]
+private theorem lT1:
   linePolynomial k (MvPolynomial.X 1)=Polynomial.X:=by
- change Polynomial.map (slopeCoefficients k)
+ change Polynomial.map (lW9 k)
   (MvPolynomial.finSuccEquiv k 1
    (MvPolynomial.renameEquiv k (Equiv.swap (0:Fin 2) 1) (MvPolynomial.X 1)))=_
  rw[MvPolynomial.renameEquiv_apply,MvPolynomial.rename_X,Equiv.swap_apply_right,
   MvPolynomial.finSuccEquiv_X_zero,Polynomial.map_X]
-private theorem linePolynomial_C(a:k):
-  linePolynomial k (MvPolynomial.C a)=Polynomial.C (algebraMap k (SlopeField k) a):=by
- change Polynomial.map (slopeCoefficients k) (interceptChart k (algebraMap k (LinePoly k) a))=_
+private theorem lTZ(a:k):
+  linePolynomial k (MvPolynomial.C a)=Polynomial.C (algebraMap k (dJ1 k) a):=by
+ change Polynomial.map (lW9 k) (lS4 k (algebraMap k (lQE k) a))=_
  rw[AlgEquiv.commutes,IsScalarTower.algebraMap_apply k (MvPolynomial (Fin 1) k)
   (Polynomial (MvPolynomial (Fin 1) k)),Polynomial.algebraMap_eq,Polynomial.map_C]
- change Polynomial.C (algebraMap (Polynomial k) (SlopeField k)
+ change Polynomial.C (algebraMap (Polynomial k) (dJ1 k)
   ((MvPolynomial.uniqueAlgEquiv k (Fin 1)) (algebraMap k (MvPolynomial (Fin 1) k) a)))=_
  rw[AlgEquiv.commutes]
- exact congrArg Polynomial.C (IsScalarTower.algebraMap_apply k (Polynomial k) (SlopeField k) a).symm
-private def slopePolynomial(k:Type)[Field k]:Polynomial k →+* LinePoly k:=
+ exact congrArg Polynomial.C (IsScalarTower.algebraMap_apply k (Polynomial k) (dJ1 k) a).symm
+private def lXc(k:Type)[Field k]:Polynomial k →+* lQE k:=
  Polynomial.eval₂RingHom MvPolynomial.C (MvPolynomial.X 0)
-private theorem linePolynomial_slopePolynomial(p:Polynomial k):
-  linePolynomial k (slopePolynomial k p) =
-   Polynomial.C (algebraMap (Polynomial k) (SlopeField k) p):=by
- suffices h:(linePolynomial k).comp (slopePolynomial k) =
-   Polynomial.C.comp (algebraMap (Polynomial k) (SlopeField k)) by
+private theorem lT3(p:Polynomial k):
+  linePolynomial k (lXc k p) =
+   Polynomial.C (algebraMap (Polynomial k) (dJ1 k) p):=by
+ suffices h:(linePolynomial k).comp (lXc k) =
+   Polynomial.C.comp (algebraMap (Polynomial k) (dJ1 k)) by
   exact DFunLike.congr_fun h p
  apply Polynomial.ringHom_ext
  · intro a
    change linePolynomial k (Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) (Polynomial.C a)) =
-    Polynomial.C (algebraMap (Polynomial k) (SlopeField k) (Polynomial.C a))
-   rw[Polynomial.eval₂_C,linePolynomial_C]
-   exact congrArg Polynomial.C (IsScalarTower.algebraMap_apply k (Polynomial k) (SlopeField k) a)
+    Polynomial.C (algebraMap (Polynomial k) (dJ1 k) (Polynomial.C a))
+   rw[Polynomial.eval₂_C,lTZ]
+   exact congrArg Polynomial.C (IsScalarTower.algebraMap_apply k (Polynomial k) (dJ1 k) a)
  · change linePolynomial k (Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) Polynomial.X)=_
    rw[Polynomial.eval₂_X]
-   exact linePolynomial_slope
+   exact lT2
 section Curve
-variable(D:Ideal (CurvePoly k))[IsDomain (SlopedCurve D)]
-private abbrev ParameterField:=
- IntermediateField.adjoin (SlopeField k) {seedParameter D}
-private def parameter:ParameterField D:=
- ⟨seedParameter D,IntermediateField.mem_adjoin_simple_self _ _⟩
-private def lineEvaluation:LinePoly k →+* ParameterField D:=
+variable(D:Ideal (lP1 k))[IsDomain (lQ4 D)]
+private abbrev lQM:=
+ IntermediateField.adjoin (dJ1 k) {lWu D}
+private def parameter:lQM D:=
+ ⟨lWu D,IntermediateField.mem_adjoin_simple_self _ _⟩
+private def lTQ:lQE k →+* lQM D:=
  (Polynomial.aeval (parameter D)).toRingHom.comp (linePolynomial k)
-private theorem lineEvaluation_injective(ht:Transcendental (SlopeField k) (seedParameter D)):
-  Function.Injective (lineEvaluation D):=by
- have h:Transcendental (SlopeField k) (parameter D):=by
+private theorem lTR(ht:Transcendental (dJ1 k) (lWu D)):
+  Function.Injective (lTQ D):=by
+ have h:Transcendental (dJ1 k) (parameter D):=by
   intro ha
-  exact ht (ha.algHom (ParameterField D).val)
- exact(transcendental_iff_injective.mp h).comp (linePolynomial_injective k)
-private def lineHom(ht:Transcendental (SlopeField k) (seedParameter D)):
-  LineField k →+* ParameterField D:=
- IsFractionRing.lift (lineEvaluation_injective D ht)
-private theorem lineHom_C(ht:Transcendental (SlopeField k) (seedParameter D))(a:k):
-  lineHom D ht (algebraMap k (LineField k) a) =
-   algebraMap (SlopeField k) (ParameterField D) (algebraMap k (SlopeField k) a):=by
- rw[IsScalarTower.algebraMap_apply k (LinePoly k) (LineField k),MvPolynomial.algebraMap_eq]
- simp[lineHom,lineEvaluation,linePolynomial_C]
-private theorem lineHom_slopePolynomial(ht:Transcendental (SlopeField k) (seedParameter D))
+  exact ht (ha.algHom (lQM D).val)
+ exact(transcendental_iff_injective.mp h).comp (lT0 k)
+private def lTS(ht:Transcendental (dJ1 k) (lWu D)):
+  lQD k →+* lQM D:=
+ IsFractionRing.lift (lTR D ht)
+private theorem lTT(ht:Transcendental (dJ1 k) (lWu D))(a:k):
+  lTS D ht (algebraMap k (lQD k) a) =
+   algebraMap (dJ1 k) (lQM D) (algebraMap k (dJ1 k) a):=by
+ rw[IsScalarTower.algebraMap_apply k (lQE k) (lQD k),MvPolynomial.algebraMap_eq]
+ simp[lTS,lTQ,lTZ]
+private theorem lTW(ht:Transcendental (dJ1 k) (lWu D))
   (p:Polynomial k):
-  lineHom D ht (algebraMap (LinePoly k) (LineField k) (slopePolynomial k p)) =
-   algebraMap (SlopeField k) (ParameterField D) (algebraMap (Polynomial k) (SlopeField k) p):=by
- simp[lineHom,lineEvaluation,linePolynomial_slopePolynomial]
-private theorem lineHom_slope(ht:Transcendental (SlopeField k) (seedParameter D)):
-  lineHom D ht (lineParameter k 0) =
-   algebraMap (SlopeField k) (ParameterField D) (genericSlope k):=by
- simp[lineHom,lineParameter,lineEvaluation,linePolynomial_slope]
-private theorem lineHom_intercept(ht:Transcendental (SlopeField k) (seedParameter D)):
-  lineHom D ht (lineParameter k 1)=parameter D:=by
- simp[lineHom,lineParameter,lineEvaluation,linePolynomial_intercept]
-private theorem lineHom_surjective(ht:Transcendental (SlopeField k) (seedParameter D)):
-  Function.Surjective (lineHom D ht):=by
- let f:LineField k →+* CurveField D:=(ParameterField D).val.toRingHom.comp (lineHom D ht)
- have hbase:Set.range (algebraMap (SlopeField k) (CurveField D))⊆f.fieldRange:=by
+  lTS D ht (algebraMap (lQE k) (lQD k) (lXc k p)) =
+   algebraMap (dJ1 k) (lQM D) (algebraMap (Polynomial k) (dJ1 k) p):=by
+ simp[lTS,lTQ,lT3]
+private theorem lTV(ht:Transcendental (dJ1 k) (lWu D)):
+  lTS D ht (lTY k 0) =
+   algebraMap (dJ1 k) (lQM D) (lSQ k):=by
+ simp[lTS,lTY,lTQ,lT2]
+private theorem lTU(ht:Transcendental (dJ1 k) (lWu D)):
+  lTS D ht (lTY k 1)=parameter D:=by
+ simp[lTS,lTY,lTQ,lT1]
+private theorem lTX(ht:Transcendental (dJ1 k) (lWu D)):
+  Function.Surjective (lTS D ht):=by
+ let f:lQD k →+* lPZ D:=(lQM D).val.toRingHom.comp (lTS D ht)
+ have hbase:Set.range (algebraMap (dJ1 k) (lPZ D))⊆f.fieldRange:=by
   rintro _ ⟨s,rfl⟩
   obtain⟨p,q,_,rfl⟩:=IsFractionRing.div_surjective (Polynomial k) s
   rw[map_div₀]
   apply div_mem
-  · exact⟨_,congrArg (ParameterField D).val (lineHom_slopePolynomial D ht p)⟩
-  · exact⟨_,congrArg (ParameterField D).val (lineHom_slopePolynomial D ht q)⟩
- have hparameter:{seedParameter D}⊆(f.fieldRange:Set (CurveField D)):=by
+  · exact⟨_,congrArg (lQM D).val (lTW D ht p)⟩
+  · exact⟨_,congrArg (lQM D).val (lTW D ht q)⟩
+ have hparameter:{lWu D}⊆(f.fieldRange:Set (lPZ D)):=by
   intro x hx
   rw[Set.mem_singleton_iff.mp hx]
-  exact⟨_,congrArg (ParameterField D).val (lineHom_intercept D ht)⟩
- have h:=IntermediateField.adjoin_le_subfield (SlopeField k) {seedParameter D} hbase hparameter
+  exact⟨_,congrArg (lQM D).val (lTU D ht)⟩
+ have h:=IntermediateField.adjoin_le_subfield (dJ1 k) {lWu D} hbase hparameter
  intro x
  obtain⟨y,hy⟩:=RingHom.mem_fieldRange.mp (h x.property)
- exact⟨y,(ParameterField D).val.injective hy⟩
-private def lineEquiv(ht:Transcendental (SlopeField k) (seedParameter D)):
-  LineField k ≃+* ParameterField D:=
- RingEquiv.ofBijective (lineHom D ht) ⟨(lineHom D ht).injective,lineHom_surjective D ht⟩
-private def curveEvaluation:CurvePoly (SlopeField k) →ₐ[SlopeField k] CurveField D:=
- (IsScalarTower.toAlgHom (SlopeField k) (SlopedCurve D) (CurveField D)).comp
-  (Ideal.Quotient.mkₐ (SlopeField k) (slopeIdeal D))
-omit [IsDomain (SlopedCurve D)] in
-private theorem curveEvaluation_parameter:
-  curveEvaluation D (MvPolynomial.X (some 0) +
-   MvPolynomial.C (genericSlope k)*MvPolynomial.X (some 1))=seedParameter D:=rfl
-private theorem finite_rank_bound{F G M N:Type} [Field F][Field G]
+ exact⟨y,(lQM D).val.injective hy⟩
+private def lTP(ht:Transcendental (dJ1 k) (lWu D)):
+  lQD k ≃+* lQM D:=
+ RingEquiv.ofBijective (lTS D ht) ⟨(lTS D ht).injective,lTX D ht⟩
+private def lR0:lP1 (dJ1 k) →ₐ[dJ1 k] lPZ D:=
+ (IsScalarTower.toAlgHom (dJ1 k) (lQ4 D) (lPZ D)).comp
+  (Ideal.Quotient.mkₐ (dJ1 k) (lXa D))
+omit [IsDomain (lQ4 D)] in
+private theorem lR1:
+  lR0 D (MvPolynomial.X (some 0) +
+   MvPolynomial.C (lSQ k)*MvPolynomial.X (some 1))=lWu D:=rfl
+private theorem lSD{F G M N:Type} [Field F][Field G]
   [AddCommGroup M][AddCommGroup N][Module F M][Module G N][Module.Finite F M]
   {σ:F →+* G}(f:M →ₛₗ[σ] N)(hf:Function.Surjective f):
   Module.Finite G N∧Module.finrank G N≤Module.finrank F M:=by
@@ -1954,7 +1954,7 @@ private theorem finite_rank_bound{F G M N:Type} [Field F][Field G]
   rw[Set.range_comp]
   exact Submodule.image_span_subset_span f _ ⟨x,by rw[b.span_eq];trivial,rfl⟩
  simpa using finrank_le_of_span_eq_top hspan
-private theorem finite_field_of_fibre{L E A R K:Type}
+private theorem lSy{L E A R K:Type}
   [Field L][Field E][CommRing A][Algebra L A][Module.Finite L A]
   [CommRing R][IsDomain R][Field K][Algebra R K][IsFractionRing R K][Algebra E K]
   (e:L ≃+* E)(q:A →+* K)
@@ -1986,23 +1986,23 @@ private theorem finite_field_of_fibre{L E A R K:Type}
   have hd:algebraMap R K a/algebraMap R K b∈H:=div_mem ha hb
   exact RingHom.mem_range.mp hd
  let f:A →ₛₗ[e.toRingHom] K:={ q.toAddMonoidHom with map_smul':=hsmul }
- exact finite_rank_bound f hsurj
-private theorem seedFibre_hom{K:Type} [Field K][Algebra (SlopeField k) K]
-  (D:Ideal (CurvePoly k))(g:CurvePoly (SlopeField k) →ₐ[SlopeField k] K)
-  (coeff:LineField k →+* K)(slopeToLine:SlopeField k →+* LineField k)
-  (hcoeff:coeff.comp slopeToLine=algebraMap (SlopeField k) K)
-  (hbase:coeff.comp (algebraMap k (LineField k)) =
-   (algebraMap (SlopeField k) K).comp (algebraMap k (SlopeField k)))
-  (hs:coeff (lineParameter k 0)=algebraMap (SlopeField k) K (genericSlope k))
-  (hi:coeff (lineParameter k 1)=g (MvPolynomial.X (some 0) +
-   MvPolynomial.C (genericSlope k)*MvPolynomial.X (some 1)))
-  (hD:∀p∈D,g (slopeMap k p)=0):
-  ∃q:SeedFibre D →+* K,
-   (∀a,q (algebraMap (LineField k) (SeedFibre D) a)=coeff a) ∧
+ exact lSD f hsurj
+private theorem lWq{K:Type} [Field K][Algebra (dJ1 k) K]
+  (D:Ideal (lP1 k))(g:lP1 (dJ1 k) →ₐ[dJ1 k] K)
+  (coeff:lQD k →+* K)(slopeToLine:dJ1 k →+* lQD k)
+  (hcoeff:coeff.comp slopeToLine=algebraMap (dJ1 k) K)
+  (hbase:coeff.comp (algebraMap k (lQD k)) =
+   (algebraMap (dJ1 k) K).comp (algebraMap k (dJ1 k)))
+  (hs:coeff (lTY k 0)=algebraMap (dJ1 k) K (lSQ k))
+  (hi:coeff (lTY k 1)=g (MvPolynomial.X (some 0) +
+   MvPolynomial.C (lSQ k)*MvPolynomial.X (some 1)))
+  (hD:∀p∈D,g (lXb k p)=0):
+  ∃q:lQZ D →+* K,
+   (∀a,q (algebraMap (lQD k) (lQZ D) a)=coeff a) ∧
     Set.range g⊆q.range:=by
- let φ:CurvePoly (LineField k) →+* K:=
+ let φ:lP1 (lQD k) →+* K:=
   MvPolynomial.eval₂Hom coeff (fun i=>g (MvPolynomial.X i))
- have hφ (p:CurvePoly (SlopeField k)):
+ have hφ (p:lP1 (dJ1 k)):
    φ (MvPolynomial.map slopeToLine p)=g p:=by
   change MvPolynomial.eval₂Hom coeff _ (MvPolynomial.map slopeToLine p)=_
   rw[MvPolynomial.eval₂Hom_map_hom,hcoeff]
@@ -2014,155 +2014,155 @@ private theorem seedFibre_hom{K:Type} [Field K][Algebra (SlopeField k) K]
    · intro i
      rw[MvPolynomial.eval₂Hom_X']
      rfl) p
- have hsource:φ.comp (MvPolynomial.map (algebraMap k (LineField k))) =
-   g.toRingHom.comp (slopeMap k):=by
+ have hsource:φ.comp (MvPolynomial.map (algebraMap k (lQD k))) =
+   g.toRingHom.comp (lXb k):=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp only[RingHom.comp_apply,slopeMap,MvPolynomial.map_C]
-    change MvPolynomial.eval₂Hom coeff _ (MvPolynomial.C (algebraMap k (LineField k) a))=_
+    simp only[RingHom.comp_apply,lXb,MvPolynomial.map_C]
+    change MvPolynomial.eval₂Hom coeff _ (MvPolynomial.C (algebraMap k (lQD k) a))=_
     rw[MvPolynomial.eval₂Hom_C, ←RingHom.comp_apply,hbase]
     symm
     exact g.commutes _
   · intro i
-    simp[φ,slopeMap]
+    simp[φ,lXb]
  have hφX (i:Option (Fin 2)):
    φ (MvPolynomial.X i)=g (MvPolynomial.X i):=
   MvPolynomial.eval₂Hom_X' coeff _ i
- have hφC (a:LineField k):φ (MvPolynomial.C a)=coeff a:=
+ have hφC (a:lQD k):φ (MvPolynomial.C a)=coeff a:=
   MvPolynomial.eval₂Hom_C coeff _ a
- have hline:φ (MvPolynomial.X (some 0)+MvPolynomial.C (lineParameter k 0) *
-   MvPolynomial.X (some 1)-MvPolynomial.C (lineParameter k 1))=0:=by
+ have hline:φ (MvPolynomial.X (some 0)+MvPolynomial.C (lTY k 0) *
+   MvPolynomial.X (some 1)-MvPolynomial.C (lTY k 1))=0:=by
   rw[map_sub φ,map_add φ,map_mul φ,hφX,hφX,hφC,hφC]
   rw[hs,hi,sub_eq_zero]
-  have hc:g (MvPolynomial.C (genericSlope k)) =
-    algebraMap (SlopeField k) K (genericSlope k):=g.commutes _
+  have hc:g (MvPolynomial.C (lSQ k)) =
+    algebraMap (dJ1 k) K (lSQ k):=g.commutes _
   rw[map_add g,map_mul g,hc]
- have hkill:seedFibreIdeal D≤RingHom.ker φ:=by
+ have hkill:lWp D≤RingHom.ker φ:=by
   apply sup_le
   · apply Ideal.map_le_iff_le_comap.mpr
     intro p hp
-    change φ (MvPolynomial.map (algebraMap k (LineField k)) p)=0
+    change φ (MvPolynomial.map (algebraMap k (lQD k)) p)=0
     rw[←RingHom.comp_apply,hsource,RingHom.comp_apply]
     exact hD p hp
   · apply Ideal.span_le.mpr
     intro p hp
     rw[Set.mem_singleton_iff.mp hp]
     exact hline
- let q:SeedFibre D →+* K:=Ideal.Quotient.lift (seedFibreIdeal D) φ
+ let q:lQZ D →+* K:=Ideal.Quotient.lift (lWp D) φ
   (fun p hp=>hkill hp)
  refine⟨q, ?_, ?_⟩
  · intro a
-   change Ideal.Quotient.lift (seedFibreIdeal D) φ (fun p hp=>hkill hp)
-    (Ideal.Quotient.mk (seedFibreIdeal D) (MvPolynomial.C a))=coeff a
+   change Ideal.Quotient.lift (lWp D) φ (fun p hp=>hkill hp)
+    (Ideal.Quotient.mk (lWp D) (MvPolynomial.C a))=coeff a
    rw[Ideal.Quotient.lift_mk,hφC]
  · rintro _ ⟨p,rfl⟩
    refine⟨Ideal.Quotient.mk _ (MvPolynomial.map slopeToLine p), ?_⟩
-   change Ideal.Quotient.lift (seedFibreIdeal D) φ (fun p hp=>hkill hp)
+   change Ideal.Quotient.lift (lWp D) φ (fun p hp=>hkill hp)
     (Ideal.Quotient.mk _ (MvPolynomial.map slopeToLine p))=_
    rw[Ideal.Quotient.lift_mk,hφ]
 set_option maxHeartbeats 1100000 in
-private theorem finite_projection(ht:Transcendental (SlopeField k) (seedParameter D))
-  [Module.Finite (LineField k) (SeedFibre D)]:
-  ProjectionWithin (SlopeField k) (CurveField D) (seedParameter D)
-   (Module.finrank (LineField k) (SeedFibre D)):=by
+private theorem lSB(ht:Transcendental (dJ1 k) (lWu D))
+  [Module.Finite (lQD k) (lQZ D)]:
+  lQU (dJ1 k) (lPZ D) (lWu D)
+   (Module.finrank (lQD k) (lQZ D)):=by
  refine Or.inr ⟨ht, ?_⟩
- let E:=ParameterField D
- let e:LineField k ≃+* E:=lineEquiv D ht
- let coeff:LineField k →+* E:=e.toRingHom
- let slopeToLine:SlopeField k →+* LineField k:=
-  e.symm.toRingHom.comp (algebraMap (SlopeField k) E)
- have hcoeff:coeff.comp slopeToLine=algebraMap (SlopeField k) E:=by
+ let E:=lQM D
+ let e:lQD k ≃+* E:=lTP D ht
+ let coeff:lQD k →+* E:=e.toRingHom
+ let slopeToLine:dJ1 k →+* lQD k:=
+  e.symm.toRingHom.comp (algebraMap (dJ1 k) E)
+ have hcoeff:coeff.comp slopeToLine=algebraMap (dJ1 k) E:=by
   apply RingHom.ext
   intro a
   exact e.apply_symm_apply _
- let coeffK:LineField k →+* CurveField D:=E.val.toRingHom.comp coeff
- have hcoeffK:coeffK.comp slopeToLine=algebraMap (SlopeField k) (CurveField D):=by
+ let coeffK:lQD k →+* lPZ D:=E.val.toRingHom.comp coeff
+ have hcoeffK:coeffK.comp slopeToLine=algebraMap (dJ1 k) (lPZ D):=by
   change (E.val.toRingHom.comp coeff).comp slopeToLine=_
   rw[RingHom.comp_assoc,hcoeff]
   apply RingHom.ext
   intro a
   exact E.val.commutes a
- have hbase:coeffK.comp (algebraMap k (LineField k)) =
-   (algebraMap (SlopeField k) (CurveField D)).comp (algebraMap k (SlopeField k)):=by
+ have hbase:coeffK.comp (algebraMap k (lQD k)) =
+   (algebraMap (dJ1 k) (lPZ D)).comp (algebraMap k (dJ1 k)):=by
   apply RingHom.ext
   intro a
-  change E.val (lineHom D ht (algebraMap k (LineField k) a))=_
-  rw[lineHom_C,E.val.commutes]
+  change E.val (lTS D ht (algebraMap k (lQD k) a))=_
+  rw[lTT,E.val.commutes]
   rfl
- have hs:coeffK (lineParameter k 0)=algebraMap (SlopeField k) (CurveField D) (genericSlope k):=by
-  change E.val (lineHom D ht (lineParameter k 0))=_
-  rw[lineHom_slope,E.val.commutes]
- have hi:coeffK (lineParameter k 1)=seedParameter D:=by
-  change E.val (lineHom D ht (lineParameter k 1))=_
-  rw[lineHom_intercept]
+ have hs:coeffK (lTY k 0)=algebraMap (dJ1 k) (lPZ D) (lSQ k):=by
+  change E.val (lTS D ht (lTY k 0))=_
+  rw[lTV,E.val.commutes]
+ have hi:coeffK (lTY k 1)=lWu D:=by
+  change E.val (lTS D ht (lTY k 1))=_
+  rw[lTU]
   rfl
- have hD (p:CurvePoly k) (hp:p∈D):curveEvaluation D (slopeMap k p)=0:=by
-  have hp':slopeMap k p∈slopeIdeal D:=Ideal.mem_map_of_mem _ hp
-  change algebraMap (SlopedCurve D) (CurveField D)
-   (Ideal.Quotient.mk (slopeIdeal D) (slopeMap k p))=0
+ have hD (p:lP1 k) (hp:p∈D):lR0 D (lXb k p)=0:=by
+  have hp':lXb k p∈lXa D:=Ideal.mem_map_of_mem _ hp
+  change algebraMap (lQ4 D) (lPZ D)
+   (Ideal.Quotient.mk (lXa D) (lXb k p))=0
   rw[Ideal.Quotient.eq_zero_iff_mem.mpr hp']
-  exact map_zero (algebraMap (SlopedCurve D) (CurveField D))
- obtain⟨q,hq,hqR⟩:=seedFibre_hom D (curveEvaluation D) coeffK slopeToLine
-  hcoeffK hbase hs (hi.trans (curveEvaluation_parameter D).symm) hD
- refine finite_field_of_fibre (R:=SlopedCurve D) e q hq ?_
+  exact map_zero (algebraMap (lQ4 D) (lPZ D))
+ obtain⟨q,hq,hqR⟩:=lWq D (lR0 D) coeffK slopeToLine
+  hcoeffK hbase hs (hi.trans (lR1 D).symm) hD
+ refine lSy (R:=lQ4 D) e q hq ?_
  rintro _ ⟨a,rfl⟩
  obtain⟨p,rfl⟩:=Ideal.Quotient.mk_surjective a
  exact hqR ⟨p,rfl⟩
-theorem proof:K1_14_2_2_7_4_4.c2:=by
+theorem proof:lQv.c2:=by
  classical
  intro k _ D _ hfinite
- by_cases h:IsAlgebraic (SlopeField k) (seedParameter D)
+ by_cases h:IsAlgebraic (dJ1 k) (lWu D)
  · exact Or.inl h
  · let _:=hfinite
-   exact finite_projection D h
+   exact lSB D h
 end Curve
 end
-end K1_14_2_2_7_4_4_2
+end lQx
 end
 section
 set_option maxSynthPendingDepth 8
-namespace K1_14_2_2_7_3
+namespace lQp
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 MvPolynomial
+open a6C dHs lEQ MvPolynomial
 open scoped nonZeroDivisors
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-private abbrev BeforeLocalization:=MvPolynomial (Fin 4) Seeds
-private def beforeBase:Ambient →+* BeforeLocalization:=
+private abbrev lPX:=MvPolynomial (Fin 4) Seeds
+private def lRl:dJB →+* lPX:=
  MvPolynomial.map MvPolynomial.C
-private def ordinateEquation:BeforeLocalization:=
+private def lUC:lPX:=
  MvPolynomial.X 2-MvPolynomial.C (MvPolynomial.X 1)
-private def beforeIdeal(Q:Ideal Ambient):Ideal BeforeLocalization:=
- Q.map beforeBase⊔Ideal.span {ordinateEquation}
-private abbrev denominators:Submonoid BeforeLocalization:=
+private def lRp(Q:Ideal dJB):Ideal lPX:=
+ Q.map lRl⊔Ideal.span {lUC}
+private abbrev lR8:Submonoid lPX:=
  Seeds⁰.map (MvPolynomial.C (σ:=Fin 4))
-private def parameterEval(Q:Ideal Ambient):Seeds →+* Polynomial (CoordinateRing Q):=
- (Polynomial.mapRingHom ((Ideal.Quotient.mk Q).comp ordinateIncl)).comp
+private def dK3(Q:Ideal dJB):Seeds →+* Polynomial (CoordinateRing Q):=
+ (Polynomial.mapRingHom ((Ideal.Quotient.mk Q).comp lFW)).comp
   ((Polynomial.mapRingHom (MvPolynomial.uniqueAlgEquiv FX (Fin 1)).toRingHom).comp
    (MvPolynomial.finSuccEquiv FX 1).toRingHom)
-private theorem parameterEval_injective(Q:Ideal Ambient):
-  Function.Injective (parameterEval Q)↔
-   Function.Injective ((Ideal.Quotient.mk Q).comp ordinateIncl):=by
+private theorem lUR(Q:Ideal dJB):
+  Function.Injective (dK3 Q)↔
+   Function.Injective ((Ideal.Quotient.mk Q).comp lFW):=by
  let e:=MvPolynomial.uniqueAlgEquiv FX (Fin 1)
  let t:=MvPolynomial.finSuccEquiv FX 1
- let f:=(Ideal.Quotient.mk Q).comp ordinateIncl
+ let f:=(Ideal.Quotient.mk Q).comp lFW
  change Function.Injective
   (Polynomial.map f ∘ (Polynomial.map e.toRingHom ∘ t))↔Function.Injective f
  rw[←Polynomial.map_injective_iff]
  exact⟨fun h=>h.of_comp_right ((Polynomial.map_surjective _ e.surjective).comp t.surjective),
   fun h=>h.comp ((Polynomial.map_injective _ e.injective).comp t.injective)⟩
-private theorem parameterEval_C(Q:Ideal Ambient)(a:FX):
-  parameterEval Q (MvPolynomial.C a) =
+private theorem lUO(Q:Ideal dJB)(a:FX):
+  dK3 Q (MvPolynomial.C a) =
    Polynomial.C (Ideal.Quotient.mk Q (MvPolynomial.C a)):=by
- simp[parameterEval,MvPolynomial.finSuccEquiv_apply,MvPolynomial.uniqueAlgEquiv,
-  ordinateIncl]
-private theorem parameterEval_X0(Q:Ideal Ambient):
-  parameterEval Q (MvPolynomial.X 0)=Polynomial.X:=by
- simp[parameterEval,MvPolynomial.finSuccEquiv_X_zero]
-private theorem parameterEval_X1(Q:Ideal Ambient):
-  parameterEval Q (MvPolynomial.X 1) =
+ simp[dK3,MvPolynomial.finSuccEquiv_apply,MvPolynomial.uniqueAlgEquiv,
+  lFW]
+private theorem lUP(Q:Ideal dJB):
+  dK3 Q (MvPolynomial.X 0)=Polynomial.X:=by
+ simp[dK3,MvPolynomial.finSuccEquiv_X_zero]
+private theorem lUQ(Q:Ideal dJB):
+  dK3 Q (MvPolynomial.X 1) =
    Polynomial.C (Ideal.Quotient.mk Q (MvPolynomial.X 2)):=by
  let e:=MvPolynomial.uniqueAlgEquiv FX (Fin 1)
- let f:=(Ideal.Quotient.mk Q).comp ordinateIncl
+ let f:=(Ideal.Quotient.mk Q).comp lFW
  change Polynomial.map f (Polynomial.map e.toRingHom
   ((MvPolynomial.finSuccEquiv FX 1) (MvPolynomial.X ((0:Fin 1).succ))))=_
  rw[MvPolynomial.finSuccEquiv_X_succ,Polynomial.map_C,Polynomial.map_C]
@@ -2171,150 +2171,150 @@ private theorem parameterEval_X1(Q:Ideal Ambient):
   rw[MvPolynomial.eval₂_X]
  change Polynomial.C (f (e (MvPolynomial.X 0)))=_
  rw[he]
- simp[f,ordinateIncl]
-private def beforeEval(Q:Ideal Ambient):BeforeLocalization →+* Polynomial (CoordinateRing Q):=
- MvPolynomial.eval₂Hom (S₁:=Polynomial (CoordinateRing Q)) (parameterEval Q)
+ simp[f,lFW]
+private def lRm(Q:Ideal dJB):lPX →+* Polynomial (CoordinateRing Q):=
+ MvPolynomial.eval₂Hom (S₁:=Polynomial (CoordinateRing Q)) (dK3 Q)
   fun i=>Polynomial.C (Ideal.Quotient.mk Q (MvPolynomial.X i))
-private theorem beforeEval_comp(Q:Ideal Ambient):
-  (beforeEval Q).comp beforeBase=Polynomial.C.comp (Ideal.Quotient.mk Q):=by
+private theorem lRn(Q:Ideal dJB):
+  (lRm Q).comp lRl=Polynomial.C.comp (Ideal.Quotient.mk Q):=by
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp only[RingHom.comp_apply,beforeEval,beforeBase,MvPolynomial.map_C,
-    MvPolynomial.eval₂Hom_C,parameterEval_C]
+   simp only[RingHom.comp_apply,lRm,lRl,MvPolynomial.map_C,
+    MvPolynomial.eval₂Hom_C,lUO]
  · intro i
-   simp[beforeEval,beforeBase]
-private theorem beforeIdeal_eq_ker(Q:Ideal Ambient):
-  beforeIdeal Q=RingHom.ker (beforeEval Q):=by
- let D:=beforeIdeal Q
- let q:=Ideal.Quotient.mk (R:=BeforeLocalization) D
- have hD:D≤RingHom.ker (beforeEval Q):=by
+   simp[lRm,lRl]
+private theorem lRq(Q:Ideal dJB):
+  lRp Q=RingHom.ker (lRm Q):=by
+ let D:=lRp Q
+ let q:=Ideal.Quotient.mk (R:=lPX) D
+ have hD:D≤RingHom.ker (lRm Q):=by
   apply sup_le
   · rw[Ideal.map_le_iff_le_comap]
     intro a ha
-    change beforeEval Q (beforeBase a)=0
-    have he:=RingHom.congr_fun (beforeEval_comp Q) a
+    change lRm Q (lRl a)=0
+    have he:=RingHom.congr_fun (lRn Q) a
     rw[RingHom.comp_apply,RingHom.comp_apply,Ideal.Quotient.eq_zero_iff_mem.mpr ha,
      map_zero] at he
     exact he
   · apply(Ideal.span_singleton_le_iff_mem _).mpr
     apply RingHom.mem_ker.mpr
-    simp[ordinateEquation,beforeEval,parameterEval_X1]
- let u:CoordinateRing Q →+* BeforeLocalization ⧸ D:=
-  Ideal.Quotient.lift Q (q.comp beforeBase)
+    simp[lUC,lRm,lUQ]
+ let u:CoordinateRing Q →+* lPX ⧸ D:=
+  Ideal.Quotient.lift Q (q.comp lRl)
    (fun a ha=>Ideal.Quotient.eq_zero_iff_mem.mpr
-    (Ideal.mem_sup_left (Ideal.mem_map_of_mem beforeBase ha)))
- let v:Polynomial (CoordinateRing Q) →+* BeforeLocalization ⧸ D:=
+    (Ideal.mem_sup_left (Ideal.mem_map_of_mem lRl ha)))
+ let v:Polynomial (CoordinateRing Q) →+* lPX ⧸ D:=
   Polynomial.eval₂RingHom u (q (MvPolynomial.C (MvPolynomial.X 0)))
  have hrel:q (MvPolynomial.X 2)=q (MvPolynomial.C (MvPolynomial.X 1)):=by
   apply sub_eq_zero.mp
   rw[←map_sub]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr
    (Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton _)))
- have he:v.comp (beforeEval Q)=q:=by
+ have he:v.comp (lRm Q)=q:=by
   apply MvPolynomial.ringHom_ext
-  · have hC:(v.comp (beforeEval Q)).comp MvPolynomial.C=q.comp MvPolynomial.C:=by
+  · have hC:(v.comp (lRm Q)).comp MvPolynomial.C=q.comp MvPolynomial.C:=by
      apply MvPolynomial.ringHom_ext
      · intro a
-       simp only[RingHom.comp_apply,beforeEval,MvPolynomial.eval₂Hom_C,parameterEval_C,
-        v,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,u,Ideal.Quotient.lift_mk,beforeBase,
+       simp only[RingHom.comp_apply,lRm,MvPolynomial.eval₂Hom_C,lUO,
+        v,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,u,Ideal.Quotient.lift_mk,lRl,
         MvPolynomial.map_C]
      · intro i
-       simp only[RingHom.comp_apply,beforeEval,MvPolynomial.eval₂Hom_C]
+       simp only[RingHom.comp_apply,lRm,MvPolynomial.eval₂Hom_C]
        fin_cases i
-       · change v (parameterEval Q (MvPolynomial.X 0))=q (MvPolynomial.C (MvPolynomial.X 0))
-         simp[parameterEval_X0,v]
-       · change v (parameterEval Q (MvPolynomial.X 1))=q (MvPolynomial.C (MvPolynomial.X 1))
-         simp only[parameterEval_X1,v,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,u,
-          Ideal.Quotient.lift_mk,RingHom.comp_apply,beforeBase,MvPolynomial.map_X]
+       · change v (dK3 Q (MvPolynomial.X 0))=q (MvPolynomial.C (MvPolynomial.X 0))
+         simp[lUP,v]
+       · change v (dK3 Q (MvPolynomial.X 1))=q (MvPolynomial.C (MvPolynomial.X 1))
+         simp only[lUQ,v,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,u,
+          Ideal.Quotient.lift_mk,RingHom.comp_apply,lRl,MvPolynomial.map_X]
          exact hrel
     exact RingHom.congr_fun hC
   · intro i
-    simp only[RingHom.comp_apply,beforeEval,MvPolynomial.eval₂Hom_X',v,
+    simp only[RingHom.comp_apply,lRm,MvPolynomial.eval₂Hom_X',v,
      Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,u,Ideal.Quotient.lift_mk,
-     beforeBase,MvPolynomial.map_X]
+     lRl,MvPolynomial.map_X]
  refine le_antisymm hD fun a ha=>Ideal.Quotient.eq_zero_iff_mem.mp ?_
  have hv:=RingHom.congr_fun he a
  rw[RingHom.comp_apply,RingHom.mem_ker.mp ha,map_zero] at hv
  exact hv.symm
-private theorem localized_beforeBase:
-  (algebraMap BeforeLocalization OrdinateAmbient).comp beforeBase=genericBase FX:=by
- change (MvPolynomial.map (algebraMap Seeds SeedField)).comp beforeBase=genericBase FX
+private theorem lUa:
+  (algebraMap lPX lQK).comp lRl=lSN FX:=by
+ change (MvPolynomial.map (algebraMap Seeds SeedField)).comp lRl=lSN FX
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp only[RingHom.comp_apply,beforeBase,genericBase,MvPolynomial.map_C]
+   simp only[RingHom.comp_apply,lRl,lSN,MvPolynomial.map_C]
    rfl
  · intro i
-   simp only[RingHom.comp_apply,beforeBase,genericBase,MvPolynomial.map_X]
-private theorem localized_beforeIdeal(Q:Ideal Ambient):
-  (beforeIdeal Q).map (algebraMap BeforeLocalization OrdinateAmbient)= ordinateIdeal Q:=by
- rw[beforeIdeal,Ideal.map_sup,Ideal.map_map,localized_beforeBase,
+   simp only[RingHom.comp_apply,lRl,lSN,MvPolynomial.map_X]
+private theorem lUb(Q:Ideal dJB):
+  (lRp Q).map (algebraMap lPX lQK)=lUE Q:=by
+ rw[lRp,Ideal.map_sup,Ideal.map_map,lUa,
   Ideal.map_span,Set.image_singleton]
- change Q.map (genericBase FX) ⊔
-  Ideal.span {MvPolynomial.map (algebraMap Seeds SeedField) ordinateEquation} =
-   Q.map (genericBase FX)⊔Ideal.span {ySection 2}
- simp only[ordinateEquation,map_sub,MvPolynomial.map_X,MvPolynomial.map_C,ySection,generic]
-theorem ordinate_localization(Q:Ideal Ambient)(hp:Q.IsPrime):
-  (Function.Injective ((Ideal.Quotient.mk Q).comp ordinateIncl) →
-   (ordinateIdeal Q).IsPrime∧(ordinateIdeal Q).comap (genericBase FX)=Q) ∧
-  (¬ Function.Injective ((Ideal.Quotient.mk Q).comp ordinateIncl) →
-   ordinateIdeal Q= ⊤):=by
+ change Q.map (lSN FX) ⊔
+  Ideal.span {MvPolynomial.map (algebraMap Seeds SeedField) lUC} =
+   Q.map (lSN FX)⊔Ideal.span {dJA 2}
+ simp only[lUC,map_sub,MvPolynomial.map_X,MvPolynomial.map_C,dJA,dIt]
+theorem lUI(Q:Ideal dJB)(hp:Q.IsPrime):
+  (Function.Injective ((Ideal.Quotient.mk Q).comp lFW) →
+   (lUE Q).IsPrime∧(lUE Q).comap (lSN FX)=Q) ∧
+  (¬ Function.Injective ((Ideal.Quotient.mk Q).comp lFW) →
+   lUE Q= ⊤):=by
  let:=hp
- have hprime:(beforeIdeal Q).IsPrime:=by
-  rw[beforeIdeal_eq_ker]
+ have hprime:(lRp Q).IsPrime:=by
+  rw[lRq]
   exact RingHom.ker_isPrime _
  constructor
  · intro hdom
-   have hdisj:Disjoint (denominators:Set BeforeLocalization) (beforeIdeal Q:Set BeforeLocalization):=by
+   have hdisj:Disjoint (lR8:Set lPX) (lRp Q:Set lPX):=by
     apply Set.disjoint_left.mpr
     rintro a ⟨b,hb,rfl⟩ hmem
-    change MvPolynomial.C b∈beforeIdeal Q at hmem
-    rw[beforeIdeal_eq_ker,RingHom.mem_ker] at hmem
-    have hz:parameterEval Q b=parameterEval Q 0:=by
-     simpa[beforeEval] using hmem
+    change MvPolynomial.C b∈lRp Q at hmem
+    rw[lRq,RingHom.mem_ker] at hmem
+    have hz:dK3 Q b=dK3 Q 0:=by
+     simpa[lRm] using hmem
     exact(mem_nonZeroDivisors_iff_ne_zero.mp hb)
-     ((parameterEval_injective Q).2 hdom hz)
-   have hcontract:=IsLocalization.under_map_of_isPrime_disjoint denominators
-    OrdinateAmbient hprime hdisj
-   rw[localized_beforeIdeal] at hcontract
-   refine⟨localized_beforeIdeal Q ▸ IsLocalization.isPrime_of_isPrime_disjoint denominators
-    OrdinateAmbient _ hprime hdisj, ?_⟩
-   rw[←localized_beforeBase, ←Ideal.comap_comap]
-   change ((ordinateIdeal Q).under BeforeLocalization).comap beforeBase=Q
-   rw[hcontract,beforeIdeal_eq_ker]
+     ((lUR Q).2 hdom hz)
+   have hcontract:=IsLocalization.under_map_of_isPrime_disjoint lR8
+    lQK hprime hdisj
+   rw[lUb] at hcontract
+   refine⟨lUb Q ▸ IsLocalization.isPrime_of_isPrime_disjoint lR8
+    lQK _ hprime hdisj, ?_⟩
+   rw[←lUa, ←Ideal.comap_comap]
+   change ((lUE Q).under lPX).comap lRl=Q
+   rw[hcontract,lRq]
    ext a
-   change beforeEval Q (beforeBase a)=0↔a∈Q
-   rw[←RingHom.comp_apply,beforeEval_comp,RingHom.comp_apply,
+   change lRm Q (lRl a)=0↔a∈Q
+   rw[←RingHom.comp_apply,lRn,RingHom.comp_apply,
     Polynomial.C_eq_zero,Ideal.Quotient.eq_zero_iff_mem]
  · intro hdom
-   have hn:¬ Function.Injective (parameterEval Q):=
-    fun h=>hdom ((parameterEval_injective Q).1 h)
+   have hn:¬ Function.Injective (dK3 Q):=
+    fun h=>hdom ((lUR Q).1 h)
    obtain⟨a,b,he,hab⟩:=Function.not_injective_iff.mp hn
    have hne:a-b∈Seeds⁰:=mem_nonZeroDivisors_iff_ne_zero.mpr (sub_ne_zero.mpr hab)
-   let d:denominators:=⟨MvPolynomial.C (a-b),⟨a-b,hne,rfl⟩⟩
-   have hd:(d:BeforeLocalization)∈beforeIdeal Q:=by
-    rw[beforeIdeal_eq_ker,RingHom.mem_ker]
-    simp[d,beforeEval,he]
-   have hmem:=Ideal.mem_map_of_mem (algebraMap BeforeLocalization OrdinateAmbient) hd
-   rw[localized_beforeIdeal] at hmem
-   exact(ordinateIdeal Q).eq_top_of_isUnit_mem hmem (IsLocalization.map_units OrdinateAmbient d)
+   let d:lR8:=⟨MvPolynomial.C (a-b),⟨a-b,hne,rfl⟩⟩
+   have hd:(d:lPX)∈lRp Q:=by
+    rw[lRq,RingHom.mem_ker]
+    simp[d,lRm,he]
+   have hmem:=Ideal.mem_map_of_mem (algebraMap lPX lQK) hd
+   rw[lUb] at hmem
+   exact(lUE Q).eq_top_of_isUnit_mem hmem (IsLocalization.map_units lQK d)
 end
-end K1_14_2_2_7_3
+end lQp
 end
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_3
+namespace lQp
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7 Polynomial
+open a6C dHs lEQ lNu Polynomial
 open scoped Classical
-private theorem totalDegree_map_le{k l:Type} [Field k][Field l]
+private theorem lXA{k l:Type} [Field k][Field l]
   (f:k →+* l)(g:MvPolynomial (Fin 2) k):
   (MvPolynomial.map f g).totalDegree≤g.totalDegree:=by
  unfold MvPolynomial.totalDegree
  exact Finset.sup_mono (MvPolynomial.support_map_subset f g)
-theorem specializeJet_caps{P:Jet}{s:Shape}(h:RowCaps P s):
-  (specializeJet P).natDegree≤ s.J ∧
-   ∀j,((specializeJet P).coeff j).totalDegree≤ s.U:=by
+theorem lXh{P:Jet}{s:Shape}(h:lE5 P s):
+  (lXg P).natDegree≤ s.J ∧
+   ∀j,((lXg P).coeff j).totalDegree≤ s.U:=by
  constructor
  · apply natDegree_le_iff_coeff_eq_zero.mpr
    intro j hj
@@ -2324,61 +2324,61 @@ theorem specializeJet_caps{P:Jet}{s:Shape}(h:RowCaps P s):
     simp only[coeff_zero]
     by_contra hn
     exact(Nat.not_le_of_gt hj) (h j i hn).2.1
-   simp[specializeJet,coeff_map,hzero]
+   simp[lXg,coeff_map,hzero]
  · intro j
-   rw[specializeJet,coeff_map]
+   rw[lXg,coeff_map]
    change ((P.coeff j).eval₂ (MvPolynomial.map (algebraMap FX SeedField))
-    (MvPolynomial.C (generic 1))).totalDegree≤ s.U
+    (MvPolynomial.C (dIt 1))).totalDegree≤ s.U
    rw[eval₂_eq_sum,sum_def]
    apply MvPolynomial.totalDegree_finsetSum_le
    intro i hi
    rw[←map_pow]
    refine(MvPolynomial.totalDegree_mul _ _).trans ?_
    rw[MvPolynomial.totalDegree_C,add_zero]
-   exact(totalDegree_map_le _ _).trans (h j i (mem_support_iff.mp hi)).2.2
-theorem specializeJet_mk(I:Ideal Ambient)(P:Jet):
-  Ideal.Quotient.mk (ordinateIdeal I) (blockEval (specializeJet P)) =
-   Ideal.Quotient.mk (ordinateIdeal I) (genericBase FX (toJet P)):=by
- let q:=Ideal.Quotient.mk (ordinateIdeal I)
- let f:=(q.comp (genericBase FX)).comp rootIncl
+   exact(lXA _ _).trans (h j i (mem_support_iff.mp hi)).2.2
+theorem lXi(I:Ideal dJB)(P:Jet):
+  Ideal.Quotient.mk (lUE I) (lRs (lXg P)) =
+   Ideal.Quotient.mk (lUE I) (lSN FX (toJet P)):=by
+ let q:=Ideal.Quotient.mk (lUE I)
+ let f:=(q.comp (lSN FX)).comp dLk
  let g:=q.comp (MvPolynomial.rename (Fin.castLE (by decide:2≤4))).toRingHom
- have hy:f (MvPolynomial.X 2)=g (MvPolynomial.C (generic 1)):=by
-  change q (genericBase FX
+ have hy:f (MvPolynomial.X 2)=g (MvPolynomial.C (dIt 1)):=by
+  change q (lSN FX
    ((MvPolynomial.rename (Fin.castLE (by decide:3≤4))) (MvPolynomial.X 2))) =
    q ((MvPolynomial.rename (Fin.castLE (by decide:2≤4)))
-    (MvPolynomial.C (generic 1)))
-  simp only[MvPolynomial.rename_X,MvPolynomial.rename_C,genericBase,MvPolynomial.map_X]
-  change q (MvPolynomial.X 2)=q (MvPolynomial.C (generic 1))
-  have hmem:ySection (2:Fin 4)∈ordinateIdeal I:=
+    (MvPolynomial.C (dIt 1)))
+  simp only[MvPolynomial.rename_X,MvPolynomial.rename_C,lSN,MvPolynomial.map_X]
+  change q (MvPolynomial.X 2)=q (MvPolynomial.C (dIt 1))
+  have hmem:dJA (2:Fin 4)∈lUE I:=
    Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton _))
   have hz:=Ideal.Quotient.eq_zero_iff_mem.mpr hmem
-  have hz':q (MvPolynomial.X 2-MvPolynomial.C (generic 1))=0:=hz
+  have hz':q (MvPolynomial.X 2-MvPolynomial.C (dIt 1))=0:=hz
   exact sub_eq_zero.mp (by simpa only[RingHom.map_sub] using hz')
- have hseeds:g.comp (MvPolynomial.map (algebraMap FX SeedField))=f.comp rootSeeds:=by
+ have hseeds:g.comp (MvPolynomial.map (algebraMap FX SeedField))=f.comp dLl:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp only[RingHom.comp_apply,g,f,rootSeeds,rootIncl,genericBase,
+    simp only[RingHom.comp_apply,g,f,dLl,dLk,lSN,
      AlgHom.toRingHom_eq_coe,AlgHom.coe_toRingHom,MvPolynomial.rename_C,MvPolynomial.map_C]
   · intro i
-    simp only[RingHom.comp_apply,g,f,rootSeeds,rootIncl,genericBase,
+    simp only[RingHom.comp_apply,g,f,dLl,dLk,lSN,
      AlgHom.toRingHom_eq_coe,AlgHom.coe_toRingHom,MvPolynomial.rename_X,MvPolynomial.map_X]
     congr 2
  have hinner:g.comp (Polynomial.eval₂RingHom
-   (MvPolynomial.map (algebraMap FX SeedField)) (MvPolynomial.C (generic 1))) =
+   (MvPolynomial.map (algebraMap FX SeedField)) (MvPolynomial.C (dIt 1))) =
    f.comp toRoot:=by
   apply RingHom.ext
   intro A
-  change g (A.eval₂ (MvPolynomial.map (algebraMap FX SeedField)) (MvPolynomial.C (generic 1))) =
-   f (A.eval₂ rootSeeds (MvPolynomial.X 2))
+  change g (A.eval₂ (MvPolynomial.map (algebraMap FX SeedField)) (MvPolynomial.C (dIt 1))) =
+   f (A.eval₂ dLl (MvPolynomial.X 2))
   rw[Polynomial.hom_eval₂,Polynomial.hom_eval₂,hseeds,hy]
- change q ((specializeJet P).eval₂
+ change q ((lXg P).eval₂
    (MvPolynomial.rename (Fin.castLE (by decide:2≤4))).toRingHom (MvPolynomial.X 3)) =
-  (q.comp (genericBase FX)) (P.eval₂ (rootIncl.comp toRoot) (MvPolynomial.X 3))
- rw[Polynomial.hom_eval₂,Polynomial.hom_eval₂,specializeJet,Polynomial.eval₂_map]
- have houter:(q.comp (genericBase FX)).comp (rootIncl.comp toRoot)=f.comp toRoot:=rfl
+  (q.comp (lSN FX)) (P.eval₂ (dLk.comp toRoot) (MvPolynomial.X 3))
+ rw[Polynomial.hom_eval₂,Polynomial.hom_eval₂,lXg,Polynomial.eval₂_map]
+ have houter:(q.comp (lSN FX)).comp (dLk.comp toRoot)=f.comp toRoot:=rfl
  rw[houter, ←hinner]
- simp only[g,RingHom.comp_apply,genericBase,MvPolynomial.map_X]
-private theorem sum_finrank_quotients_le{k R ι:Type} [Field k][CommRing R]
+ simp only[g,RingHom.comp_apply,lSN,MvPolynomial.map_X]
+private theorem lXw{k R ι:Type} [Field k][CommRing R]
   [Algebra k R][Fintype ι](D:Ideal R)(J:ι→Ideal R)
   [Module.Finite k (R ⧸ D)](hle:∀i,D≤J i)
   (hpair:Pairwise fun i j=>IsCoprime (J i) (J j)):
@@ -2394,30 +2394,30 @@ private theorem sum_finrank_quotients_le{k R ι:Type} [Field k][CommRing R]
   exact⟨Ideal.Quotient.mk D p,funext fun i=>congrFun hx i⟩
  rw[←Module.finrank_pi_fintype]
  exact LinearMap.finrank_le_finrank_of_surjective (f:=F.toLinearMap) hF
-theorem component_mass_le{I:Ideal Ambient}{P:Jet}
-  (D:Ideal OrdinateAmbient)
-  (hfinite:Module.Finite SeedField (OrdinateAmbient ⧸ D))
-  (hcontains:∀Q∈movingComponents I P,D≤ordinateIdeal Q)
-  (hloc:∀Q:Ideal Ambient,Q.IsPrime →
-   ordinateIdeal Q= ⊤ ∨
-    ((ordinateIdeal Q).IsPrime∧(ordinateIdeal Q).comap (genericBase FX)=Q)):
-  curveYMass (movingComponents I P)≤Module.finrank SeedField (OrdinateAmbient ⧸ D):=by
+theorem lRW{I:Ideal dJB}{P:Jet}
+  (D:Ideal lQK)
+  (hfinite:Module.Finite SeedField (lQK ⧸ D))
+  (hcontains:∀Q∈lNB I P,D≤lUE Q)
+  (hloc:∀Q:Ideal dJB,Q.IsPrime →
+   lUE Q= ⊤ ∨
+    ((lUE Q).IsPrime∧(lUE Q).comap (lSN FX)=Q)):
+  lFh (lNB I P)≤Module.finrank SeedField (lQK ⧸ D):=by
  classical
- let S:=movingComponents I P
- let J (i:S):=ordinateIdeal i.val
+ let S:=lNB I P
+ let J (i:S):=lUE i.val
  have hle (i:S):D≤J i:=hcontains i.val i.property
  let:=hfinite
  have hq (i:S):
-   J i= ⊤ ∨ ((J i).IsMaximal∧(J i).comap (genericBase FX)=i.val):=by
+   J i= ⊤ ∨ ((J i).IsMaximal∧(J i).comap (lSN FX)=i.val):=by
   have hp:=(Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp i.property).1).isPrime
   rcases hloc i.val hp with htop | ⟨hprime,hcomap⟩
   · exact Or.inl htop
   · let:(J i).IsPrime:=hprime
-    let:Module.Finite SeedField (OrdinateAmbient ⧸ J i):=
+    let:Module.Finite SeedField (lQK ⧸ J i):=
      Module.Finite.of_surjective (Ideal.Quotient.factorₐ SeedField (hle i)).toLinearMap
       (Ideal.Quotient.factor_surjective (hle i))
     exact Or.inr ⟨Ideal.Quotient.maximal_of_isField (J i)
-     (IsField.of_isDomain_of_finite SeedField (OrdinateAmbient ⧸ J i)),hcomap⟩
+     (IsField.of_isDomain_of_finite SeedField (lQK ⧸ J i)),hcomap⟩
  have hpair:Pairwise fun i j:S=>IsCoprime (J i) (J j):=by
   intro i j hij
   rcases hq i with htop | ⟨hmaxi,hci⟩
@@ -2431,92 +2431,92 @@ theorem component_mass_le{I:Ideal Ambient}{P:Jet}
   apply hij
   apply Subtype.ext
   rw[←hci, ←hcj,heq]
- have h:=sum_finrank_quotients_le (k:=SeedField) D J hle hpair
- rw[curveYMass, ←Finset.sum_attach]
+ have h:=lXw (k:=SeedField) D J hle hpair
+ rw[lFh, ←Finset.sum_attach]
  exact h
-theorem cut_le_ordinateIdeal{I Q:Ideal Ambient}{P:Jet}
-  (hQ:Q∈cutComponents I P):
-  ordinateIdeal I⊔Ideal.span {blockEval (specializeJet P)}≤ordinateIdeal Q:=by
+theorem lR5{I Q:Ideal dJB}{P:Jet}
+  (hQ:Q∈lNx I P):
+  lUE I⊔Ideal.span {lRs (lXg P)}≤lUE Q:=by
  have hmin:=Ideal.mem_minimalPrimesFinset.mp hQ
  have hle:I⊔Ideal.span {toJet P}≤Q:=hmin.le
  refine sup_le (sup_le_sup (Ideal.map_mono (le_sup_left.trans hle)) le_rfl) ?_
  apply(Ideal.span_singleton_le_iff_mem _).mpr
  apply Ideal.Quotient.eq_zero_iff_mem.mp
- rw[specializeJet_mk]
+ rw[lXi]
  apply Ideal.Quotient.eq_zero_iff_mem.mpr
  exact Ideal.mem_sup_left (Ideal.mem_map_of_mem _ (hle
   (Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton _)))))
 end
-end K1_14_2_2_7_3
+end lQp
 end
 section
-namespace K1_14_2_2_7_3
+namespace lQp
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7
+open a6C dHs lEQ lNu
 def c1:Prop:=
- ∀(I:Ideal Ambient),I.IsPrime→ ringKrullDim (CoordinateRing I)=2 →
-  Function.Injective ((Ideal.Quotient.mk I).comp ordinateIncl) →
-  ringKrullDim (JetYSection I)=1
+ ∀(I:Ideal dJB),I.IsPrime→ ringKrullDim (CoordinateRing I)=2 →
+  Function.Injective ((Ideal.Quotient.mk I).comp lFW) →
+  ringKrullDim (dJN I)=1
 def c2:Prop:=
- ∀(I:Ideal Ambient),
-  Module.Finite SectionField (OverOrdinate I) →
-  Module.Finite SeedField (OverJets I) →
-  Module.Finite (PlaneField SeedField) (SeedFibre (ordinateIdeal I)) ∧
-  Module.Finite (PlaneField SeedField) (VFibre (ordinateIdeal I)) ∧
-  Module.finrank (PlaneField SeedField) (SeedFibre (ordinateIdeal I)) =
-   Module.finrank SectionField (OverOrdinate I) ∧
-  Module.finrank (PlaneField SeedField) (VFibre (ordinateIdeal I)) =
-   Module.finrank SeedField (OverJets I)
+ ∀(I:Ideal dJB),
+  Module.Finite lE7 (lE0 I) →
+  Module.Finite SeedField (lEY I) →
+  Module.Finite (lQP SeedField) (lQZ (lUE I)) ∧
+  Module.Finite (lQP SeedField) (lQ7 (lUE I)) ∧
+  Module.finrank (lQP SeedField) (lQZ (lUE I)) =
+   Module.finrank lE7 (lE0 I) ∧
+  Module.finrank (lQP SeedField) (lQ7 (lUE I)) =
+   Module.finrank SeedField (lEY I)
 def c3:Prop:=
  ∀(k:Type) [Field k] (H:Ideal (MvPolynomial (Fin 4) k)) (U J:ℕ)
   (G:Polynomial (MvPolynomial (Fin 2) k)),
   H.IsPrime→ ringKrullDim (CoordinateRing H)=1 →
-  Module.Finite (PlaneField k) (SeedFibre H) →
-  Module.Finite (PlaneField k) (VFibre H) →
-  G.natDegree≤J→(∀j,(G.coeff j).totalDegree≤U)→ blockEval G∉H →
-  Module.Finite k (CoordinateRing (H⊔Ideal.span {blockEval G})) ∧
-  Module.finrank k (CoordinateRing (H⊔Ideal.span {blockEval G})) ≤
-   U*Module.finrank (PlaneField k) (SeedFibre H) +
-   J*Module.finrank (PlaneField k) (VFibre H)
-theorem of_children(h1:c1)(h2:c2)(h3:c3):
-  K1_14_2_2_7.c3:=by
+  Module.Finite (lQP k) (lQZ H) →
+  Module.Finite (lQP k) (lQ7 H) →
+  G.natDegree≤J→(∀j,(G.coeff j).totalDegree≤U)→lRs G∉H →
+  Module.Finite k (CoordinateRing (H⊔Ideal.span {lRs G})) ∧
+  Module.finrank k (CoordinateRing (H⊔Ideal.span {lRs G})) ≤
+   U*Module.finrank (lQP k) (lQZ H) +
+   J*Module.finrank (lQP k) (lQ7 H)
+theorem dIQ(h1:c1)(h2:c2)(h3:c3):
+  lNu.c3:=by
  classical
  intro s I P _ hI hcaps hP
- obtain⟨hprime,hcomap⟩:=(ordinate_localization I hI.prime).1 hI.ordinate_dominant
- have hdim:=h1 I hI.prime hI.dimension hI.ordinate_dominant
- obtain⟨hseed,hv,hseedrank,hvrank⟩:=h2 I hI.ordinate_finite hI.jet_finite
- obtain⟨hdeg,hcoeff⟩:=specializeJet_caps hcaps
- have hproper:blockEval (specializeJet P)∉ordinateIdeal I:=by
+ obtain⟨hprime,hcomap⟩:=(lUI I hI.prime).1 hI.lFX
+ have hdim:=h1 I hI.prime hI.dimension hI.lFX
+ obtain⟨hseed,hv,hseedrank,hvrank⟩:=h2 I hI.lFY hI.lFE
+ obtain⟨hdeg,hcoeff⟩:=lXh hcaps
+ have hproper:lRs (lXg P)∉lUE I:=by
   intro h
   have hz:=Ideal.Quotient.eq_zero_iff_mem.mpr h
-  rw[specializeJet_mk] at hz
-  have hmem:toJet P∈(ordinateIdeal I).comap (genericBase FX):=
-   show genericBase FX (toJet P)∈ordinateIdeal I from Ideal.Quotient.eq_zero_iff_mem.mp hz
+  rw[lXi] at hz
+  have hmem:toJet P∈(lUE I).comap (lSN FX):=
+   show lSN FX (toJet P)∈lUE I from Ideal.Quotient.eq_zero_iff_mem.mp hz
   exact hP (hcomap ▸ hmem)
  obtain⟨hfinite,hlength⟩:=
-  h3 SeedField (ordinateIdeal I) s.U s.J (specializeJet P) hprime hdim
+  h3 SeedField (lUE I) s.U s.J (lXg P) hprime hdim
    hseed hv hdeg hcoeff hproper
- have hmass:=component_mass_le (I:=I) (P:=P) _ hfinite
-  (fun _ hQ=>cut_le_ordinateIdeal (Finset.mem_filter.mp hQ).1)
+ have hmass:=lRW (I:=I) (P:=P) _ hfinite
+  (fun _ hQ=>lR5 (Finset.mem_filter.mp hQ).1)
   (fun Q hp=>by
-   by_cases hdom:Function.Injective ((Ideal.Quotient.mk Q).comp ordinateIncl)
-   · exact Or.inr ((ordinate_localization Q hp).1 hdom)
-   · exact Or.inl ((ordinate_localization Q hp).2 hdom))
+   by_cases hdom:Function.Injective ((Ideal.Quotient.mk Q).comp lFW)
+   · exact Or.inr ((lUI Q hp).1 hdom)
+   · exact Or.inl ((lUI Q hp).2 hdom))
  apply hmass.trans
- simpa[hseedrank,hvrank,dot,weight,sectionDegree,Fin.sum_univ_four] using hlength
+ simpa[hseedrank,hvrank,dot,weight,lF2,Fin.sum_univ_four] using hlength
 end
-end K1_14_2_2_7_3
+end lQp
 end
 section
 set_option autoImplicit false
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-namespace K1_14_2_2_7_1
+namespace lQi
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2_7 Polynomial
+open a6C dHs lNu Polynomial
 open scoped Polynomial
-private theorem trdeg_le_one{A:Type} [CommRing A][IsDomain A][Algebra FX A]
+private theorem lXD{A:Type} [CommRing A][IsDomain A][Algebra FX A]
   [Algebra.FiniteType FX A](hdim:ringKrullDim A=1):
   Algebra.trdeg FX A≤1:=by
  obtain⟨d,f,hf,hfint⟩:=exists_finite_inj_algHom_of_fg FX A
@@ -2558,16 +2558,16 @@ private def parameters{A:Type} [CommRing A][Algebra FX A](a b:A):
    change MvPolynomial.eval₂Hom (C.comp (algebraMap FX A)) _ (MvPolynomial.C c) =
     C (algebraMap FX A c)
    rw[MvPolynomial.eval₂Hom_C,RingHom.comp_apply]⟩
-@[simp] private theorem parameters_C {A:Type} [CommRing A] [Algebra FX A]
+@[simp] private theorem lU5 {A:Type} [CommRing A] [Algebra FX A]
   (a b:A)(c:FX):parameters a b (MvPolynomial.C c)=C (algebraMap FX A c):=
  (parameters a b).commutes c
-@[simp] private theorem parameters_X_zero {A:Type} [CommRing A] [Algebra FX A]
+@[simp] private theorem lU7 {A:Type} [CommRing A] [Algebra FX A]
   (a b:A):parameters a b (MvPolynomial.X 0)=Polynomial.X:=by
  simp[parameters]
-@[simp] private theorem parameters_X_one {A:Type} [CommRing A] [Algebra FX A]
+@[simp] private theorem lU6 {A:Type} [CommRing A] [Algebra FX A]
   (a b:A):parameters a b (MvPolynomial.X 1)=C a+Polynomial.X*C b:=by
  simp[parameters]
-private theorem infinitely_many_slopes{A:Type} [CommRing A][Algebra FX A]{a b:A}
+private theorem lSU{A:Type} [CommRing A][Algebra FX A]{a b:A}
   (hm:¬ (IsAlgebraic FX a∧IsAlgebraic FX b)):
   Set.Infinite {c:FX | Transcendental FX (a+algebraMap FX A c*b)}:=by
  classical
@@ -2594,7 +2594,7 @@ private theorem infinitely_many_slopes{A:Type} [CommRing A][Algebra FX A]{a b:A}
  · apply Set.infinite_univ.mono
    intro c _ hc
    exact h ⟨c,hc⟩
-private theorem parameters_injective {A : Type} [CommRing A] [Algebra FX A] {a b : A}
+private theorem lVa {A : Type} [CommRing A] [Algebra FX A] {a b : A}
     (hm : ¬ (IsAlgebraic FX a ∧ IsAlgebraic FX b)) :
     Function.Injective (parameters a b) := by
   classical
@@ -2603,7 +2603,7 @@ private theorem parameters_injective {A : Type} [CommRing A] [Algebra FX A] {a b
   let e := MvPolynomial.finSuccEquiv FX 1
   let S := MvPolynomial (Fin 1) FX
   let z (c : FX) := a + algebraMap FX A c * b
-  have hinf := (infinitely_many_slopes hm).image
+  have hinf := (lSU hm).image
     (MvPolynomial.C_injective (σ := Fin 1) (R := FX)).injOn
   have hz : e p = 0 := by
     apply Polynomial.eq_of_infinite_eval_eq
@@ -2629,7 +2629,7 @@ private theorem parameters_injective {A : Type} [CommRing A] [Algebra FX A] {a b
       · intro r
         change Polynomial.eval (algebraMap FX A c) (parameters a b (MvPolynomial.C r)) =
           m (Polynomial.eval (MvPolynomial.C c) (e (MvPolynomial.C r)))
-        simp only [parameters_C, e, MvPolynomial.finSuccEquiv_apply, MvPolynomial.eval₂Hom_C,
+        simp only [lU5, e, MvPolynomial.finSuccEquiv_apply, MvPolynomial.eval₂Hom_C,
           RingHom.comp_apply, Polynomial.eval_C]
         have hr : Polynomial.eval (MvPolynomial.C c : S) (C (MvPolynomial.C r)) =
           MvPolynomial.C r := by apply Polynomial.eval_C
@@ -2640,11 +2640,11 @@ private theorem parameters_injective {A : Type} [CommRing A] [Algebra FX A] {a b
           m (Polynomial.eval (MvPolynomial.C c) (e (MvPolynomial.X k)))
         have hk : k = 0 ∨ k = 1 := by fin_cases k <;> decide
         rcases hk with rfl | rfl
-        · rw [parameters_X_zero, Polynomial.eval_X,
+        · rw [lU7, Polynomial.eval_X,
             show e (MvPolynomial.X 0) = Polynomial.X from MvPolynomial.finSuccEquiv_X_zero,
             Polynomial.eval_X]
           exact (MvPolynomial.eval₂Hom_C _ _ _).symm
-        · rw [parameters_X_one, show e (MvPolynomial.X 1) = C (MvPolynomial.X 0) from
+        · rw [lU6, show e (MvPolynomial.X 1) = C (MvPolynomial.X 0) from
             MvPolynomial.finSuccEquiv_X_succ (j := (0 : Fin 1))]
           simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_C]
           have hx : Polynomial.eval (MvPolynomial.C c : S) (C (MvPolynomial.X (0 : Fin 1))) =
@@ -2659,7 +2659,7 @@ private theorem parameters_injective {A : Type} [CommRing A] [Algebra FX A] {a b
       m (Polynomial.eval (MvPolynomial.C c) (e p)) at h
     exact h.symm.trans (by rw [hp, Polynomial.eval_zero])
   exact e.injective (hz.trans (map_zero e).symm)
-private theorem parameters_algebraic{A:Type} [CommRing A][IsDomain A][Algebra FX A]
+private theorem lU8{A:Type} [CommRing A][IsDomain A][Algebra FX A]
   [Algebra.FiniteType FX A](hdim:ringKrullDim A=1)(a b:A):
   letI:Algebra Seeds (Polynomial A):=(parameters a b).toRingHom.toAlgebra
   Algebra.IsAlgebraic Seeds (Polynomial A):=by
@@ -2678,7 +2678,7 @@ private theorem parameters_algebraic{A:Type} [CommRing A][IsDomain A][Algebra FX
    have hsmall:Algebra.trdeg FX (Polynomial A)≤2:=by
     rw[←hA]
     calc
-     _≤(1:Cardinal.{0})+1:=add_le_add (trdeg_le_one hdim) le_rfl
+     _≤(1:Cardinal.{0})+1:=add_le_add (lXD hdim) le_rfl
      _=2:=one_add_one_eq_two
    have hfin:(2:Cardinal.{0})+Algebra.trdeg Seeds (Polynomial A)≤2:=
     ht.le.trans hsmall
@@ -2690,53 +2690,53 @@ private theorem parameters_algebraic{A:Type} [CommRing A][IsDomain A][Algebra FX
    omega
  · exact Algebra.isAlgebraic_of_not_injective hf
 private abbrev Over:=MvPolynomial (Fin 4) SeedField
-private abbrev extend:Ambient →+* Over:=MvPolynomial.map (algebraMap FX SeedField)
-private abbrev sectionIdeal(Q:Ideal Ambient)(u v:Ambient):Ideal Over:=
- Q.map extend⊔Ideal.span {extend u+MvPolynomial.C (generic 0)*extend v-MvPolynomial.C (generic 1)}
-private abbrev Fibre(Q:Ideal Ambient)(u v:Ambient):=Over ⧸ sectionIdeal Q u v
-private def fromBase(Q:Ideal Ambient)(u v:Ambient):CoordinateRing Q →+* Fibre Q u v:=
- Ideal.quotientMap (sectionIdeal Q u v) extend (Ideal.map_le_iff_le_comap.mp le_sup_left)
-private def fromSlope(Q:Ideal Ambient)(u v:Ambient):
+private abbrev extend:dJB →+* Over:=MvPolynomial.map (algebraMap FX SeedField)
+private abbrev dLq(Q:Ideal dJB)(u v:dJB):Ideal Over:=
+ Q.map extend⊔Ideal.span {extend u+MvPolynomial.C (dIt 0)*extend v-MvPolynomial.C (dIt 1)}
+private abbrev Fibre(Q:Ideal dJB)(u v:dJB):=Over ⧸ dLq Q u v
+private def lSJ(Q:Ideal dJB)(u v:dJB):CoordinateRing Q →+* Fibre Q u v:=
+ Ideal.quotientMap (dLq Q u v) extend (Ideal.map_le_iff_le_comap.mp le_sup_left)
+private def lSK(Q:Ideal dJB)(u v:dJB):
   (Polynomial (CoordinateRing Q)) →+* Fibre Q u v:=
- Polynomial.eval₂RingHom (fromBase Q u v) (algebraMap SeedField (Fibre Q u v) (generic 0))
-private theorem section_relation(Q:Ideal Ambient)(u v:Ambient):
-  fromBase Q u v (Ideal.Quotient.mk Q u) +
-   algebraMap SeedField (Fibre Q u v) (generic 0)*fromBase Q u v (Ideal.Quotient.mk Q v) =
-    algebraMap SeedField (Fibre Q u v) (generic 1):=by
+ Polynomial.eval₂RingHom (lSJ Q u v) (algebraMap SeedField (Fibre Q u v) (dIt 0))
+private theorem lWc(Q:Ideal dJB)(u v:dJB):
+  lSJ Q u v (Ideal.Quotient.mk Q u) +
+   algebraMap SeedField (Fibre Q u v) (dIt 0)*lSJ Q u v (Ideal.Quotient.mk Q v) =
+    algebraMap SeedField (Fibre Q u v) (dIt 1):=by
  apply sub_eq_zero.mp
- have h:Ideal.Quotient.mk (sectionIdeal Q u v)
-   (extend u+MvPolynomial.C (generic 0)*extend v-MvPolynomial.C (generic 1))=0:=
+ have h:Ideal.Quotient.mk (dLq Q u v)
+   (extend u+MvPolynomial.C (dIt 0)*extend v-MvPolynomial.C (dIt 1))=0:=
   Ideal.Quotient.eq_zero_iff_mem.mpr
-   ((show Ideal.span {_}≤ sectionIdeal Q u v from le_sup_right)
+   ((show Ideal.span {_}≤dLq Q u v from le_sup_right)
     (Ideal.mem_span_singleton_self _))
  simpa only[RingHom.map_sub,RingHom.map_add,RingHom.map_mul, ←MvPolynomial.algebraMap_eq,
-  Ideal.Quotient.mk_algebraMap,fromBase,Ideal.quotientMap_mk] using h
-private theorem parameters_commute(Q:Ideal Ambient)(u v:Ambient):
-  (fromSlope Q u v).comp
+  Ideal.Quotient.mk_algebraMap,lSJ,Ideal.quotientMap_mk] using h
+private theorem lU9(Q:Ideal dJB)(u v:dJB):
+  (lSK Q u v).comp
    (parameters (Ideal.Quotient.mk Q u) (Ideal.Quotient.mk Q v)).toRingHom =
    (algebraMap SeedField (Fibre Q u v)).comp (algebraMap Seeds SeedField):=by
  apply MvPolynomial.ringHom_ext
  · intro c
-   simp[fromSlope,fromBase,RingHom.comp_apply,MvPolynomial.algebraMap_eq]
+   simp[lSK,lSJ,RingHom.comp_apply,MvPolynomial.algebraMap_eq]
    rfl
  · intro i
    fin_cases i
-   · simp[fromSlope,RingHom.comp_apply,generic]
-   · change fromSlope Q u v
+   · simp[lSK,RingHom.comp_apply,dIt]
+   · change lSK Q u v
        (parameters (Ideal.Quotient.mk Q u) (Ideal.Quotient.mk Q v) (MvPolynomial.X 1)) =
-      algebraMap SeedField (Fibre Q u v) (generic 1)
-     simp only[parameters_X_one,RingHom.map_add,RingHom.map_mul,fromSlope,Polynomial.coe_eval₂RingHom,
+      algebraMap SeedField (Fibre Q u v) (dIt 1)
+     simp only[lU6,RingHom.map_add,RingHom.map_mul,lSK,Polynomial.coe_eval₂RingHom,
       Polynomial.eval₂_X,Polynomial.eval₂_C]
-     exact section_relation Q u v
-private theorem fibre_finite(Q:Ideal Ambient)[Q.IsPrime](u v:Ambient)
+     exact lWc Q u v
+private theorem lSt(Q:Ideal dJB)[Q.IsPrime](u v:dJB)
   (hdim:ringKrullDim (CoordinateRing Q)=1):
   Module.Finite SeedField (Fibre Q u v):=by
  let f:=parameters (Ideal.Quotient.mk Q u) (Ideal.Quotient.mk Q v)
  let:Algebra Seeds (Polynomial (CoordinateRing Q)):=f.toRingHom.toAlgebra
  have hAlg:Algebra.IsAlgebraic Seeds (Polynomial (CoordinateRing Q)):=
-  parameters_algebraic (A:=CoordinateRing Q) hdim (Ideal.Quotient.mk Q u)
+  lU8 (A:=CoordinateRing Q) hdim (Ideal.Quotient.mk Q u)
    (Ideal.Quotient.mk Q v)
- let J:=sectionIdeal Q u v
+ let J:=dLq Q u v
  let q:=Ideal.Quotient.mk J
  have hgen (i:Fin 4):IsIntegral SeedField (q (MvPolynomial.X i)):=by
   let x:=C (Ideal.Quotient.mk Q (MvPolynomial.X i))
@@ -2744,13 +2744,13 @@ private theorem fibre_finite(Q:Ideal Ambient)[Q.IsPrime](u v:Ambient)
   refine IsAlgebraic.isIntegral
    ⟨p.map (algebraMap Seeds SeedField),
     (Polynomial.map_ne_zero_iff (IsFractionRing.injective Seeds SeedField)).mpr hp, ?_⟩
-  have h:=congrArg (fromSlope Q u v) hz
-  have hx:fromSlope Q u v x=q (MvPolynomial.X i):=by
-   change fromSlope Q u v x=Ideal.Quotient.mk (sectionIdeal Q u v) (MvPolynomial.X i)
-   simp only[x,fromSlope,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,fromBase,
+  have h:=congrArg (lSK Q u v) hz
+  have hx:lSK Q u v x=q (MvPolynomial.X i):=by
+   change lSK Q u v x=Ideal.Quotient.mk (dLq Q u v) (MvPolynomial.X i)
+   simp only[x,lSK,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,lSJ,
     Ideal.quotientMap_mk,MvPolynomial.map_X]
-  have hcomm:=parameters_commute Q u v
-  change (fromSlope Q u v).comp (algebraMap Seeds (Polynomial (CoordinateRing Q)))=_ at hcomm
+  have hcomm:=lU9 Q u v
+  change (lSK Q u v).comp (algebraMap Seeds (Polynomial (CoordinateRing Q)))=_ at hcomm
   rwa[map_zero,Polynomial.aeval_def,Polynomial.hom_eval₂,hcomm,hx,
    ←Polynomial.eval₂_map, ←Polynomial.aeval_def] at h
  refine(Algebra.finite_iff_isIntegral_and_finiteType (R:=SeedField)
@@ -2768,7 +2768,7 @@ private theorem fibre_finite(Q:Ideal Ambient)[Q.IsPrime](u v:Ambient)
  | mul_X p i hp=>
   rw[map_mul]
   exact IsIntegral.mul (R:=SeedField) (A:=Fibre Q u v) hp (hgen i)
-private theorem fibre_nontrivial(Q:Ideal Ambient)[Q.IsPrime](u v:Ambient)
+private theorem lSu(Q:Ideal dJB)[Q.IsPrime](u v:dJB)
   (hinj:Function.Injective (parameters (Ideal.Quotient.mk Q u) (Ideal.Quotient.mk Q v))):
   Nontrivial (Fibre Q u v):=by
  let A:=CoordinateRing Q
@@ -2792,7 +2792,7 @@ private theorem fibre_nontrivial(Q:Ideal Ambient)[Q.IsPrime](u v:Ambient)
   · intro i
     simp only[e,RingHom.comp_apply,MvPolynomial.map_X,MvPolynomial.eval₂Hom_X']
     rfl
- have hker:sectionIdeal Q u v≤RingHom.ker e:=by
+ have hker:dLq Q u v≤RingHom.ker e:=by
   refine sup_le (Ideal.map_le_iff_le_comap.mpr ?_) (Ideal.span_le.mpr ?_)
   · intro r hr
     change (e.comp extend) r=0
@@ -2806,17 +2806,17 @@ private theorem fibre_nontrivial(Q:Ideal Ambient)[Q.IsPrime](u v:Ambient)
     have hv:=RingHom.congr_fun he v
     change e (extend u)=m (C (Ideal.Quotient.mk Q u)) at hu
     change e (extend v)=m (C (Ideal.Quotient.mk Q v)) at hv
-    have hC (i:Fin 2):e (MvPolynomial.C (generic i))=m (f (MvPolynomial.X i)):=
+    have hC (i:Fin 2):e (MvPolynomial.C (dIt i))=m (f (MvPolynomial.X i)):=
      (MvPolynomial.eval₂Hom_C g _ _).trans (hg _)
     rw[RingHom.map_sub,RingHom.map_add,RingHom.map_mul,hu,hv,hC 0,hC 1]
     change m (C (Ideal.Quotient.mk Q u))+m (f (MvPolynomial.X 0)) *
      m (C (Ideal.Quotient.mk Q v))-m (f (MvPolynomial.X 1))=0
-    simp only[f,parameters_X_zero,parameters_X_one,RingHom.map_add,RingHom.map_mul]
+    simp only[f,lU7,lU6,RingHom.map_add,RingHom.map_mul]
     exact sub_self _
  let φ:Fibre Q u v →+* F:=Ideal.Quotient.lift _ e hker
  exact nontrivial_of_ne (1:Fibre Q u v) 0 (fun h=>one_ne_zero (by
   simpa only[map_one,map_zero] using congrArg φ h))
-theorem proof:K1_14_2_2_7.c1:=by
+theorem proof:lNu.c1:=by
  intro Q hQ hdim hMove
  let:Q.IsPrime:=hQ
  have hm:¬ (IsAlgebraic FX (Ideal.Quotient.mk Q (MvPolynomial.X 0)) ∧
@@ -2827,37 +2827,37 @@ theorem proof:K1_14_2_2_7.c1:=by
   fin_cases i
   · exact h.1
   · exact h.2
- let u:Ambient:=MvPolynomial.X 0
- let v:Ambient:=MvPolynomial.X 1
- have hseed:sectionIdeal Q u v=Q.map extend⊔Ideal.span {seedLine 0 1}:=by
-  simp[sectionIdeal,u,v,seedLine]
- have hy:sectionIdeal Q (MvPolynomial.X 2) 0=Q.map extend⊔Ideal.span {ySection 2}:=by
-  simp[sectionIdeal,ySection]
- have hSeed:Module.Finite SeedField (JetSeedSection Q):=by
-  change Module.Finite SeedField (Over ⧸ (Q.map extend⊔Ideal.span {seedLine 0 1}))
+ let u:dJB:=MvPolynomial.X 0
+ let v:dJB:=MvPolynomial.X 1
+ have hseed:dLq Q u v=Q.map extend⊔Ideal.span {lF8 0 1}:=by
+  simp[dLq,u,v,lF8]
+ have hy:dLq Q (MvPolynomial.X 2) 0=Q.map extend⊔Ideal.span {dJA 2}:=by
+  simp[dLq,dJA]
+ have hSeed:Module.Finite SeedField (dJM Q):=by
+  change Module.Finite SeedField (Over ⧸ (Q.map extend⊔Ideal.span {lF8 0 1}))
   rw[←hseed]
-  exact fibre_finite Q u v hdim
- let:Module.Finite SeedField (JetSeedSection Q):=hSeed
- let:Nontrivial (JetSeedSection Q):=by
-  change Nontrivial (Over ⧸ (Q.map extend⊔Ideal.span {seedLine 0 1}))
+  exact lSt Q u v hdim
+ let:Module.Finite SeedField (dJM Q):=hSeed
+ let:Nontrivial (dJM Q):=by
+  change Nontrivial (Over ⧸ (Q.map extend⊔Ideal.span {lF8 0 1}))
   rw[←hseed]
-  exact fibre_nontrivial Q u v (parameters_injective hm)
+  exact lSu Q u v (lVa hm)
  refine⟨hSeed,Module.finrank_pos, ?_⟩
- change Module.Finite SeedField (Over ⧸ (Q.map extend⊔Ideal.span {ySection 2}))
+ change Module.Finite SeedField (Over ⧸ (Q.map extend⊔Ideal.span {dJA 2}))
  rw[←hy]
- exact fibre_finite Q (MvPolynomial.X 2) 0 hdim
+ exact lSt Q (MvPolynomial.X 2) 0 hdim
 end
-end K1_14_2_2_7_1
+end lQi
 end
 section
-namespace K1_14_2_2_7_4_4_7
+namespace lQA
 noncomputable section
-open K1_14_2_2_7_4_4
+open lQv
 open IsDedekindDomain
 variable{F K:Type} [Field F][Field K][Algebra F K]
-def centered(B:Type)[CommRing B][Algebra B K](w:Place F K):Prop:=
+def abZ(B:Type)[CommRing B][Algebra B K](w:Place F K):Prop:=
  ∀b:B,w.val (algebraMap B K b)≤1
-def chartPlace{B:Type} [CommRing B][IsDedekindDomain B]
+def lRw{B:Type} [CommRing B][IsDedekindDomain B]
   [Algebra F B][Algebra B K][IsScalarTower F B K][IsFractionRing B K]
   (p:HeightOneSpectrum B):Place F K where
  val:=p.valuation K
@@ -2866,28 +2866,28 @@ def chartPlace{B:Type} [CommRing B][IsDedekindDomain B]
   rw[IsScalarTower.algebraMap_apply F B K,p.valuation_eq_one_iff_notMem]
   exact fun hm=>p.isPrime.ne_top
    (Ideal.eq_top_of_isUnit_mem _ hm ((isUnit_iff_ne_zero.mpr hc).map (algebraMap F B)))
-abbrev InfinityRing(F:Type) [Field F]:=
+abbrev lP4(F:Type) [Field F]:=
  (@RatFunc.inftyValuation F _ (Classical.decEq _)).valuationSubring
-instance infinityAlgebra (F:Type) [Field F]:Algebra F (InfinityRing F):=
- ((algebraMap F (RatFunc F)).codRestrict (InfinityRing F).toSubring fun c=>by
+instance lSV (F:Type) [Field F]:Algebra F (lP4 F):=
+ ((algebraMap F (RatFunc F)).codRestrict (lP4 F).toSubring fun c=>by
   classical
   change RatFunc.inftyValuation F (algebraMap F (RatFunc F) c)≤1
   rcases eq_or_ne c 0 with rfl | hc
   · simp
   · rw[RatFunc.algebraMap_eq_C,RatFunc.inftyValuation.C F hc]).toAlgebra
-instance infinityTower (F:Type) [Field F]:IsScalarTower F (InfinityRing F) (RatFunc F):=
+instance lSW (F:Type) [Field F]:IsScalarTower F (lP4 F) (RatFunc F):=
  IsScalarTower.of_algebraMap_eq' rfl
 end
-end K1_14_2_2_7_4_4_7
+end lQA
 end
 section
 set_option backward.isDefEq.respectTransparency false
 section
-namespace K1_14_2_2_7_4_4_3
+namespace lQy
 noncomputable section
-open K1_14_2 K1_14_2_2_7_4 K1_14_2_2_7_4_4
+open dHs lQs lQv
 open scoped TensorProduct
-private theorem degree_of_generating_image{E F K B:Type}
+private theorem lR7{E F K B:Type}
   [Field E][Field F][Field K][CommRing B][Algebra E B][Algebra F K]
   [Module.Finite E B](embed:E →+* F)(f:B →+* K)
   (hcomm:∀a,f (algebraMap E B a)=algebraMap F K (embed a))
@@ -2912,22 +2912,22 @@ private theorem degree_of_generating_image{E F K B:Type}
   Module.finrank F K≤Module.finrank F (F ⊗[E] B):=
    LinearMap.finrank_le_finrank_of_surjective hq
   _=Module.finrank E B:=Module.finrank_baseChange
-variable{k:Type} [Field k](D:Ideal (CurvePoly k))[IsDomain (SlopedCurve D)]
-private abbrev ParameterField:=
- IntermediateField.adjoin (SlopeField k) ({fieldCoord D none}:Set (CurveField D))
+variable{k:Type} [Field k](D:Ideal (lP1 k))[IsDomain (lQ4 D)]
+private abbrev lQM:=
+ IntermediateField.adjoin (dJ1 k) ({lSv D none}:Set (lPZ D))
 set_option maxHeartbeats 600000 in
-private theorem all_mem_of_coordinates(S:IntermediateField (ParameterField D) (CurveField D))
-  (hcoord:∀i,fieldCoord D i∈S)(x:CurveField D):x∈S:=by
- let g:CurvePoly (SlopeField k) →+* CurveField D:=
-  (algebraMap (SlopedCurve D) (CurveField D)).comp (Ideal.Quotient.mk (slopeIdeal D))
- have hX (i:Option (Fin 2)):g (MvPolynomial.X i)=fieldCoord D i:=by
-  simp[g,fieldCoord,fieldEval,slopeMap]
- have hC (a:SlopeField k):g (MvPolynomial.C a)∈S:=by
-  change algebraMap (SlopedCurve D) (CurveField D) (algebraMap (SlopeField k) (SlopedCurve D) a)∈S
-  rw[←IsScalarTower.algebraMap_apply (SlopeField k) (SlopedCurve D) (CurveField D)]
-  have hm:=S.algebraMap_mem (algebraMap (SlopeField k) (ParameterField D) a)
-  exact((ParameterField D).val.commutes a) ▸ hm
- have hpoly (p:CurvePoly (SlopeField k)):g p∈S:=by
+private theorem lRg(S:IntermediateField (lQM D) (lPZ D))
+  (hcoord:∀i,lSv D i∈S)(x:lPZ D):x∈S:=by
+ let g:lP1 (dJ1 k) →+* lPZ D:=
+  (algebraMap (lQ4 D) (lPZ D)).comp (Ideal.Quotient.mk (lXa D))
+ have hX (i:Option (Fin 2)):g (MvPolynomial.X i)=lSv D i:=by
+  simp[g,lSv,lSw,lXb]
+ have hC (a:dJ1 k):g (MvPolynomial.C a)∈S:=by
+  change algebraMap (lQ4 D) (lPZ D) (algebraMap (dJ1 k) (lQ4 D) a)∈S
+  rw[←IsScalarTower.algebraMap_apply (dJ1 k) (lQ4 D) (lPZ D)]
+  have hm:=S.algebraMap_mem (algebraMap (dJ1 k) (lQM D) a)
+  exact((lQM D).val.commutes a) ▸ hm
+ have hpoly (p:lP1 (dJ1 k)):g p∈S:=by
   induction p using MvPolynomial.induction_on with
   | C a=>exact hC a
   | add p q hp hq=>
@@ -2936,29 +2936,29 @@ private theorem all_mem_of_coordinates(S:IntermediateField (ParameterField D) (C
   | mul_X p i hp=>
    rw[g.map_mul p (MvPolynomial.X i),hX i]
    exact S.mul_mem hp (hcoord i)
- have ha (a:SlopedCurve D):algebraMap (SlopedCurve D) (CurveField D) a∈S:=by
-  obtain⟨p,rfl⟩:=Ideal.Quotient.mk_surjective (I:=slopeIdeal D) a
+ have ha (a:lQ4 D):algebraMap (lQ4 D) (lPZ D) a∈S:=by
+  obtain⟨p,rfl⟩:=Ideal.Quotient.mk_surjective (I:=lXa D) a
   exact hpoly p
- obtain⟨a,b,_,rfl⟩:=IsFractionRing.div_surjective (SlopedCurve D) x
+ obtain⟨a,b,_,rfl⟩:=IsFractionRing.div_surjective (lQ4 D) x
  exact S.div_mem (ha a) (ha b)
 set_option maxHeartbeats 600000 in
-theorem proof:K1_14_2_2_7_4_4.c3:=by
+theorem proof:lQv.c3:=by
  intro k _ D _ hfinite
  let:=hfinite
- by_cases hv:IsAlgebraic (SlopeField k) (fieldCoord D none)
+ by_cases hv:IsAlgebraic (dJ1 k) (lSv D none)
  · exact Or.inl hv
  refine Or.inr ⟨hv, ?_⟩
- let F:=SlopeField k
- let K:=CurveField D
- let L:=ParameterField D
- let v:L:=⟨fieldCoord D none,IntermediateField.subset_adjoin F _ (Set.mem_singleton _)⟩
+ let F:=dJ1 k
+ let K:=lPZ D
+ let L:=lQM D
+ let v:L:=⟨lSv D none,IntermediateField.subset_adjoin F _ (Set.mem_singleton _)⟩
  let pEval:Polynomial k →+* L:=
   Polynomial.eval₂RingHom ((algebraMap F L).comp (algebraMap k F)) v
  have hbase:(algebraMap L K).comp (algebraMap F L)=algebraMap F K:=
-  RingHom.ext (ParameterField D).val.commutes
+  RingHom.ext (lQM D).val.commutes
  have hp (p:Polynomial k):
    algebraMap L K (pEval p) =
-    Polynomial.aeval (fieldCoord D none) (Polynomial.map (algebraMap k F) p):=by
+    Polynomial.aeval (lSv D none) (Polynomial.map (algebraMap k F) p):=by
   change algebraMap L K (p.eval₂ ((algebraMap F L).comp (algebraMap k F)) v)=_
   rw[Polynomial.hom_eval₂,Polynomial.aeval_def,Polynomial.eval₂_map]
   rw[←RingHom.comp_assoc,hbase]
@@ -2968,53 +2968,53 @@ theorem proof:K1_14_2_2_7_4_4.c3:=by
   apply Polynomial.map_injective (algebraMap k F) (algebraMap k F).injective
   exact(transcendental_iff_injective.mp hv)
    ((hp p).symm.trans ((congrArg (algebraMap L K) h).trans (hp q)))
- let embed:VField k →+* L:=IsFractionRing.lift hpInj
- let ev:MvPolynomial (Fin 2) (VField k) →+* K:=
-  MvPolynomial.eval₂Hom ((algebraMap L K).comp embed) (fun i=>fieldCoord D (some i))
- have hev:ev.comp (vFibreMap k)=fieldEval D:=by
+ let embed:lQ8 k →+* L:=IsFractionRing.lift hpInj
+ let ev:MvPolynomial (Fin 2) (lQ8 k) →+* K:=
+  MvPolynomial.eval₂Hom ((algebraMap L K).comp embed) (fun i=>lSv D (some i))
+ have hev:ev.comp (lXI k)=lSw D:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    change ev (vFibreMap k (MvPolynomial.C a)) =
-     algebraMap (SlopedCurve D) K (Ideal.Quotient.mk (slopeIdeal D)
+    change ev (lXI k (MvPolynomial.C a)) =
+     algebraMap (lQ4 D) K (Ideal.Quotient.mk (lXa D)
       (MvPolynomial.map (algebraMap k F) (MvPolynomial.C a)))
     rw[MvPolynomial.map_C]
-    rw[show vFibreMap k (MvPolynomial.C a)=MvPolynomial.C (algebraMap k (VField k) a) from
+    rw[show lXI k (MvPolynomial.C a)=MvPolynomial.C (algebraMap k (lQ8 k) a) from
      MvPolynomial.eval₂Hom_C _ _ _]
-    rw[show ev (MvPolynomial.C (algebraMap k (VField k) a)) =
-     algebraMap L K (embed (algebraMap k (VField k) a)) from MvPolynomial.eval₂Hom_C _ _ _]
-    change algebraMap L K (embed (algebraMap k (VField k) a)) =
-     algebraMap (SlopedCurve D) K (algebraMap F (SlopedCurve D) (algebraMap k F a))
-    have heval:embed (algebraMap k (VField k) a)=pEval (Polynomial.C a):=by
-     rw[IsScalarTower.algebraMap_apply k (Polynomial k) (VField k) a]
+    rw[show ev (MvPolynomial.C (algebraMap k (lQ8 k) a)) =
+     algebraMap L K (embed (algebraMap k (lQ8 k) a)) from MvPolynomial.eval₂Hom_C _ _ _]
+    change algebraMap L K (embed (algebraMap k (lQ8 k) a)) =
+     algebraMap (lQ4 D) K (algebraMap F (lQ4 D) (algebraMap k F a))
+    have heval:embed (algebraMap k (lQ8 k) a)=pEval (Polynomial.C a):=by
+     rw[IsScalarTower.algebraMap_apply k (Polynomial k) (lQ8 k) a]
      exact IsFractionRing.lift_algebraMap hpInj _
     rw[heval,hp,Polynomial.map_C,Polynomial.aeval_C]
-    exact IsScalarTower.algebraMap_apply F (SlopedCurve D) K (algebraMap k F a)
+    exact IsScalarTower.algebraMap_apply F (lQ4 D) K (algebraMap k F a)
   · intro i
-    change ev (vFibreMap k (MvPolynomial.X i))=fieldCoord D i
-    rw[show vFibreMap k (MvPolynomial.X i)=i.elim
-     (MvPolynomial.C (algebraMap (Polynomial k) (VField k) Polynomial.X)) MvPolynomial.X from
+    change ev (lXI k (MvPolynomial.X i))=lSv D i
+    rw[show lXI k (MvPolynomial.X i)=i.elim
+     (MvPolynomial.C (algebraMap (Polynomial k) (lQ8 k) Polynomial.X)) MvPolynomial.X from
       MvPolynomial.eval₂Hom_X' _ _ i]
     cases i with
     | none=>
-     change ev (MvPolynomial.C (algebraMap (Polynomial k) (VField k) Polynomial.X)) =
-      fieldCoord D none
+     change ev (MvPolynomial.C (algebraMap (Polynomial k) (lQ8 k) Polynomial.X)) =
+      lSv D none
      simp only[ev,MvPolynomial.eval₂Hom_C,RingHom.comp_apply,embed,
       IsFractionRing.lift_algebraMap,hp,Polynomial.map_X,Polynomial.aeval_X]
     | some i=>exact MvPolynomial.eval₂Hom_X' _ _ i
- let J:=D.map (vFibreMap k)
- let f:VFibre D →+* K:=Ideal.Quotient.lift J ev (by
+ let J:=D.map (lXI k)
+ let f:lQ7 D →+* K:=Ideal.Quotient.lift J ev (by
   have hkill:J≤RingHom.ker ev:=by
    rw[Ideal.map_le_iff_le_comap,RingHom.comap_ker,hev]
    intro p hp
-   change algebraMap (SlopedCurve D) K (Ideal.Quotient.mk (slopeIdeal D) (slopeMap k p))=0
-   have hz:Ideal.Quotient.mk (slopeIdeal D) (slopeMap k p)=0:=
-    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem (slopeMap k) hp)
+   change algebraMap (lQ4 D) K (Ideal.Quotient.mk (lXa D) (lXb k p))=0
+   have hz:Ideal.Quotient.mk (lXa D) (lXb k p)=0:=
+    Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem (lXb k) hp)
    rw[hz,map_zero]
   exact fun p hp=>hkill hp)
- have hfC (a:VField k):f (algebraMap (VField k) (VFibre D) a)=algebraMap L K (embed a):=by
+ have hfC (a:lQ8 k):f (algebraMap (lQ8 k) (lQ7 D) a)=algebraMap L K (embed a):=by
   change ev (MvPolynomial.C a)=_
   exact MvPolynomial.eval₂Hom_C _ _ _
- refine degree_of_generating_image embed f hfC fun S hS=>all_mem_of_coordinates D S ?_
+ refine lR7 embed f hfC fun S hS=>lRg D S ?_
  intro i
  cases i with
  | none=>exact S.algebraMap_mem v
@@ -3023,15 +3023,15 @@ theorem proof:K1_14_2_2_7_4_4.c3:=by
   change ev (MvPolynomial.X i)∈S at h
   simpa only[ev,MvPolynomial.eval₂Hom_X'] using h
 end
-end K1_14_2_2_7_4_4_3
+end lQy
 end
-namespace K1_14_2_2_7_4_4_7
+namespace lQA
 noncomputable section
-open K1_14_2_2_7_4_4
+open lQv
 open IsDedekindDomain
 section
 open scoped WithZero nonZeroDivisors
-private theorem surjective_valuation_eq{K:Type} [Field K]{v w:Valuation K ℤᵐ⁰}
+private theorem lXx{K:Type} [Field K]{v w:Valuation K ℤᵐ⁰}
   (h:v.IsEquiv w)(hv:Function.Surjective v)(hw:Function.Surjective w):v=w:=by
  obtain⟨x,hx⟩:=hv (WithZero.exp 1)
  have vxPow (n:ℤ):v (x^n)=WithZero.exp n:=by
@@ -3063,16 +3063,16 @@ private theorem surjective_valuation_eq{K:Type} [Field K]{v w:Valuation K ℤᵐ
  rw[map_zpow₀,hwx, ←WithZero.exp_zsmul,zsmul_eq_mul,mul_one,
   Int.cast_id,WithZero.exp_log ((map_ne_zero v).mpr ha)] at hwa
  exact hwa
-private theorem place_eq_of_val_eq{F K:Type} [Field F][Field K][Algebra F K]
+private theorem lVi{F K:Type} [Field F][Field K][Algebra F K]
   {w w':Place F K}(h:w.val=w'.val):w=w':=by
  cases w
  cases w'
  cases h
  rfl
-theorem chartPlace_enumerates(F B K:Type)[Field F][CommRing B][IsDedekindDomain B]
+theorem lRx(F B K:Type)[Field F][CommRing B][IsDedekindDomain B]
   [Field K][Algebra F B][Algebra F K][Algebra B K][IsScalarTower F B K][IsFractionRing B K]:
-  Function.Injective (chartPlace (F:=F) (K:=K):HeightOneSpectrum B→ Place F K) ∧
-   ∀w:Place F K,centered B w→ ∃p:HeightOneSpectrum B,chartPlace p=w:=by
+  Function.Injective (lRw (F:=F) (K:=K):HeightOneSpectrum B→ Place F K) ∧
+   ∀w:Place F K,abZ B w→ ∃p:HeightOneSpectrum B,lRw p=w:=by
  refine⟨fun _ _ h=>HeightOneSpectrum.valuation_injective K (congrArg Place.val h), ?_⟩
  intro w hw
  let O:=w.val.valuationSubring
@@ -3119,7 +3119,7 @@ theorem chartPlace_enumerates(F B K:Type)[Field F][CommRing B][IsDedekindDomain 
   exact ValuationSubring.eq_of_le_of_ne_top _ (by
    rwa[p.valuationSubringAtPrime_eq_valuationSubring]) htop
  have hequiv:(p.valuation K).IsEquiv w.val:=(Valuation.isEquiv_iff_valuationSubring ..).mpr heq
- exact⟨p,place_eq_of_val_eq (surjective_valuation_eq hequiv (p.valuation_surjective K) w.surj)⟩
+ exact⟨p,lVi (lXx hequiv (p.valuation_surjective K) w.surj)⟩
 end
 section
 open scoped Polynomial RatFunc WithZero nonZeroDivisors
@@ -3130,13 +3130,13 @@ def c1:Prop:=
   ∃U:Finset (HeightOneSpectrum B),
    (∀p:HeightOneSpectrum B,p∈U↔a∈p.asIdeal) ∧
    Module.finrank F (B ⧸ Ideal.span {a}) =
-    ∑p∈U,residueDegree (chartPlace p:Place F K) *
-     zeroOrder (chartPlace p:Place F K) (algebraMap B K a)
+    ∑p∈U,residueDegree (lRw p:Place F K) *
+     boN (lRw p:Place F K) (algebraMap B K a)
 def c2:Prop:=
- ∀(F:Type) [Field F] (a:InfinityRing F),a≠0 →
-  Module.Finite F (InfinityRing F ⧸ Ideal.span {a}) ∧
-   (Module.finrank F (InfinityRing F ⧸ Ideal.span {a}):ℤ) =
-    -(algebraMap (InfinityRing F) (RatFunc F) a).intDegree
+ ∀(F:Type) [Field F] (a:lP4 F),a≠0 →
+  Module.Finite F (lP4 F ⧸ Ideal.span {a}) ∧
+   (Module.finrank F (lP4 F ⧸ Ideal.span {a}):ℤ) =
+    -(algebraMap (lP4 F) (RatFunc F) a).intDegree
 private theorem degree_one{R:Type} [CommRing R][IsDomain R](d:R→ℤ)
   (hd:∀x y:R,x≠0→y≠0→d (x*y)=d x+d y):d 1=0:=by
  have h:=hd 1 1 one_ne_zero one_ne_zero
@@ -3153,7 +3153,7 @@ private theorem degree_prod{R ι:Type} [CommRing R][IsDomain R](d:R→ℤ)
   have hs:∀j∈s,f j≠0:=fun j hj=>hf j (Finset.mem_insert_of_mem hj)
   rw[Finset.prod_insert hi,Finset.sum_insert hi,
    hd _ _ (hf i (Finset.mem_insert_self i s)) (Finset.prod_ne_zero_iff.mpr hs),ih hs]
-private theorem quotient_norm{F R B:Type} [Field F]
+private theorem lVX{F R B:Type} [Field F]
   [CommRing R][IsDomain R][IsPrincipalIdealRing R][Algebra F R]
   [CommRing B][IsDomain B][Algebra R B][Algebra F B][IsScalarTower F R B]
   [Module.Free R B][Module.Finite R B](d:R→ℤ)
@@ -3189,40 +3189,40 @@ private theorem quotient_norm{F R B:Type} [Field F]
  rw[←hu,hd _ _ (Algebra.norm_ne_zero_iff.mpr ha) hu0,huDeg,add_zero]
 section Chart
 variable{F K:Type} [Field F][Field K][Algebra F K]
-private def signedWeight(w:Place F K)(g:K):ℤ:=
+private def lWO(w:Place F K)(g:K):ℤ:=
  (residueDegree w:ℤ)*WithZero.log (w.val g)
-private theorem signedWeight_div(w:Place F K){x y:K}(hx:x≠0)(hy:y≠0):
-  signedWeight w (x/y)=signedWeight w x-signedWeight w y:=by
- simp only[signedWeight,map_div₀,WithZero.log_div ((map_ne_zero w.val).mpr hx)
+private theorem lWP(w:Place F K){x y:K}(hx:x≠0)(hy:y≠0):
+  lWO w (x/y)=lWO w x-lWO w y:=by
+ simp only[lWO,map_div₀,WithZero.log_div ((map_ne_zero w.val).mpr hx)
   ((map_ne_zero w.val).mpr hy),mul_sub]
-private theorem degree_diff(U:Finset (Place F K))(g:K):
-  ∑w∈U,signedWeight w g=(poleDegree U g:ℤ)-(zeroDegree U g:ℤ):=by
- simp only[poleDegree,zeroDegree,Nat.cast_sum, ←Finset.sum_sub_distrib,
-  Nat.cast_mul,signedWeight, ←mul_sub]
+private theorem lR6(U:Finset (Place F K))(g:K):
+  ∑w∈U,lWO w g=(lVk U g:ℤ)-(lXM U g:ℤ):=by
+ simp only[lVk,lXM,Nat.cast_sum, ←Finset.sum_sub_distrib,
+  Nat.cast_mul,lWO, ←mul_sub]
  refine Finset.sum_congr rfl fun w _=>congrArg ((residueDegree w:ℤ) * ·) ?_
- unfold poleOrder zeroOrder
+ unfold lVn boN
  omega
-private theorem integral_chart(h1:c1){B:Type} [CommRing B]
+private theorem lS1(h1:c1){B:Type} [CommRing B]
   [IsDedekindDomain B][Algebra F B][Algebra B K][IsScalarTower F B K][IsFractionRing B K]
   (a:B)(ha:a≠0)(hfin:Module.Finite F (B ⧸ Ideal.span {a})):
   ∃U:Finset (Place F K),
-   (∀w∈U,centered B w) ∧
-   (∀w,centered B w→w.val (algebraMap B K a)≠1→w∈U) ∧
-   (∑w∈U,signedWeight w (algebraMap B K a)) =
+   (∀w∈U,abZ B w) ∧
+   (∀w,abZ B w→w.val (algebraMap B K a)≠1→w∈U) ∧
+   (∑w∈U,lWO w (algebraMap B K a)) =
     -(Module.finrank F (B ⧸ Ideal.span {a}):ℤ):=by
  obtain⟨I,hI,hsum⟩:=h1 F B K a ha hfin
- let e:HeightOneSpectrum B ↪ Place F K:=⟨chartPlace,(chartPlace_enumerates F B K).1⟩
+ let e:HeightOneSpectrum B ↪ Place F K:=⟨lRw,(lRx F B K).1⟩
  refine⟨I.map e, ?_, ?_, ?_⟩
  · intro w hw
    obtain⟨p,_,rfl⟩:=Finset.mem_map.mp hw
    intro b
    exact p.valuation_le_one (K:=K) b
  · intro w hw hne
-   obtain⟨p,rfl⟩:=(chartPlace_enumerates F B K).2 w hw
+   obtain⟨p,rfl⟩:=(lRx F B K).2 w hw
    refine Finset.mem_map.mpr ⟨p,(hI p).mpr ?_,rfl⟩
    by_contra hn
    exact hne ((p.valuation_eq_one_iff_notMem (K:=K)).mpr hn)
- · have hpole:poleDegree (I.map e) (algebraMap B K a)=0:=by
+ · have hpole:lVk (I.map e) (algebraMap B K a)=0:=by
     refine Finset.sum_eq_zero fun w hw=> ?_
     obtain⟨p,_,rfl⟩:=Finset.mem_map.mp hw
     have hle:=p.valuation_le_one (K:=K) a
@@ -3230,16 +3230,16 @@ private theorem integral_chart(h1:c1){B:Type} [CommRing B]
      ((map_ne_zero_iff _ (IsFractionRing.injective B K)).mpr ha)
     have hle':WithZero.log (p.valuation K (algebraMap B K a))≤0:=
      (WithZero.log_le_iff_le_exp hne).mpr (by simpa using hle)
-    have hn:poleOrder (e p) (algebraMap B K a)=0:=Int.toNat_of_nonpos hle'
+    have hn:lVn (e p) (algebraMap B K a)=0:=Int.toNat_of_nonpos hle'
     simp[hn]
-   rw[degree_diff,hpole,Nat.cast_zero,zero_sub]
+   rw[lR6,hpole,Nat.cast_zero,zero_sub]
    congr 1
-   unfold zeroDegree
+   unfold lXM
    rw[Finset.sum_map]
    exact_mod_cast hsum.symm
-private theorem integralClosure_centered_iff{R:Type} [CommRing R][Algebra R K]
+private theorem lS0{R:Type} [CommRing R][Algebra R K]
   (w:Place F K):
-  centered (integralClosure R K) w↔ ∀r:R,w.val (algebraMap R K r)≤1:=by
+  abZ (integralClosure R K) w↔ ∀r:R,w.val (algebraMap R K r)≤1:=by
  constructor
  · intro h r
    simpa only[←IsScalarTower.algebraMap_apply R (integralClosure R K) K] using
@@ -3251,7 +3251,7 @@ private theorem integralClosure_centered_iff{R:Type} [CommRing R][Algebra R K]
    let:IsScalarTower R O K:=IsScalarTower.of_algebraMap_eq' rfl
    exact(Valuation.valuationSubring.integers w.val).isIntegral_iff_v_le_one.mp
     ((a.2:IsIntegral R (a:K)).tower_top (A:=O))
-private theorem chart_degree(h1:c1){R L:Type}
+private theorem lRy(h1:c1){R L:Type}
   [CommRing R][IsDomain R][IsPrincipalIdealRing R][Algebra F R]
   [Field L][Algebra R L][IsFractionRing R L][Algebra L K][Algebra R K]
   [IsScalarTower R L K][IsScalarTower F R K][Module.Finite L K][Algebra.IsSeparable L K]
@@ -3262,7 +3262,7 @@ private theorem chart_degree(h1:c1){R L:Type}
   ∃U:Finset (Place F K),
    (∀w∈U, ∀r:R,w.val (algebraMap R K r)≤1) ∧
    (∀w,(∀r:R,w.val (algebraMap R K r)≤1)→w.val g≠1→w∈U) ∧
-   (∑w∈U,signedWeight w g)= -d (Algebra.norm L g):=by
+   (∑w∈U,lWO w g)= -d (Algebra.norm L g):=by
  classical
  let B:=integralClosure R K
  let:Algebra F B:=((algebraMap R B).comp (algebraMap F R)).toAlgebra
@@ -3278,16 +3278,16 @@ private theorem chart_degree(h1:c1){R L:Type}
  let:IsLocalization (Algebra.algebraMapSubmonoid B R⁰) K:=
   IsIntegralClosure.isLocalization R L K B
  have hArg {a:B} (ha:a≠0):
-   ∃U:Finset (Place F K),(∀w∈U,centered B w) ∧
-    (∀w,centered B w→w.val (algebraMap B K a)≠1→w∈U) ∧
-    (∑w∈U,signedWeight w (algebraMap B K a)) =
+   ∃U:Finset (Place F K),(∀w∈U,abZ B w) ∧
+    (∀w,abZ B w→w.val (algebraMap B K a)≠1→w∈U) ∧
+    (∑w∈U,lWO w (algebraMap B K a)) =
      -d (Algebra.norm L (algebraMap B K a)):=by
-  have⟨hf,hn⟩:=quotient_norm (fun r:R=>d (algebraMap R L r))
+  have⟨hf,hn⟩:=lVX (fun r:R=>d (algebraMap R L r))
    (fun x y hx hy=>by
     rw[map_mul]
     exact hd _ _ ((map_ne_zero_iff _ (IsFractionRing.injective R L)).mpr hx)
      ((map_ne_zero_iff _ (IsFractionRing.injective R L)).mpr hy)) hbase a ha
-  obtain⟨U,hU,hsupport,hweight⟩:=integral_chart (F:=F) (K:=K) h1 a ha hf
+  obtain⟨U,hU,hsupport,hweight⟩:=lS1 (F:=F) (K:=K) h1 a ha hf
   exact⟨U,hU,hsupport,by
    rw[hweight,hn,Algebra.norm_localization R R⁰ (Rₘ:=L) (Sₘ:=K)]⟩
  obtain⟨a,b,hb,hab⟩:=IsFractionRing.div_surjective B g
@@ -3298,25 +3298,25 @@ private theorem chart_degree(h1:c1){R L:Type}
  have hb':b≠0:=mem_nonZeroDivisors_iff_ne_zero.mp hb
  obtain⟨U,hU,hsU,hwU⟩:=hArg ha
  obtain⟨V,hV,hsV,hwV⟩:=hArg hb'
- have mem_center (w:Place F K) (hw:w∈U ∪ V):centered B w:=
+ have lUj (w:Place F K) (hw:w∈U ∪ V):abZ B w:=
   (Finset.mem_union.mp hw).elim (hU w) (hV w)
  have hx:algebraMap B K a≠0:=
   (map_ne_zero_iff _ (IsFractionRing.injective B K)).mpr ha
  have hy:algebraMap B K b≠0:=IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb
- refine⟨U ∪ V,fun w hw=>(integralClosure_centered_iff w).mp (mem_center w hw), ?_, ?_⟩
+ refine⟨U ∪ V,fun w hw=>(lS0 w).mp (lUj w hw), ?_, ?_⟩
  · intro w hw hne
-   have hw':centered B w:=(integralClosure_centered_iff w).mpr hw
+   have hw':abZ B w:=(lS0 w).mpr hw
    by_contra hout
    rw[←hab,map_div₀,
     not_not.mp (mt (hsU w hw') (fun h=>hout (Finset.mem_union_left _ h))),
     not_not.mp (mt (hsV w hw') (fun h=>hout (Finset.mem_union_right _ h))),div_one] at hne
    exact hne rfl
  · have enlarge {W:Finset (Place F K)} (hW:W⊆U ∪ V) (z:K)
-     (hs:∀w,centered B w→w.val z≠1→w∈W):
-     (∑w∈W,signedWeight w z)= ∑w∈U ∪ V,signedWeight w z:=
+     (hs:∀w,abZ B w→w.val z≠1→w∈W):
+     (∑w∈W,lWO w z)= ∑w∈U ∪ V,lWO w z:=
     Finset.sum_subset hW fun w hw hn=>by
-     have hval:w.val z=1:=not_not.mp (mt (hs w (mem_center w hw)) hn)
-     simp[signedWeight,hval]
+     have hval:w.val z=1:=not_not.mp (mt (hs w (lUj w hw)) hn)
+     simp[lWO,hval]
    have hdDiv (x y:L) (hx':x≠0) (hy':y≠0):d (x/y)=d x-d y:=by
     have h:=hd (x/y) y (div_ne_zero hx' hy') hy'
     rw[div_mul_cancel₀ _ hy'] at h
@@ -3326,18 +3326,18 @@ private theorem chart_degree(h1:c1){R L:Type}
     simp only[div_eq_mul_inv,map_mul,Algebra.norm_inv]
    rw[←hab,hnorm,hdDiv _ _ (Algebra.norm_ne_zero_iff.mpr hx)
     (Algebra.norm_ne_zero_iff.mpr hy)]
-   simp_rw [signedWeight_div _ hx hy,Finset.sum_sub_distrib]
+   simp_rw [lWP _ hx hy,Finset.sum_sub_distrib]
    rw[←enlarge Finset.subset_union_left _ hsU, ←enlarge Finset.subset_union_right _ hsV,
     hwU,hwV]
    omega
 end Chart
-private theorem polynomial_colength{F:Type} [Field F](a:(Polynomial F))(ha:a≠0):
+private theorem lVu{F:Type} [Field F](a:(Polynomial F))(ha:a≠0):
   Module.Finite F ((Polynomial F) ⧸ Ideal.span {a}) ∧
   (Module.finrank F ((Polynomial F) ⧸ Ideal.span {a}):ℤ)=(algebraMap (Polynomial F) (RatFunc F) a).intDegree:=by
  exact⟨(AdjoinRoot.powerBasis ha).finite,by
   rw[RatFunc.intDegree_polynomial]
   exact_mod_cast (AdjoinRoot.powerBasis ha).finrank⟩
-theorem infinity_dvr(F:Type)[Field F]:IsDiscreteValuationRing (InfinityRing F):=by
+theorem lSX(F:Type)[Field F]:IsDiscreteValuationRing (lP4 F):=by
  classical
  let:IsCyclic (ℤᵐ⁰)ˣ:=
   isCyclic_of_surjective WithZero.unitsWithZeroEquiv.symm
@@ -3348,18 +3348,18 @@ section RationalLine
 variable{F K:Type} [Field F][Field K][Algebra F K]
 local notation "Lrat" => RatFunc F
 local notation "Aline" => Polynomial F
-local notation "Oinf" => InfinityRing F
+local notation "Oinf" => lP4 F
 set_option maxHeartbeats 1500000 in
-private theorem rational_balance(h1:c1)(h2:c2)
+private theorem lV5(h1:c1)(h2:c2)
   [Algebra Lrat K][IsScalarTower F Lrat K][Module.Finite Lrat K][Algebra.IsSeparable Lrat K]
   (g:K)(hg:g≠0)(S:Finset (Place F K)):
-  ∃T:Finset (Place F K),zeroDegree S g≤poleDegree T g:=by
+  ∃T:Finset (Place F K),lXM S g≤lVk T g:=by
  classical
- let baseAlgebra:Algebra Oinf Lrat:=inferInstance
- let:Algebra Oinf Lrat:=baseAlgebra
- let:SMul Oinf Lrat:=baseAlgebra.toSMul
- let:IsScalarTower F Oinf Lrat:=infinityTower F
- let:IsDiscreteValuationRing Oinf:=infinity_dvr F
+ let dHO:Algebra Oinf Lrat:=inferInstance
+ let:Algebra Oinf Lrat:=dHO
+ let:SMul Oinf Lrat:=dHO.toSMul
+ let:IsScalarTower F Oinf Lrat:=lSW F
+ let:IsDiscreteValuationRing Oinf:=lSX F
  let:Algebra Aline K:=((algebraMap Lrat K).comp (algebraMap Aline Lrat)).toAlgebra
  let:IsScalarTower Aline Lrat K:=IsScalarTower.of_algebraMap_eq' rfl
  let:IsScalarTower F Aline K:=IsScalarTower.of_algebraMap_eq fun x=>by
@@ -3371,10 +3371,10 @@ private theorem rational_balance(h1:c1)(h2:c2)
   change algebraMap F K x=algebraMap Lrat K (algebraMap Oinf Lrat (algebraMap F Oinf x))
   rw[←IsScalarTower.algebraMap_apply F Oinf Lrat, ←IsScalarTower.algebraMap_apply F Lrat K]
  obtain⟨U,hU,hsU,hwU⟩:=
-  chart_degree h1 (R:=Aline) (L:=Lrat) RatFunc.intDegree
-   (fun _ _ hx hy=>RatFunc.intDegree_mul hx hy) polynomial_colength g hg
+  lRy h1 (R:=Aline) (L:=Lrat) RatFunc.intDegree
+   (fun _ _ hx hy=>RatFunc.intDegree_mul hx hy) lVu g hg
  obtain⟨V,hV,hsV,hwV⟩:=
-  chart_degree h1 (R:=Oinf) (L:=Lrat) (fun x=> -x.intDegree)
+  lRy h1 (R:=Oinf) (L:=Lrat) (fun x=> -x.intDegree)
    (fun _ _ hx hy=>by rw[RatFunc.intDegree_mul hx hy,neg_add]) (h2 F) g hg
  let restrict (w:Place F K):Valuation Lrat ℤᵐ⁰:=w.val.comap (algebraMap Lrat K)
  let(w:Place F K):(restrict w).IsTrivialOn F:=⟨fun c hc=>by
@@ -3421,26 +3421,26 @@ private theorem rational_balance(h1:c1)(h2:c2)
     intro a
     have h:=RatFunc.valuation_isEquiv_inftyValuation_of_one_lt_valuation_X hlt
     exact h.le_one_iff_le_one.mpr a.2
- have hsum:(∑w∈U ∪ V,signedWeight w g)=0:=by
+ have hsum:(∑w∈U ∪ V,lWO w g)=0:=by
   rw[Finset.sum_union hdisj,hwU,hwV]
   omega
- rw[degree_diff] at hsum
- have hpart:zeroDegree S g≤zeroDegree (U ∪ V) g:=by
-  unfold zeroDegree
+ rw[lR6] at hsum
+ have hpart:lXM S g≤lXM (U ∪ V) g:=by
+  unfold lXM
   calc
-   _= ∑w∈S ∩ (U ∪ V),residueDegree w*zeroOrder w g:=by
+   _= ∑w∈S ∩ (U ∪ V),residueDegree w*boN w g:=by
     symm
     apply Finset.sum_subset Finset.inter_subset_left
     intro w hw hn
     have hval:w.val g=1:=by
      by_contra hv
      exact hn (Finset.mem_inter.mpr ⟨hw,hcover w hv⟩)
-    simp[zeroOrder,hval]
+    simp[boN,hval]
    _≤_:=Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right
     (fun _ _ _=>Nat.zero_le _)
  exact⟨U ∪ V,hpart.trans (by omega)⟩
 end RationalLine
-theorem of_children(h1:c1)(h2:c2):K1_14_2_2_7_4_4.c7:=by
+theorem dIQ(h1:c1)(h2:c2):lQv.c7:=by
  intro F K _ _ _ hsep g hg S
  obtain⟨t,ht,htFin,htSep⟩:=hsep
  let E:=IntermediateField.adjoin F {t}
@@ -3459,268 +3459,268 @@ theorem of_children(h1:c1)(h2:c2):K1_14_2_2_7_4_4.c7:=by
  let:Module.Finite L K:=Module.Finite.of_equiv_equiv e.symm.toRingEquiv (RingEquiv.refl K) hmaps
  let:Algebra.IsSeparable L K:=
   Algebra.IsSeparable.of_equiv_equiv e.symm.toRingEquiv (RingEquiv.refl K) hmaps
- exact rational_balance h1 h2 g hg S
+ exact lV5 h1 h2 g hg S
 end
 end
-end K1_14_2_2_7_4_4_7
+end lQA
 section
 set_option maxHeartbeats 1000000
-namespace K1_14_2_2_7_4_1
+namespace kW8
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2_7_4
+open a6C dHs lQs
 open scoped Polynomial
-private abbrev WithSlope(I:Ideal Ambient):=(Polynomial (CoordinateRing I))
-local instance (I:Ideal Ambient):CommRing (WithSlope I):=
+private abbrev lQ9(I:Ideal dJB):=(Polynomial (CoordinateRing I))
+local instance (I:Ideal dJB):CommRing (lQ9 I):=
  @AddMonoidAlgebra.commRing (CoordinateRing I) ℕ (Ideal.Quotient.commRing I) _
-private def parameterMap(I:Ideal Ambient):Seeds →+* WithSlope I:=
+private def lUU(I:Ideal dJB):Seeds →+* lQ9 I:=
  MvPolynomial.eval₂Hom (Polynomial.C.comp (algebraMap FX (CoordinateRing I)))
-  ![Polynomial.X,Polynomial.C (ambientCoord I 2) +
-   Polynomial.X*Polynomial.C (ambientCoord I 3)]
-private theorem parameter_slope(I:Ideal Ambient):
-  parameterMap I (MvPolynomial.X 0)=Polynomial.X:=
+  ![Polynomial.X,Polynomial.C (lRh I 2) +
+   Polynomial.X*Polynomial.C (lRh I 3)]
+private theorem lU4(I:Ideal dJB):
+  lUU I (MvPolynomial.X 0)=Polynomial.X:=
  MvPolynomial.eval₂Hom_X' _ _ _
-private theorem parameter_intercept(I:Ideal Ambient):
-  parameterMap I (MvPolynomial.X 1)=Polynomial.C (ambientCoord I 2) +
-   Polynomial.X*Polynomial.C (ambientCoord I 3):=
+private theorem lU3(I:Ideal dJB):
+  lUU I (MvPolynomial.X 1)=Polynomial.C (lRh I 2) +
+   Polynomial.X*Polynomial.C (lRh I 3):=
  MvPolynomial.eval₂Hom_X' _ _ _
-private theorem parameter_injective(I:Ideal Ambient)
-  (hvar:¬ IsAlgebraic FX (ambientCoord I 2)∨ ¬ IsAlgebraic FX (ambientCoord I 3)):
-  Function.Injective (parameterMap I):=by
+private theorem lU2(I:Ideal dJB)
+  (hvar:¬ IsAlgebraic FX (lRh I 2)∨ ¬ IsAlgebraic FX (lRh I 3)):
+  Function.Injective (lUU I):=by
  let:Infinite FX:=Infinite.of_injective _ (IsFractionRing.injective (Polynomial L) FX)
- exact parameter_injective_of_varying (k:=FX) (A:=CoordinateRing I)
-  (ambientCoord I 2) (ambientCoord I 3) hvar
-private def toSlice(I:Ideal Ambient):CoordinateRing I →+* JetSlice I:=
- Ideal.quotientMap (jetSliceIdeal I) jetSliceMap (Ideal.le_comap_map)
-private def slopeToSlice(I:Ideal Ambient):WithSlope I →+* JetSlice I:=
- Polynomial.eval₂RingHom (toSlice I) (algebraMap SeedField (JetSlice I) (generic 0))
-private theorem sliceLine(I:Ideal Ambient):
-  toSlice I (ambientCoord I 2)+algebraMap SeedField (JetSlice I) (generic 0) *
-   toSlice I (ambientCoord I 3)=algebraMap SeedField (JetSlice I) (generic 1):=by
- let m:=Ideal.Quotient.mk (jetSliceIdeal I)
- change m (jetSliceMap (MvPolynomial.X 2))+m (MvPolynomial.C (generic 0)) *
-  m (jetSliceMap (MvPolynomial.X 3))=m (MvPolynomial.C (generic 1))
+ exact kXQ (k:=FX) (A:=CoordinateRing I)
+  (lRh I 2) (lRh I 3) hvar
+private def toSlice(I:Ideal dJB):CoordinateRing I →+* lQc I:=
+ Ideal.quotientMap (lTE I) lTF (Ideal.le_comap_map)
+private def dLC(I:Ideal dJB):lQ9 I →+* lQc I:=
+ Polynomial.eval₂RingHom (toSlice I) (algebraMap SeedField (lQc I) (dIt 0))
+private theorem lWU(I:Ideal dJB):
+  toSlice I (lRh I 2)+algebraMap SeedField (lQc I) (dIt 0) *
+   toSlice I (lRh I 3)=algebraMap SeedField (lQc I) (dIt 1):=by
+ let m:=Ideal.Quotient.mk (lTE I)
+ change m (lTF (MvPolynomial.X 2))+m (MvPolynomial.C (dIt 0)) *
+  m (lTF (MvPolynomial.X 3))=m (MvPolynomial.C (dIt 1))
  rw[←RingHom.map_mul, ←RingHom.map_add]
  congr 1
- simp[jetSliceMap]
-private theorem parameter_commutes(I:Ideal Ambient):
-  (slopeToSlice I).comp (parameterMap I) =
-   (algebraMap SeedField (JetSlice I)).comp (algebraMap Seeds SeedField):=by
+ simp[lTF]
+private theorem lU0(I:Ideal dJB):
+  (dLC I).comp (lUU I) =
+   (algebraMap SeedField (lQc I)).comp (algebraMap Seeds SeedField):=by
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp[parameterMap,slopeToSlice,RingHom.comp_apply,toSlice,jetSliceMap]
+   simp[lUU,dLC,RingHom.comp_apply,toSlice,lTF]
    rfl
  · intro k
    fin_cases k
-   · change slopeToSlice I (parameterMap I (MvPolynomial.X 0)) =
-      algebraMap SeedField (JetSlice I) (generic 0)
-     rw[parameter_slope,slopeToSlice,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X]
-   · change slopeToSlice I (parameterMap I (MvPolynomial.X 1)) =
-      algebraMap SeedField (JetSlice I) (generic 1)
-     rw[parameter_intercept]
-     simp only[RingHom.map_add,RingHom.map_mul,slopeToSlice,Polynomial.coe_eval₂RingHom,
+   · change dLC I (lUU I (MvPolynomial.X 0)) =
+      algebraMap SeedField (lQc I) (dIt 0)
+     rw[lU4,dLC,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X]
+   · change dLC I (lUU I (MvPolynomial.X 1)) =
+      algebraMap SeedField (lQc I) (dIt 1)
+     rw[lU3]
+     simp only[RingHom.map_add,RingHom.map_mul,dLC,Polynomial.coe_eval₂RingHom,
       Polynomial.eval₂_C,Polynomial.eval₂_X]
-     exact sliceLine I
-private abbrev SlopeField(I:Ideal Ambient):=FractionRing (WithSlope I)
-private def coefficientToFrac(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I)):SeedField →+* SlopeField I:=
+     exact lWU I
+private abbrev dJ1(I:Ideal dJB):=FractionRing (lQ9 I)
+private def lRI(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I)):SeedField →+* dJ1 I:=
  IsFractionRing.lift (K:=SeedField)
-  (g:=(algebraMap (WithSlope I) (SlopeField I)).comp (parameterMap I))
-  ((IsFractionRing.injective (WithSlope I) (SlopeField I)).comp hinj)
-private theorem coefficientToFrac_base(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I))(r:Seeds):
-  coefficientToFrac I hinj (algebraMap Seeds SeedField r) =
-   algebraMap (WithSlope I) (SlopeField I) (parameterMap I r):=
+  (g:=(algebraMap (lQ9 I) (dJ1 I)).comp (lUU I))
+  ((IsFractionRing.injective (lQ9 I) (dJ1 I)).comp hinj)
+private theorem lRJ(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I))(r:Seeds):
+  lRI I hinj (algebraMap Seeds SeedField r) =
+   algebraMap (lQ9 I) (dJ1 I) (lUU I r):=
  IsFractionRing.lift_algebraMap _ r
-private def remainingCoord(i:Option (Fin 2)):Fin 4:=
+private def lV7(i:Option (Fin 2)):Fin 4:=
  i.elim 3 (Fin.castAdd 2)
-private def polyToFrac(I:Ideal Ambient)[I.IsPrime](hinj:Function.Injective (parameterMap I)):
-  CurvePoly SeedField →+* SlopeField I:=
- MvPolynomial.eval₂Hom (coefficientToFrac I hinj) (fun i=>
-  algebraMap (WithSlope I) (SlopeField I) (Polynomial.C (ambientCoord I (remainingCoord i))))
-private theorem map_elimination{A B:Type} [CommRing A][CommRing B]
+private def lVq(I:Ideal dJB)[I.IsPrime](hinj:Function.Injective (lUU I)):
+  lP1 SeedField →+* dJ1 I:=
+ MvPolynomial.eval₂Hom (lRI I hinj) (fun i=>
+  algebraMap (lQ9 I) (dJ1 I) (Polynomial.C (lRh I (lV7 i))))
+private theorem lUf{A B:Type} [CommRing A][CommRing B]
   (f:A →+* B)(y v t:A):f (y+t*v)-f t*f v=f y:=by
  rw[←f.map_mul, ←f.map_sub,add_sub_cancel_right]
-private theorem originalToFrac(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I)):
-  (polyToFrac I hinj).comp jetSliceMap =
-   ((algebraMap (WithSlope I) (SlopeField I)).comp Polynomial.C).comp (Ideal.Quotient.mk I):=by
+private theorem lUL(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I)):
+  (lVq I hinj).comp lTF =
+   ((algebraMap (lQ9 I) (dJ1 I)).comp Polynomial.C).comp (Ideal.Quotient.mk I):=by
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp only[RingHom.comp_apply,jetSliceMap,polyToFrac,MvPolynomial.eval₂Hom_C]
-   change coefficientToFrac I hinj (algebraMap Seeds SeedField (MvPolynomial.C a))=_
+   simp only[RingHom.comp_apply,lTF,lVq,MvPolynomial.eval₂Hom_C]
+   change lRI I hinj (algebraMap Seeds SeedField (MvPolynomial.C a))=_
    rw[←MvPolynomial.algebraMap_eq FX (Fin 4),Ideal.Quotient.mk_algebraMap]
-   simpa only[parameterMap,MvPolynomial.eval₂Hom_C,RingHom.comp_apply] using
-    coefficientToFrac_base I hinj (MvPolynomial.C a)
+   simpa only[lUU,MvPolynomial.eval₂Hom_C,RingHom.comp_apply] using
+    lRJ I hinj (MvPolynomial.C a)
  · intro i
-   let f:=polyToFrac I hinj
-   let m:=algebraMap (WithSlope I) (SlopeField I)
+   let f:=lVq I hinj
+   let m:=algebraMap (lQ9 I) (dJ1 I)
    have hX (j:Option (Fin 2)):
-     f (MvPolynomial.X j)=m (Polynomial.C (ambientCoord I (remainingCoord j))):=
+     f (MvPolynomial.X j)=m (Polynomial.C (lRh I (lV7 j))):=
     MvPolynomial.eval₂Hom_X' _ _ _
-   have hC (j:Fin 2):f (MvPolynomial.C (generic j))=m (parameterMap I (MvPolynomial.X j)):=
-    (MvPolynomial.eval₂Hom_C _ _ _).trans (coefficientToFrac_base I hinj _)
-   change f (jetSliceMap (MvPolynomial.X i))=m (Polynomial.C (ambientCoord I i))
-   rw[jetSliceMap,MvPolynomial.eval₂Hom_X']
+   have hC (j:Fin 2):f (MvPolynomial.C (dIt j))=m (lUU I (MvPolynomial.X j)):=
+    (MvPolynomial.eval₂Hom_C _ _ _).trans (lRJ I hinj _)
+   change f (lTF (MvPolynomial.X i))=m (Polynomial.C (lRh I i))
+   rw[lTF,MvPolynomial.eval₂Hom_X']
    fin_cases i
    · exact hX (some 0)
    · exact hX (some 1)
-   · change f (MvPolynomial.C (generic 1) -
-       MvPolynomial.C (generic 0)*MvPolynomial.X none)=_
-     rw[f.map_sub,f.map_mul,hC 0,hC 1,hX none,parameter_slope,parameter_intercept]
-     exact map_elimination (A:=WithSlope I) (B:=SlopeField I) m
-      (Polynomial.C (ambientCoord I 2)) (Polynomial.C (ambientCoord I 3)) Polynomial.X
+   · change f (MvPolynomial.C (dIt 1) -
+       MvPolynomial.C (dIt 0)*MvPolynomial.X none)=_
+     rw[f.map_sub,f.map_mul,hC 0,hC 1,hX none,lU4,lU3]
+     exact lUf (A:=lQ9 I) (B:=dJ1 I) m
+      (Polynomial.C (lRh I 2)) (Polynomial.C (lRh I 3)) Polynomial.X
    · exact hX none
-private def sliceToFrac(I:Ideal Ambient)[I.IsPrime](hinj:Function.Injective (parameterMap I)):
-  JetSlice I →+* SlopeField I:=
- Ideal.Quotient.lift (jetSliceIdeal I) (polyToFrac I hinj) <| by
-  change I.map jetSliceMap≤RingHom.ker (polyToFrac I hinj)
+private def lWW(I:Ideal dJB)[I.IsPrime](hinj:Function.Injective (lUU I)):
+  lQc I →+* dJ1 I:=
+ Ideal.Quotient.lift (lTE I) (lVq I hinj) <| by
+  change I.map lTF≤RingHom.ker (lVq I hinj)
   apply Ideal.map_le_iff_le_comap.mpr
   intro a ha
-  change ((polyToFrac I hinj).comp jetSliceMap) a=0
-  rw[originalToFrac]
+  change ((lVq I hinj).comp lTF) a=0
+  rw[lUL]
   simp[Ideal.Quotient.eq_zero_iff_mem.mpr ha]
-private theorem sliceToFrac_slope(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I)):
-  (sliceToFrac I hinj).comp (slopeToSlice I)=algebraMap (WithSlope I) (SlopeField I):=by
+private theorem lWX(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I)):
+  (lWW I hinj).comp (dLC I)=algebraMap (lQ9 I) (dJ1 I):=by
  apply Polynomial.ringHom_ext
  · intro a
    obtain⟨a,rfl⟩:=Ideal.Quotient.mk_surjective a
-   simpa[sliceToFrac,slopeToSlice,toSlice,RingHom.comp_apply] using
-    RingHom.congr_fun (originalToFrac I hinj) a
- · simp only[RingHom.comp_apply,slopeToSlice,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X]
-   change sliceToFrac I hinj (Ideal.Quotient.mk (jetSliceIdeal I)
-     (MvPolynomial.C (generic 0)))=_
-   rw[sliceToFrac,Ideal.Quotient.lift_mk,polyToFrac,MvPolynomial.eval₂Hom_C,generic,
-    coefficientToFrac_base,parameter_slope]
-private theorem slope_injective(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I)):Function.Injective (slopeToSlice I):=by
- have hf:Function.Injective ((sliceToFrac I hinj).comp (slopeToSlice I)):=by
-  rw[sliceToFrac_slope]
+   simpa[lWW,dLC,toSlice,RingHom.comp_apply] using
+    RingHom.congr_fun (lUL I hinj) a
+ · simp only[RingHom.comp_apply,dLC,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X]
+   change lWW I hinj (Ideal.Quotient.mk (lTE I)
+     (MvPolynomial.C (dIt 0)))=_
+   rw[lWW,Ideal.Quotient.lift_mk,lVq,MvPolynomial.eval₂Hom_C,dIt,
+    lRJ,lU4]
+private theorem lXe(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I)):Function.Injective (dLC I):=by
+ have hf:Function.Injective ((lWW I hinj).comp (dLC I)):=by
+  rw[lWX]
   exact IsFractionRing.injective _ _
  exact Function.Injective.of_comp hf
-private theorem clear_denominator(I:Ideal Ambient)(x:JetSlice I):
-  ∃(q:WithSlope I) (r:Seeds),r≠0 ∧
-   x*algebraMap SeedField (JetSlice I) (algebraMap Seeds SeedField r)=slopeToSlice I q:=by
- let:Algebra (MvPolynomial (Option (Fin 2)) Seeds) (CurvePoly SeedField):=
+private theorem lRA(I:Ideal dJB)(x:lQc I):
+  ∃(q:lQ9 I) (r:Seeds),r≠0 ∧
+   x*algebraMap SeedField (lQc I) (algebraMap Seeds SeedField r)=dLC I q:=by
+ let:Algebra (MvPolynomial (Option (Fin 2)) Seeds) (lP1 SeedField):=
   MvPolynomial.algebraMvPolynomial
  obtain⟨f,rfl⟩:=Ideal.Quotient.mk_surjective x
  obtain⟨⟨g,m⟩,hgm⟩:=IsLocalization.surj
   (M:=(nonZeroDivisors Seeds).map (MvPolynomial.C (σ:=Option (Fin 2)))) f
  obtain⟨r,hr,hrm⟩:=m.property
- let lift:MvPolynomial (Option (Fin 2)) Seeds →+* WithSlope I:=MvPolynomial.eval₂Hom (parameterMap I)
-  (fun i=>Polynomial.C (ambientCoord I (remainingCoord i)))
- have hcomp:(slopeToSlice I).comp lift=(Ideal.Quotient.mk (jetSliceIdeal I)).comp
+ let lift:MvPolynomial (Option (Fin 2)) Seeds →+* lQ9 I:=MvPolynomial.eval₂Hom (lUU I)
+  (fun i=>Polynomial.C (lRh I (lV7 i)))
+ have hcomp:(dLC I).comp lift=(Ideal.Quotient.mk (lTE I)).comp
    (MvPolynomial.map (algebraMap Seeds SeedField)):=by
   apply MvPolynomial.ringHom_ext
   · intro a
     simp only[RingHom.comp_apply,lift,MvPolynomial.eval₂Hom_C,MvPolynomial.map_C]
     rw[←MvPolynomial.algebraMap_eq,Ideal.Quotient.mk_algebraMap]
-    exact RingHom.congr_fun (parameter_commutes I) a
+    exact RingHom.congr_fun (lU0 I) a
   · intro i
     cases i with
-    | none=>simp[lift,slopeToSlice,toSlice,ambientCoord,jetSliceMap,RingHom.comp_apply,remainingCoord]
+    | none=>simp[lift,dLC,toSlice,lRh,lTF,RingHom.comp_apply,lV7]
     | some i=>
      fin_cases i <;>
-      simp[lift,slopeToSlice,toSlice,ambientCoord,jetSliceMap,RingHom.comp_apply,remainingCoord]
+      simp[lift,dLC,toSlice,lRh,lTF,RingHom.comp_apply,lV7]
  refine⟨lift g,r,mem_nonZeroDivisors_iff_ne_zero.mp hr, ?_⟩
  have hgm':f*MvPolynomial.C (algebraMap Seeds SeedField r) =
    MvPolynomial.map (algebraMap Seeds SeedField) g:=by
   simpa only[MvPolynomial.algebraMap_def, ←hrm,MvPolynomial.map_C] using hgm
  calc
-  _=Ideal.Quotient.mk (jetSliceIdeal I) (f*MvPolynomial.C (algebraMap Seeds SeedField r)):=
+  _=Ideal.Quotient.mk (lTE I) (f*MvPolynomial.C (algebraMap Seeds SeedField r)):=
    (map_mul _ _ _).symm
-  _=_:=(congrArg (Ideal.Quotient.mk (jetSliceIdeal I)) hgm').trans
+  _=_:=(congrArg (Ideal.Quotient.mk (lTE I)) hgm').trans
    (RingHom.congr_fun hcomp g).symm
-private theorem slice_contraction(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I)):(jetSliceIdeal I).comap jetSliceMap=I:=by
+private theorem lWY(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I)):(lTE I).comap lTF=I:=by
  refine le_antisymm ?_ Ideal.le_comap_map
  intro a ha
  have hz:toSlice I (Ideal.Quotient.mk I a)=0:=
   Ideal.Quotient.eq_zero_iff_mem.mpr ha
  apply Ideal.Quotient.eq_zero_iff_mem.mp
  apply Polynomial.C_injective
- apply slope_injective I hinj
- simpa only[slopeToSlice,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,map_zero] using hz
-private theorem slice_isLocalization(I:Ideal Ambient)[I.IsPrime]
-  (hinj:Function.Injective (parameterMap I)):
-  let:Algebra (WithSlope I) (JetSlice I):=(slopeToSlice I).toAlgebra
-  IsLocalization ((nonZeroDivisors Seeds).map (parameterMap I)) (JetSlice I):=by
- let:Algebra (WithSlope I) (JetSlice I):=(slopeToSlice I).toAlgebra
+ apply lXe I hinj
+ simpa only[dLC,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,map_zero] using hz
+private theorem lW0(I:Ideal dJB)[I.IsPrime]
+  (hinj:Function.Injective (lUU I)):
+  let:Algebra (lQ9 I) (lQc I):=(dLC I).toAlgebra
+  IsLocalization ((nonZeroDivisors Seeds).map (lUU I)) (lQc I):=by
+ let:Algebra (lQ9 I) (lQc I):=(dLC I).toAlgebra
  refine⟨⟨?_, ?_, ?_⟩⟩
  · rintro ⟨_,r,hr,rfl⟩
-   change IsUnit ((slopeToSlice I).comp (parameterMap I) r)
-   rw[parameter_commutes]
-   apply IsUnit.map (algebraMap SeedField (JetSlice I))
+   change IsUnit ((dLC I).comp (lUU I) r)
+   rw[lU0]
+   apply IsUnit.map (algebraMap SeedField (lQc I))
    apply isUnit_iff_ne_zero.mpr
    simpa only[map_zero] using
     (IsFractionRing.injective Seeds SeedField).ne (mem_nonZeroDivisors_iff_ne_zero.mp hr)
  · intro x
-   obtain⟨q,r,hr,hx⟩:=clear_denominator I x
-   refine⟨⟨q,⟨parameterMap I r,⟨r,mem_nonZeroDivisors_iff_ne_zero.mpr hr,rfl⟩⟩⟩, ?_⟩
-   change x*((slopeToSlice I).comp (parameterMap I)) r=slopeToSlice I q
-   rwa[parameter_commutes]
+   obtain⟨q,r,hr,hx⟩:=lRA I x
+   refine⟨⟨q,⟨lUU I r,⟨r,mem_nonZeroDivisors_iff_ne_zero.mpr hr,rfl⟩⟩⟩, ?_⟩
+   change x*((dLC I).comp (lUU I)) r=dLC I q
+   rwa[lU0]
  · intro x y h
-   exact⟨1,by rw[slope_injective I hinj h]⟩
-private def slopeAlgHom(I:Ideal Ambient):WithSlope I →ₐ[FX] JetSlice I:=
- ⟨slopeToSlice I,fun a=>by
-  change slopeToSlice I (Polynomial.C (algebraMap FX (CoordinateRing I) a))=_
-  have h:=RingHom.congr_fun (parameter_commutes I) (MvPolynomial.C a)
-  simp only[RingHom.comp_apply,parameterMap,MvPolynomial.eval₂Hom_C] at h
+   exact⟨1,by rw[lXe I hinj h]⟩
+private def lW6(I:Ideal dJB):lQ9 I →ₐ[FX] lQc I:=
+ ⟨dLC I,fun a=>by
+  change dLC I (Polynomial.C (algebraMap FX (CoordinateRing I) a))=_
+  have h:=RingHom.congr_fun (lU0 I) (MvPolynomial.C a)
+  simp only[RingHom.comp_apply,lUU,MvPolynomial.eval₂Hom_C] at h
   exact h⟩
-private theorem slice_dimension(I:Ideal Ambient)[I.IsPrime][IsDomain (JetSlice I)]
+private theorem lWZ(I:Ideal dJB)[I.IsPrime][IsDomain (lQc I)]
   (d:ℕ)(hdim:ringKrullDim (CoordinateRing I)=((d+1:ℕ):WithBot ℕ∞))
-  (hinj:Function.Injective (parameterMap I)):
-  ringKrullDim (JetSlice I)=(d:WithBot ℕ∞):=by
- let:Algebra (WithSlope I) (JetSlice I):=(slopeToSlice I).toAlgebra
- have:=slice_isLocalization I hinj
- have hAlg:Algebra.IsAlgebraic (WithSlope I) (JetSlice I):=
-  IsLocalization.isAlgebraic _ ((nonZeroDivisors Seeds).map (parameterMap I))
- exact affine_slice_dimension (k:=FX) (E:=SeedField) (A:=CoordinateRing I)
-  (B:=JetSlice I) (slopeAlgHom I) (slope_injective I hinj) hAlg (parameter_field_trdeg FX) d hdim
-theorem proof:K1_14_2_2_7_4.c1:=by
+  (hinj:Function.Injective (lUU I)):
+  ringKrullDim (lQc I)=(d:WithBot ℕ∞):=by
+ let:Algebra (lQ9 I) (lQc I):=(dLC I).toAlgebra
+ have:=lW0 I hinj
+ have hAlg:Algebra.IsAlgebraic (lQ9 I) (lQc I):=
+  IsLocalization.isAlgebraic _ ((nonZeroDivisors Seeds).map (lUU I))
+ exact kXd (k:=FX) (E:=SeedField) (A:=CoordinateRing I)
+  (B:=lQc I) (lW6 I) (lXe I hinj) hAlg (kXP FX) d hdim
+theorem proof:lQs.c1:=by
  intro I d hprime hdim hvar
  let:I.IsPrime:=hprime
- have hinj:=parameter_injective I hvar
- let:Algebra (WithSlope I) (JetSlice I):=(slopeToSlice I).toAlgebra
- have:=slice_isLocalization I hinj
- have hM:(nonZeroDivisors Seeds).map (parameterMap I)≤nonZeroDivisors (WithSlope I):=by
+ have hinj:=lU2 I hvar
+ let:Algebra (lQ9 I) (lQc I):=(dLC I).toAlgebra
+ have:=lW0 I hinj
+ have hM:(nonZeroDivisors Seeds).map (lUU I)≤nonZeroDivisors (lQ9 I):=by
   rintro _ ⟨r,hr,rfl⟩
   exact mem_nonZeroDivisors_iff_ne_zero.mpr
    (fun h=>(mem_nonZeroDivisors_iff_ne_zero.mp hr) (hinj (h.trans (map_zero _).symm)))
- have:IsDomain (JetSlice I):=IsLocalization.isDomain_of_le_nonZeroDivisors _ hM
+ have:IsDomain (lQc I):=IsLocalization.isDomain_of_le_nonZeroDivisors _ hM
  exact⟨(Ideal.Quotient.isDomain_iff_prime _).mp inferInstance,
-  slice_dimension I d hdim hinj,slice_contraction I hinj⟩
+  lWZ I d hdim hinj,lWY I hinj⟩
 end
-end K1_14_2_2_7_4_1
+end kW8
 end
 end
 section
 set_option maxHeartbeats 800000
-namespace K1_14_2_2_7_4_2
+namespace lQt
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7_4 MvPolynomial
+open a6C dHs lEQ lQs MvPolynomial
 open scoped nonZeroDivisors
-private abbrev FlatParameters(k:Type)[Field k]:=MvPolynomial (Fin 4) k
-private abbrev JetParameters(k:Type)[Field k]:=MvPolynomial (Fin 2) k
-private abbrev NestedParameters(k:Type)[Field k]:=MvPolynomial (Fin 2) (JetParameters k)
-private abbrev SeedParameters(k:Type)[Field k]:=MvPolynomial (Fin 2) (LineField k)
+private abbrev lP3(k:Type)[Field k]:=MvPolynomial (Fin 4) k
+private abbrev lQa(k:Type)[Field k]:=MvPolynomial (Fin 2) k
+private abbrev lQI(k:Type)[Field k]:=MvPolynomial (Fin 2) (lQa k)
+private abbrev lQ0(k:Type)[Field k]:=MvPolynomial (Fin 2) (lQD k)
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-local instance iteratedFraction (k:Type) [Field k]:
-  IsFractionRing (NestedParameters k) (LineField (LineField k)):=by
- let M:Submonoid (NestedParameters k):=(nonZeroDivisors (JetParameters k)).map C
- have:IsLocalization M (SeedParameters k):=
-  MvPolynomial.isLocalization (nonZeroDivisors (JetParameters k)) (LineField k)
- have hcomap:(nonZeroDivisors (SeedParameters k)).comap
-   (algebraMap (NestedParameters k) (SeedParameters k))=nonZeroDivisors (NestedParameters k):=by
-  have hinj:Function.Injective (algebraMap (NestedParameters k) (SeedParameters k)):=
-   MvPolynomial.map_injective _ (IsFractionRing.injective (JetParameters k) (LineField k))
+local instance lS8 (k:Type) [Field k]:
+  IsFractionRing (lQI k) (lQD (lQD k)):=by
+ let M:Submonoid (lQI k):=(nonZeroDivisors (lQa k)).map C
+ have:IsLocalization M (lQ0 k):=
+  MvPolynomial.isLocalization (nonZeroDivisors (lQa k)) (lQD k)
+ have hcomap:(nonZeroDivisors (lQ0 k)).comap
+   (algebraMap (lQI k) (lQ0 k))=nonZeroDivisors (lQI k):=by
+  have hinj:Function.Injective (algebraMap (lQI k) (lQ0 k)):=
+   MvPolynomial.map_injective _ (IsFractionRing.injective (lQa k) (lQD k))
   ext z
   simp only[Submonoid.mem_comap,mem_nonZeroDivisors_iff_ne_zero,map_ne_zero_iff _ hinj]
- change IsLocalization (nonZeroDivisors (NestedParameters k)) (LineField (LineField k))
+ change IsLocalization (nonZeroDivisors (lQI k)) (lQD (lQD k))
  rw[←hcomap]
  exact IsLocalization.localization_localization_isLocalization_of_has_all_units M
-  (nonZeroDivisors (SeedParameters k)) (LineField (LineField k)) (fun _ hu=>hu.mem_nonZeroDivisors)
-private def parameterIndex:Fin 4 ≃ Fin 2 ⊕ Fin 2 where
+  (nonZeroDivisors (lQ0 k)) (lQD (lQD k)) (fun _ hu=>hu.mem_nonZeroDivisors)
+private def lUS:Fin 4 ≃ Fin 2 ⊕ Fin 2 where
  toFun:= ![Sum.inl 0,Sum.inr 0,Sum.inl 1,Sum.inr 1]
  invFun:=Sum.elim ![0,2] ![1,3]
  left_inv:=by
@@ -3728,94 +3728,94 @@ private def parameterIndex:Fin 4 ≃ Fin 2 ⊕ Fin 2 where
   fin_cases i<;>rfl
  right_inv:=by
   rintro (i | i)<;>fin_cases i<;>rfl
-private def polynomialEquiv(k:Type)[Field k]:FlatParameters k ≃+* NestedParameters k:=
- ((renameEquiv k parameterIndex).trans (sumAlgEquiv k (Fin 2) (Fin 2))).toRingEquiv
-private def iteratedEquiv(k:Type)[Field k]:
-  FractionRing (FlatParameters k) ≃+* LineField (LineField k):=
+private def polynomialEquiv(k:Type)[Field k]:lP3 k ≃+* lQI k:=
+ ((renameEquiv k lUS).trans (sumAlgEquiv k (Fin 2) (Fin 2))).toRingEquiv
+private def lS6(k:Type)[Field k]:
+  FractionRing (lP3 k) ≃+* lQD (lQD k):=
  IsFractionRing.ringEquivOfRingEquiv (polynomialEquiv k)
-private theorem iteratedEquiv_base(k:Type)[Field k](x:FlatParameters k):
-  iteratedEquiv k (algebraMap (FlatParameters k) (FractionRing (FlatParameters k)) x) =
-   algebraMap (SeedParameters k) (LineField (LineField k))
-    (algebraMap (NestedParameters k) (SeedParameters k) (polynomialEquiv k x)):=by
+private theorem lS7(k:Type)[Field k](x:lP3 k):
+  lS6 k (algebraMap (lP3 k) (FractionRing (lP3 k)) x) =
+   algebraMap (lQ0 k) (lQD (lQD k))
+    (algebraMap (lQI k) (lQ0 k) (polynomialEquiv k x)):=by
  rw[←IsScalarTower.algebraMap_apply]
  exact IsFractionRing.ringEquivOfRingEquiv_algebraMap (polynomialEquiv k) x
-private abbrev IteratedField:=LineField SeedField
-private abbrev coefficientEquiv:=iteratedEquiv FX
-private theorem coefficientEquiv_C(a:FX):
-  coefficientEquiv (algebraMap FX SectionField a) =
-   algebraMap SeedField IteratedField (algebraMap FX SeedField a):=by
- change coefficientEquiv (algebraMap (FlatParameters FX) SectionField (C a))=_
- rw[iteratedEquiv_base]
- change algebraMap (SeedParameters FX) IteratedField
-  (algebraMap (NestedParameters FX) (SeedParameters FX) (sumAlgEquiv FX _ _ (rename parameterIndex (C a))))=_
+private abbrev lP6:=lQD SeedField
+private abbrev lRE:=lS6 FX
+private theorem lRF(a:FX):
+  lRE (algebraMap FX lE7 a) =
+   algebraMap SeedField lP6 (algebraMap FX SeedField a):=by
+ change lRE (algebraMap (lP3 FX) lE7 (C a))=_
+ rw[lS7]
+ change algebraMap (lQ0 FX) lP6
+  (algebraMap (lQI FX) (lQ0 FX) (sumAlgEquiv FX _ _ (rename lUS (C a))))=_
  rw[rename_C,sumAlgEquiv_C_inl,MvPolynomial.algebraMap_def,map_C]
  rfl
-private theorem coefficientEquiv_seed(i:Fin 2):
-  coefficientEquiv (sliceParameter (![0,2] i))=lineParameter SeedField i:=by
- have hi:parameterIndex (![0,2] i)=Sum.inl i:=by fin_cases i<;>rfl
- unfold sliceParameter lineParameter
- rw[iteratedEquiv_base]
- change algebraMap (SeedParameters FX) IteratedField (algebraMap (NestedParameters FX) (SeedParameters FX)
-  (sumAlgEquiv FX _ _ (rename parameterIndex (MvPolynomial.X (![0,2] i)))))=_
+private theorem lRH(i:Fin 2):
+  lRE (lGe (![0,2] i))=lTY SeedField i:=by
+ have hi:lUS (![0,2] i)=Sum.inl i:=by fin_cases i<;>rfl
+ unfold lGe lTY
+ rw[lS7]
+ change algebraMap (lQ0 FX) lP6 (algebraMap (lQI FX) (lQ0 FX)
+  (sumAlgEquiv FX _ _ (rename lUS (MvPolynomial.X (![0,2] i)))))=_
  rw[rename_X,hi,sumAlgEquiv_X_inl,MvPolynomial.algebraMap_def,map_X]
-private theorem coefficientEquiv_jet(i:Fin 2):
-  coefficientEquiv (sliceParameter (![1,3] i)) =
-   algebraMap SeedField IteratedField (generic i):=by
- have hi:parameterIndex (![1,3] i)=Sum.inr i:=by fin_cases i<;>rfl
- unfold sliceParameter generic
- rw[iteratedEquiv_base]
- change algebraMap (SeedParameters FX) IteratedField (algebraMap (NestedParameters FX) (SeedParameters FX)
-  (sumAlgEquiv FX _ _ (rename parameterIndex (MvPolynomial.X (![1,3] i)))))=_
+private theorem lRG(i:Fin 2):
+  lRE (lGe (![1,3] i)) =
+   algebraMap SeedField lP6 (dIt i):=by
+ have hi:lUS (![1,3] i)=Sum.inr i:=by fin_cases i<;>rfl
+ unfold lGe dIt
+ rw[lS7]
+ change algebraMap (lQ0 FX) lP6 (algebraMap (lQI FX) (lQ0 FX)
+  (sumAlgEquiv FX _ _ (rename lUS (MvPolynomial.X (![1,3] i)))))=_
  rw[rename_X,hi,sumAlgEquiv_X_inr,MvPolynomial.algebraMap_def,map_C]
  rfl
-private def extendCoefficients:CurvePoly SeedField →+* CurvePoly IteratedField:=
- MvPolynomial.map (algebraMap SeedField IteratedField)
-private def substituteJet:SectionAmbient →+* CurvePoly IteratedField:=
- eval₂Hom (C.comp coefficientEquiv.toRingHom)
+private def lSh:lP1 SeedField →+* lP1 lP6:=
+ MvPolynomial.map (algebraMap SeedField lP6)
+private def lXs:lE6 →+* lP1 lP6:=
+ eval₂Hom (C.comp lRE.toRingHom)
   ![MvPolynomial.X (some 0),MvPolynomial.X (some 1),
-   C (coefficientEquiv (sliceParameter 3))-C (coefficientEquiv (sliceParameter 1))*MvPolynomial.X none,
+   C (lRE (lGe 3))-C (lRE (lGe 1))*MvPolynomial.X none,
    MvPolynomial.X none]
-private theorem substituteJet_surjective:Function.Surjective substituteJet:=by
- let includeFree:CurvePoly IteratedField →+* SectionAmbient:=
-  eval₂Hom (C.comp coefficientEquiv.symm.toRingHom)
+private theorem lXv:Function.Surjective lXs:=by
+ let includeFree:lP1 lP6 →+* lE6:=
+  eval₂Hom (C.comp lRE.symm.toRingHom)
    (fun i=>i.elim (MvPolynomial.X 3) (fun j=>MvPolynomial.X (![0,1] j)))
- have h:substituteJet.comp includeFree=RingHom.id _:=by
+ have h:lXs.comp includeFree=RingHom.id _:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp[includeFree,substituteJet]
+    simp[includeFree,lXs]
   · rintro (_ | i)
-    · simp[includeFree,substituteJet]
-    · fin_cases i<;>simp[includeFree,substituteJet]
+    · simp[includeFree,lXs]
+    · fin_cases i<;>simp[includeFree,lXs]
  intro p
  exact⟨includeFree p,DFunLike.congr_fun h p⟩
-private theorem substituteJet_comp:
-  substituteJet.comp sectionBase=extendCoefficients.comp jetSliceMap:=by
- have h1:=coefficientEquiv_jet 0
- have h3:=coefficientEquiv_jet 1
- change coefficientEquiv (sliceParameter 1)=_ at h1
- change coefficientEquiv (sliceParameter 3)=_ at h3
+private theorem lXt:
+  lXs.comp lF1=lSh.comp lTF:=by
+ have h1:=lRG 0
+ have h3:=lRG 1
+ change lRE (lGe 1)=_ at h1
+ change lRE (lGe 3)=_ at h3
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp[substituteJet,sectionBase,extendCoefficients,jetSliceMap,coefficientEquiv_C]
+   simp[lXs,lF1,lSh,lTF,lRF]
  · intro i
-   fin_cases i<;>simp[substituteJet,sectionBase,extendCoefficients,jetSliceMap,h1,h3]
-private theorem substituteJet_ideal(I:Ideal Ambient):
-  (I.map sectionBase⊔Ideal.span {sectionSeedLine,sectionJetLine}).map substituteJet =
-   seedFibreIdeal (jetSliceIdeal I):=by
- have h0:=coefficientEquiv_seed 0
- have h2:=coefficientEquiv_seed 1
- change coefficientEquiv (sliceParameter 0)=_ at h0
- change coefficientEquiv (sliceParameter 2)=_ at h2
- have hseed:substituteJet sectionSeedLine =
-   MvPolynomial.X (some 0)+C (lineParameter SeedField 0)*MvPolynomial.X (some 1)-C (lineParameter SeedField 1):=by
-  simp[sectionSeedLine,substituteJet,h0,h2]
- have hjet:substituteJet sectionJetLine=0:=by
-  simp[sectionJetLine,substituteJet]
- simp[seedFibreIdeal,jetSliceIdeal, ←show extendCoefficients =
-  MvPolynomial.map (algebraMap SeedField IteratedField) from rfl,
+   fin_cases i<;>simp[lXs,lF1,lSh,lTF,h1,h3]
+private theorem lXu(I:Ideal dJB):
+  (I.map lF1⊔Ideal.span {lF4,lF3}).map lXs =
+   lWp (lTE I):=by
+ have h0:=lRH 0
+ have h2:=lRH 1
+ change lRE (lGe 0)=_ at h0
+ change lRE (lGe 2)=_ at h2
+ have hseed:lXs lF4 =
+   MvPolynomial.X (some 0)+C (lTY SeedField 0)*MvPolynomial.X (some 1)-C (lTY SeedField 1):=by
+  simp[lF4,lXs,h0,h2]
+ have hjet:lXs lF3=0:=by
+  simp[lF3,lXs]
+ simp[lWp,lTE, ←show lSh =
+  MvPolynomial.map (algebraMap SeedField lP6) from rfl,
   Ideal.span_insert,Ideal.map_sup,Ideal.map_span,Set.image_singleton,
-  Ideal.map_map,substituteJet_comp,hseed,hjet]
-private theorem finite_rank_of_surjective{F G M N:Type} [Field F][Field G]
+  Ideal.map_map,lXt,hseed,hjet]
+private theorem lSE{F G M N:Type} [Field F][Field G]
   [AddCommGroup M][AddCommGroup N][Module F M][Module G N][Module.Finite F M]
   {σ:F →+* G}(l:M →ₛₗ[σ] N)(hl:Function.Surjective l):
   Module.Finite G N∧Module.finrank G N≤Module.finrank F M:=by
@@ -3828,57 +3828,57 @@ private theorem finite_rank_of_surjective{F G M N:Type} [Field F][Field G]
   rw[Set.range_comp]
   exact Submodule.image_span_subset_span l _ ⟨x,by rw[b.span_eq];trivial,rfl⟩
  simpa using finrank_le_of_span_eq_top hspan
-theorem proof:K1_14_2_2_7_4.c2:=by
+theorem proof:lQs.c2:=by
  intro I hfinite
  let _:=hfinite
- let J:=I.map sectionBase⊔Ideal.span {sectionSeedLine,sectionJetLine}
- let J':=seedFibreIdeal (jetSliceIdeal I)
- have h:J≤J'.comap substituteJet:=
-  Ideal.map_le_iff_le_comap.mp (substituteJet_ideal I).le
- let q:OverMixed I →+* SeedFibre (jetSliceIdeal I):=Ideal.quotientMap J' substituteJet h
- let l:OverMixed I →ₛₗ[coefficientEquiv.toRingHom] SeedFibre (jetSliceIdeal I):=
+ let J:=I.map lF1⊔Ideal.span {lF4,lF3}
+ let J':=lWp (lTE I)
+ have h:J≤J'.comap lXs:=
+  Ideal.map_le_iff_le_comap.mp (lXu I).le
+ let q:lEZ I →+* lQZ (lTE I):=Ideal.quotientMap J' lXs h
+ let l:lEZ I →ₛₗ[lRE.toRingHom] lQZ (lTE I):=
   { q.toAddMonoidHom with
     map_smul':=by
      intro a x
-     change q (a•x)=coefficientEquiv a•q x
-     rw[Algebra.smul_def a x,Algebra.smul_def (coefficientEquiv a) (q x),map_mul]
+     change q (a•x)=lRE a•q x
+     rw[Algebra.smul_def a x,Algebra.smul_def (lRE a) (q x),map_mul]
      congr 1
-     change Ideal.quotientMap J' substituteJet h (Ideal.Quotient.mk J (C a)) =
-      Ideal.Quotient.mk J' (C (coefficientEquiv a))
+     change Ideal.quotientMap J' lXs h (Ideal.Quotient.mk J (C a)) =
+      Ideal.Quotient.mk J' (C (lRE a))
      rw[Ideal.quotientMap_mk]
-     simp[substituteJet] }
- have hl:Function.Surjective l:=Ideal.quotientMap_surjective (H:=h) substituteJet_surjective
- exact finite_rank_of_surjective l hl
+     simp[lXs] }
+ have hl:Function.Surjective l:=Ideal.quotientMap_surjective (H:=h) lXv
+ exact lSE l hl
 end
-end K1_14_2_2_7_4_2
+end lQt
 end
 section
-namespace K1_14_2_2_7_4_4_1
+namespace lQw
 noncomputable section
-open K1_14_2 K1_14_2_2_7_4 K1_14_2_2_7_4_4
+open dHs lQs lQv
 open Polynomial
 open scoped TensorProduct nonZeroDivisors
 variable{k A:Type} [Field k][CommRing A][Algebra k A]
-abbrev polynomialFractionMap(A:Type) [CommRing A]:(Polynomial A) →+* FractionRing ((Polynomial A)):=
+abbrev lVt(A:Type) [CommRing A]:(Polynomial A) →+* FractionRing ((Polynomial A)):=
  algebraMap _ _
-private theorem tensor_embedding[IsDomain A]:
-  ∃g:(A ⊗[k] SlopeField k) →+* FractionRing ((Polynomial A)),
+private theorem lXy[IsDomain A]:
+  ∃g:(A ⊗[k] dJ1 k) →+* FractionRing ((Polynomial A)),
    Function.Injective g ∧
-   (∀a:A,g (a ⊗ₜ[k] 1)=polynomialFractionMap A (C a)) ∧
-   (∀p:(Polynomial k),g (1 ⊗ₜ[k] algebraMap (Polynomial k) (SlopeField k) p) =
-    polynomialFractionMap A (p.map (algebraMap k A))):=by
+   (∀a:A,g (a ⊗ₜ[k] 1)=lVt A (C a)) ∧
+   (∀p:(Polynomial k),g (1 ⊗ₜ[k] algebraMap (Polynomial k) (dJ1 k) p) =
+    lVt A (p.map (algebraMap k A))):=by
  let P:=(Polynomial k)
  let M:=nonZeroDivisors P
  let R:=A ⊗[k] P
  let ι:P →ₐ[k] R:=Algebra.TensorProduct.includeRight
  let S:=Localization (M.map ι)
  let e:(Polynomial A) ≃ₐ[A] R:=polyEquivTensor' k A
- let E:=IsLocalization.tensorProductEquivOfMapIncludeRight k A M (SlopeField k) S
- let j:=(polynomialFractionMap A).comp e.symm.toRingHom
+ let E:=IsLocalization.tensorProductEquivOfMapIncludeRight k A M (dJ1 k) S
+ let j:=(lVt A).comp e.symm.toRingHom
  have hj:Function.Injective j:=(IsFractionRing.injective _ _).comp e.symm.injective
  have he (a:A) (p:P):j (a ⊗ₜ[k] p) =
-   polynomialFractionMap A (C a*p.map (algebraMap k A)):=by
-  change polynomialFractionMap A ((polyEquivTensor k A).symm (a ⊗ₜ[k] p))=_
+   lVt A (C a*p.map (algebraMap k A)):=by
+  change lVt A ((polyEquivTensor k A).symm (a ⊗ₜ[k] p))=_
   rw[polyEquivTensor_symm_apply_tmul_eq_smul,Algebra.smul_def]
   rfl
  have hu:∀p:M.map ι,IsUnit (j p):=by
@@ -3896,147 +3896,147 @@ private theorem tensor_embedding[IsDomain A]:
     fun h=>congrArg (algebraMap R S) (hj h)⟩)
  refine⟨g.comp E.toRingHom,hg_inj.comp E.injective, ?_, ?_⟩
  · intro a
-   change g (E (a ⊗ₜ[k] (1:SlopeField k)))=_
-   rw[←map_one (algebraMap P (SlopeField k)),
+   change g (E (a ⊗ₜ[k] (1:dJ1 k)))=_
+   rw[←map_one (algebraMap P (dJ1 k)),
     IsLocalization.tensorProductEquivOfMapIncludeRight_tmul,hg,he,
     Polynomial.map_one,mul_one]
  · intro p
-   change g (E ((1:A) ⊗ₜ[k] algebraMap P (SlopeField k) p))=_
+   change g (E ((1:A) ⊗ₜ[k] algebraMap P (dJ1 k) p))=_
    rw[IsLocalization.tensorProductEquivOfMapIncludeRight_tmul,hg,he,map_one,one_mul]
-theorem slope_embedding(D:Ideal (CurvePoly k))[D.IsPrime]:
+theorem lXd(D:Ideal (lP1 k))[D.IsPrime]:
   let A:=CoordinateRing D
   let L:=FractionRing ((Polynomial A))
-  ∃g:SlopedCurve D →+* L,
+  ∃g:lQ4 D →+* L,
    Function.Injective g ∧
-   (∀f:CurvePoly k,g (extendElement D f) =
-    polynomialFractionMap A (C (Ideal.Quotient.mk D f))) ∧
-   (∀p:(Polynomial k),g (algebraMap (SlopeField k) (SlopedCurve D)
-     (algebraMap (Polynomial k) (SlopeField k) p)) =
-    polynomialFractionMap A (p.map (algebraMap k A))):=by
+   (∀f:lP1 k,g (lSi D f) =
+    lVt A (C (Ideal.Quotient.mk D f))) ∧
+   (∀p:(Polynomial k),g (algebraMap (dJ1 k) (lQ4 D)
+     (algebraMap (Polynomial k) (dJ1 k) p)) =
+    lVt A (p.map (algebraMap k A))):=by
  dsimp only
  let A:=CoordinateRing D
- let e:(A ⊗[k] SlopeField k) ≃+* SlopedCurve D:=
-  (Algebra.TensorProduct.comm k A (SlopeField k)).toRingEquiv.trans
-   (slopeBaseChange D).toRingEquiv
- obtain⟨g,hg,ha,hp⟩:=tensor_embedding (k:=k) (A:=A)
+ let e:(A ⊗[k] dJ1 k) ≃+* lQ4 D:=
+  (Algebra.TensorProduct.comm k A (dJ1 k)).toRingEquiv.trans
+   (lW7 D).toRingEquiv
+ obtain⟨g,hg,ha,hp⟩:=lXy (k:=k) (A:=A)
  refine⟨g.comp e.symm.toRingHom, ?_, ?_, ?_⟩
  · change Function.Injective (fun x=>g (e.symm x))
    exact hg.comp e.symm.injective
  · intro f
-   have he:e (Ideal.Quotient.mk D f ⊗ₜ[k] (1:SlopeField k))=extendElement D f:=by
-    change slopeBaseChange D (Algebra.TensorProduct.comm k A (SlopeField k)
-     (Ideal.Quotient.mk D f ⊗ₜ[k] (1:SlopeField k)))=_
+   have he:e (Ideal.Quotient.mk D f ⊗ₜ[k] (1:dJ1 k))=lSi D f:=by
+    change lW7 D (Algebra.TensorProduct.comm k A (dJ1 k)
+     (Ideal.Quotient.mk D f ⊗ₜ[k] (1:dJ1 k)))=_
     rw[Algebra.TensorProduct.comm_tmul]
-    exact slopeBaseChange_mk D f
+    exact lW8 D f
    rw[←he]
    change g (e.symm (e _))=_
    rw[RingEquiv.symm_apply_apply]
    exact ha _
  · intro p
-   have he:e (1 ⊗ₜ[k] algebraMap (Polynomial k) (SlopeField k) p) =
-    algebraMap (SlopeField k) (SlopedCurve D) (algebraMap (Polynomial k) (SlopeField k) p):=by
-    change slopeBaseChange D (Algebra.TensorProduct.comm k A (SlopeField k)
-     (1 ⊗ₜ[k] algebraMap (Polynomial k) (SlopeField k) p))=_
+   have he:e (1 ⊗ₜ[k] algebraMap (Polynomial k) (dJ1 k) p) =
+    algebraMap (dJ1 k) (lQ4 D) (algebraMap (Polynomial k) (dJ1 k) p):=by
+    change lW7 D (Algebra.TensorProduct.comm k A (dJ1 k)
+     (1 ⊗ₜ[k] algebraMap (Polynomial k) (dJ1 k) p))=_
     rw[Algebra.TensorProduct.comm_tmul]
-    exact(slopeBaseChange D).commutes _
+    exact(lW7 D).commutes _
    rw[←he]
    change g (e.symm (e _))=_
    rw[RingEquiv.symm_apply_apply]
    exact hp _
 end
-end K1_14_2_2_7_4_4_1
+end lQw
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4_3
+namespace lQu
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7_4 MvPolynomial
+open a6C dHs lEQ lQs MvPolynomial
 open scoped TensorProduct
 private abbrev Parameters(k:Type)[Field k]:=MvPolynomial (Fin 2) k
-private abbrev ParameterField(k:Type)[Field k]:=FractionRing (Parameters k)
-private def jetPolynomial(k:Type)[Field k]:Parameters k →+* Polynomial (Parameters k):=
+private abbrev lQM(k:Type)[Field k]:=FractionRing (Parameters k)
+private def lTy(k:Type)[Field k]:Parameters k →+* Polynomial (Parameters k):=
  MvPolynomial.eval₂Hom (Polynomial.C.comp MvPolynomial.C)
   ![Polynomial.C (MvPolynomial.X 1)-Polynomial.C (MvPolynomial.X 0)*Polynomial.X,
    Polynomial.X]
-private theorem jetPolynomial_injective(k:Type)[Field k]:
-  Function.Injective (jetPolynomial k):=by
+private theorem lTB(k:Type)[Field k]:
+  Function.Injective (lTy k):=by
  let s:Parameters k →+* Parameters k:=MvPolynomial.eval₂Hom MvPolynomial.C ![0,MvPolynomial.X 0]
  let r:Polynomial (Parameters k) →+* Parameters k:=Polynomial.eval₂RingHom s (MvPolynomial.X 1)
- have hr:r.comp (jetPolynomial k)=RingHom.id _:=by
+ have hr:r.comp (lTy k)=RingHom.id _:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp[r,s,jetPolynomial,RingHom.comp_apply]
+    simp[r,s,lTy,RingHom.comp_apply]
   · intro i
-    fin_cases i<;>simp[r,s,jetPolynomial]
+    fin_cases i<;>simp[r,s,lTy]
  exact Function.LeftInverse.injective (g:=r) (fun p=>RingHom.congr_fun hr p)
-private def jetPolynomialToField(k:Type)[Field k]:
-  Parameters k →+* VField (ParameterField k):=
- (algebraMap (Polynomial (ParameterField k)) (VField (ParameterField k))).comp
-  ((Polynomial.mapRingHom (algebraMap (Parameters k) (ParameterField k))).comp (jetPolynomial k))
-private theorem jetPolynomialToField_injective(k:Type)[Field k]:
-  Function.Injective (jetPolynomialToField k):=by
+private def lTz(k:Type)[Field k]:
+  Parameters k →+* lQ8 (lQM k):=
+ (algebraMap (Polynomial (lQM k)) (lQ8 (lQM k))).comp
+  ((Polynomial.mapRingHom (algebraMap (Parameters k) (lQM k))).comp (lTy k))
+private theorem lTA(k:Type)[Field k]:
+  Function.Injective (lTz k):=by
  change Function.Injective
-  (algebraMap (Polynomial (ParameterField k)) (VField (ParameterField k)) ∘
-   Polynomial.map (algebraMap (Parameters k) (ParameterField k)) ∘ jetPolynomial k)
+  (algebraMap (Polynomial (lQM k)) (lQ8 (lQM k)) ∘
+   Polynomial.map (algebraMap (Parameters k) (lQM k)) ∘ lTy k)
  exact(IsFractionRing.injective _ _).comp
-  ((Polynomial.map_injective _ (IsFractionRing.injective _ _)).comp (jetPolynomial_injective k))
-private def jetCoefficients(k:Type)[Field k]:
-  ParameterField k →+* VField (ParameterField k):=
- IsFractionRing.lift (jetPolynomialToField_injective k)
-private theorem jetCoefficients_algebraMap(k:Type)[Field k](q:Parameters k):
-  jetCoefficients k (algebraMap (Parameters k) (ParameterField k) q) =
-   jetPolynomialToField k q:=
+  ((Polynomial.map_injective _ (IsFractionRing.injective _ _)).comp (lTB k))
+private def lTa(k:Type)[Field k]:
+  lQM k →+* lQ8 (lQM k):=
+ IsFractionRing.lift (lTA k)
+private theorem lTc(k:Type)[Field k](q:Parameters k):
+  lTa k (algebraMap (Parameters k) (lQM k) q) =
+   lTz k q:=
  IsFractionRing.lift_algebraMap _ q
-private theorem jetCoefficients_const(k:Type)[Field k](a:k):
-  jetCoefficients k (algebraMap k (ParameterField k) a) =
-   algebraMap (ParameterField k) (VField (ParameterField k)) (algebraMap k (ParameterField k) a):=by
- change jetCoefficients k (algebraMap (Parameters k) (ParameterField k) (MvPolynomial.C a))=_
- rw[jetCoefficients_algebraMap]
- simp only[jetPolynomialToField,RingHom.comp_apply,jetPolynomial,MvPolynomial.eval₂Hom_C,
+private theorem lTd(k:Type)[Field k](a:k):
+  lTa k (algebraMap k (lQM k) a) =
+   algebraMap (lQM k) (lQ8 (lQM k)) (algebraMap k (lQM k) a):=by
+ change lTa k (algebraMap (Parameters k) (lQM k) (MvPolynomial.C a))=_
+ rw[lTc]
+ simp only[lTz,RingHom.comp_apply,lTy,MvPolynomial.eval₂Hom_C,
   Polynomial.coe_mapRingHom,Polynomial.map_C]
- exact(IsScalarTower.algebraMap_apply (ParameterField k) (Polynomial (ParameterField k))
-  (VField (ParameterField k)) (algebraMap k (ParameterField k) a)).symm
-private theorem coeffCast(k:Type)[Field k](a:ParameterField k):
-  algebraMap (Polynomial (ParameterField k)) (VField (ParameterField k)) (Polynomial.C a) =
-   algebraMap (ParameterField k) (VField (ParameterField k)) a:=
- (IsScalarTower.algebraMap_apply (ParameterField k) (Polynomial (ParameterField k))
-  (VField (ParameterField k)) a).symm
-private theorem jetPolynomial_x0(k:Type)[Field k]:
-  jetPolynomial k (MvPolynomial.X 0) =
+ exact(IsScalarTower.algebraMap_apply (lQM k) (Polynomial (lQM k))
+  (lQ8 (lQM k)) (algebraMap k (lQM k) a)).symm
+private theorem lRD(k:Type)[Field k](a:lQM k):
+  algebraMap (Polynomial (lQM k)) (lQ8 (lQM k)) (Polynomial.C a) =
+   algebraMap (lQM k) (lQ8 (lQM k)) a:=
+ (IsScalarTower.algebraMap_apply (lQM k) (Polynomial (lQM k))
+  (lQ8 (lQM k)) a).symm
+private theorem lTC(k:Type)[Field k]:
+  lTy k (MvPolynomial.X 0) =
    Polynomial.C (MvPolynomial.X 1)-Polynomial.C (MvPolynomial.X 0)*Polynomial.X:=by
- simp[jetPolynomial]
-private theorem jetCoefficients_v(k:Type)[Field k]:
-  jetCoefficients k (algebraMap (Parameters k) (ParameterField k) (MvPolynomial.X 1)) =
-   algebraMap (Polynomial (ParameterField k)) (VField (ParameterField k)) Polynomial.X:=by
- rw[jetCoefficients_algebraMap]
- simp[jetPolynomialToField,jetPolynomial]
-private theorem map_affine{R S F A:Type} [CommRing R][CommRing S][CommRing F][CommRing A]
+ simp[lTy]
+private theorem lTf(k:Type)[Field k]:
+  lTa k (algebraMap (Parameters k) (lQM k) (MvPolynomial.X 1)) =
+   algebraMap (Polynomial (lQM k)) (lQ8 (lQM k)) Polynomial.X:=by
+ rw[lTc]
+ simp[lTz,lTy]
+private theorem lUe{R S F A:Type} [CommRing R][CommRing S][CommRing F][CommRing A]
   (m:R →+* S)(j:Polynomial S →+* F)(i:S →+* F)(c:F →+* A)
   (hi:∀x,j (Polynomial.C x)=i x)(t b:R):
   c (i (m b))-c (i (m t))*c (j Polynomial.X) =
    c (j (Polynomial.map m (Polynomial.C b-Polynomial.C t*Polynomial.X))):=by
  simp only[Polynomial.map_sub,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,
   map_sub,map_mul,hi]
-private theorem sliceMaps:
-  (vFibreMap SeedField).comp jetSliceMap =
-   (MvPolynomial.map (jetCoefficients FX)).comp mapGenericJets:=by
+private theorem lWV:
+  (lXI SeedField).comp lTF =
+   (MvPolynomial.map (lTa FX)).comp lFO:=by
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp[RingHom.comp_apply,vFibreMap,jetSliceMap,mapGenericJets,jetCoefficients_const]
+   simp[RingHom.comp_apply,lXI,lTF,lFO,lTd]
  · intro i
    fin_cases i <;>
-    simp[RingHom.comp_apply,vFibreMap,jetSliceMap,mapGenericJets,generic,jetCoefficients_v]
-   simp only[jetCoefficients_algebraMap,jetPolynomialToField,RingHom.comp_apply,
-    Polynomial.coe_mapRingHom,jetPolynomial_x0]
-   exact map_affine (algebraMap Seeds SeedField)
-    (algebraMap (Polynomial SeedField) (VField SeedField))
-    (algebraMap SeedField (VField SeedField)) MvPolynomial.C (coeffCast FX)
+    simp[RingHom.comp_apply,lXI,lTF,lFO,dIt,lTf]
+   simp only[lTc,lTz,RingHom.comp_apply,
+    Polynomial.coe_mapRingHom,lTC]
+   exact lUe (algebraMap Seeds SeedField)
+    (algebraMap (Polynomial SeedField) (lQ8 SeedField))
+    (algebraMap SeedField (lQ8 SeedField)) MvPolynomial.C (lRD FX)
     (MvPolynomial.X 0) (MvPolynomial.X 1)
-private theorem sliceIdeal(I:Ideal Ambient):
-  (jetSliceIdeal I).map (vFibreMap SeedField) =
-   (I.map mapGenericJets).map (MvPolynomial.map (jetCoefficients FX)):=by
- rw[jetSliceIdeal,Ideal.map_map,Ideal.map_map,sliceMaps]
-private def extendQuotient{k E σ:Type} [Field k][Field E][Algebra k E]
+private theorem fDX(I:Ideal dJB):
+  (lTE I).map (lXI SeedField) =
+   (I.map lFO).map (MvPolynomial.map (lTa FX)):=by
+ rw[lTE,Ideal.map_map,Ideal.map_map,lWV]
+private def lSk{k E σ:Type} [Field k][Field E][Algebra k E]
   (J:Ideal (MvPolynomial σ k)):
   E ⊗[k] CoordinateRing J ≃ₐ[E]
    CoordinateRing (J.map (MvPolynomial.map (algebraMap k E))):=by
@@ -4054,50 +4054,50 @@ private def extendQuotient{k E σ:Type} [Field k][Field E][Algebra k E]
   (Ideal.quotientEquivAlg _ _ e ?_)
  rw[←he, ←Ideal.map_map]
  rfl
-private theorem extendedRank{k E σ:Type} [Field k][Field E][Algebra k E]
+private theorem lSo{k E σ:Type} [Field k][Field E][Algebra k E]
   (J:Ideal (MvPolynomial σ k))[Module.Finite k (CoordinateRing J)]:
   Module.Finite E (CoordinateRing (J.map (MvPolynomial.map (algebraMap k E)))) ∧
   Module.finrank E (CoordinateRing (J.map (MvPolynomial.map (algebraMap k E)))) =
    Module.finrank k (CoordinateRing J):=by
- let e:=(extendQuotient (E:=E) J).toLinearEquiv
+ let e:=(lSk (E:=E) J).toLinearEquiv
  exact⟨Module.Finite.of_surjective e.toLinearMap e.surjective,
   e.finrank_eq.symm.trans Module.finrank_baseChange⟩
-theorem proof:K1_14_2_2_7_4.c3:=by
+theorem proof:lQs.c3:=by
  intro I hI
- let:Algebra SeedField (VField SeedField):=(jetCoefficients FX).toAlgebra
- obtain⟨hfinite,hrank⟩:=extendedRank (E:=VField SeedField) (I.map mapGenericJets)
- change Module.Finite (VField SeedField) (CoordinateRing ((jetSliceIdeal I).map (vFibreMap SeedField))) ∧
-  Module.finrank (VField SeedField) (CoordinateRing ((jetSliceIdeal I).map (vFibreMap SeedField))) ≤
-   Module.finrank SeedField (OverJets I)
- rw[sliceIdeal]
+ let:Algebra SeedField (lQ8 SeedField):=(lTa FX).toAlgebra
+ obtain⟨hfinite,hrank⟩:=lSo (E:=lQ8 SeedField) (I.map lFO)
+ change Module.Finite (lQ8 SeedField) (CoordinateRing ((lTE I).map (lXI SeedField))) ∧
+  Module.finrank (lQ8 SeedField) (CoordinateRing ((lTE I).map (lXI SeedField))) ≤
+   Module.finrank SeedField (lEY I)
+ rw[fDX]
  exact⟨hfinite,hrank.le⟩
 end
-end K1_14_2_2_7_4_3
+end lQu
 end
 section
 set_option maxHeartbeats 500000
-namespace K1_14_2_2_7_3_2
+namespace lQr
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7_3 MvPolynomial
+open a6C dHs lEQ lQp MvPolynomial
 open scoped nonZeroDivisors TensorProduct
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-private abbrev TwoStageField:=PlaneField SeedField
-private abbrev TwoStageAmbient:=MvPolynomial (Fin 4) TwoStageField
-private abbrev ParameterRing:=MvPolynomial (Fin 4) FX
-private abbrev Nested:=MvPolynomial (Fin 2) Seeds
-private abbrev Localized:=MvPolynomial (Fin 2) SeedField
+private abbrev lQ6:=lQP SeedField
+private abbrev lQ5:=MvPolynomial (Fin 4) lQ6
+private abbrev dJX:=MvPolynomial (Fin 4) FX
+private abbrev lQH:=MvPolynomial (Fin 2) Seeds
+private abbrev lQF:=MvPolynomial (Fin 2) SeedField
 private def indices:Fin 4 ≃ Fin 2 ⊕ Fin 2:=
  (Equiv.swap 1 2).trans (finSumFinEquiv (m:=2) (n:=2)).symm
 private def nest(k:Type)[Field k]:
   MvPolynomial (Fin 4) k ≃+* MvPolynomial (Fin 2) (MvPolynomial (Fin 2) k):=
  ((renameEquiv k indices).trans (sumAlgEquiv k (Fin 2) (Fin 2))).toRingEquiv
-private theorem coefficients_exists(k:Type)[Field k]:
-  ∃e:RingEquiv (FractionRing (MvPolynomial (Fin 4) k)) (PlaneField (PlaneField k)),
+private theorem lRL(k:Type)[Field k]:
+  ∃e:RingEquiv (FractionRing (MvPolynomial (Fin 4) k)) (lQP (lQP k)),
    ∀p:MvPolynomial (Fin 4) k,
     e (algebraMap (MvPolynomial (Fin 4) k) (FractionRing (MvPolynomial (Fin 4) k)) p) =
-     algebraMap (MvPolynomial (Fin 2) (PlaneField k)) (PlaneField (PlaneField k))
+     algebraMap (MvPolynomial (Fin 2) (lQP k)) (lQP (lQP k))
       (algebraMap (MvPolynomial (Fin 2) (MvPolynomial (Fin 2) k))
-       (MvPolynomial (Fin 2) (PlaneField k)) (nest k p)):=by
+       (MvPolynomial (Fin 2) (lQP k)) (nest k p)):=by
  let P:=MvPolynomial (Fin 2) k
  let H:=FractionRing P
  let B:=MvPolynomial (Fin 4) k
@@ -4123,93 +4123,93 @@ private theorem coefficients_exists(k:Type)[Field k]:
  change e (algebraMap B F p)=algebraMap S T (algebraMap N S (s p))
  rw[←IsScalarTower.algebraMap_apply N S T]
  exact IsFractionRing.ringEquivOfRingEquiv_algebraMap s p
-private def coefficients:RingEquiv SectionField TwoStageField:=
- (coefficients_exists FX).choose
-private theorem coefficients_on_polynomial(p:ParameterRing):
-  coefficients (algebraMap ParameterRing SectionField p) =
-   algebraMap Localized TwoStageField (algebraMap Nested Localized (nest FX p)):=
- (coefficients_exists FX).choose_spec p
-private theorem coefficients_on_ground(x:FX):
-  coefficients (algebraMap FX SectionField x) =
-   algebraMap SeedField TwoStageField (algebraMap FX SeedField x):=by
- change coefficients (algebraMap ParameterRing SectionField (C x))=_
- rw[coefficients_on_polynomial]
- change algebraMap Localized TwoStageField
-  (algebraMap Nested Localized (sumAlgEquiv _ _ _ (renameEquiv FX indices (C x))))=_
+private def coefficients:RingEquiv lE7 lQ6:=
+ (lRL FX).choose
+private theorem lRQ(p:dJX):
+  coefficients (algebraMap dJX lE7 p) =
+   algebraMap lQF lQ6 (algebraMap lQH lQF (nest FX p)):=
+ (lRL FX).choose_spec p
+private theorem lRP(x:FX):
+  coefficients (algebraMap FX lE7 x) =
+   algebraMap SeedField lQ6 (algebraMap FX SeedField x):=by
+ change coefficients (algebraMap dJX lE7 (C x))=_
+ rw[lRQ]
+ change algebraMap lQF lQ6
+  (algebraMap lQH lQF (sumAlgEquiv _ _ _ (renameEquiv FX indices (C x))))=_
  rw[renameEquiv_apply,rename_C,sumAlgEquiv_C_inl,MvPolynomial.algebraMap_def,map_C]
  rfl
-private theorem coefficients_outer{i:Fin 4}{j:Fin 2}(h:indices i=Sum.inl j):
-  coefficients (sliceParameter i)=planeScalar SeedField j:=by
- rw[sliceParameter,coefficients_on_polynomial]
- change algebraMap Localized TwoStageField
-  (algebraMap Nested Localized (sumAlgEquiv _ _ _ (renameEquiv FX indices (MvPolynomial.X i))))=_
+private theorem lRR{i:Fin 4}{j:Fin 2}(h:indices i=Sum.inl j):
+  coefficients (lGe i)=lVj SeedField j:=by
+ rw[lGe,lRQ]
+ change algebraMap lQF lQ6
+  (algebraMap lQH lQF (sumAlgEquiv _ _ _ (renameEquiv FX indices (MvPolynomial.X i))))=_
  rw[renameEquiv_apply,rename_X,h,sumAlgEquiv_X_inl,
   MvPolynomial.algebraMap_def,map_X]
  rfl
-private theorem coefficients_inner{i:Fin 4}{j:Fin 2}(h:indices i=Sum.inr j):
-  coefficients (sliceParameter i)=algebraMap SeedField TwoStageField (generic j):=by
- rw[sliceParameter,coefficients_on_polynomial]
- change algebraMap Localized TwoStageField
-  (algebraMap Nested Localized (sumAlgEquiv _ _ _ (renameEquiv FX indices (MvPolynomial.X i))))=_
+private theorem lRN{i:Fin 4}{j:Fin 2}(h:indices i=Sum.inr j):
+  coefficients (lGe i)=algebraMap SeedField lQ6 (dIt j):=by
+ rw[lGe,lRQ]
+ change algebraMap lQF lQ6
+  (algebraMap lQH lQF (sumAlgEquiv _ _ _ (renameEquiv FX indices (MvPolynomial.X i))))=_
  rw[renameEquiv_apply,rename_X,h,sumAlgEquiv_X_inr,
   MvPolynomial.algebraMap_def,map_C]
  rfl
-private def ambientEquiv:SectionAmbient ≃+* TwoStageAmbient:=
+private def lRi:lE6 ≃+* lQ5:=
  MvPolynomial.mapEquiv (Fin 4) coefficients
-private theorem ambientEquiv_base:
-  ambientEquiv.toRingHom.comp sectionBase=(genericBase SeedField).comp (genericBase FX):=by
+private theorem lRj:
+  lRi.toRingHom.comp lF1=(lSN SeedField).comp (lSN FX):=by
  apply MvPolynomial.ringHom_ext
  · intro x
-   simp only[RingHom.comp_apply,sectionBase,genericBase,map_C]
-   change ambientEquiv (C (algebraMap FX SectionField x)) =
-    C (algebraMap SeedField TwoStageField (algebraMap FX SeedField x))
-   rw[ambientEquiv,mapEquiv_apply,map_C]
-   exact congrArg C (coefficients_on_ground x)
+   simp only[RingHom.comp_apply,lF1,lSN,map_C]
+   change lRi (C (algebraMap FX lE7 x)) =
+    C (algebraMap SeedField lQ6 (algebraMap FX SeedField x))
+   rw[lRi,mapEquiv_apply,map_C]
+   exact congrArg C (lRP x)
  · intro i
-   simp[ambientEquiv,sectionBase,genericBase]
-private theorem ordinateEquation_image:
-  ambientEquiv (MvPolynomial.X 2-C (sliceParameter 3))=genericBase SeedField (ySection 2):=by
- have hy:=coefficients_inner (i:=3) (j:=1) rfl
- simp[ambientEquiv,mapEquiv_apply,genericBase,ySection,hy]
-private theorem seedEquation_image:
-  ambientEquiv sectionSeedLine =
-   MvPolynomial.X 0+C (planeScalar SeedField 0)*MvPolynomial.X 1-C (planeScalar SeedField 1):=by
- have hs:=coefficients_outer (i:=0) (j:=0) rfl
- have ht:=coefficients_outer (i:=2) (j:=1) rfl
- simp[ambientEquiv,mapEquiv_apply,sectionSeedLine,hs,ht]
-private theorem derivativeEquation_image:
-  ambientEquiv (MvPolynomial.X 3-C (sliceParameter 2))=MvPolynomial.X 3-C (planeScalar SeedField 1):=by
- have hv:=coefficients_outer (i:=2) (j:=1) rfl
- simp[ambientEquiv,mapEquiv_apply,hv]
-private def flatIdeal(I:Ideal Ambient)(cut:SectionAmbient):Ideal SectionAmbient:=
- I.map sectionBase⊔Ideal.span {cut,MvPolynomial.X 2-C (sliceParameter 3)}
-private theorem flatIdeal_image(I:Ideal Ambient)(cut:SectionAmbient):
-  (flatIdeal I cut).map ambientEquiv.toRingHom =
-   (ordinateIdeal I).map (genericBase SeedField)⊔Ideal.span {ambientEquiv cut}:=by
- simp only[flatIdeal,ordinateIdeal,Ideal.span_insert,Ideal.map_sup,Ideal.map_span,
-  Set.image_singleton,Ideal.map_map,ambientEquiv_base]
- rw[show ambientEquiv.toRingHom (MvPolynomial.X 2-C (sliceParameter 3)) =
-  genericBase SeedField (ySection 2) from ordinateEquation_image]
- let J:=I.map ((genericBase SeedField).comp (genericBase FX))
- let A:=Ideal.span {ambientEquiv cut}
- let B:=Ideal.span {genericBase SeedField (ySection 2)}
+   simp[lRi,lF1,lSN]
+private theorem lUD:
+  lRi (MvPolynomial.X 2-C (lGe 3))=lSN SeedField (dJA 2):=by
+ have hy:=lRN (i:=3) (j:=1) rfl
+ simp[lRi,mapEquiv_apply,lSN,dJA,hy]
+private theorem lWo:
+  lRi lF4 =
+   MvPolynomial.X 0+C (lVj SeedField 0)*MvPolynomial.X 1-C (lVj SeedField 1):=by
+ have hs:=lRR (i:=0) (j:=0) rfl
+ have ht:=lRR (i:=2) (j:=1) rfl
+ simp[lRi,mapEquiv_apply,lF4,hs,ht]
+private theorem lR9:
+  lRi (MvPolynomial.X 3-C (lGe 2))=MvPolynomial.X 3-C (lVj SeedField 1):=by
+ have hv:=lRR (i:=2) (j:=1) rfl
+ simp[lRi,mapEquiv_apply,hv]
+private def lSF(I:Ideal dJB)(cut:lE6):Ideal lE6:=
+ I.map lF1⊔Ideal.span {cut,MvPolynomial.X 2-C (lGe 3)}
+private theorem lSG(I:Ideal dJB)(cut:lE6):
+  (lSF I cut).map lRi.toRingHom =
+   (lUE I).map (lSN SeedField)⊔Ideal.span {lRi cut}:=by
+ simp only[lSF,lUE,Ideal.span_insert,Ideal.map_sup,Ideal.map_span,
+  Set.image_singleton,Ideal.map_map,lRj]
+ rw[show lRi.toRingHom (MvPolynomial.X 2-C (lGe 3)) =
+  lSN SeedField (dJA 2) from lUD]
+ let J:=I.map ((lSN SeedField).comp (lSN FX))
+ let A:=Ideal.span {lRi cut}
+ let B:=Ideal.span {lSN SeedField (dJA 2)}
  change J⊔(A⊔B)=(J⊔B)⊔A
  rw[sup_assoc,sup_comm B A]
-private theorem transport{J:Ideal SectionAmbient}{J':Ideal TwoStageAmbient}
-  (hJ:J'=J.map ambientEquiv.toRingHom)
-  (hfinite:Module.Finite SectionField (CoordinateRing J)):
-  Module.Finite TwoStageField (CoordinateRing J') ∧
-   Module.finrank TwoStageField (CoordinateRing J') =
-    Module.finrank SectionField (CoordinateRing J):=by
- let e:=Ideal.quotientEquiv J J' ambientEquiv hJ
+private theorem transport{J:Ideal lE6}{J':Ideal lQ5}
+  (hJ:J'=J.map lRi.toRingHom)
+  (hfinite:Module.Finite lE7 (CoordinateRing J)):
+  Module.Finite lQ6 (CoordinateRing J') ∧
+   Module.finrank lQ6 (CoordinateRing J') =
+    Module.finrank lE7 (CoordinateRing J):=by
+ let e:=Ideal.quotientEquiv J J' lRi hJ
  have hcomm:
-   (algebraMap TwoStageField (CoordinateRing J')).comp coefficients.toRingHom =
-    e.toRingHom.comp (algebraMap SectionField (CoordinateRing J)):=by
+   (algebraMap lQ6 (CoordinateRing J')).comp coefficients.toRingHom =
+    e.toRingHom.comp (algebraMap lE7 (CoordinateRing J)):=by
   apply RingHom.ext
   intro x
   change Ideal.Quotient.mk J' (C (coefficients x)) =
-   Ideal.Quotient.mk J' (ambientEquiv (C x))
-  rw[ambientEquiv,mapEquiv_apply,map_C]
+   Ideal.Quotient.mk J' (lRi (C x))
+  rw[lRi,mapEquiv_apply,map_C]
   rfl
  let f:CoordinateRing J →ₛₗ[coefficients.toRingHom] CoordinateRing J':=
   { toFun:=e
@@ -4218,92 +4218,92 @@ private theorem transport{J:Ideal SectionAmbient}{J':Ideal TwoStageAmbient}
      have hc:=RingHom.congr_fun hcomm c
      simp only[RingHom.comp_apply] at hc
      calc
-      e (c•x)=e (algebraMap SectionField (CoordinateRing J) c*x):=
+      e (c•x)=e (algebraMap lE7 (CoordinateRing J) c*x):=
        congrArg e (Algebra.smul_def c x)
-      _=e (algebraMap SectionField (CoordinateRing J) c)*e x:=e.map_mul _ _
-      _=algebraMap TwoStageField (CoordinateRing J') (coefficients.toRingHom c)*e x:=
+      _=e (algebraMap lE7 (CoordinateRing J) c)*e x:=e.map_mul _ _
+      _=algebraMap lQ6 (CoordinateRing J') (coefficients.toRingHom c)*e x:=
        congrArg (fun y=>y*e x) hc.symm
       _=coefficients.toRingHom c•e x:=(Algebra.smul_def _ _).symm }
  let _:=hfinite
  exact⟨Module.Finite.of_surjective f e.surjective,
   (Algebra.finrank_eq_of_equiv_equiv coefficients e hcomm).symm⟩
-private theorem seed_length(I:Ideal Ambient)
-  (hfinite:Module.Finite SectionField (OverOrdinate I)):
-  Module.Finite TwoStageField (SeedFibre (ordinateIdeal I)) ∧
-   Module.finrank TwoStageField (SeedFibre (ordinateIdeal I)) =
-    Module.finrank SectionField (OverOrdinate I):=by
- apply transport (J:=flatIdeal I sectionSeedLine) _ hfinite
- rw[flatIdeal_image,seedEquation_image]
-private def jetIndices:Fin 2→Fin 4:=
+private theorem lWH(I:Ideal dJB)
+  (hfinite:Module.Finite lE7 (lE0 I)):
+  Module.Finite lQ6 (lQZ (lUE I)) ∧
+   Module.finrank lQ6 (lQZ (lUE I)) =
+    Module.finrank lE7 (lE0 I):=by
+ apply transport (J:=lSF I lF4) _ hfinite
+ rw[lSG,lWo]
+private def lTt:Fin 2→Fin 4:=
  Equiv.swap 2 3 ∘ Fin.natAdd 2
-private def jetCoefficients:SeedField →+* SectionField:=
- IsFractionRing.map (K:=SeedField) (L:=SectionField)
-  (j:=(rename (R:=FX) jetIndices).toRingHom)
+private def lTa:SeedField →+* lE7:=
+ IsFractionRing.map (K:=SeedField) (L:=lE7)
+  (j:=(rename (R:=FX) lTt).toRingHom)
   (rename_injective _ ((Equiv.swap 2 3).injective.comp (Fin.natAdd_injective 2 2)))
-private theorem jetCoefficients_X(i:Fin 2):
-  jetCoefficients (generic i)=sliceParameter (jetIndices i):=by
- unfold jetCoefficients generic sliceParameter IsFractionRing.map
+private theorem lTb(i:Fin 2):
+  lTa (dIt i)=lGe (lTt i):=by
+ unfold lTa dIt lGe IsFractionRing.map
  rw[IsLocalization.map_eq]
  simp
-private theorem jetCoefficients_ground(x:FX):
-  jetCoefficients (algebraMap FX SeedField x)=algebraMap FX SectionField x:=by
- change jetCoefficients (algebraMap Seeds SeedField (C x)) =
-  algebraMap ParameterRing SectionField (C x)
- unfold jetCoefficients IsFractionRing.map
+private theorem lTe(x:FX):
+  lTa (algebraMap FX SeedField x)=algebraMap FX lE7 x:=by
+ change lTa (algebraMap Seeds SeedField (C x)) =
+  algebraMap dJX lE7 (C x)
+ unfold lTa IsFractionRing.map
  rw[IsLocalization.map_eq]
  simp
-private def jetEval:SectionAmbient →ₐ[SectionField] MvPolynomial (Fin 2) SectionField:=
- aeval ![MvPolynomial.X 0,MvPolynomial.X 1,C (sliceParameter 3),C (sliceParameter 2)]
-private def seedIncl:MvPolynomial (Fin 2) SectionField →ₐ[SectionField] SectionAmbient:=
+private def lTk:lE6 →ₐ[lE7] MvPolynomial (Fin 2) lE7:=
+ aeval ![MvPolynomial.X 0,MvPolynomial.X 1,C (lGe 3),C (lGe 2)]
+private def lWs:MvPolynomial (Fin 2) lE7 →ₐ[lE7] lE6:=
  rename (Fin.castAdd 2)
-private theorem jetEval_surjective:Function.Surjective jetEval:=by
- have he:jetEval.comp seedIncl=AlgHom.id _ _:=by
+private theorem lTn:Function.Surjective lTk:=by
+ have he:lTk.comp lWs=AlgHom.id _ _:=by
   apply algHom_ext
   intro i
-  fin_cases i<;>simp[jetEval,seedIncl]
+  fin_cases i<;>simp[lTk,lWs]
  intro p
- exact⟨seedIncl p,DFunLike.congr_fun he p⟩
-private def jetCut:SectionAmbient:=MvPolynomial.X 3-C (sliceParameter 2)
-private theorem jetEval_ker:
-  RingHom.ker jetEval.toRingHom=Ideal.span {jetCut,MvPolynomial.X 2-C (sliceParameter 3)}:=by
- let J:Ideal SectionAmbient:=Ideal.span {jetCut,MvPolynomial.X 2-C (sliceParameter 3)}
- let q:=Ideal.Quotient.mkₐ SectionField J
- have hy:q (MvPolynomial.X 2)=q (C (sliceParameter 3)):=by
+ exact⟨lWs p,DFunLike.congr_fun he p⟩
+private def lTj:lE6:=MvPolynomial.X 3-C (lGe 2)
+private theorem lTm:
+  RingHom.ker lTk.toRingHom=Ideal.span {lTj,MvPolynomial.X 2-C (lGe 3)}:=by
+ let J:Ideal lE6:=Ideal.span {lTj,MvPolynomial.X 2-C (lGe 3)}
+ let q:=Ideal.Quotient.mkₐ lE7 J
+ have hy:q (MvPolynomial.X 2)=q (C (lGe 3)):=by
   apply sub_eq_zero.mp
   rw[←map_sub]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp))
- have hv:q (MvPolynomial.X 3)=q (C (sliceParameter 2)):=by
+ have hv:q (MvPolynomial.X 3)=q (C (lGe 2)):=by
   apply sub_eq_zero.mp
   rw[←map_sub]
-  exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp[jetCut]))
- have he:(q.comp seedIncl).comp jetEval=q:=by
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp[lTj]))
+ have he:(q.comp lWs).comp lTk=q:=by
   apply algHom_ext
   intro i
-  fin_cases i<;>simp[jetEval,seedIncl,algHom_C,hy,hv]
+  fin_cases i<;>simp[lTk,lWs,algHom_C,hy,hv]
  apply le_antisymm
  · intro p hp
    apply Ideal.Quotient.eq_zero_iff_mem.mp
    change q p=0
    rw[←DFunLike.congr_fun he p]
-   change q (seedIncl (jetEval p))=0
-   rw[show jetEval p=0 from hp,map_zero,map_zero]
+   change q (lWs (lTk p))=0
+   rw[show lTk p=0 from hp,map_zero,map_zero]
  · apply Ideal.span_le.mpr
    intro p hp
-   change p∈({jetCut,MvPolynomial.X 2-C (sliceParameter 3)}:Set SectionAmbient) at hp
+   change p∈({lTj,MvPolynomial.X 2-C (lGe 3)}:Set lE6) at hp
    simp only[Set.mem_insert_iff,Set.mem_singleton_iff] at hp
-   rcases hp with rfl | rfl<;>simp[RingHom.mem_ker,jetCut,jetEval,algebraMap_eq]
-private theorem jetEval_base:
-  jetEval.toRingHom.comp sectionBase=(MvPolynomial.map jetCoefficients).comp mapGenericJets:=by
+   rcases hp with rfl | rfl<;>simp[RingHom.mem_ker,lTj,lTk,algebraMap_eq]
+private theorem lTl:
+  lTk.toRingHom.comp lF1=(MvPolynomial.map lTa).comp lFO:=by
  apply MvPolynomial.ringHom_ext
  · intro x
-   simp[jetEval,sectionBase,mapGenericJets,algebraMap_eq,jetCoefficients_ground]
+   simp[lTk,lF1,lFO,algebraMap_eq,lTe]
  · intro i
-   have h₀:jetIndices 0=3:=rfl
-   have h₁:jetIndices 1=2:=rfl
-   fin_cases i<;>simp[jetEval,sectionBase,mapGenericJets,jetCoefficients_X,h₀,h₁]
+   have h₀:lTt 0=3:=rfl
+   have h₁:lTt 1=2:=rfl
+   fin_cases i<;>simp[lTk,lF1,lFO,lTb,h₀,h₁]
 section BaseChange
 variable{k L σ:Type*} [Field k][Field L][Algebra k L]
-private def extendedQuotient(I:Ideal (MvPolynomial σ k)):
+private def lSn(I:Ideal (MvPolynomial σ k)):
   L ⊗[k] (MvPolynomial σ k ⧸ I) ≃ₐ[L]
    MvPolynomial σ L ⧸ I.map (MvPolynomial.map (algebraMap k L)):=by
  let e:=MvPolynomial.algebraTensorAlgEquiv (σ:=σ) k L
@@ -4319,81 +4319,81 @@ private def extendedQuotient(I:Ideal (MvPolynomial σ k)):
  change MvPolynomial.map (algebraMap k L) p=e (1 ⊗ₜ[k] p)
  simp[e]
 end BaseChange
-private theorem flat_jet_length(I:Ideal Ambient)
-  (hfinite:Module.Finite SeedField (OverJets I)):
-  Module.Finite SectionField (CoordinateRing (flatIdeal I jetCut)) ∧
-   Module.finrank SectionField (CoordinateRing (flatIdeal I jetCut)) =
-    Module.finrank SeedField (OverJets I):=by
- let:Algebra SeedField SectionField:=jetCoefficients.toAlgebra
- let J:Ideal (MvPolynomial (Fin 2) SectionField):=
-  (I.map mapGenericJets).map (MvPolynomial.map jetCoefficients)
- let f:=(Ideal.Quotient.mkₐ SectionField J).comp jetEval
- have hmap:(I.map sectionBase).map jetEval.toRingHom=J:=by
+private theorem lSH(I:Ideal dJB)
+  (hfinite:Module.Finite SeedField (lEY I)):
+  Module.Finite lE7 (CoordinateRing (lSF I lTj)) ∧
+   Module.finrank lE7 (CoordinateRing (lSF I lTj)) =
+    Module.finrank SeedField (lEY I):=by
+ let:Algebra SeedField lE7:=lTa.toAlgebra
+ let J:Ideal (MvPolynomial (Fin 2) lE7):=
+  (I.map lFO).map (MvPolynomial.map lTa)
+ let f:=(Ideal.Quotient.mkₐ lE7 J).comp lTk
+ have hmap:(I.map lF1).map lTk.toRingHom=J:=by
   dsimp only[J]
-  rw[Ideal.map_map,Ideal.map_map,jetEval_base]
- have hker:RingHom.ker f.toRingHom=flatIdeal I jetCut:=by
-  change Ideal.comap jetEval.toRingHom (RingHom.ker (Ideal.Quotient.mk J))=_
-  have hsurj:Function.Surjective jetEval.toRingHom:=jetEval_surjective
+  rw[Ideal.map_map,Ideal.map_map,lTl]
+ have hker:RingHom.ker f.toRingHom=lSF I lTj:=by
+  change Ideal.comap lTk.toRingHom (RingHom.ker (Ideal.Quotient.mk J))=_
+  have hsurj:Function.Surjective lTk.toRingHom:=lTn
   rw[Ideal.mk_ker, ←hmap,Ideal.comap_map_of_surjective _ hsurj,
-   ←RingHom.ker_eq_comap_bot,jetEval_ker]
+   ←RingHom.ker_eq_comap_bot,lTm]
   rfl
- let e:CoordinateRing (flatIdeal I jetCut) ≃ₐ[SectionField] CoordinateRing J:=
-  (Ideal.quotientEquivAlgOfEq SectionField hker.symm).trans
+ let e:CoordinateRing (lSF I lTj) ≃ₐ[lE7] CoordinateRing J:=
+  (Ideal.quotientEquivAlgOfEq lE7 hker.symm).trans
    (Ideal.quotientKerAlgEquivOfSurjective (f:=f)
-    (Ideal.Quotient.mk_surjective.comp jetEval_surjective))
- let t:SectionField ⊗[SeedField] OverJets I ≃ₐ[SectionField] CoordinateRing J:=
-  extendedQuotient (I.map mapGenericJets)
+    (Ideal.Quotient.mk_surjective.comp lTn))
+ let t:lE7 ⊗[SeedField] lEY I ≃ₐ[lE7] CoordinateRing J:=
+  lSn (I.map lFO)
  let u:=(t.trans e.symm).toLinearEquiv
  let _:=hfinite
  refine⟨Module.Finite.of_surjective u.toLinearMap u.surjective, ?_⟩
  rw[←u.finrank_eq,Module.finrank_baseChange]
-private theorem derivative_length(I:Ideal Ambient)
-  (hfinite:Module.Finite SeedField (OverJets I)):
-  Module.Finite TwoStageField (VFibre (ordinateIdeal I)) ∧
-   Module.finrank TwoStageField (VFibre (ordinateIdeal I)) =
-    Module.finrank SeedField (OverJets I):=by
- obtain⟨hf,hr⟩:=flat_jet_length I hfinite
- have hm:(ordinateIdeal I).map (genericBase SeedField) ⊔
-   Ideal.span {MvPolynomial.X 3-C (planeScalar SeedField 1)} =
-   (flatIdeal I jetCut).map ambientEquiv.toRingHom:=by
-  rw[flatIdeal_image,jetCut,derivativeEquation_image]
+private theorem lSa(I:Ideal dJB)
+  (hfinite:Module.Finite SeedField (lEY I)):
+  Module.Finite lQ6 (lQ7 (lUE I)) ∧
+   Module.finrank lQ6 (lQ7 (lUE I)) =
+    Module.finrank SeedField (lEY I):=by
+ obtain⟨hf,hr⟩:=lSH I hfinite
+ have hm:(lUE I).map (lSN SeedField) ⊔
+   Ideal.span {MvPolynomial.X 3-C (lVj SeedField 1)} =
+   (lSF I lTj).map lRi.toRingHom:=by
+  rw[lSG,lTj,lR9]
  obtain⟨h,r⟩:=transport hm hf
  exact⟨h,r.trans hr⟩
-theorem proof:K1_14_2_2_7_3.c2:=by
+theorem proof:lQp.c2:=by
  intro I ho hj
- obtain⟨hs,rs⟩:=seed_length I ho
- obtain⟨hv,rv⟩:=derivative_length I hj
+ obtain⟨hs,rs⟩:=lWH I ho
+ obtain⟨hv,rv⟩:=lSa I hj
  exact⟨hs,hv,rs,rv⟩
 end
-end K1_14_2_2_7_3_2
+end lQr
 end
 section
 set_option backward.isDefEq.respectTransparency false
 section
-namespace K1_14_2_2_7_4_4_6
+namespace kW9
 noncomputable section
-open K1_14_2_2_7_4_4 IsDedekindDomain IsLocalRing WithZero
+open lQv IsDedekindDomain IsLocalRing WithZero
 open UniqueFactorizationMonoid
 open scoped Classical WithZero
 variable{F B K:Type} [Field F][CommRing B][IsDedekindDomain B][Field K]
  [Algebra F B][Algebra F K][Algebra B K][IsScalarTower F B K][IsFractionRing B K]
-private def adicPlace(p:HeightOneSpectrum B):Place F K:=
+private def lRc(p:HeightOneSpectrum B):Place F K:=
  ⟨p.valuation K,p.valuation_surjective K,(Valuation.IsTrivialOn.of_le_one
   (p.valuation K) fun c=>by
    rw[IsScalarTower.algebraMap_apply F B K]
    exact p.valuation_le_one (algebraMap F B c)).eq_one⟩
-private theorem adicPlace_injective:Function.Injective (adicPlace (F:=F) (K:=K) (B:=B)):=
+private theorem lRd:Function.Injective (lRc (F:=F) (K:=K) (B:=B)):=
  fun _ _ h=>HeightOneSpectrum.valuation_injective K (congrArg Place.val h)
-private theorem adicPlace_order(p:HeightOneSpectrum B){b:B}(hb:b≠0):
-  zeroOrder (adicPlace (F:=F) (K:=K) p) (algebraMap B K b) =
+private theorem lRe(p:HeightOneSpectrum B){b:B}(hb:b≠0):
+  boN (lRc (F:=F) (K:=K) p) (algebraMap B K b) =
    multiplicity p.asIdeal (Ideal.span {b}):=by
  change (-log (p.valuation K (algebraMap B K b))).toNat=_
  simp only[p.valuation_of_algebraMap,p.intValuation_eq_exp_neg_multiplicity hb,
   log_exp,neg_neg,Int.toNat_natCast]
-private theorem prime_power_weight[Algebra.FiniteType F B](p:HeightOneSpectrum B)(n:ℕ):
+private theorem lVO[Algebra.FiniteType F B](p:HeightOneSpectrum B)(n:ℕ):
   Module.finrank F (B ⧸ p.asIdeal^n) =
-   n*residueDegree (adicPlace (F:=F) (K:=K) p):=by
- let w:=adicPlace (F:=F) (K:=K) p
+   n*residueDegree (lRc (F:=F) (K:=K) p):=by
+ let w:=lRc (F:=F) (K:=K) p
  let V:=w.val.valuationSubring
  let:Algebra B V:=((algebraMap B K).codRestrict V.toSubring
   (p.valuation_le_one (K:=K))).toAlgebra
@@ -4426,49 +4426,49 @@ private theorem prime_power_weight[Algebra.FiniteType F B](p:HeightOneSpectrum B
  change Module.finrank F (B ⧸ p.asIdeal^n)=n*Module.finrank F (ResidueField V)
  rw[(q n).toLinearEquiv.finrank_eq]
  exact_mod_cast hlen
-private abbrev CutFactors(I:Ideal B):=(factors I).toFinset
-private def factorPrime{I:Ideal B}(p:CutFactors I):HeightOneSpectrum B:=
+private abbrev lP2(I:Ideal B):=(factors I).toFinset
+private def lSp{I:Ideal B}(p:lP2 I):HeightOneSpectrum B:=
  HeightOneSpectrum.ofPrime (prime_of_factor p.val (Multiset.mem_toFinset.mp p.property))
-theorem normalized_cut[Algebra.FiniteType F B](b:B)(hb:b≠0):
+theorem lUp[Algebra.FiniteType F B](b:B)(hb:b≠0):
   ∃S:Finset (Place F K),
-   Module.finrank F (B ⧸ Ideal.span {b})=zeroDegree S (algebraMap B K b):=by
+   Module.finrank F (B ⧸ Ideal.span {b})=lXM S (algebraMap B K b):=by
  let I:=Ideal.span {b}
  have hI:I≠ ⊥ := by simpa only[I,ne_eq,Ideal.span_singleton_eq_bot] using hb
- let n (p:CutFactors I):=(factors I).count p.val
+ let n (p:lP2 I):=(factors I).count p.val
  let e:=IsDedekindDomain.quotientEquivPiFactors hI
- let eF:(B ⧸ I) ≃ₐ[F] ∀p:CutFactors I,B ⧸ p.val^n p:=
+ let eF:(B ⧸ I) ≃ₐ[F] ∀p:lP2 I,B ⧸ p.val^n p:=
   { e with
     commutes':=fun c=>by
      funext p
      change e (Ideal.Quotient.mk _ (algebraMap F B c)) p =
       Ideal.Quotient.mk _ (algebraMap F B c)
      rw[IsDedekindDomain.quotientEquivPiFactors_mk] }
- let w:CutFactors I ↪ Place F K:=
-  ⟨fun p=>adicPlace (factorPrime p),fun _ _ h=>
-   Subtype.ext (congrArg HeightOneSpectrum.asIdeal (adicPlace_injective h))⟩
+ let w:lP2 I ↪ Place F K:=
+  ⟨fun p=>lRc (lSp p),fun _ _ h=>
+   Subtype.ext (congrArg HeightOneSpectrum.asIdeal (lRd h))⟩
  refine⟨Finset.univ.map w, ?_⟩
- have(p:CutFactors I):Module.Finite F (B ⧸ p.val^n p):=
-  finite_quotient _ (pow_ne_zero _ (factorPrime p).ne_bot)
- rw[eF.toLinearEquiv.finrank_eq,Module.finrank_pi_fintype,zeroDegree,Finset.sum_map]
+ have(p:lP2 I):Module.Finite F (B ⧸ p.val^n p):=
+  finite_quotient _ (pow_ne_zero _ (lSp p).ne_bot)
+ rw[eF.toLinearEquiv.finrank_eq,Module.finrank_pi_fintype,lXM,Finset.sum_map]
  apply Finset.sum_congr rfl
  intro p _
- have hn:zeroOrder (w p) (algebraMap B K b)=n p:=by
-  rw[show w p=adicPlace (factorPrime p) from rfl,adicPlace_order _ hb]
-  change multiplicity (factorPrime p).asIdeal I=(factors I).count (factorPrime p).asIdeal
+ have hn:boN (w p) (algebraMap B K b)=n p:=by
+  rw[show w p=lRc (lSp p) from rfl,lRe _ hb]
+  change multiplicity (lSp p).asIdeal I=(factors I).count (lSp p).asIdeal
   rw[factors_eq_normalizedFactors,HeightOneSpectrum.count_normalizedFactors_eq_multiplicity hI]
  rw[hn,mul_comm]
- exact prime_power_weight (F:=F) (K:=K) (factorPrime p) (n p)
+ exact lVO (F:=F) (K:=K) (lSp p) (n p)
 end
-end K1_14_2_2_7_4_4_6
+end kW9
 end
 section
 set_option maxSynthPendingDepth 8
-namespace K1_14_2_2_7_3_1
+namespace lQq
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7_3
+open a6C dHs lEQ lQp
 open scoped nonZeroDivisors
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-private theorem lift_chain
+private theorem lTM
   {R S:Type} [CommRing R][CommRing S][Algebra R S]
   [Algebra.IsIntegral R S][FaithfulSMul R S](l:LTSeries (PrimeSpectrum R)):
   ∃L:LTSeries (PrimeSpectrum S),
@@ -4494,7 +4494,7 @@ private theorem lift_chain
    refine lt_of_le_of_ne hLP fun heq=>hlt.ne (PrimeSpectrum.ext_iff.mpr ?_)
    exact hlast.symm.trans ((congrArg (fun x:PrimeSpectrum S=>x.asIdeal.under R) heq).trans hPp)
   exact⟨L.snoc ⟨P,hP⟩ hnext,by simp[RelSeries.snoc,hlen],by simpa using hPp⟩
-private theorem affine_dimension(k A:Type)[Field k][CommRing A][IsDomain A]
+private theorem kXc(k A:Type)[Field k][CommRing A][IsDomain A]
   [Algebra k A][Algebra.FiniteType k A]:
   ∃d:ℕ,ringKrullDim A=(d:WithBot ℕ∞)∧Algebra.trdeg k A=(d:Cardinal):=by
  obtain⟨d,g,hginj,hgfin⟩:=exists_finite_inj_algHom_of_fg k A
@@ -4514,142 +4514,142 @@ private theorem affine_dimension(k A:Type)[Field k][CommRing A][IsDomain A]
      exact Ideal.IsIntegral.under_lt_under (R:=R) (show a.asIdeal<b.asIdeal from hab)
    · rw[hdim]
      obtain⟨l,hlen⟩:=Order.le_krullDim_iff.mp hdim.ge
-     obtain⟨L,hL,_⟩:=lift_chain (S:=A) l
+     obtain⟨L,hL,_⟩:=lTM (S:=A) l
      exact Order.le_krullDim_iff.mpr ⟨L,hL.trans hlen⟩
  · let:Algebra.IsAlgebraic R A:=Algebra.IsAlgebraic.of_finite R A
    simpa[R,trdeg_eq_zero (R:=R) (A:=A),Cardinal.mk_fin] using
     (trdeg_add_eq (A:=A) k R).symm
-private abbrev BeforeLocalization:=MvPolynomial (Fin 4) Seeds
-private abbrev denominators:Submonoid BeforeLocalization:=
+private abbrev lPX:=MvPolynomial (Fin 4) Seeds
+private abbrev lR8:Submonoid lPX:=
  Seeds⁰.map (MvPolynomial.C (σ:=Fin 4))
-private def beforeBase:Ambient →+* BeforeLocalization:=
+private def lRl:dJB →+* lPX:=
  MvPolynomial.map MvPolynomial.C
-private def beforeOrdinate:BeforeLocalization:=
+private def lRr:lPX:=
  MvPolynomial.X 2-MvPolynomial.C (MvPolynomial.X 1)
-private def parameterEval(I:Ideal Ambient):Seeds →+* Polynomial (CoordinateRing I):=
+private def dK3(I:Ideal dJB):Seeds →+* Polynomial (CoordinateRing I):=
  MvPolynomial.eval₂Hom (Polynomial.C.comp ((Ideal.Quotient.mk I).comp MvPolynomial.C))
   ![Polynomial.X,Polynomial.C (Ideal.Quotient.mk I (MvPolynomial.X 2))]
-private def beforeEval(I:Ideal Ambient):BeforeLocalization →+* Polynomial (CoordinateRing I):=
- MvPolynomial.eval₂Hom (parameterEval I)
+private def lRm(I:Ideal dJB):lPX →+* Polynomial (CoordinateRing I):=
+ MvPolynomial.eval₂Hom (dK3 I)
   (fun i=>Polynomial.C (Ideal.Quotient.mk I (MvPolynomial.X i)))
-private theorem beforeEval_comp(I:Ideal Ambient):
-  (beforeEval I).comp beforeBase=Polynomial.C.comp (Ideal.Quotient.mk I):=by
+private theorem lRn(I:Ideal dJB):
+  (lRm I).comp lRl=Polynomial.C.comp (Ideal.Quotient.mk I):=by
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp[beforeEval,beforeBase,parameterEval]
+   simp[lRm,lRl,dK3]
  · intro i
-   simp[beforeEval,beforeBase]
-private theorem beforeEval_surjective(I:Ideal Ambient):Function.Surjective (beforeEval I):=by
- let u:=Polynomial.eval₂RingHom beforeBase
-  (MvPolynomial.C (MvPolynomial.X 0):BeforeLocalization)
- have he:(beforeEval I).comp u=Polynomial.mapRingHom (Ideal.Quotient.mk I):=by
+   simp[lRm,lRl]
+private theorem lRo(I:Ideal dJB):Function.Surjective (lRm I):=by
+ let u:=Polynomial.eval₂RingHom lRl
+  (MvPolynomial.C (MvPolynomial.X 0):lPX)
+ have he:(lRm I).comp u=Polynomial.mapRingHom (Ideal.Quotient.mk I):=by
   apply Polynomial.ringHom_ext
   · intro a
     simp only[RingHom.comp_apply,u,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,
      Polynomial.coe_mapRingHom,Polynomial.map_C]
-    exact RingHom.congr_fun (beforeEval_comp I) a
-  · simp[u,beforeEval,parameterEval]
- have hs:Function.Surjective ((beforeEval I).comp u):=by
+    exact RingHom.congr_fun (lRn I) a
+  · simp[u,lRm,dK3]
+ have hs:Function.Surjective ((lRm I).comp u):=by
   rw[he]
   exact Polynomial.map_surjective _ Ideal.Quotient.mk_surjective
- exact Function.Surjective.of_comp (f:=beforeEval I) (g:=u) hs
-private theorem localized_beforeBase:
-  (algebraMap BeforeLocalization OrdinateAmbient).comp beforeBase=genericBase FX:=by
- change (MvPolynomial.map (algebraMap Seeds SeedField)).comp beforeBase=genericBase FX
+ exact Function.Surjective.of_comp (f:=lRm I) (g:=u) hs
+private theorem lUa:
+  (algebraMap lPX lQK).comp lRl=lSN FX:=by
+ change (MvPolynomial.map (algebraMap Seeds SeedField)).comp lRl=lSN FX
  apply MvPolynomial.ringHom_ext
  · intro a
-   simp only[RingHom.comp_apply,beforeBase,genericBase,MvPolynomial.map_C]
+   simp only[RingHom.comp_apply,lRl,lSN,MvPolynomial.map_C]
    rfl
  · intro i
-   simp only[RingHom.comp_apply,beforeBase,genericBase,MvPolynomial.map_X]
-private theorem localized_beforeOrdinate:
-  algebraMap BeforeLocalization OrdinateAmbient beforeOrdinate=ySection 2:=by
- change MvPolynomial.map (algebraMap Seeds SeedField) beforeOrdinate=ySection 2
- simp only[beforeOrdinate,map_sub,MvPolynomial.map_X,MvPolynomial.map_C,ySection,generic]
-private abbrev SectionRing(I:Ideal Ambient):=CoordinateRing (ordinateIdeal I)
-private def quotientBase(I:Ideal Ambient):CoordinateRing I →+* SectionRing I:=
- Ideal.Quotient.lift I ((Ideal.Quotient.mk (ordinateIdeal I)).comp (genericBase FX))
+   simp only[RingHom.comp_apply,lRl,lSN,MvPolynomial.map_X]
+private theorem lUc:
+  algebraMap lPX lQK lRr=dJA 2:=by
+ change MvPolynomial.map (algebraMap Seeds SeedField) lRr=dJA 2
+ simp only[lRr,map_sub,MvPolynomial.map_X,MvPolynomial.map_C,dJA,dIt]
+private abbrev dHK(I:Ideal dJB):=CoordinateRing (lUE I)
+private def lVU(I:Ideal dJB):CoordinateRing I →+* dHK I:=
+ Ideal.Quotient.lift I ((Ideal.Quotient.mk (lUE I)).comp (lSN FX))
   (fun _ ha=>Ideal.Quotient.eq_zero_iff_mem.mpr
-   (Ideal.mem_sup_left (Ideal.mem_map_of_mem (genericBase FX) ha)))
-private def polyToSection(I:Ideal Ambient):Polynomial (CoordinateRing I) →+* SectionRing I:=
- Polynomial.eval₂RingHom (quotientBase I)
-  (Ideal.Quotient.mk (ordinateIdeal I) (MvPolynomial.C (generic 0)))
-private theorem polyToSection_C(I:Ideal Ambient)(a:Ambient):
-  polyToSection I (Polynomial.C (Ideal.Quotient.mk I a)) =
-   Ideal.Quotient.mk (ordinateIdeal I) (genericBase FX a):=by
- simp only[polyToSection,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,quotientBase,
+   (Ideal.mem_sup_left (Ideal.mem_map_of_mem (lSN FX) ha)))
+private def lVr(I:Ideal dJB):Polynomial (CoordinateRing I) →+* dHK I:=
+ Polynomial.eval₂RingHom (lVU I)
+  (Ideal.Quotient.mk (lUE I) (MvPolynomial.C (dIt 0)))
+private theorem lVs(I:Ideal dJB)(a:dJB):
+  lVr I (Polynomial.C (Ideal.Quotient.mk I a)) =
+   Ideal.Quotient.mk (lUE I) (lSN FX a):=by
+ simp only[lVr,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_C,lVU,
   Ideal.Quotient.lift_mk]
  rfl
-private theorem ordinate_relation(I:Ideal Ambient):
-  Ideal.Quotient.mk (ordinateIdeal I) (MvPolynomial.X 2) =
-   Ideal.Quotient.mk (ordinateIdeal I) (MvPolynomial.C (generic 1)):=by
+private theorem lUJ(I:Ideal dJB):
+  Ideal.Quotient.mk (lUE I) (MvPolynomial.X 2) =
+   Ideal.Quotient.mk (lUE I) (MvPolynomial.C (dIt 1)):=by
  apply sub_eq_zero.mp
  rw[←RingHom.map_sub,Ideal.Quotient.eq_zero_iff_mem]
- exact Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton (ySection 2)))
-private theorem evaluation_square(I:Ideal Ambient):
-  (Ideal.Quotient.mk (ordinateIdeal I)).comp (algebraMap BeforeLocalization OrdinateAmbient) =
-   (polyToSection I).comp (beforeEval I):=by
- let q:=Ideal.Quotient.mk (ordinateIdeal I)
- let f:BeforeLocalization →+* OrdinateAmbient:=MvPolynomial.map (algebraMap Seeds SeedField)
- change q.comp f=(polyToSection I).comp (beforeEval I)
+ exact Ideal.mem_sup_right (Ideal.subset_span (Set.mem_singleton (dJA 2)))
+private theorem lSf(I:Ideal dJB):
+  (Ideal.Quotient.mk (lUE I)).comp (algebraMap lPX lQK) =
+   (lVr I).comp (lRm I):=by
+ let q:=Ideal.Quotient.mk (lUE I)
+ let f:lPX →+* lQK:=MvPolynomial.map (algebraMap Seeds SeedField)
+ change q.comp f=(lVr I).comp (lRm I)
  apply MvPolynomial.ringHom_ext
  · have hc:(q.comp f).comp MvPolynomial.C =
-     ((polyToSection I).comp (beforeEval I)).comp MvPolynomial.C:=by
+     ((lVr I).comp (lRm I)).comp MvPolynomial.C:=by
     apply MvPolynomial.ringHom_ext
     · intro a
       change q (f (MvPolynomial.C (MvPolynomial.C a))) =
-       polyToSection I (beforeEval I (MvPolynomial.C (MvPolynomial.C a)))
-      simp only[f,MvPolynomial.map_C,beforeEval,parameterEval,MvPolynomial.eval₂Hom_C,
-       RingHom.comp_apply,polyToSection_C,genericBase]
+       lVr I (lRm I (MvPolynomial.C (MvPolynomial.C a)))
+      simp only[f,MvPolynomial.map_C,lRm,dK3,MvPolynomial.eval₂Hom_C,
+       RingHom.comp_apply,lVs,lSN]
       rfl
     · intro i
       change q (f (MvPolynomial.C (MvPolynomial.X i))) =
-       polyToSection I (beforeEval I (MvPolynomial.C (MvPolynomial.X i)))
-      simp only[f,MvPolynomial.map_C,beforeEval,MvPolynomial.eval₂Hom_C,parameterEval,
+       lVr I (lRm I (MvPolynomial.C (MvPolynomial.X i)))
+      simp only[f,MvPolynomial.map_C,lRm,MvPolynomial.eval₂Hom_C,dK3,
        MvPolynomial.eval₂Hom_X']
       fin_cases i
-      · change q (MvPolynomial.C (generic 0))=polyToSection I Polynomial.X
-        simp only[polyToSection,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X,q]
-      · change q (MvPolynomial.C (generic 1)) =
-         polyToSection I (Polynomial.C (Ideal.Quotient.mk I (MvPolynomial.X 2)))
-        rw[polyToSection_C,genericBase,MvPolynomial.map_X]
-        exact(ordinate_relation I).symm
+      · change q (MvPolynomial.C (dIt 0))=lVr I Polynomial.X
+        simp only[lVr,Polynomial.coe_eval₂RingHom,Polynomial.eval₂_X,q]
+      · change q (MvPolynomial.C (dIt 1)) =
+         lVr I (Polynomial.C (Ideal.Quotient.mk I (MvPolynomial.X 2)))
+        rw[lVs,lSN,MvPolynomial.map_X]
+        exact(lUJ I).symm
    exact RingHom.congr_fun hc
  · intro i
-   change q (f (MvPolynomial.X i))=polyToSection I (beforeEval I (MvPolynomial.X i))
-   simp only[f,MvPolynomial.map_X,beforeEval,MvPolynomial.eval₂Hom_X',polyToSection_C,
-    genericBase,q]
-private abbrev sectionAlgebra(I:Ideal Ambient):
-  Algebra (Polynomial (CoordinateRing I)) (SectionRing I):=
- (polyToSection I).toAlgebra
-private theorem localization_of_section(I:Ideal Ambient):
-  letI:Algebra (Polynomial (CoordinateRing I)) (SectionRing I):=sectionAlgebra I
-  IsLocalization (denominators.map (beforeEval I)) (SectionRing I):=by
- let:Algebra (Polynomial (CoordinateRing I)) (SectionRing I):=sectionAlgebra I
- apply IsLocalization.of_surjective (S':=SectionRing I) denominators OrdinateAmbient (beforeEval I)
-  (beforeEval_surjective I) (Ideal.Quotient.mk (ordinateIdeal I)) Ideal.Quotient.mk_surjective
-  (evaluation_square I)
- rw[Ideal.mk_ker,ordinateIdeal]
+   change q (f (MvPolynomial.X i))=lVr I (lRm I (MvPolynomial.X i))
+   simp only[f,MvPolynomial.map_X,lRm,MvPolynomial.eval₂Hom_X',lVs,
+    lSN,q]
+private abbrev lWa(I:Ideal dJB):
+  Algebra (Polynomial (CoordinateRing I)) (dHK I):=
+ (lVr I).toAlgebra
+private theorem lT5(I:Ideal dJB):
+  letI:Algebra (Polynomial (CoordinateRing I)) (dHK I):=lWa I
+  IsLocalization (lR8.map (lRm I)) (dHK I):=by
+ let:Algebra (Polynomial (CoordinateRing I)) (dHK I):=lWa I
+ apply IsLocalization.of_surjective (S':=dHK I) lR8 lQK (lRm I)
+  (lRo I) (Ideal.Quotient.mk (lUE I)) Ideal.Quotient.mk_surjective
+  (lSf I)
+ rw[Ideal.mk_ker,lUE]
  apply sup_le
- · rw[←localized_beforeBase, ←Ideal.map_map]
+ · rw[←lUa, ←Ideal.map_map]
    apply Ideal.map_mono
    rw[Ideal.map_le_iff_le_comap]
    intro a ha
-   change beforeEval I (beforeBase a)=0
-   rw[show beforeEval I (beforeBase a)=Polynomial.C (Ideal.Quotient.mk I a)
-     from RingHom.congr_fun (beforeEval_comp I) a,
+   change lRm I (lRl a)=0
+   rw[show lRm I (lRl a)=Polynomial.C (Ideal.Quotient.mk I a)
+     from RingHom.congr_fun (lRn I) a,
     Ideal.Quotient.eq_zero_iff_mem.mpr ha,map_zero]
- · rw[←localized_beforeOrdinate,Ideal.span_singleton_le_iff_mem]
+ · rw[←lUc,Ideal.span_singleton_le_iff_mem]
    apply Ideal.mem_map_of_mem
-   change beforeEval I beforeOrdinate=0
-   simp[beforeEval,beforeOrdinate,parameterEval]
-private theorem section_algebraMap(I:Ideal Ambient)(a:FX):
-  algebraMap FX (SectionRing I) a =
-   polyToSection I (algebraMap FX (Polynomial (CoordinateRing I)) a):=by
- change Ideal.Quotient.mk (ordinateIdeal I) (MvPolynomial.C (algebraMap FX SeedField a)) =
-  polyToSection I (Polynomial.C (Ideal.Quotient.mk I (MvPolynomial.C a)))
- rw[polyToSection_C,genericBase,MvPolynomial.map_C]
-private theorem trdeg_of_localization(k R S:Type)[Field k][CommRing R][CommRing S]
+   change lRm I lRr=0
+   simp[lRm,lRr,dK3]
+private theorem lWb(I:Ideal dJB)(a:FX):
+  algebraMap FX (dHK I) a =
+   lVr I (algebraMap FX (Polynomial (CoordinateRing I)) a):=by
+ change Ideal.Quotient.mk (lUE I) (MvPolynomial.C (algebraMap FX SeedField a)) =
+  lVr I (Polynomial.C (Ideal.Quotient.mk I (MvPolynomial.C a)))
+ rw[lVs,lSN,MvPolynomial.map_C]
+private theorem lXE(k R S:Type)[Field k][CommRing R][CommRing S]
   [IsDomain R][IsDomain S][Algebra k R][Algebra k S] [hAlg:Algebra R S]
   [FaithfulSMul k R](M:Submonoid R) [hLoc:IsLocalization M S]
   (hcomp:∀x:k,algebraMap k S x=algebraMap R S (algebraMap k R x)):
@@ -4668,80 +4668,80 @@ private theorem trdeg_of_localization(k R S:Type)[Field k][CommRing R][CommRing 
  let:Algebra.IsAlgebraic R S:=IsLocalization.isAlgebraic S M
  simpa only[trdeg_eq_zero (R:=R) (A:=S),add_zero] using
   (trdeg_add_eq (A:=S) k R).symm
-private theorem trdeg_polynomial(k R:Type)[Field k][CommRing R][IsDomain R]
+private theorem lXF(k R:Type)[Field k][CommRing R][IsDomain R]
   [Algebra k R][FaithfulSMul k R]:
   Algebra.trdeg k (Polynomial R)=Algebra.trdeg k R+1:=by
  let:FaithfulSMul R (Polynomial R):=(faithfulSMul_iff_algebraMap_injective R (Polynomial R)).mpr
   Polynomial.C_injective
  simpa only[Polynomial.trdeg_of_isDomain] using (trdeg_add_eq (A:=Polynomial R) k R).symm
-private theorem trdeg_section_over_constants(I:Ideal Ambient)(hp:I.IsPrime)
-  (hdom:Function.Injective ((Ideal.Quotient.mk I).comp ordinateIncl)):
-  Algebra.trdeg FX (SectionRing I)=Algebra.trdeg FX (CoordinateRing I)+1:=by
+private theorem lXG(I:Ideal dJB)(hp:I.IsPrime)
+  (hdom:Function.Injective ((Ideal.Quotient.mk I).comp lFW)):
+  Algebra.trdeg FX (dHK I)=Algebra.trdeg FX (CoordinateRing I)+1:=by
  let:=hp
- let:(ordinateIdeal I).IsPrime:=((ordinate_localization I hp).1 hdom).1
+ let:(lUE I).IsPrime:=((lUI I hp).1 hdom).1
  let:FaithfulSMul FX (Polynomial (CoordinateRing I)):=
   (faithfulSMul_iff_algebraMap_injective FX (Polynomial (CoordinateRing I))).mpr
    (algebraMap FX (Polynomial (CoordinateRing I))).injective
  let:FaithfulSMul FX (CoordinateRing I):=
   (faithfulSMul_iff_algebraMap_injective FX (CoordinateRing I)).mpr
    (algebraMap FX (CoordinateRing I)).injective
- have hloc:=trdeg_of_localization FX (Polynomial (CoordinateRing I)) (SectionRing I)
-  (hAlg:=sectionAlgebra I) (denominators.map (beforeEval I))
-  (hLoc:=localization_of_section I) (section_algebraMap I)
- exact hloc.trans (trdeg_polynomial FX (CoordinateRing I))
-private theorem trdeg_seedField:Algebra.trdeg FX SeedField=2:=by
+ have hloc:=lXE FX (Polynomial (CoordinateRing I)) (dHK I)
+  (hAlg:=lWa I) (lR8.map (lRm I))
+  (hLoc:=lT5 I) (lWb I)
+ exact hloc.trans (lXF FX (CoordinateRing I))
+private theorem lXH:Algebra.trdeg FX SeedField=2:=by
  let:Algebra.IsAlgebraic Seeds SeedField:=IsLocalization.isAlgebraic SeedField Seeds⁰
  simpa[Seeds,trdeg_eq_zero (R:=Seeds) (A:=SeedField),Cardinal.mk_fin] using
   (trdeg_add_eq (A:=SeedField) FX Seeds).symm
-theorem proof:K1_14_2_2_7_3.c1:=by
+theorem proof:lQp.c1:=by
  intro I hp hdim hdom
- change ringKrullDim (SectionRing I)=1
+ change ringKrullDim (dHK I)=1
  let:=hp
- let:(ordinateIdeal I).IsPrime:=((ordinate_localization I hp).1 hdom).1
- obtain⟨d,hd,ht⟩:=affine_dimension FX (CoordinateRing I)
+ let:(lUE I).IsPrime:=((lUI I hp).1 hdom).1
+ obtain⟨d,hd,ht⟩:=kXc FX (CoordinateRing I)
  have hd':d=2:=by
   rw[hdim] at hd
   exact_mod_cast hd.symm
- have htotal:Algebra.trdeg FX (SectionRing I)=3:=by
-  rw[trdeg_section_over_constants I hp hdom,ht,hd']
+ have htotal:Algebra.trdeg FX (dHK I)=3:=by
+  rw[lXG I hp hdom,ht,hd']
   norm_num
- let:FaithfulSMul SeedField (SectionRing I):=
-  (faithfulSMul_iff_algebraMap_injective SeedField (SectionRing I)).mpr
-   (algebraMap SeedField (SectionRing I)).injective
- have htower:=trdeg_add_eq (A:=SectionRing I) FX SeedField
- rw[trdeg_seedField,htotal] at htower
- have hrel:Algebra.trdeg SeedField (SectionRing I)=1:=by
+ let:FaithfulSMul SeedField (dHK I):=
+  (faithfulSMul_iff_algebraMap_injective SeedField (dHK I)).mpr
+   (algebraMap SeedField (dHK I)).injective
+ have htower:=trdeg_add_eq (A:=dHK I) FX SeedField
+ rw[lXH,htotal] at htower
+ have hrel:Algebra.trdeg SeedField (dHK I)=1:=by
   apply Cardinal.eq_of_add_eq_add_left (a:=2)
   · exact htower.trans (by norm_num)
   · simp
- obtain⟨e,he,hte⟩:=affine_dimension SeedField (SectionRing I)
+ obtain⟨e,he,hte⟩:=kXc SeedField (dHK I)
  have he':e=1:=by
   rw[hrel] at hte
   exact_mod_cast hte.symm
  simpa[he'] using he
 end
-end K1_14_2_2_7_3_1
+end lQq
 end
 end
 section
-namespace K1_14_2_2_7_4_4_1
+namespace lQw
 noncomputable section
-open K1_14_2 K1_14_2_2_7_4 K1_14_2_2_7_4_4 Polynomial
+open dHs lQs lQv Polynomial
 open scoped nonZeroDivisors
 attribute [local instance] Polynomial.algebra
 variable{k A:Type} [Field k][CommRing A][Algebra k A]
-private theorem algebraic_of_image{S:Type} [CommRing S][Algebra (SlopeField k) S]
+private theorem lRf{S:Type} [CommRing S][Algebra (dJ1 k) S]
   (f:S →+* FractionRing ((Polynomial A)))
-  (hf:∀p:(Polynomial k),f (algebraMap (SlopeField k) S (algebraMap (Polynomial k) (SlopeField k) p)) =
+  (hf:∀p:(Polynomial k),f (algebraMap (dJ1 k) S (algebraMap (Polynomial k) (dJ1 k) p)) =
    algebraMap (Polynomial A) (FractionRing ((Polynomial A))) (algebraMap (Polynomial k) (Polynomial A) p))
   {z:S}{p:(Polynomial A)}(hp:f z=algebraMap (Polynomial A) (FractionRing ((Polynomial A))) p)
-  (hz:IsAlgebraic (SlopeField k) z):IsAlgebraic (Polynomial k) p:=by
+  (hz:IsAlgebraic (dJ1 k) z):IsAlgebraic (Polynomial k) p:=by
  obtain⟨q,hq,hz⟩:=hz
  let j:=algebraMap (Polynomial A) (FractionRing ((Polynomial A)))
- let g:=f.comp (algebraMap (SlopeField k) S)
+ let g:=f.comp (algebraMap (dJ1 k) S)
  have he:eval₂ g (f z) q=0:=by
   rw[←Polynomial.hom_eval₂, ←aeval_def,hz,map_zero]
- have hcomp:g.comp (algebraMap (Polynomial k) (SlopeField k))=j.comp (algebraMap (Polynomial k) (Polynomial A)):=
+ have hcomp:g.comp (algebraMap (Polynomial k) (dJ1 k))=j.comp (algebraMap (Polynomial k) (Polynomial A)):=
   RingHom.ext hf
  refine⟨IsLocalization.integerNormalization ((Polynomial k)⁰) q,
   mt IsFractionRing.integerNormalization_eq_zero_iff.mp hq, ?_⟩
@@ -4749,7 +4749,7 @@ private theorem algebraic_of_image{S:Type} [CommRing S][Algebra (SlopeField k) S
  rw[hcomp,hp, ←Polynomial.hom_eval₂, ←aeval_def] at hh
  exact(IsFractionRing.injective (Polynomial A) (FractionRing ((Polynomial A)))) (hh.trans (map_zero j).symm)
 variable[IsDomain A]
-private theorem integral_leadingCoeff{p:(Polynomial A)}(hp:IsAlgebraic (Polynomial k) p):
+private theorem lS2{p:(Polynomial A)}(hp:IsAlgebraic (Polynomial k) p):
   IsIntegral k p.leadingCoeff:=by
  obtain⟨r,hr,hi⟩:=hp.exists_integral_multiple
  have hlead:=hi.coeff (r•p:(Polynomial A)).natDegree
@@ -4760,12 +4760,12 @@ private theorem integral_leadingCoeff{p:(Polynomial A)}(hp:IsAlgebraic (Polynomi
  rw[←mul_assoc, ←map_mul,inv_mul_cancel₀ (leadingCoeff_ne_zero.mpr hr),map_one,
   one_mul] at hinv
  exact hinv
-private theorem integral_seeds{x y:A}
+private theorem lS3{x y:A}
   (h:IsAlgebraic (Polynomial k) (C x+(Polynomial.X:(Polynomial A))*C y)):IsIntegral k x∧IsIntegral k y:=by
  have hy:IsIntegral k y:=by
   by_cases hy:y=0
   · simp[hy,isIntegral_zero]
-  · have hl:=integral_leadingCoeff h
+  · have hl:=lS2 h
     rwa[add_comm,mul_comm (Polynomial.X:(Polynomial A)),leadingCoeff_linear hy] at hl
  have hterm:IsIntegral (Polynomial k) ((Polynomial.X:(Polynomial A))*C y):=by
   apply Polynomial.isIntegral_iff_isIntegral_coeff.mpr
@@ -4776,10 +4776,10 @@ private theorem integral_seeds{x y:A}
   · exact isIntegral_zero
  have hx:IsAlgebraic (Polynomial k) (C x:(Polynomial A)):=by
   simpa only[add_sub_cancel_right] using h.sub hterm.isAlgebraic
- exact⟨by simpa only[leadingCoeff_C] using integral_leadingCoeff hx,hy⟩
-private abbrev coord(D:Ideal (CurvePoly k))(i:Option (Fin 2)):CoordinateRing D:=
+ exact⟨by simpa only[leadingCoeff_C] using lS2 hx,hy⟩
+private abbrev coord(D:Ideal (lP1 k))(i:Option (Fin 2)):CoordinateRing D:=
  Ideal.Quotient.mk D (MvPolynomial.X i)
-private theorem not_all_integral(D:Ideal (CurvePoly k))[D.IsPrime]
+private theorem lUq(D:Ideal (lP1 k))[D.IsPrime]
   (hdim:ringKrullDim (CoordinateRing D)=1):
   ¬ ∀i,IsIntegral k (coord D i):=by
  intro h
@@ -4793,49 +4793,49 @@ private theorem not_all_integral(D:Ideal (CurvePoly k))[D.IsPrime]
   | mul_X p i hp=>simpa only[map_mul] using hp.mul (h i)
  have hfield:IsField (CoordinateRing D):=isField_of_isIntegral_of_isField' (Field.toIsField k)
  exact zero_ne_one ((ringKrullDim_eq_zero_of_isField hfield).symm.trans hdim)
-private theorem seedParameter_eq(D:Ideal (CurvePoly k))[IsDomain (SlopedCurve D)]:
-  seedParameter D =
-   fieldCoord D (some 0)+algebraMap (SlopeField k) (CurveField D) (genericSlope k) *
-    fieldCoord D (some 1):=by
- simp only[seedParameter,fieldCoord,fieldEval,slopeMap,RingHom.comp_apply,
+private theorem lWv(D:Ideal (lP1 k))[IsDomain (lQ4 D)]:
+  lWu D =
+   lSv D (some 0)+algebraMap (dJ1 k) (lPZ D) (lSQ k) *
+    lSv D (some 1):=by
+ simp only[lWu,lSv,lSw,lXb,RingHom.comp_apply,
   MvPolynomial.map_X,RingHom.map_add,RingHom.map_mul]
- rw[IsScalarTower.algebraMap_apply (SlopeField k) (SlopedCurve D) (CurveField D)]
+ rw[IsScalarTower.algebraMap_apply (dJ1 k) (lQ4 D) (lPZ D)]
  rfl
 set_option maxHeartbeats 800000 in
-theorem proof:K1_14_2_2_7_4_4.c1:=by
+theorem proof:lQv.c1:=by
  classical
  intro k _ D hD hdim
  let:D.IsPrime:=hD
  let A:=CoordinateRing D
  let L:=FractionRing ((Polynomial A))
- obtain⟨g,hg,hcoords,hscalar⟩:=slope_embedding D
- let h:IsDomain (SlopedCurve D):=Function.Injective.isDomain g hg
+ obtain⟨g,hg,hcoords,hscalar⟩:=lXd D
+ let h:IsDomain (lQ4 D):=Function.Injective.isDomain g hg
  refine⟨h, ?_⟩
- by_cases hs:IsAlgebraic (SlopeField k) (seedParameter D)
+ by_cases hs:IsAlgebraic (dJ1 k) (lWu D)
  · right
    intro hv
-   let f:CurveField D →+* L:=IsFractionRing.lift hg
-   have hmap (a:SlopedCurve D):f (algebraMap (SlopedCurve D) (CurveField D) a)=g a:=
+   let f:lPZ D →+* L:=IsFractionRing.lift hg
+   have hmap (a:lQ4 D):f (algebraMap (lQ4 D) (lPZ D) a)=g a:=
     IsFractionRing.lift_algebraMap hg a
-   have hscalar' (p:(Polynomial k)):f (algebraMap (SlopeField k) (CurveField D)
-      (algebraMap (Polynomial k) (SlopeField k) p)) =
-     polynomialFractionMap A (p.map (algebraMap k A)):=by
-    rw[IsScalarTower.algebraMap_apply (SlopeField k) (SlopedCurve D) (CurveField D),hmap]
+   have hscalar' (p:(Polynomial k)):f (algebraMap (dJ1 k) (lPZ D)
+      (algebraMap (Polynomial k) (dJ1 k) p)) =
+     lVt A (p.map (algebraMap k A)):=by
+    rw[IsScalarTower.algebraMap_apply (dJ1 k) (lQ4 D) (lPZ D),hmap]
     exact hscalar p
    have hcoord (i:Option (Fin 2)):
-     f (fieldCoord D i)=polynomialFractionMap A (C (coord D i)):=by
-    change f (algebraMap (SlopedCurve D) (CurveField D)
-     (extendElement D (MvPolynomial.X i)))=_
+     f (lSv D i)=lVt A (C (coord D i)):=by
+    change f (algebraMap (lQ4 D) (lPZ D)
+     (lSi D (MvPolynomial.X i)))=_
     rw[hmap,hcoords]
-   have hp:f (seedParameter D) =
-     polynomialFractionMap A (C (coord D (some 0)) +
+   have hp:f (lWu D) =
+     lVt A (C (coord D (some 0)) +
       (Polynomial.X:(Polynomial A))*C (coord D (some 1))):=by
-    rw[seedParameter_eq D,f.map_add,f.map_mul,hcoord,hcoord,genericSlope,hscalar']
+    rw[lWv D,f.map_add,f.map_mul,hcoord,hcoord,lSQ,hscalar']
     simp only[Polynomial.map_X,RingHom.map_add,RingHom.map_mul]
-   have hxy:=integral_seeds (algebraic_of_image (k:=k) (A:=A) f hscalar' hp hs)
-   have hV:=integral_leadingCoeff (algebraic_of_image (k:=k) (A:=A) f hscalar' (hcoord none) hv)
+   have hxy:=lS3 (lRf (k:=k) (A:=A) f hscalar' hp hs)
+   have hV:=lS2 (lRf (k:=k) (A:=A) f hscalar' (hcoord none) hv)
    simp only[leadingCoeff_C] at hV
-   apply not_all_integral D hdim
+   apply lUq D hdim
    intro i
    rcases i with _ | i
    · exact hV
@@ -4844,143 +4844,143 @@ theorem proof:K1_14_2_2_7_4_4.c1:=by
      · exact hxy.2
  · exact Or.inl hs
 end
-end K1_14_2_2_7_4_4_1
+end lQw
 end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
-namespace K1_14_2_2_7_2_5
+namespace lQo
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2_7_2
+open a6C dHs lQj
 open scoped nonZeroDivisors
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-abbrev PreAmbient:=MvPolynomial (Fin 4) Seeds
-def preBase:Ambient →+* PreAmbient:=MvPolynomial.map MvPolynomial.C
-def preParameter(i:Fin 2):PreAmbient:=MvPolynomial.C (MvPolynomial.X i)
-def preLine:PreAmbient:=
- MvPolynomial.X 0+preParameter 0*MvPolynomial.X 1-preParameter 1
-abbrev preIdeal(Q:Ideal Ambient):Ideal PreAmbient:=
- Q.map preBase⊔Ideal.span {preLine}
-abbrev denominators:Submonoid PreAmbient:=
+abbrev lQT:=MvPolynomial (Fin 4) Seeds
+def lVw:dJB →+* lQT:=MvPolynomial.map MvPolynomial.C
+def lVK(i:Fin 2):lQT:=MvPolynomial.C (MvPolynomial.X i)
+def lVJ:lQT:=
+ MvPolynomial.X 0+lVK 0*MvPolynomial.X 1-lVK 1
+abbrev lVE(Q:Ideal dJB):Ideal lQT:=
+ Q.map lVw⊔Ideal.span {lVJ}
+abbrev lR8:Submonoid lQT:=
  (nonZeroDivisors Seeds).map MvPolynomial.C
-private def quotientConstant(Q:Ideal Ambient):Ambient →+* Polynomial (Ambient ⧸ Q):=
+private def lVV(Q:Ideal dJB):dJB →+* Polynomial (dJB ⧸ Q):=
  Polynomial.C.comp (Ideal.Quotient.mk Q)
-def parameterEval(Q:Ideal Ambient):Seeds →+* Polynomial (Ambient ⧸ Q):=
- MvPolynomial.eval₂Hom ((quotientConstant Q).comp MvPolynomial.C)
-  ![Polynomial.X,quotientConstant Q (MvPolynomial.X 0) +
-   Polynomial.X*quotientConstant Q (MvPolynomial.X 1)]
-def preEval(Q:Ideal Ambient):PreAmbient →+* Polynomial (Ambient ⧸ Q):=
- MvPolynomial.eval₂Hom (parameterEval Q) (fun i=>quotientConstant Q (MvPolynomial.X i))
-private theorem preEval_preBase(Q:Ideal Ambient):
-  (preEval Q).comp preBase=quotientConstant Q:=by
+def dK3(Q:Ideal dJB):Seeds →+* Polynomial (dJB ⧸ Q):=
+ MvPolynomial.eval₂Hom ((lVV Q).comp MvPolynomial.C)
+  ![Polynomial.X,lVV Q (MvPolynomial.X 0) +
+   Polynomial.X*lVV Q (MvPolynomial.X 1)]
+def lVy(Q:Ideal dJB):lQT →+* Polynomial (dJB ⧸ Q):=
+ MvPolynomial.eval₂Hom (dK3 Q) (fun i=>lVV Q (MvPolynomial.X i))
+private theorem lVD(Q:Ideal dJB):
+  (lVy Q).comp lVw=lVV Q:=by
  apply MvPolynomial.ringHom_ext<;>intro r <;>
-  simp[preEval,preBase,parameterEval]
-private theorem preIdeal_le_ker(Q:Ideal Ambient):preIdeal Q≤RingHom.ker (preEval Q):=by
+  simp[lVy,lVw,dK3]
+private theorem lVH(Q:Ideal dJB):lVE Q≤RingHom.ker (lVy Q):=by
  apply sup_le
- · rw[Ideal.map_le_iff_le_comap,RingHom.comap_ker,preEval_preBase]
+ · rw[Ideal.map_le_iff_le_comap,RingHom.comap_ker,lVD]
    intro r hr
-   simp[RingHom.mem_ker,quotientConstant,Ideal.Quotient.eq_zero_iff_mem.mpr hr]
+   simp[RingHom.mem_ker,lVV,Ideal.Quotient.eq_zero_iff_mem.mpr hr]
  · rw[Ideal.span_singleton_le_iff_mem,RingHom.mem_ker]
-   simp[preLine,preParameter,preEval,parameterEval]
-private def quotientToPreSlice(Q:Ideal Ambient):(Ambient ⧸ Q) →+* (PreAmbient ⧸ preIdeal Q):=
- Ideal.Quotient.lift Q ((Ideal.Quotient.mk (preIdeal Q)).comp preBase) fun _ hr=>
-  Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_sup_left (Ideal.mem_map_of_mem preBase hr))
-private def preEvalInverse(Q:Ideal Ambient):
-  Polynomial (Ambient ⧸ Q) →+* (PreAmbient ⧸ preIdeal Q):=
- Polynomial.eval₂RingHom (quotientToPreSlice Q) (Ideal.Quotient.mk (preIdeal Q) (preParameter 0))
-private theorem preEvalInverse_constant(Q:Ideal Ambient):
-  (preEvalInverse Q).comp (quotientConstant Q)=(Ideal.Quotient.mk (preIdeal Q)).comp preBase:=by
+   simp[lVJ,lVK,lVy,dK3]
+private def lVW(Q:Ideal dJB):(dJB ⧸ Q) →+* (lQT ⧸ lVE Q):=
+ Ideal.Quotient.lift Q ((Ideal.Quotient.mk (lVE Q)).comp lVw) fun _ hr=>
+  Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_sup_left (Ideal.mem_map_of_mem lVw hr))
+private def lVz(Q:Ideal dJB):
+  Polynomial (dJB ⧸ Q) →+* (lQT ⧸ lVE Q):=
+ Polynomial.eval₂RingHom (lVW Q) (Ideal.Quotient.mk (lVE Q) (lVK 0))
+private theorem lVB(Q:Ideal dJB):
+  (lVz Q).comp (lVV Q)=(Ideal.Quotient.mk (lVE Q)).comp lVw:=by
  apply RingHom.ext
  intro r
- simp[preEvalInverse,quotientConstant,quotientToPreSlice]
-private theorem preEvalInverse_parameter(Q:Ideal Ambient):
-  (preEvalInverse Q).comp (parameterEval Q) =
-   (Ideal.Quotient.mk (preIdeal Q)).comp MvPolynomial.C:=by
- let m:=Ideal.Quotient.mk (preIdeal Q)
- have hline:m (MvPolynomial.X 0)+m (preParameter 0)*m (MvPolynomial.X 1) =
-   m (preParameter 1):=by
-  have h:m preLine=0:=Ideal.Quotient.eq_zero_iff_mem.mpr
-   (Ideal.mem_sup_right (Ideal.mem_span_singleton_self preLine))
-  simpa[preLine,map_sub,map_add,map_mul,sub_eq_zero] using h
- have hconst (r:Ambient):preEvalInverse Q (quotientConstant Q r)=m (preBase r):=
-  DFunLike.congr_fun (preEvalInverse_constant Q) r
+ simp[lVz,lVV,lVW]
+private theorem lVC(Q:Ideal dJB):
+  (lVz Q).comp (dK3 Q) =
+   (Ideal.Quotient.mk (lVE Q)).comp MvPolynomial.C:=by
+ let m:=Ideal.Quotient.mk (lVE Q)
+ have hline:m (MvPolynomial.X 0)+m (lVK 0)*m (MvPolynomial.X 1) =
+   m (lVK 1):=by
+  have h:m lVJ=0:=Ideal.Quotient.eq_zero_iff_mem.mpr
+   (Ideal.mem_sup_right (Ideal.mem_span_singleton_self lVJ))
+  simpa[lVJ,map_sub,map_add,map_mul,sub_eq_zero] using h
+ have hconst (r:dJB):lVz Q (lVV Q r)=m (lVw r):=
+  DFunLike.congr_fun (lVB Q) r
  apply MvPolynomial.ringHom_ext
  · intro r
-   simpa only[RingHom.comp_apply,parameterEval,MvPolynomial.eval₂Hom_C,preBase,
+   simpa only[RingHom.comp_apply,dK3,MvPolynomial.eval₂Hom_C,lVw,
     MvPolynomial.map_C] using hconst (MvPolynomial.C r)
  · intro i
    fin_cases i
-   · simp[parameterEval,preEvalInverse,preParameter]
-   · change preEvalInverse Q (parameterEval Q (MvPolynomial.X 1))=m (preParameter 1)
-     rw[parameterEval,MvPolynomial.eval₂Hom_X']
-     change preEvalInverse Q (quotientConstant Q (MvPolynomial.X 0) +
-      Polynomial.X*quotientConstant Q (MvPolynomial.X 1))=m (preParameter 1)
+   · simp[dK3,lVz,lVK]
+   · change lVz Q (dK3 Q (MvPolynomial.X 1))=m (lVK 1)
+     rw[dK3,MvPolynomial.eval₂Hom_X']
+     change lVz Q (lVV Q (MvPolynomial.X 0) +
+      Polynomial.X*lVV Q (MvPolynomial.X 1))=m (lVK 1)
      rw[RingHom.map_add,RingHom.map_mul,hconst,hconst]
-     simpa[preEvalInverse,preBase,m] using hline
-private theorem preEvalInverse_comp(Q:Ideal Ambient):
-  (preEvalInverse Q).comp (preEval Q)=Ideal.Quotient.mk (preIdeal Q):=by
- rw[preEval,MvPolynomial.comp_eval₂Hom,preEvalInverse_parameter]
+     simpa[lVz,lVw,m] using hline
+private theorem lVA(Q:Ideal dJB):
+  (lVz Q).comp (lVy Q)=Ideal.Quotient.mk (lVE Q):=by
+ rw[lVy,MvPolynomial.comp_eval₂Hom,lVC]
  apply MvPolynomial.ringHom_ext
  · intro r
    simp
  · intro i
-   have h:=DFunLike.congr_fun (preEvalInverse_constant Q) (MvPolynomial.X i)
-   simpa[preBase] using h
-theorem preIdeal_eq_ker(Q:Ideal Ambient):preIdeal Q=RingHom.ker (preEval Q):=by
- apply le_antisymm (preIdeal_le_ker Q)
+   have h:=DFunLike.congr_fun (lVB Q) (MvPolynomial.X i)
+   simpa[lVw] using h
+theorem lVG(Q:Ideal dJB):lVE Q=RingHom.ker (lVy Q):=by
+ apply le_antisymm (lVH Q)
  intro r hr
  apply Ideal.Quotient.eq_zero_iff_mem.mp
- have h:=DFunLike.congr_fun (preEvalInverse_comp Q) r
+ have h:=DFunLike.congr_fun (lVA Q) r
  simpa only[RingHom.comp_apply,RingHom.mem_ker.mp hr,map_zero] using h.symm
-private theorem preBase_comp:(algebraMap PreAmbient SeedAmbient).comp preBase=seedBase:=by
- rw[seedBase,IsScalarTower.algebraMap_eq FX Seeds SeedField,MvPolynomial.algebraMap_def]
+private theorem lVx:(algebraMap lQT lQY).comp lVw=lWd:=by
+ rw[lWd,IsScalarTower.algebraMap_eq FX Seeds SeedField,MvPolynomial.algebraMap_def]
  exact RingHom.ext (MvPolynomial.map_map MvPolynomial.C _)
-theorem preIdeal_map(Q:Ideal Ambient):
-  (preIdeal Q).map (algebraMap PreAmbient SeedAmbient)=seedIdeal Q:=by
- have hline:algebraMap PreAmbient SeedAmbient preLine=seedLine 0 1:=by
-  simp[preLine,preParameter,seedLine,generic]
- simp only[preIdeal,Ideal.map_sup,Ideal.map_map,preBase_comp,Ideal.map_span,
+theorem lVI(Q:Ideal dJB):
+  (lVE Q).map (algebraMap lQT lQY)=lWr Q:=by
+ have hline:algebraMap lQT lQY lVJ=lF8 0 1:=by
+  simp[lVJ,lVK,lF8,dIt]
+ simp only[lVE,Ideal.map_sup,Ideal.map_map,lVx,Ideal.map_span,
   Set.image_singleton,hline]
-private theorem preIdeal_comap(Q:Ideal Ambient):(preIdeal Q).comap preBase=Q:=by
+private theorem lVF(Q:Ideal dJB):(lVE Q).comap lVw=Q:=by
  ext r
- rw[Ideal.mem_comap,preIdeal_eq_ker,RingHom.mem_ker]
- have h:=DFunLike.congr_fun (preEval_preBase Q) r
- change preEval Q (preBase r)=quotientConstant Q r at h
+ rw[Ideal.mem_comap,lVG,RingHom.mem_ker]
+ have h:=DFunLike.congr_fun (lVD Q) r
+ change lVy Q (lVw r)=lVV Q r at h
  rw[h]
- simp[quotientConstant,Ideal.Quotient.eq_zero_iff_mem]
-theorem proof:K1_14_2_2_7_2.c5:=by
+ simp[lVV,Ideal.Quotient.eq_zero_iff_mem]
+theorem proof:lQj.c5:=by
  intro Q hQ hproper
  let:Q.IsPrime:=hQ
- let:IsLocalization denominators SeedAmbient:=
+ let:IsLocalization lR8 lQY:=
   MvPolynomial.isLocalization (nonZeroDivisors Seeds) SeedField
- have hprime:(preIdeal Q).IsPrime:=by
-  rw[preIdeal_eq_ker]
-  exact RingHom.ker_isPrime (preEval Q)
+ have hprime:(lVE Q).IsPrime:=by
+  rw[lVG]
+  exact RingHom.ker_isPrime (lVy Q)
  have hdisjoint:=(IsLocalization.map_algebraMap_ne_top_iff_disjoint
-  denominators SeedAmbient (preIdeal Q)).mp ((preIdeal_map Q).trans_ne hproper)
+  lR8 lQY (lVE Q)).mp ((lVI Q).trans_ne hproper)
  have hcontract:=IsLocalization.under_map_of_isPrime_disjoint
-  denominators SeedAmbient hprime hdisjoint
+  lR8 lQY hprime hdisjoint
  constructor
- · rw[←preIdeal_map Q]
-   exact IsLocalization.isPrime_of_isPrime_disjoint denominators SeedAmbient _ hprime hdisjoint
- · rw[←preIdeal_map Q, ←preBase_comp, ←Ideal.comap_comap]
-   exact(congrArg (Ideal.comap preBase) hcontract).trans (preIdeal_comap Q)
+ · rw[←lVI Q]
+   exact IsLocalization.isPrime_of_isPrime_disjoint lR8 lQY _ hprime hdisjoint
+ · rw[←lVI Q, ←lVx, ←Ideal.comap_comap]
+   exact(congrArg (Ideal.comap lVw) hcontract).trans (lVF Q)
 end
-end K1_14_2_2_7_2_5
+end lQo
 end
 section
-namespace K1_14_2_2_7_4_4_7_2
+namespace lQC
 noncomputable section
-open K1_14_2_2_7_4_4_7
+open lQA
 open IsLocalRing WithZero
 open scoped Polynomial
 variable{F:Type} [Field F]
-local notation "Oinf" => InfinityRing F
+local notation "Oinf" => lP4 F
 local notation "vInf" => @RatFunc.inftyValuation F _ (Classical.decEq _)
-private theorem valuation_degree{x:RatFunc F}(hx:x≠0):
+private theorem lXJ{x:RatFunc F}(hx:x≠0):
   vInf x=exp x.intDegree:=by
  exact @RatFunc.inftyValuation_of_nonzero F _ (Classical.decEq _) x hx
-private theorem mem_maximal_ideal(a:Oinf):
+private theorem lUk(a:Oinf):
   a∈maximalIdeal Oinf↔vInf (algebraMap Oinf (RatFunc F) a)<1:=
  Valuation.mem_maximalIdeal_iff (RatFunc F) vInf
 private def parameter:Oinf:=
@@ -4988,43 +4988,43 @@ private def parameter:Oinf:=
   change vInf (1/RatFunc.X)≤1
   rw[RatFunc.inftyValuation.X_inv,WithZero.exp_le_one_iff]
   omega⟩
-private theorem valuation_parameter_pow(n:ℕ):
+private theorem lXK(n:ℕ):
   vInf (algebraMap Oinf (RatFunc F) ((parameter:Oinf)^n))=exp (-(n:ℤ)):=by
  rw[map_pow,map_pow]
  change vInf (1/RatFunc.X)^n=_
  rw[RatFunc.inftyValuation.X_inv, ←WithZero.exp_nsmul]
  congr 1
  simp
-private theorem maximal_ideal:
+private theorem lUi:
   maximalIdeal Oinf=Ideal.span ({parameter}:Set Oinf):=by
  have ht:vInf (algebraMap Oinf (RatFunc F) (parameter:Oinf))=exp (-1):=by
-  simpa only[pow_one,Nat.cast_one] using valuation_parameter_pow (F:=F) 1
+  simpa only[pow_one,Nat.cast_one] using lXK (F:=F) 1
  ext a
- rw[mem_maximal_ideal,Ideal.mem_span_singleton,
+ rw[lUk,Ideal.mem_span_singleton,
   (Valuation.valuationSubring.integers vInf).dvd_iff_le,ht]
  by_cases ha:algebraMap Oinf (RatFunc F) a=0
  · simp[ha]
- · rw[valuation_degree ha,WithZero.exp_lt_one_iff,WithZero.exp_le_exp]
+ · rw[lXJ ha,WithZero.exp_lt_one_iff,WithZero.exp_le_exp]
    omega
-private theorem principal_ideal_order(a:Oinf)(ha:a≠0):
+private theorem lVP(a:Oinf)(ha:a≠0):
   ∃n:ℕ,(n:ℤ)= -(algebraMap Oinf (RatFunc F) a).intDegree ∧
    Ideal.span ({a}:Set Oinf)=maximalIdeal Oinf^n:=by
  let x:=algebraMap Oinf (RatFunc F) a
  have hv:=Valuation.valuationSubring.integers vInf
  have hx:x≠0:=(map_ne_zero_iff _ hv.hom_inj).mpr ha
- have hval:vInf x=exp x.intDegree:=valuation_degree hx
+ have hval:vInf x=exp x.intDegree:=lXJ hx
  have hle:vInf x≤1:=a.property
  rw[hval,WithZero.exp_le_one_iff] at hle
  let n:=(-x.intDegree).toNat
  have hn:(n:ℤ)= -x.intDegree:=Int.toNat_of_nonneg (neg_nonneg.mpr hle)
  refine⟨n,hn, ?_⟩
- rw[maximal_ideal,Ideal.span_singleton_pow,le_antisymm_iff,
+ rw[lUi,Ideal.span_singleton_pow,le_antisymm_iff,
   Ideal.span_singleton_le_span_singleton,Ideal.span_singleton_le_span_singleton]
  rw[hv.dvd_iff_le,hv.dvd_iff_le,
-  valuation_parameter_pow,hn,neg_neg]
+  lXK,hn,neg_neg]
  change (vInf x≤exp x.intDegree)∧(exp x.intDegree≤vInf x)
  simp[hval]
-private theorem valuation_sub_constant{x:RatFunc F}(hx:x≠0)
+private theorem lXL{x:RatFunc F}(hx:x≠0)
   (hd:x.intDegree=0):
   vInf (x-RatFunc.C x.num.leadingCoeff)<1:=by
  let c:=x.num.leadingCoeff
@@ -5058,13 +5058,13 @@ private theorem valuation_sub_constant{x:RatFunc F}(hx:x≠0)
    ((RatFunc.monic_denom x).leadingCoeff_C_mul c).symm
  have hlt:p.natDegree<x.denom.natDegree:=
   hdegrees ▸ Polynomial.natDegree_lt_natDegree hp hdeg
- rw[valuation_degree (div_ne_zero hnp hq),WithZero.exp_lt_one_iff,
+ rw[lXJ (div_ne_zero hnp hq),WithZero.exp_lt_one_iff,
   RatFunc.intDegree_div hnp hq]
  change (algebraMap (Polynomial F) (RatFunc F) p).intDegree -
   (algebraMap (Polynomial F) (RatFunc F) x.denom).intDegree<0
  rw[RatFunc.intDegree_polynomial,RatFunc.intDegree_polynomial]
  omega
-private theorem residue_surjective_constants:
+private theorem lV8:
   Function.Surjective (algebraMap F (ResidueField Oinf)):=by
  intro z
  obtain⟨a,rfl⟩:=residue_surjective (R:=Oinf) z
@@ -5072,7 +5072,7 @@ private theorem residue_surjective_constants:
  have hle:vInf (algebraMap Oinf (RatFunc F) a)≤1:=a.property
  rcases hle.lt_or_eq with hlt | heq
  · refine⟨0, ?_⟩
-   rw[map_zero,map_zero,eq_comm,residue_eq_zero_iff,mem_maximal_ideal]
+   rw[map_zero,map_zero,eq_comm,residue_eq_zero_iff,lUk]
    exact hlt
  · let x:=algebraMap Oinf (RatFunc F) a
    have hx:x≠0:=by
@@ -5080,27 +5080,27 @@ private theorem residue_surjective_constants:
     have hv:vInf x=1:=heq
     simp[h] at hv
    have hd:x.intDegree=0:=by
-    have h:exp x.intDegree=1:=(valuation_degree hx).symm.trans heq
+    have h:exp x.intDegree=1:=(lXJ hx).symm.trans heq
     exact WithZero.exp_injective (h.trans (WithZero.exp_zero (M:=ℤ)).symm)
    refine⟨x.num.leadingCoeff, ?_⟩
    apply Eq.symm
-   rw[←sub_eq_zero, ←map_sub,residue_eq_zero_iff,mem_maximal_ideal]
+   rw[←sub_eq_zero, ←map_sub,residue_eq_zero_iff,lUk]
    rw[map_sub, ←IsScalarTower.algebraMap_apply F Oinf (RatFunc F),RatFunc.algebraMap_eq_C]
-   exact valuation_sub_constant hx hd
-private theorem colength(a:Oinf)(ha:a≠0):
+   exact lXL hx hd
+private theorem lRV(a:Oinf)(ha:a≠0):
   Module.Finite F (Oinf ⧸ Ideal.span {a}) ∧
    (Module.finrank F (Oinf ⧸ Ideal.span {a}):ℤ) =
     -(algebraMap Oinf (RatFunc F) a).intDegree:=by
- let _:=infinity_dvr F
+ let _:=lSX F
  let _:IsLocalHom (algebraMap F Oinf):=⟨fun c hc=>isUnit_iff_ne_zero.mpr
   (fun h=>hc.ne_zero (by rw[h,map_zero]))⟩
  have hsurj:Function.Surjective (algebraMap (ResidueField F) (ResidueField Oinf)):=by
   intro z
-  obtain⟨c,rfl⟩:=residue_surjective_constants z
+  obtain⟨c,rfl⟩:=lV8 z
   exact⟨residue F c,ResidueField.algebraMap_residue c⟩
  have hres:Module.length (ResidueField F) (ResidueField Oinf)=1:=
   (Module.length_eq_of_surjective (M:=ResidueField Oinf) hsurj).trans (Module.length_eq_one _ _)
- obtain⟨n,hn,hI⟩:=principal_ideal_order a ha
+ obtain⟨n,hn,hI⟩:=lVP a ha
  let Q:=Oinf ⧸ Ideal.span ({a}:Set Oinf)
  have hO:Module.length Oinf Q=n:=by
   change Module.length Oinf (Oinf ⧸ Ideal.span ({a}:Set Oinf))=n
@@ -5114,30 +5114,30 @@ private theorem colength(a:Oinf)(ha:a≠0):
  change (Module.finrank F Q:ℤ)=_
  have hrank':Module.finrank F Q=n:=by simpa only[ENat.toNat_natCast] using hrank
  exact(congrArg (fun k:ℕ=>(k:ℤ)) hrank').trans hn
-theorem proof:K1_14_2_2_7_4_4_7.c2:=
- fun _ _ a ha=>colength a ha
+theorem proof:lQA.c2:=
+ fun _ _ a ha=>lRV a ha
 end
-end K1_14_2_2_7_4_4_7_2
+end lQC
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4_4_7_1
+namespace lQB
 noncomputable section
-open K1_14_2_2_7_4_4 K1_14_2_2_7_4_4_7
+open lQv lQA
 open IsDedekindDomain IsLocalRing UniqueFactorizationMonoid
 open scoped Classical
 variable{F B K:Type} [Field F][CommRing B][IsDedekindDomain B][Field K]
  [Algebra F B][Algebra F K][Algebra B K][IsScalarTower F B K][IsFractionRing B K]
-private theorem chart_order(p:HeightOneSpectrum B){a:B}(ha:a≠0):
-  zeroOrder (chartPlace p:Place F K) (algebraMap B K a) =
+private theorem lRz(p:HeightOneSpectrum B){a:B}(ha:a≠0):
+  boN (lRw p:Place F K) (algebraMap B K a) =
    multiplicity p.asIdeal (Ideal.span {a}):=by
  change (-WithZero.log (p.valuation K (algebraMap B K a))).toNat=_
  simp only[p.valuation_of_algebraMap,p.intValuation_eq_exp_neg_multiplicity ha,
   WithZero.log_exp,neg_neg,Int.toNat_natCast]
-private theorem prime_power_finrank(p:HeightOneSpectrum B)(n:ℕ):
+private theorem lVN(p:HeightOneSpectrum B)(n:ℕ):
   Module.finrank F (B ⧸ p.asIdeal^n) =
-   residueDegree (chartPlace p:Place F K)*n:=by
- let w:Place F K:=chartPlace p
+   residueDegree (lRw p:Place F K)*n:=by
+ let w:Place F K:=lRw p
  let V:=w.val.valuationSubring
  let:Algebra B V:=((algebraMap B K).codRestrict V.toSubring
   (p.valuation_le_one (K:=K))).toAlgebra
@@ -5166,25 +5166,25 @@ private theorem prime_power_finrank(p:HeightOneSpectrum B)(n:ℕ):
  change Module.finrank F (B ⧸ p.asIdeal^n)=Module.finrank F (ResidueField V)*n
  rw[q.toLinearEquiv.finrank_eq,mul_comm]
  exact hd
-private abbrev CutFactors(I:Ideal B):=(factors I).toFinset
-private def factorPrime{I:Ideal B}(p:CutFactors I):HeightOneSpectrum B:=
+private abbrev lP2(I:Ideal B):=(factors I).toFinset
+private def lSp{I:Ideal B}(p:lP2 I):HeightOneSpectrum B:=
  HeightOneSpectrum.ofPrime (prime_of_factor p.val (Multiset.mem_toFinset.mp p.property))
-theorem proof:K1_14_2_2_7_4_4_7.c1:=by
+theorem proof:lQA.c1:=by
  classical
  intro F B K _ _ _ _ _ _ _ _ _ a ha hfin
  let I:Ideal B:=Ideal.span {a}
  have hI:I≠ ⊥ := Ideal.span_singleton_eq_bot.not.mpr ha
- let n (p:CutFactors I):=(factors I).count p.val
+ let n (p:lP2 I):=(factors I).count p.val
  let e:=IsDedekindDomain.quotientEquivPiFactors hI
- let eF:(B ⧸ I) ≃ₐ[F] ∀p:CutFactors I,B ⧸ p.val^n p:=
+ let eF:(B ⧸ I) ≃ₐ[F] ∀p:lP2 I,B ⧸ p.val^n p:=
   { e with
     commutes':=fun c=>by
      funext p
      change e (Ideal.Quotient.mk _ (algebraMap F B c)) p =
       Ideal.Quotient.mk _ (algebraMap F B c)
      rw[IsDedekindDomain.quotientEquivPiFactors_mk] }
- let primes:CutFactors I ↪ HeightOneSpectrum B:=
-  ⟨factorPrime,fun _ _ h=>Subtype.ext (congrArg HeightOneSpectrum.asIdeal h)⟩
+ let primes:lP2 I ↪ HeightOneSpectrum B:=
+  ⟨lSp,fun _ _ h=>Subtype.ext (congrArg HeightOneSpectrum.asIdeal h)⟩
  have support (p:HeightOneSpectrum B):p.asIdeal∈(factors I).toFinset↔a∈p.asIdeal:=by
   rw[Multiset.mem_toFinset,factors_eq_normalizedFactors,Ideal.mem_normalizedFactors_iff hI]
   exact(and_iff_right p.isPrime).trans (Ideal.span_singleton_le_iff_mem p.asIdeal)
@@ -5195,35 +5195,35 @@ theorem proof:K1_14_2_2_7_4_4_7.c1:=by
      obtain⟨q,_,rfl⟩:=Finset.mem_map.mp hp
      exact(support (primes q)).mp q.property
    · intro hp
-     let q:CutFactors I:=⟨p.asIdeal,(support p).mpr hp⟩
+     let q:lP2 I:=⟨p.asIdeal,(support p).mpr hp⟩
      exact Finset.mem_map.mpr ⟨q,Finset.mem_univ q,HeightOneSpectrum.ext rfl⟩
  · let:Module.Finite F (B ⧸ I):=hfin
-   let:Module.Finite F (∀p:CutFactors I,B ⧸ p.val^n p):=
+   let:Module.Finite F (∀p:lP2 I,B ⧸ p.val^n p):=
     Module.Finite.equiv eF.toLinearEquiv
-   have(p:CutFactors I):Module.Finite F (B ⧸ p.val^n p):=by
-    let proj:(∀q:CutFactors I,B ⧸ q.val^n q) →ₗ[F] B ⧸ p.val^n p:=
+   have(p:lP2 I):Module.Finite F (B ⧸ p.val^n p):=by
+    let proj:(∀q:lP2 I,B ⧸ q.val^n q) →ₗ[F] B ⧸ p.val^n p:=
      LinearMap.proj p
     exact Module.Finite.of_surjective proj (LinearMap.proj_surjective p)
    change Module.finrank F (B ⧸ I)=_
    rw[eF.toLinearEquiv.finrank_eq,Module.finrank_pi_fintype,Finset.sum_map]
    apply Finset.sum_congr rfl
    intro p _
-   have hn:zeroOrder (chartPlace (primes p):Place F K) (algebraMap B K a)=n p:=by
-    rw[chart_order _ ha]
+   have hn:boN (lRw (primes p):Place F K) (algebraMap B K a)=n p:=by
+    rw[lRz _ ha]
     change multiplicity (primes p).asIdeal I=(factors I).count (primes p).asIdeal
     rw[factors_eq_normalizedFactors,HeightOneSpectrum.count_normalizedFactors_eq_multiplicity hI]
    rw[hn]
-   exact prime_power_finrank (F:=F) (K:=K) (primes p) (n p)
+   exact lVN (F:=F) (K:=K) (primes p) (n p)
 end
-end K1_14_2_2_7_4_4_7_1
+end lQB
 end
 section
-namespace K1_14_2_2_7_2_4
-open K1_14_2_2_7_2 Polynomial
+namespace lQn
+open lQj Polynomial
 open scoped BigOperators IntermediateField.algebraAdjoinAdjoin nonZeroDivisors
 noncomputable section
 variable{k A:Type} [Field k][CommRing A][IsDomain A][Algebra k A]
-private theorem trdeg_le_one[Algebra.FiniteType k A](hdim:ringKrullDim A=1):
+private theorem lXD[Algebra.FiniteType k A](hdim:ringKrullDim A=1):
   Algebra.trdeg k (FractionRing A)≤1:=by
  obtain⟨n,g,hg,hint⟩:=exists_integral_inj_algHom_of_fg k A
  let P:=MvPolynomial (Fin n) k
@@ -5256,7 +5256,7 @@ private theorem trdeg_le_one[Algebra.FiniteType k A](hdim:ringKrullDim A=1):
   simpa using hb.cardinalMk_eq_trdeg.symm
  rw[htr]
  exact_mod_cast hn
-private theorem finite_over_cutter[Algebra.FiniteType k A](hdim:ringKrullDim A=1)
+private theorem lSz[Algebra.FiniteType k A](hdim:ringKrullDim A=1)
   {x:FractionRing A}(hx:Transcendental k x):
   Module.Finite (IntermediateField.adjoin k ({x}:Set (FractionRing A))) (FractionRing A):=by
  let F:=FractionRing A
@@ -5264,7 +5264,7 @@ private theorem finite_over_cutter[Algebra.FiniteType k A](hdim:ringKrullDim A=1
  have hx_ind:AlgebraicIndependent k (fun _:Unit=>x):=
   (algebraicIndependent_singleton_iff ()).2 hx
  have hx_basis:=hx_ind.isTranscendenceBasis_of_trdeg_le_of_finite
-  (by simpa using trdeg_le_one (k:=k) hdim)
+  (by simpa using lXD (k:=k) hdim)
  have hx_range:Set.range (fun _:Unit=>x)={x}:=Set.range_const
  have:Algebra.IsAlgebraic E F:=Eq.mp
   (congrArg (fun s=>Algebra.IsAlgebraic (IntermediateField.adjoin k s) F) hx_range)
@@ -5310,7 +5310,7 @@ private theorem polynomial_relation{f:A}{ι:Type}{v:ι→ A}(hf:f≠0)
  change (p j).coeff m=0
  rw[hq j hj,coeff_X_pow_mul',ite_eq_left le_rfl,Nat.sub_self,hzero]
 set_option backward.isDefEq.respectTransparency false in
-private theorem independent_lifts{f:A}{ι:Type}{v:ι→ A}(hf:f≠0)
+private theorem lST{f:A}{ι:Type}{v:ι→ A}(hf:f≠0)
   (hv:LinearIndependent k (fun i=>Ideal.Quotient.mk (Ideal.span {f}) (v i))):
   LinearIndependent (IntermediateField.adjoin k {algebraMap A (FractionRing A) f})
    (fun i=>algebraMap A (FractionRing A) (v i)):=by
@@ -5336,7 +5336,7 @@ private theorem independent_lifts{f:A}{ι:Type}{v:ι→ A}(hf:f≠0)
  apply Subtype.ext
  change (c i:F)=0
  rw[←hp i,polynomial_relation hf hv s p h i hi,map_zero]
-theorem proof:K1_14_2_2_7_2.c4:=by
+theorem proof:lQj.c4:=by
  classical
  intro k A _ _ _ _ _ hdim f hf
  let F:=FractionRing A
@@ -5344,16 +5344,16 @@ theorem proof:K1_14_2_2_7_2.c4:=by
  let Q:=PrincipalCut f
  by_cases hx:Transcendental k x
  · let E:=IntermediateField.adjoin k ({x}:Set F)
-   have:Module.Finite E F:=finite_over_cutter hdim hx
+   have:Module.Finite E F:=lSz hdim hx
    let b:=Module.Basis.ofVectorSpace k Q
    choose v hv using fun i=>Ideal.Quotient.mk_surjective (b i)
    have hli:LinearIndependent k (fun i=>Ideal.Quotient.mk (Ideal.span {f}) (v i)):=by
     simpa only[hv] using b.linearIndependent
-   have hLift:LinearIndependent E (fun i=>algebraMap A F (v i)):=independent_lifts hf hli
+   have hLift:LinearIndependent E (fun i=>algebraMap A F (v i)):=lST hf hli
    let:Finite (Module.Basis.ofVectorSpaceIndex k Q):=hLift.finite
    let:Fintype (Module.Basis.ofVectorSpaceIndex k Q):=Fintype.ofFinite _
-   change Module.finrank k Q≤functionDegree k F x
-   rw[Module.finrank_eq_card_basis b,functionDegree,ite_eq_left hx]
+   change Module.finrank k Q≤lSL k F x
+   rw[Module.finrank_eq_card_basis b,lSL,ite_eq_left hx]
    exact hLift.fintype_card_le_finrank
  · have hfa:IsAlgebraic k f:=(isAlgebraic_algebraMap_iff (R:=k)
     (IsFractionRing.injective A F)).mp (not_not.mp hx)
@@ -5361,119 +5361,119 @@ theorem proof:K1_14_2_2_7_2.c4:=by
     hfa.isIntegral (mem_nonZeroDivisors_of_ne_zero hf)
    have:Subsingleton Q:=
     Ideal.Quotient.subsingleton_iff.mpr (Ideal.span_singleton_eq_top.mpr hu)
-   change Module.finrank k Q≤coordinateDegree k A f
+   change Module.finrank k Q≤lRZ k A f
    rw[Module.finrank_zero_of_subsingleton]
    exact Nat.zero_le _
 end
-end K1_14_2_2_7_2_4
+end lQn
 end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
-namespace K1_14_2_2_7_2_2_2
+namespace lQl
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 MvPolynomial
+open a6C dHs lEQ MvPolynomial
 open scoped Polynomial RatFunc nonZeroDivisors
 attribute [local instance] MvPolynomial.algebraMvPolynomial Polynomial.algebra
-private abbrev SeedPolynomials:=MvPolynomial Unit Seeds
-private abbrev LocalizedPolynomials:=MvPolynomial Unit SeedField
-private abbrev OrdinateField:=RatFunc SeedField
+private abbrev lQ1:=MvPolynomial Unit Seeds
+private abbrev lQG:=MvPolynomial Unit SeedField
+private abbrev lQL:=RatFunc SeedField
 private abbrev Parameters:=MvPolynomial (Fin 4) FX
-private def parameterIndex:Unit ⊕ Fin 2→Fin 4:=
+private def lUS:Unit ⊕ Fin 2→Fin 4:=
  Sum.elim (fun _=>3) ![0,2]
-private theorem parameterIndex_injective:Function.Injective parameterIndex:=by decide
-private def parameterPolynomials:SeedPolynomials →+* Parameters:=
- (rename parameterIndex).toRingHom.comp (sumRingEquiv FX Unit (Fin 2)).symm.toRingHom
-private theorem parameterPolynomials_injective:Function.Injective parameterPolynomials:=
- (rename_injective _ parameterIndex_injective).comp (sumRingEquiv FX Unit (Fin 2)).symm.injective
-private local instance localizedToOrdinate:Algebra LocalizedPolynomials OrdinateField:=
+private theorem lUT:Function.Injective lUS:=by decide
+private def lUV:lQ1 →+* Parameters:=
+ (rename lUS).toRingHom.comp (sumRingEquiv FX Unit (Fin 2)).symm.toRingHom
+private theorem lUW:Function.Injective lUV:=
+ (rename_injective _ lUT).comp (sumRingEquiv FX Unit (Fin 2)).symm.injective
+private local instance lT7:Algebra lQG lQL:=
  Algebra.compHom _ (uniqueAlgEquiv SeedField Unit).toRingEquiv.toRingHom
-private local instance localizedFraction:IsFractionRing LocalizedPolynomials OrdinateField:=
+private local instance lT6:IsFractionRing lQG lQL:=
  IsFractionRing.of_ringEquiv_left (uniqueAlgEquiv SeedField Unit).toRingEquiv fun _=>rfl
-private abbrev denominators:Submonoid SeedPolynomials:=Seeds⁰.map MvPolynomial.C
-private local instance:IsLocalization denominators LocalizedPolynomials:=
+private abbrev lR8:Submonoid lQ1:=Seeds⁰.map MvPolynomial.C
+private local instance:IsLocalization lR8 lQG:=
  MvPolynomial.isLocalization Seeds⁰ SeedField
-private def parameterToSection:SeedPolynomials →+* SectionField:=
- (algebraMap Parameters SectionField).comp parameterPolynomials
-private theorem parameterToSection_injective:Function.Injective parameterToSection:=by
- change Function.Injective (fun p=>algebraMap Parameters SectionField (parameterPolynomials p))
- exact(IsFractionRing.injective Parameters SectionField).comp parameterPolynomials_injective
-private theorem parameterUnits(y:denominators):IsUnit (parameterToSection y):=by
+private def lUX:lQ1 →+* lE7:=
+ (algebraMap Parameters lE7).comp lUV
+private theorem lUY:Function.Injective lUX:=by
+ change Function.Injective (fun p=>algebraMap Parameters lE7 (lUV p))
+ exact(IsFractionRing.injective Parameters lE7).comp lUW
+private theorem lUZ(y:lR8):IsUnit (lUX y):=by
  obtain⟨c,hc,he⟩:=y.property
  refine isUnit_iff_ne_zero.mpr fun hz=> ?_
- have hzero:(y:SeedPolynomials)=0:=
-  parameterToSection_injective (hz.trans (map_zero parameterToSection).symm)
+ have hzero:(y:lQ1)=0:=
+  lUY (hz.trans (map_zero lUX).symm)
  exact(map_ne_zero_iff MvPolynomial.C (C_injective Unit Seeds)).mpr
   (mem_nonZeroDivisors_iff_ne_zero.mp hc) (he.trans hzero)
-private def localizedToSection:LocalizedPolynomials →+* SectionField:=
- IsLocalization.lift (M:=denominators) (g:=parameterToSection) parameterUnits
-private theorem localizedToSection_injective:Function.Injective localizedToSection:=by
- apply(IsLocalization.lift_injective_iff (S:=LocalizedPolynomials) parameterUnits).mpr
+private def lT8:lQG →+* lE7:=
+ IsLocalization.lift (M:=lR8) (g:=lUX) lUZ
+private theorem lT9:Function.Injective lT8:=by
+ apply(IsLocalization.lift_injective_iff (S:=lQG) lUZ).mpr
  intro p q
- have hi:Function.Injective (algebraMap SeedPolynomials LocalizedPolynomials):=
+ have hi:Function.Injective (algebraMap lQ1 lQG):=
   MvPolynomial.map_injective _ (IsFractionRing.injective Seeds SeedField)
- rw[hi.eq_iff,parameterToSection_injective.eq_iff]
-private abbrev intoOrdinate(p:SeedPolynomials):OrdinateField:=
- algebraMap LocalizedPolynomials OrdinateField (algebraMap SeedPolynomials LocalizedPolynomials p)
-private theorem seedPolynomials_C(p:Seeds):
-  intoOrdinate (C p)=RatFunc.C (algebraMap Seeds SeedField p):=by
- change algebraMap (Polynomial SeedField) OrdinateField
+ rw[hi.eq_iff,lUY.eq_iff]
+private abbrev lS5(p:lQ1):lQL:=
+ algebraMap lQG lQL (algebraMap lQ1 lQG p)
+private theorem lWw(p:Seeds):
+  lS5 (C p)=RatFunc.C (algebraMap Seeds SeedField p):=by
+ change algebraMap (Polynomial SeedField) lQL
   (uniqueAlgEquiv SeedField Unit (MvPolynomial.map (algebraMap Seeds SeedField) (C p)))=_
  simp[uniqueAlgEquiv_apply,RatFunc.algebraMap_C]
-private theorem seedPolynomials_X:intoOrdinate (MvPolynomial.X ())=RatFunc.X:=by
- change algebraMap (Polynomial SeedField) OrdinateField
+private theorem lWx:lS5 (MvPolynomial.X ())=RatFunc.X:=by
+ change algebraMap (Polynomial SeedField) lQL
   (uniqueAlgEquiv SeedField Unit (MvPolynomial.map (algebraMap Seeds SeedField) (MvPolynomial.X ())))=_
  simp[uniqueAlgEquiv_apply,RatFunc.algebraMap_X]
-def ordinateCoefficients:OrdinateField →+* SectionField:=
- IsFractionRing.lift (K:=OrdinateField)
-  (g:=localizedToSection) localizedToSection_injective
-private theorem ordinateCoefficients_polynomial(p:SeedPolynomials):
-  ordinateCoefficients (intoOrdinate p)=algebraMap Parameters SectionField (parameterPolynomials p):=by
- change IsFractionRing.lift localizedToSection_injective
-  (algebraMap LocalizedPolynomials OrdinateField (algebraMap SeedPolynomials LocalizedPolynomials p)) =
-   parameterToSection p
+def lUz:lQL →+* lE7:=
+ IsFractionRing.lift (K:=lQL)
+  (g:=lT8) lT9
+private theorem lUB(p:lQ1):
+  lUz (lS5 p)=algebraMap Parameters lE7 (lUV p):=by
+ change IsFractionRing.lift lT9
+  (algebraMap lQG lQL (algebraMap lQ1 lQG p)) =
+   lUX p
  rw[IsFractionRing.lift_algebraMap]
- exact IsLocalization.lift_eq parameterUnits p
-def seedCoefficients:SeedField →+* SectionField:=
- ordinateCoefficients.comp RatFunc.C
-theorem seedCoefficients_ground(c:FX):
-  seedCoefficients (algebraMap FX SeedField c)=algebraMap FX SectionField c:=by
- change ordinateCoefficients (RatFunc.C (algebraMap Seeds SeedField (C c))) =
-  algebraMap Parameters SectionField (C c)
- rw[←seedPolynomials_C,ordinateCoefficients_polynomial]
- simp[parameterPolynomials]
-theorem seedCoefficients_generic(i:Fin 2):
-  seedCoefficients (generic i)=sliceParameter (![0,2] i):=by
- change ordinateCoefficients (RatFunc.C (algebraMap Seeds SeedField (MvPolynomial.X i)))=_
- rw[←seedPolynomials_C,ordinateCoefficients_polynomial]
- simp[parameterPolynomials,parameterIndex,sliceParameter]
-theorem ordinateCoefficients_X:ordinateCoefficients RatFunc.X=sliceParameter 3:=by
- rw[←seedPolynomials_X,ordinateCoefficients_polynomial]
- simp[parameterPolynomials,parameterIndex,sliceParameter]
+ exact IsLocalization.lift_eq lUZ p
+def lWh:SeedField →+* lE7:=
+ lUz.comp RatFunc.C
+theorem lWj(c:FX):
+  lWh (algebraMap FX SeedField c)=algebraMap FX lE7 c:=by
+ change lUz (RatFunc.C (algebraMap Seeds SeedField (C c))) =
+  algebraMap Parameters lE7 (C c)
+ rw[←lWw,lUB]
+ simp[lUV]
+theorem lWi(i:Fin 2):
+  lWh (dIt i)=lGe (![0,2] i):=by
+ change lUz (RatFunc.C (algebraMap Seeds SeedField (MvPolynomial.X i)))=_
+ rw[←lWw,lUB]
+ simp[lUV,lUS,lGe]
+theorem lUA:lUz RatFunc.X=lGe 3:=by
+ rw[←lWx,lUB]
+ simp[lUV,lUS,lGe]
 end
-end K1_14_2_2_7_2_2_2
+end lQl
 end
 section
 set_option maxHeartbeats 1200000
-namespace K1_14_2_2_7_2_2_2
+namespace lQl
 noncomputable section
 open scoped Polynomial TensorProduct
 open Algebra.TensorProduct
 variable{k F σ:Type} [Field k][Field F][Algebra k F]
-abbrev cutIdeal(J:Ideal (MvPolynomial σ k)) (j:σ) (u:F):
+abbrev lR3(J:Ideal (MvPolynomial σ k)) (j:σ) (u:F):
   Ideal (MvPolynomial σ F):=
  J.map (MvPolynomial.map (algebraMap k F))⊔Ideal.span {MvPolynomial.X j-MvPolynomial.C u}
-def fibreEquiv{P A:Type} [CommRing P][CommRing A][Algebra k P]
+def lSr{P A:Type} [CommRing P][CommRing A][Algebra k P]
   [Algebra k A][Algebra P A][Algebra P F][IsScalarTower k P A][IsScalarTower k P F]
   (J:Ideal (MvPolynomial σ k))(e:(MvPolynomial σ k ⧸ J) ≃ₐ[k] A)
   (j:σ)(t:P)(u:F)
   (hext:∀{B:Type} [CommRing B][Algebra k B]{f g:P →ₐ[k] B},f t=g t→f=g)
   (hq:algebraMap P A t=e (Ideal.Quotient.mk J (MvPolynomial.X j)))
   (hu:algebraMap P F t=u):
-  F ⊗[P] A ≃ₐ[F] (MvPolynomial σ F ⧸ cutIdeal J j u):=by
+  F ⊗[P] A ≃ₐ[F] (MvPolynomial σ F ⧸ lR3 J j u):=by
  let q:MvPolynomial σ k →ₐ[k] A:=e.toAlgHom.comp (Ideal.Quotient.mkₐ k J)
  let T:=F ⊗[P] A
- let S:=MvPolynomial σ F ⧸ cutIdeal J j u
+ let S:=MvPolynomial σ F ⧸ lR3 J j u
  let:IsScalarTower k F T:=inferInstance
  let:IsScalarTower k F S:=inferInstance
  letI algebraPS:Algebra P S:=Algebra.compHom S (algebraMap P F)
@@ -5494,7 +5494,7 @@ def fibreEquiv{P A:Type} [CommRing P][CommRing A][Algebra k P]
  have hxt:right (q (MvPolynomial.X j))=algebraMap F T u:=by
   change right (e (Ideal.Quotient.mk J (MvPolynomial.X j)))=_
   rw[←hq,right.commutes,IsScalarTower.algebraMap_apply P F T,hu]
- have hkill:cutIdeal J j u≤RingHom.ker eval.toRingHom:=by
+ have hkill:lR3 J j u≤RingHom.ker eval.toRingHom:=by
   apply sup_le
   · rw[Ideal.map_le_iff_le_comap]
     intro p hp
@@ -5512,7 +5512,7 @@ def fibreEquiv{P A:Type} [CommRing P][CommRing A][Algebra k P]
  let forward:S →ₐ[F] T:=Ideal.Quotient.liftₐ _ eval fun p hp=>hkill hp
  let qext:MvPolynomial σ k →ₐ[k] S:=(m.restrictScalars k).comp ext
  let fromQuotient:=Ideal.Quotient.liftₐ J qext fun p hp=>by
-  have hle:J.map (MvPolynomial.map (algebraMap k F))≤cutIdeal J j u:=le_sup_left
+  have hle:J.map (MvPolynomial.map (algebraMap k F))≤lR3 J j u:=le_sup_left
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (hle (Ideal.mem_map_of_mem _ hp))
  let fromA:A →ₐ[k] S:=fromQuotient.comp e.symm.toAlgHom
  have hfromA (p:MvPolynomial σ k):fromA (q p)=qext p:=by
@@ -5524,7 +5524,7 @@ def fibreEquiv{P A:Type} [CommRing P][CommRing A][Algebra k P]
   change m (ext (MvPolynomial.X j))=m (MvPolynomial.C u)
   rw[show ext (MvPolynomial.X j)=MvPolynomial.X j by simp[ext],
    ←sub_eq_zero, ←map_sub]
-  have hle:Ideal.span {MvPolynomial.X j-MvPolynomial.C u}≤cutIdeal J j u:=le_sup_right
+  have hle:Ideal.span {MvPolynomial.X j-MvPolynomial.C u}≤lR3 J j u:=le_sup_right
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (hle (Ideal.subset_span (by simp)))
  let fromAP:A →ₐ[P] S:=
   { fromA.toRingHom with
@@ -5560,12 +5560,12 @@ def fibreEquiv{P A:Type} [CommRing P][CommRing A][Algebra k P]
    hforward,hbackward,hfromA]
  exact(AlgEquiv.ofAlgHom forward backward hST hTS).symm
 end
-end K1_14_2_2_7_2_2_2
+end lQl
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_7_4_4_6
-theorem proof:K1_14_2_2_7_4_4.c6:=by
+namespace kW9
+theorem proof:lQv.c6:=by
  intro F A _ _ _ _ _ hfinite hdedekind a ha
  let K:=FractionRing A
  let B:=integralClosure A K
@@ -5573,50 +5573,50 @@ theorem proof:K1_14_2_2_7_4_4.c6:=by
  let:IsDedekindDomain B:=hdedekind
  let:Algebra.FiniteType F B:=Algebra.FiniteType.trans ‹Algebra.FiniteType F A› inferInstance
  let:IsFractionRing B K:=integralClosure.isFractionRing_of_finite_extension K K
- obtain⟨hf,heq⟩:=compare_normalization (F:=F) a ha
+ obtain⟨hf,heq⟩:=kXi (F:=F) a ha
  have hb:algebraMap A B a≠0:=by
   intro h
   have hK:algebraMap A K a=0:=congrArg Subtype.val h
   exact ha (IsFractionRing.injective A K (hK.trans (map_zero _).symm))
- obtain⟨S,hS⟩:=normalized_cut (F:=F) (K:=K) (algebraMap A B a) hb
+ obtain⟨S,hS⟩:=lUp (F:=F) (K:=K) (algebraMap A B a) hb
  rw[←IsScalarTower.algebraMap_apply A B K] at hS
  exact⟨hf,S,(heq.trans hS).le⟩
-end K1_14_2_2_7_4_4_6
+end kW9
 end
 section
 set_option maxHeartbeats 1200000
-namespace K1_14_2_2_7_2_2_2
+namespace lQl
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_7_2 K1_14_2_2_7_2_2
+open a6C dHs lEQ lQj lQk
 open scoped Polynomial TensorProduct
 attribute [local instance] Polynomial.algebra
-private theorem flatIdeal(I:Ideal Ambient):
-  let:Algebra SeedField SectionField:=seedCoefficients.toAlgebra
-  cutIdeal (seedIdeal I) 2 (sliceParameter 3) =
-   I.map sectionBase ⊔
-    Ideal.span {sectionSeedLine,MvPolynomial.X 2-MvPolynomial.C (sliceParameter 3)}:=by
- let:Algebra SeedField SectionField:=seedCoefficients.toAlgebra
- change (seedIdeal I).map (MvPolynomial.map seedCoefficients)⊔_=_
- have hbase:(MvPolynomial.map seedCoefficients).comp seedBase=sectionBase:=by
+private theorem lSF(I:Ideal dJB):
+  let:Algebra SeedField lE7:=lWh.toAlgebra
+  lR3 (lWr I) 2 (lGe 3) =
+   I.map lF1 ⊔
+    Ideal.span {lF4,MvPolynomial.X 2-MvPolynomial.C (lGe 3)}:=by
+ let:Algebra SeedField lE7:=lWh.toAlgebra
+ change (lWr I).map (MvPolynomial.map lWh)⊔_=_
+ have hbase:(MvPolynomial.map lWh).comp lWd=lF1:=by
   apply MvPolynomial.ringHom_ext
   · intro c
-    simp[seedBase,sectionBase,seedCoefficients_ground]
+    simp[lWd,lF1,lWj]
   · intro j
-    simp[seedBase,sectionBase]
- have hline:MvPolynomial.map seedCoefficients (seedLine (n:=4) 0 1)=sectionSeedLine:=by
-  have h₀:seedCoefficients (generic 0)=sliceParameter 0:=seedCoefficients_generic 0
-  have h₁:seedCoefficients (generic 1)=sliceParameter 2:=seedCoefficients_generic 1
-  simp[seedLine,sectionSeedLine,h₀,h₁]
- rw[seedIdeal,Ideal.map_sup,Ideal.map_map,hbase,Ideal.map_span,Set.image_singleton,
+    simp[lWd,lF1]
+ have hline:MvPolynomial.map lWh (lF8 (n:=4) 0 1)=lF4:=by
+  have h₀:lWh (dIt 0)=lGe 0:=lWi 0
+  have h₁:lWh (dIt 1)=lGe 2:=lWi 1
+  simp[lF8,lF4,h₀,h₁]
+ rw[lWr,Ideal.map_sup,Ideal.map_map,hbase,Ideal.map_span,Set.image_singleton,
   hline,sup_assoc, ←Ideal.span_insert]
-private theorem fibreFinrank{k F A σ:Type} [Field k][Field F][CommRing A]
+private theorem lSs{k F A σ:Type} [Field k][Field F][CommRing A]
   [Algebra k A][Algebra k F][Algebra (RatFunc k) F]
   (J:Ideal (MvPolynomial σ k))(q:(MvPolynomial σ k ⧸ J) ≃ₐ[k] A)(j:σ)(u:F)
   (hC:∀c:k,algebraMap k F c=algebraMap (RatFunc k) F (RatFunc.C c))
   (hX:algebraMap (RatFunc k) F RatFunc.X=u):
   Module.finrank (RatFunc (RatFunc k))
-    (RationalBaseChange (RatFunc k) (GenericFibre k A (q (Ideal.Quotient.mk J (MvPolynomial.X j))))) =
-   Module.finrank F (MvPolynomial σ F ⧸ cutIdeal J j u):=by
+    (lQV (RatFunc k) (dHq k A (q (Ideal.Quotient.mk J (MvPolynomial.X j))))) =
+   Module.finrank F (MvPolynomial σ F ⧸ lR3 J j u):=by
  let P:=Polynomial k
  let U:=RatFunc k
  let x:=q (Ideal.Quotient.mk J (MvPolynomial.X j))
@@ -5635,170 +5635,170 @@ private theorem fibreFinrank{k F A σ:Type} [Field k][Field F][CommRing A]
  have hparam:algebraMap P F Polynomial.X=u:=by
   change algebraMap U F (algebraMap P U Polynomial.X)=u
   rw[RatFunc.algebraMap_X,hX]
- let G:=GenericFibre k A x
+ let G:=dHq k A x
  let e:F ⊗[U] G ≃ₐ[F] F ⊗[P] A:=
   Algebra.TensorProduct.cancelBaseChange P U F F A
- let f:F ⊗[P] A ≃ₐ[F] (MvPolynomial σ F ⧸ cutIdeal J j u):=
-  fibreEquiv J q j (Polynomial.X:P) u
+ let f:F ⊗[P] A ≃ₐ[F] (MvPolynomial σ F ⧸ lR3 J j u):=
+  lSr J q j (Polynomial.X:P) u
    (fun h=>Polynomial.algHom_ext h) (Polynomial.aeval_X x) hparam
- change Module.finrank (RatFunc U) (RationalBaseChange U G) =
-  Module.finrank F (MvPolynomial σ F ⧸ cutIdeal J j u)
+ change Module.finrank (RatFunc U) (lQV U G) =
+  Module.finrank F (MvPolynomial σ F ⧸ lR3 J j u)
  calc
   _=Module.finrank U G:=Module.finrank_baseChange
   _=Module.finrank F (F ⊗[U] G):=Module.finrank_baseChange.symm
-  _=Module.finrank F (MvPolynomial σ F ⧸ cutIdeal J j u):=
+  _=Module.finrank F (MvPolynomial σ F ⧸ lR3 J j u):=
    (e.trans f).toLinearEquiv.finrank_eq
-theorem proof:K1_14_2_2_7_2_2.c2:=by
+theorem proof:lQk.c2:=by
  intro I
- let:Algebra SeedField SectionField:=seedCoefficients.toAlgebra
- let:Algebra (RatFunc SeedField) SectionField:=ordinateCoefficients.toAlgebra
- have h:=fibreFinrank (F:=SectionField) (seedIdeal I) (AlgEquiv.refl (R:=SeedField) (A₁:=JetSeedSection I))
-  2 (sliceParameter 3) (fun _=>rfl) ordinateCoefficients_X
- exact h.trans (Ideal.quotientEquivAlgOfEq SectionField (flatIdeal I)).toLinearEquiv.finrank_eq
+ let:Algebra SeedField lE7:=lWh.toAlgebra
+ let:Algebra (RatFunc SeedField) lE7:=lUz.toAlgebra
+ have h:=lSs (F:=lE7) (lWr I) (AlgEquiv.refl (R:=SeedField) (A₁:=dJM I))
+  2 (lGe 3) (fun _=>rfl) lUA
+ exact h.trans (Ideal.quotientEquivAlgOfEq lE7 (lSF I)).toLinearEquiv.finrank_eq
 end
-end K1_14_2_2_7_2_2_2
+end lQl
 end
 end
 section
-namespace K1_14_2_2_3
+namespace lQd
 noncomputable section
-open K1_14 K1_14_2
-def seedPresentation:Ambient ≃+* MvPolynomial (Fin 2) Seeds:=
+open a6C dHs
+def lWy:dJB ≃+* MvPolynomial (Fin 2) Seeds:=
  ((MvPolynomial.renameEquiv FX (finSumFinEquiv (m:=2) (n:=2)).symm).trans
   (MvPolynomial.sumAlgEquiv FX (Fin 2) (Fin 2))).toRingEquiv
-def jetInclude:Seeds →+* Ambient:=
+def lTs:Seeds →+* dJB:=
  (MvPolynomial.rename (Fin.natAdd 2:Fin 2→Fin 4)).toRingHom
-def specializeJets{A:Type*} [CommRing A](a:Seeds →+* A):
-  Ambient →+* MvPolynomial (Fin 2) A:=
- (MvPolynomial.map a).comp seedPresentation.toRingHom
-abbrev JetImageRing(I:Ideal Ambient):=CoordinateRing (I.comap jetInclude)
-abbrev JetImageField(I:Ideal Ambient):=FractionRing (JetImageRing I)
-def jetImageMap(I:Ideal Ambient):Seeds →+* JetImageField I:=
- (algebraMap (JetImageRing I) (JetImageField I)).comp
-  (Ideal.Quotient.mk (I.comap jetInclude))
-def imageFibreMap(I:Ideal Ambient):
-  Ambient →+* MvPolynomial (Fin 2) (JetImageField I):=
- specializeJets (jetImageMap I)
-def partialWord{A:Type*} [CommRing A](f:MvPolynomial (Fin 2) A):
+def lXj{A:Type*} [CommRing A](a:Seeds →+* A):
+  dJB →+* MvPolynomial (Fin 2) A:=
+ (MvPolynomial.map a).comp lWy.toRingHom
+abbrev lP9(I:Ideal dJB):=CoordinateRing (I.comap lTs)
+abbrev lP8(I:Ideal dJB):=FractionRing (lP9 I)
+def lTq(I:Ideal dJB):Seeds →+* lP8 I:=
+ (algebraMap (lP9 I) (lP8 I)).comp
+  (Ideal.Quotient.mk (I.comap lTs))
+def lSR(I:Ideal dJB):
+  dJB →+* MvPolynomial (Fin 2) (lP8 I):=
+ lXj (lTq I)
+def lVe{A:Type*} [CommRing A](f:MvPolynomial (Fin 2) A):
   List (Fin 2)→MvPolynomial (Fin 2) A
  | []=>f
- | i :: t=>MvPolynomial.pderiv i (partialWord f t)
-def fibreContact{A:Type*} [CommRing A](J:Ideal (MvPolynomial (Fin 2) A))
+ | i :: t=>MvPolynomial.pderiv i (lVe f t)
+def lSq{A:Type*} [CommRing A](J:Ideal (MvPolynomial (Fin 2) A))
   (f:MvPolynomial (Fin 2) A)(r:ℕ):Prop:=
- ∀t:List (Fin 2),t.length≤r→partialWord f t∈J
+ ∀t:List (Fin 2),t.length≤r→lVe f t∈J
 end
-end K1_14_2_2_3
+end lQd
 end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-namespace K1_14_2_2_3
+namespace lQd
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 Polynomial
+open a6C dHs lEQ Polynomial
 section
 open MvPolynomial (pderiv)
-@[simp] theorem seedPresentation_C (c:FX):
-  seedPresentation (MvPolynomial.C c)=MvPolynomial.C (MvPolynomial.C c):=by
- simp[seedPresentation]
-@[simp] theorem seedPresentation_seed (i:Fin 2):
-  seedPresentation (MvPolynomial.X (Fin.castAdd 2 i))=MvPolynomial.X i:=by
+@[simp] theorem lWz (c:FX):
+  lWy (MvPolynomial.C c)=MvPolynomial.C (MvPolynomial.C c):=by
+ simp[lWy]
+@[simp] theorem lWB (i:Fin 2):
+  lWy (MvPolynomial.X (Fin.castAdd 2 i))=MvPolynomial.X i:=by
  change MvPolynomial.sumAlgEquiv FX (Fin 2) (Fin 2)
   (MvPolynomial.renameEquiv FX (finSumFinEquiv (m:=2) (n:=2)).symm
    (MvPolynomial.X (Fin.castAdd 2 i)))=_
  rw[MvPolynomial.renameEquiv_apply,MvPolynomial.rename_X,
   finSumFinEquiv_symm_apply_castAdd,MvPolynomial.sumAlgEquiv_X_inl]
-@[simp] theorem seedPresentation_jet (i:Fin 2):
-  seedPresentation (MvPolynomial.X (Fin.natAdd 2 i))=MvPolynomial.C (MvPolynomial.X i):=by
+@[simp] theorem lWA (i:Fin 2):
+  lWy (MvPolynomial.X (Fin.natAdd 2 i))=MvPolynomial.C (MvPolynomial.X i):=by
  change MvPolynomial.sumAlgEquiv FX (Fin 2) (Fin 2)
   (MvPolynomial.renameEquiv FX (finSumFinEquiv (m:=2) (n:=2)).symm
    (MvPolynomial.X (Fin.natAdd 2 i)))=_
  rw[MvPolynomial.renameEquiv_apply,MvPolynomial.rename_X,
   finSumFinEquiv_symm_apply_natAdd,MvPolynomial.sumAlgEquiv_X_inr]
-@[simp] theorem specialize_C {A:Type*} [CommRing A] (a:Seeds →+* A) (c:FX):
-  specializeJets a (MvPolynomial.C c)=MvPolynomial.C (a (MvPolynomial.C c)):=by
- simp[specializeJets]
-@[simp] theorem specialize_seed_var {A:Type*} [CommRing A] (a:Seeds →+* A) (i:Fin 2):
-  specializeJets a (MvPolynomial.X (Fin.castAdd 2 i))=MvPolynomial.X i:=by
- change MvPolynomial.map a (seedPresentation (MvPolynomial.X (Fin.castAdd 2 i)))=_
- rw[seedPresentation_seed,MvPolynomial.map_X]
-@[simp] theorem specialize_jet_var {A:Type*} [CommRing A] (a:Seeds →+* A) (i:Fin 2):
-  specializeJets a (MvPolynomial.X (Fin.natAdd 2 i))=MvPolynomial.C (a (MvPolynomial.X i)):=by
- change MvPolynomial.map a (seedPresentation (MvPolynomial.X (Fin.natAdd 2 i)))=_
- rw[seedPresentation_jet,MvPolynomial.map_C]
-theorem mapGenericJets_eq:mapGenericJets=specializeJets (algebraMap Seeds SeedField):=by
+@[simp] theorem lXk {A:Type*} [CommRing A] (a:Seeds →+* A) (c:FX):
+  lXj a (MvPolynomial.C c)=MvPolynomial.C (a (MvPolynomial.C c)):=by
+ simp[lXj]
+@[simp] theorem lXq {A:Type*} [CommRing A] (a:Seeds →+* A) (i:Fin 2):
+  lXj a (MvPolynomial.X (Fin.castAdd 2 i))=MvPolynomial.X i:=by
+ change MvPolynomial.map a (lWy (MvPolynomial.X (Fin.castAdd 2 i)))=_
+ rw[lWB,MvPolynomial.map_X]
+@[simp] theorem lXm {A:Type*} [CommRing A] (a:Seeds →+* A) (i:Fin 2):
+  lXj a (MvPolynomial.X (Fin.natAdd 2 i))=MvPolynomial.C (a (MvPolynomial.X i)):=by
+ change MvPolynomial.map a (lWy (MvPolynomial.X (Fin.natAdd 2 i)))=_
+ rw[lWA,MvPolynomial.map_C]
+theorem lUd:lFO=lXj (algebraMap Seeds SeedField):=by
  apply MvPolynomial.ringHom_ext
  · intro c
-   simp only[specialize_C,mapGenericJets,MvPolynomial.eval₂Hom_C,RingHom.comp_apply]
+   simp only[lXk,lFO,MvPolynomial.eval₂Hom_C,RingHom.comp_apply]
    exact congrArg MvPolynomial.C (IsScalarTower.algebraMap_apply FX Seeds SeedField c)
  · intro i
    obtain⟨i | i,rfl⟩:=(finSumFinEquiv (m:=2) (n:=2)).surjective i
-   · rw[finSumFinEquiv_apply_left,specialize_seed_var]
-     fin_cases i<;>simp[mapGenericJets]
-   · rw[finSumFinEquiv_apply_right,specialize_jet_var]
-     fin_cases i<;>simp[mapGenericJets,generic]
-private theorem seed_coeff_zero(i:Fin 2)(c:Seeds):
-  (translateSeed i c).coeff 0=c:=by
- have h:(constantCoeff:Polynomial Seeds →+* Seeds).comp (translateSeed i)=RingHom.id _:=by
+   · rw[finSumFinEquiv_apply_left,lXq]
+     fin_cases i<;>simp[lFO]
+   · rw[finSumFinEquiv_apply_right,lXm]
+     fin_cases i<;>simp[lFO,dIt]
+private theorem lWE(i:Fin 2)(c:Seeds):
+  (lGj i c).coeff 0=c:=by
+ have h:(constantCoeff:Polynomial Seeds →+* Seeds).comp (lGj i)=RingHom.id _:=by
   apply MvPolynomial.ringHom_ext
   · intro a
-    simp[translateSeed]
+    simp[lGj]
   · intro j
-    by_cases hji:j=i<;>simp[translateSeed,hji]
+    by_cases hji:j=i<;>simp[lGj,hji]
  exact DFunLike.congr_fun h c
-private theorem seed_coeff_one(i:Fin 2)(c:Seeds):
-  (translateSeed i c).coeff 1=pderiv i c:=by
+private theorem lWD(i:Fin 2)(c:Seeds):
+  (lGj i c).coeff 1=pderiv i c:=by
  classical
  induction c using MvPolynomial.induction_on with
- | C a=>simp[translateSeed]
+ | C a=>simp[lGj]
  | add a b ha hb=>simp[map_add,ha,hb]
  | mul_X a j ha=>
-  have hx:translateSeed i (MvPolynomial.X j) =
+  have hx:lGj i (MvPolynomial.X j) =
     C (MvPolynomial.X j:Seeds)+if j=i then Polynomial.X else 0:=by
-   simp[translateSeed]
+   simp[lGj]
   rw[map_mul,hx,MvPolynomial.pderiv_mul]
   by_cases hji:j=i
   · subst j
-    have hcoef:(translateSeed i a*Polynomial.X).coeff 1=(translateSeed i a).coeff 0:=
-     coeff_mul_X (translateSeed i a) 0
+    have hcoef:(lGj i a*Polynomial.X).coeff 1=(lGj i a).coeff 0:=
+     coeff_mul_X (lGj i a) 0
     rw[ite_eq_left rfl,mul_add,coeff_add,coeff_mul_C,hcoef,
-     ha,seed_coeff_zero,MvPolynomial.pderiv_X_self,mul_one]
+     ha,lWE,MvPolynomial.pderiv_X_self,mul_one]
   · rw[ite_eq_right hji,add_zero,coeff_mul_C,ha,MvPolynomial.pderiv_X_of_ne hji,
      mul_zero,add_zero]
-private theorem specialize_seed{A:Type*} [CommRing A](a:Seeds →+* A):
-  (specializeJets a).comp (rootIncl.comp rootSeeds) =
+private theorem lXo{A:Type*} [CommRing A](a:Seeds →+* A):
+  (lXj a).comp (dLk.comp dLl) =
    MvPolynomial.map (a.comp MvPolynomial.C):=by
  apply MvPolynomial.ringHom_ext
  · intro c
-   simp[rootIncl,rootSeeds,specializeJets]
+   simp[dLk,dLl,lXj]
  · intro i
    have hidx:Fin.castLE (by decide:3≤4) (Fin.castLE (by decide:2≤3) i) =
      Fin.castAdd 2 i:=rfl
-   simp only[RingHom.comp_apply,rootIncl,rootSeeds,AlgHom.toRingHom_eq_coe,
+   simp only[RingHom.comp_apply,dLk,dLl,AlgHom.toRingHom_eq_coe,
     AlgHom.coe_toRingHom,MvPolynomial.rename_X,MvPolynomial.map_X]
-   rw[hidx,specialize_seed_var]
-private theorem pderiv_eval_at_const{A R:Type*} [CommSemiring A][Semiring R]
+   rw[hidx,lXq]
+private theorem lVg{A R:Type*} [CommSemiring A][Semiring R]
   (i:Fin 2)(g:R →+* MvPolynomial (Fin 2) A)(x:A)(f:(Polynomial R)):
   pderiv i (f.eval₂ g (MvPolynomial.C x)) =
    f.sum (fun j c=>pderiv i (g c)*(MvPolynomial.C x)^j):=by
  simp[eval₂_eq_sum,Polynomial.sum,map_sum,mul_comm]
-theorem specialize_seedHasse_one{A:Type*} [CommRing A](a:Seeds →+* A)
+theorem lXp{A:Type*} [CommRing A](a:Seeds →+* A)
   (i:Fin 2)(P:Jet):
-  specializeJets a (toJet (seedHasse i 1 P)) =
-   pderiv i (specializeJets a (toJet P)):=by
- let t:=specializeJets a
+  lXj a (toJet (lF7 i 1 P)) =
+   pderiv i (lXj a (toJet P)):=by
+ let t:=lXj a
  let e:Seeds →+* MvPolynomial (Fin 2) A:=MvPolynomial.map (a.comp MvPolynomial.C)
  let y:A:=a (MvPolynomial.X 0)
  let v:A:=a (MvPolynomial.X 1)
  let b:Equation →+* MvPolynomial (Fin 2) A:=eval₂RingHom e (MvPolynomial.C y)
- have hroot:t.comp (rootIncl.comp toRoot)=b:=by
+ have hroot:t.comp (dLk.comp toRoot)=b:=by
   apply Polynomial.ringHom_ext
   · intro c
     simp only[RingHom.comp_apply,toRoot,b,coe_eval₂RingHom,eval₂_C]
-    exact RingHom.congr_fun (specialize_seed a) c
-  · simp only[RingHom.comp_apply,toRoot,b,coe_eval₂RingHom,eval₂_X,rootIncl,
+    exact RingHom.congr_fun (lXo a) c
+  · simp only[RingHom.comp_apply,toRoot,b,coe_eval₂RingHom,eval₂_X,dLk,
      AlgHom.toRingHom_eq_coe,AlgHom.coe_toRingHom,MvPolynomial.rename_X]
     rw[show Fin.castLE (by decide:3≤4) (2:Fin 3)=Fin.natAdd 2 (0:Fin 2) from rfl]
-    exact specialize_jet_var a 0
+    exact lXm a 0
  have hjetHom:t.comp toJet=eval₂RingHom b (MvPolynomial.C v):=by
   apply Polynomial.ringHom_ext
   · intro Q
@@ -5806,23 +5806,23 @@ theorem specialize_seedHasse_one{A:Type*} [CommRing A](a:Seeds →+* A)
      RingHom.congr_fun hroot Q
   · simp only[RingHom.comp_apply,toJet,coe_eval₂RingHom,eval₂_X]
     rw[show(3:Fin 4)=Fin.natAdd 2 (1:Fin 2) from rfl]
-    exact specialize_jet_var a 1
+    exact lXm a 1
  have hjet (Q:Jet):t (toJet Q) =
    Q.eval₂ b (MvPolynomial.C v):=
   RingHom.congr_fun hjetHom Q
  have hInner (Q:Equation):
-   (Q.sum fun k c=>monomial k ((translateSeed i c).coeff 1)).eval₂
+   (Q.sum fun k c=>monomial k ((lGj i c).coeff 1)).eval₂
     e (MvPolynomial.C y)=pderiv i (Q.eval₂ e (MvPolynomial.C y)):=by
-  refine Eq.trans ?_ (pderiv_eval_at_const i e y Q).symm
+  refine Eq.trans ?_ (lVg i e y Q).symm
   rw[eval₂_sum]
   apply Finset.sum_congr rfl
   intro k hk
-  simp only[eval₂_monomial,seed_coeff_one,e,MvPolynomial.pderiv_map]
+  simp only[eval₂_monomial,lWD,e,MvPolynomial.pderiv_map]
  calc
-  t (toJet (seedHasse i 1 P))=(seedHasse i 1 P).eval₂
+  t (toJet (lF7 i 1 P))=(lF7 i 1 P).eval₂
     b (MvPolynomial.C v):=hjet _
   _=P.sum (fun j Q=>pderiv i (b Q)*(MvPolynomial.C v)^j):=by
-   rw[seedHasse,eval₂_sum]
+   rw[lF7,eval₂_sum]
    apply Finset.sum_congr rfl
    intro j hj
    simp only[eval₂_monomial,b,coe_eval₂RingHom,hInner]
@@ -5830,90 +5830,90 @@ theorem specialize_seedHasse_one{A:Type*} [CommRing A](a:Seeds →+* A)
    simp[eval₂_eq_sum,Polynomial.sum,map_sum]
    exact Finset.sum_congr rfl fun x _=>mul_comm _ _
   _=pderiv i (t (toJet P)):=congrArg (pderiv i) (hjet P).symm
-def shiftedWord(P:Jet):List (Fin 2)→Jet
+def lWN(P:Jet):List (Fin 2)→Jet
  | []=>P
- | i :: t=>seedHasse i 1 (shiftedWord P t)
-theorem shift_word{h:ℕ}{rows:Banks}{s:Shape}
-  (hshift:K1_14_3.SeedShift h rows s){W:ℕ}{P:Jet}(hP:P∈rows s W)
+ | i :: t=>lF7 i 1 (lWN P t)
+theorem lWM{h:ℕ}{rows:lEB}{s:Shape}
+  (hshift:lER.lFb h rows s){W:ℕ}{P:Jet}(hP:P∈rows s W)
   (t:List (Fin 2)):
-  shiftedWord P t∈rows s (W+2*h*t.length):=by
+  lWN P t∈rows s (W+2*h*t.length):=by
  induction t with
- | nil=>simpa[shiftedWord] using hP
+ | nil=>simpa[lWN] using hP
  | cons i t ih=>
   have hs:=hshift _ _ ih i 1
-  simpa[shiftedWord,Nat.mul_succ,Nat.add_assoc] using hs
-theorem specialize_shiftedWord{A:Type*} [CommRing A](a:Seeds →+* A)
+  simpa[lWN,Nat.mul_succ,Nat.add_assoc] using hs
+theorem lXr{A:Type*} [CommRing A](a:Seeds →+* A)
   (P:Jet)(t:List (Fin 2)):
-  specializeJets a (toJet (shiftedWord P t)) =
-   partialWord (specializeJets a (toJet P)) t:=by
+  lXj a (toJet (lWN P t)) =
+   lVe (lXj a (toJet P)) t:=by
  induction t with
  | nil=>rfl
- | cons i t ih=>simp only[shiftedWord,partialWord,specialize_seedHasse_one,ih]
+ | cons i t ih=>simp only[lWN,lVe,lXp,ih]
 end
 section
 open scoped nonZeroDivisors
-private theorem presentation_jetInclude:
-  seedPresentation.toRingHom.comp jetInclude=MvPolynomial.C:=by
+private theorem lVL:
+  lWy.toRingHom.comp lTs=MvPolynomial.C:=by
  apply MvPolynomial.ringHom_ext
  · intro c
-   simp[jetInclude]
+   simp[lTs]
  · intro i
-   change seedPresentation ((MvPolynomial.rename (Fin.natAdd 2)) (MvPolynomial.X i))=_
+   change lWy ((MvPolynomial.rename (Fin.natAdd 2)) (MvPolynomial.X i))=_
    rw[MvPolynomial.rename_X]
-   exact seedPresentation_jet i
-private theorem specialize_jetInclude{A:Type*} [CommRing A](q:Seeds →+* A)(s:Seeds):
-  specializeJets q (jetInclude s)=MvPolynomial.C (q s):=by
- have h:=RingHom.congr_fun presentation_jetInclude s
- change seedPresentation (jetInclude s)=MvPolynomial.C s at h
- simp[specializeJets,h]
-private def odeCoeff:ODE →+* Seeds:=
+   exact lWA i
+private theorem lXl{A:Type*} [CommRing A](q:Seeds →+* A)(s:Seeds):
+  lXj q (lTs s)=MvPolynomial.C (q s):=by
+ have h:=RingHom.congr_fun lVL s
+ change lWy (lTs s)=MvPolynomial.C s at h
+ simp[lXj,h]
+private def lUs:ODE →+* Seeds:=
  eval₂RingHom (eval₂RingHom MvPolynomial.C (MvPolynomial.X 0)) (MvPolynomial.X 1)
-private theorem odeCoeff_surjective:Function.Surjective odeCoeff:=by
+private theorem lUt:Function.Surjective lUs:=by
  let e:Seeds →+* ODE:=
   MvPolynomial.eval₂Hom (C.comp C) ![C (Polynomial.X:Polynomial FX),Polynomial.X]
- have he:odeCoeff.comp e=RingHom.id Seeds:=by
+ have he:lUs.comp e=RingHom.id Seeds:=by
   apply MvPolynomial.ringHom_ext
   · intro c
-    simp[e,odeCoeff]
+    simp[e,lUs]
   · intro i
-    fin_cases i<;>simp[e,odeCoeff]
+    fin_cases i<;>simp[e,lUs]
  intro s
  exact⟨e s,RingHom.congr_fun he s⟩
-private theorem jetPlaneIncl_eq:jetPlaneIncl=jetInclude.comp odeCoeff:=by
+private theorem lTv:lFD=lTs.comp lUs:=by
  apply Polynomial.ringHom_ext
  · intro f
-   have h:jetPlaneIncl.comp C=(jetInclude.comp odeCoeff).comp C:=by
+   have h:lFD.comp C=(lTs.comp lUs).comp C:=by
     apply Polynomial.ringHom_ext
     · intro c
-      simp[jetPlaneIncl,fixedIncl,K1_14_3.fixedEmbedding,toJet,toRoot,
-       rootIncl,rootSeeds,jetInclude,odeCoeff]
-    · simp[jetPlaneIncl,fixedIncl,K1_14_3.fixedEmbedding,toJet,toRoot,
-       rootIncl,jetInclude,odeCoeff,AlgHom.toRingHom_eq_coe]
+      simp[lFD,lFw,lER.lFv,toJet,toRoot,
+       dLk,dLl,lTs,lUs]
+    · simp[lFD,lFw,lER.lFv,toJet,toRoot,
+       dLk,lTs,lUs,AlgHom.toRingHom_eq_coe]
    exact RingHom.congr_fun h f
- · simp[jetPlaneIncl,fixedIncl,K1_14_3.fixedEmbedding,toJet,jetInclude,odeCoeff]
-theorem imageIdeal_eq(I:Ideal Ambient):
-  (I.comap jetPlaneIncl).map jetPlaneIncl=(I.comap jetInclude).map jetInclude:=by
- rw[jetPlaneIncl_eq, ←Ideal.comap_comap, ←Ideal.map_map,
-  Ideal.map_comap_of_surjective _ odeCoeff_surjective]
-private theorem specialize_ker{A:Type*} [CommRing A](q:Seeds →+* A):
-  RingHom.ker (specializeJets q)=(RingHom.ker q).map jetInclude:=by
- rw[specializeJets, ←RingHom.comap_ker,MvPolynomial.ker_map, ←presentation_jetInclude,
+ · simp[lFD,lFw,lER.lFv,toJet,lTs,lUs]
+theorem lSS(I:Ideal dJB):
+  (I.comap lFD).map lFD=(I.comap lTs).map lTs:=by
+ rw[lTv, ←Ideal.comap_comap, ←Ideal.map_map,
+  Ideal.map_comap_of_surjective _ lUt]
+private theorem lXn{A:Type*} [CommRing A](q:Seeds →+* A):
+  RingHom.ker (lXj q)=(RingHom.ker q).map lTs:=by
+ rw[lXj, ←RingHom.comap_ker,MvPolynomial.ker_map, ←lVL,
   ←Ideal.map_map,
-  Ideal.comap_map_of_bijective seedPresentation.toRingHom seedPresentation.bijective]
+  Ideal.comap_map_of_bijective lWy.toRingHom lWy.bijective]
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-private theorem clear_denominators{A:Type*} [CommRing A][Nontrivial A]
-  (q:Seeds →+* A)(hq:Function.Surjective q)(J:Ideal Ambient)(f:Ambient)
-  (hf:specializeJets ((algebraMap A (FractionRing A)).comp q) f ∈
-   J.map (specializeJets ((algebraMap A (FractionRing A)).comp q))):
-  ∃s:Seeds,q s≠0∧jetInclude s*f∈J⊔(RingHom.ker q).map jetInclude:=by
- let e:=specializeJets q
+private theorem lRB{A:Type*} [CommRing A][Nontrivial A]
+  (q:Seeds →+* A)(hq:Function.Surjective q)(J:Ideal dJB)(f:dJB)
+  (hf:lXj ((algebraMap A (FractionRing A)).comp q) f ∈
+   J.map (lXj ((algebraMap A (FractionRing A)).comp q))):
+  ∃s:Seeds,q s≠0∧lTs s*f∈J⊔(RingHom.ker q).map lTs:=by
+ let e:=lXj q
  let a:=algebraMap (MvPolynomial (Fin 2) A) (MvPolynomial (Fin 2) (FractionRing A))
  have he:Function.Surjective e:=
-  (MvPolynomial.map_surjective _ hq).comp seedPresentation.surjective
- have hcomp:specializeJets ((algebraMap A (FractionRing A)).comp q)=a.comp e:=by
+  (MvPolynomial.map_surjective _ hq).comp lWy.surjective
+ have hcomp:lXj ((algebraMap A (FractionRing A)).comp q)=a.comp e:=by
   apply RingHom.ext
   intro f
-  change MvPolynomial.map ((algebraMap A (FractionRing A)).comp q) (seedPresentation f)=_
+  change MvPolynomial.map ((algebraMap A (FractionRing A)).comp q) (lWy f)=_
   rw[←MvPolynomial.map_map]
   rfl
  rw[hcomp, ←Ideal.map_map] at hf
@@ -5922,30 +5922,30 @@ private theorem clear_denominators{A:Type*} [CommRing A][Nontrivial A]
   (IsLocalization.algebraMap_mem_map_algebraMap_iff
    ((nonZeroDivisors A).map (MvPolynomial.C (σ:=Fin 2))) _ (J.map e) (e f)).mp hf
  obtain⟨s,hs⟩:=hq d
- rw[←hs, ←specialize_jetInclude, ←map_mul] at hmem
+ rw[←hs, ←lXl, ←map_mul] at hmem
  rw[←Ideal.mem_comap,Ideal.comap_map_of_surjective _ he,
-  ←RingHom.ker_eq_comap_bot,specialize_ker] at hmem
+  ←RingHom.ker_eq_comap_bot,lXn] at hmem
  exact⟨s,hs.symm ▸ nonZeroDivisors.ne_zero hd,hmem⟩
-theorem clear_dual{I:Ideal Ambient}(hd:dual I){m:ℕ}{P:Jet}
-  (hf:mapGenericJets (toJet P)∈(I.map mapGenericJets)^m):
-  orderOn I P m:=by
- have hproper:I.map mapGenericJets≠ ⊤ := by
+theorem lRC{I:Ideal dJB}(hd:dual I){m:ℕ}{P:Jet}
+  (hf:lFO (toJet P)∈(I.map lFO)^m):
+  lFU I P m:=by
+ have hproper:I.map lFO≠ ⊤ := by
   intro ht
-  have hsub:Subsingleton (OverJets I):=by
-   change Subsingleton (CoordinateRing (I.map mapGenericJets))
+  have hsub:Subsingleton (lEY I):=by
+   change Subsingleton (CoordinateRing (I.map lFO))
    rw[ht]
    infer_instance
   exact(Nat.ne_of_gt hd) Module.finrank_zero_of_subsingleton
- rw[←Ideal.map_pow,mapGenericJets_eq] at hf
- have h:=clear_denominators (RingHom.id Seeds) Function.surjective_id (I^m) (toJet P)
+ rw[←Ideal.map_pow,lUd] at hf
+ have h:=lRB (RingHom.id Seeds) Function.surjective_id (I^m) (toJet P)
   (by simpa only[RingHom.comp_id] using hf)
  obtain⟨s,hs,hmem⟩:=h
- have hnot:jetInclude s∉I:=by
+ have hnot:lTs s∉I:=by
   intro hin
   apply hproper
-  have hm:=Ideal.mem_map_of_mem mapGenericJets hin
-  rw[mapGenericJets_eq,specialize_jetInclude] at hm
-  rw[mapGenericJets_eq]
+  have hm:=Ideal.mem_map_of_mem lFO hin
+  rw[lUd,lXl] at hm
+  rw[lUd]
   apply Ideal.eq_top_of_isUnit_mem _ hm
   have hz:algebraMap Seeds SeedField s≠0:=by
    intro he
@@ -5953,36 +5953,36 @@ theorem clear_dual{I:Ideal Ambient}(hd:dual I){m:ℕ}{P:Jet}
    exact(IsFractionRing.injective Seeds SeedField)
     (he.trans ((algebraMap Seeds SeedField).map_zero).symm)
   exact(isUnit_iff_ne_zero.mpr hz).map MvPolynomial.C
- refine⟨jetInclude s,hnot, ?_⟩
+ refine⟨lTs s,hnot, ?_⟩
  simpa[hd,RingHom.ker_eq_comap_bot] using hmem
 end
 end
-end K1_14_2_2_3
+end lQd
 end
 section
-namespace K1_14_2_2_3
+namespace lQd
 noncomputable section
-open K1 K1_14 K1_14_2 K1_14_2_2
+open K1 a6C dHs lEQ
 def c1:Prop:=
- ∀I:Ideal Ambient,I.IsPrime →
-  Module.Finite SeedField (OverJets I)→dual I →
-  Module.finrank SeedField (OverJets I)<p →
-  ∀(f:FibreRing) (r:ℕ),r<p →
-   fibreContact (I.map mapGenericJets) f r →
-   f∈(I.map mapGenericJets)^(r+1)
+ ∀I:Ideal dJB,I.IsPrime →
+  Module.Finite SeedField (lEY I)→dual I →
+  Module.finrank SeedField (lEY I)<p →
+  ∀(f:lEH) (r:ℕ),r<p →
+   lSq (I.map lFO) f r →
+   f∈(I.map lFO)^(r+1)
 end
-end K1_14_2_2_3
+end lQd
 end
 section
-namespace K1_14_2_2_3_1
+namespace lQe
 noncomputable section
-open K1 K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_3 MvPolynomial
+open K1 a6C dHs lEQ lQd MvPolynomial
 open scoped nonZeroDivisors
 private theorem natCast_ne_zero{A:Type*} [Field A][CharP A p]{n:ℕ}
   (hpos:0<n)(hlt:n<p):(n:A)≠0:=by
  intro h
  exact(not_le_of_gt hlt) (Nat.le_of_dvd hpos ((CharP.cast_eq_zero_iff _ _ _).mp h))
-private theorem separable_of_small_rank{A E:Type*} [Field A][Field E][CharP A p]
+private theorem lWK{A E:Type*} [Field A][Field E][CharP A p]
   [Algebra A E][Module.Finite A E](hsize:Module.finrank A E<p):
   Algebra.IsSeparable A E:=by
  constructor
@@ -6003,30 +6003,30 @@ private theorem separable_of_small_rank{A E:Type*} [Field A][Field E][CharP A p]
   ←hn,hmonic,one_mul] at hcoeff
  exact natCast_ne_zero hpos hlt hcoeff
 attribute [local instance] MvPolynomial.algebraMvPolynomial
-private theorem jet_fibre_prime{I:Ideal Ambient}(hI:I.IsPrime)(hd:dual I):
-  (I.map mapGenericJets).IsPrime:=by
+private theorem lTI{I:Ideal dJB}(hI:I.IsPrime)(hd:dual I):
+  (I.map lFO).IsPrime:=by
  let R:=MvPolynomial (Fin 2) Seeds
  let S:Submonoid R:=(nonZeroDivisors Seeds).map MvPolynomial.C
- let J:=I.map seedPresentation.toRingHom
+ let J:=I.map lWy.toRingHom
  have hJ:J.IsPrime:=by
-  change (I.map (seedPresentation:Ambient →+* R)).IsPrime
-  rw[Ideal.map_comap_of_equiv seedPresentation]
+  change (I.map (lWy:dJB →+* R)).IsPrime
+  rw[Ideal.map_comap_of_equiv lWy]
   exact hI.comap _
- have hm:I.map mapGenericJets=J.map (algebraMap R FibreRing):=by
-  rw[Ideal.map_map,mapGenericJets_eq]
+ have hm:I.map lFO=J.map (algebraMap R lEH):=by
+  rw[Ideal.map_map,lUd]
   rfl
- have hproper:I.map mapGenericJets≠ ⊤ := by
+ have hproper:I.map lFO≠ ⊤ := by
   intro ht
-  let:Subsingleton (OverJets I):=Ideal.Quotient.subsingleton_iff.mpr ht
-  exact(Nat.ne_of_gt hd) (Module.finrank_eq_zero_of_subsingleton SeedField (OverJets I))
+  let:Subsingleton (lEY I):=Ideal.Quotient.subsingleton_iff.mpr ht
+  exact(Nat.ne_of_gt hd) (Module.finrank_eq_zero_of_subsingleton SeedField (lEY I))
  have hdisj:Disjoint (S:Set R) (J:Set R):=
-  (IsLocalization.map_algebraMap_ne_top_iff_disjoint S FibreRing J).mp (hm ▸ hproper)
+  (IsLocalization.map_algebraMap_ne_top_iff_disjoint S lEH J).mp (hm ▸ hproper)
  rw[hm]
- exact IsLocalization.isPrime_of_isPrime_disjoint S FibreRing J hJ hdisj
+ exact IsLocalization.isPrime_of_isPrime_disjoint S lEH J hJ hdisj
 private def translate{A:Type*} [CommRing A](a:Fin 2→ A):
   MvPolynomial (Fin 2) A →+* MvPolynomial (Fin 2) A:=
  eval₂Hom C (fun i=>MvPolynomial.X i+C (a i))
-private theorem translate_partial{A:Type*} [CommRing A](a:Fin 2→ A)
+private theorem lXB{A:Type*} [CommRing A](a:Fin 2→ A)
   (f:MvPolynomial (Fin 2) A)(i:Fin 2):
   translate a (pderiv i f)=pderiv i (translate a f):=by
  classical
@@ -6039,22 +6039,22 @@ private theorem translate_partial{A:Type*} [CommRing A](a:Fin 2→ A)
   · subst j
     simp[translate]
   · simp[translate,pderiv_X_of_ne hj]
-private theorem translate_word{A E:Type*} [CommRing A][CommRing E]
+private theorem lXC{A E:Type*} [CommRing A][CommRing E]
   (c:A →+* E)(a:Fin 2→E)(f:MvPolynomial (Fin 2) A)(t:List (Fin 2)):
-  partialWord (translate a (map c f)) t=translate a (map c (partialWord f t)):=by
+  lVe (translate a (map c f)) t=translate a (map c (lVe f t)):=by
  induction t with
  | nil=>rfl
- | cons i t ih=>rw[partialWord,partialWord,ih, ←translate_partial,pderiv_map]
-theorem partial_append{A:Type*} [CommRing A](f:MvPolynomial (Fin 2) A)
+ | cons i t ih=>rw[lVe,lVe,ih, ←lXB,pderiv_map]
+theorem lVf{A:Type*} [CommRing A](f:MvPolynomial (Fin 2) A)
   (i:Fin 2)(t:List (Fin 2)):
-  partialWord f (t ++ [i])=partialWord (pderiv i f) t:=by
+  lVe f (t ++ [i])=lVe (pderiv i f) t:=by
  induction t with
  | nil=>rfl
- | cons j t ih=>simp only[List.cons_append,partialWord,ih]
-private theorem origin_order{E:Type*} [CommRing E]
+ | cons j t ih=>simp only[List.cons_append,lVe,ih]
+private theorem lUK{E:Type*} [CommRing E]
   (hunit:∀n:ℕ,0<n→n<p→IsUnit (n:E))(r:ℕ)
   (hr:r<p)(f:MvPolynomial (Fin 2) E)
-  (hf:∀t:List (Fin 2),t.length≤r→(partialWord f t).coeff 0=0):
+  (hf:∀t:List (Fin 2),t.length≤r→(lVe f t).coeff 0=0):
   f∈idealOfVars (Fin 2) E^(r+1):=by
  classical
  induction r generalizing f with
@@ -6077,7 +6077,7 @@ private theorem origin_order{E:Type*} [CommRing E]
   have hdeg:m.degree=k.degree+1:=by rw[hk,map_add,Finsupp.degree_single]
   have hsmall:k.degree<r+1:=by omega
   have hmem:=ih (Nat.lt_of_succ_lt hr) (pderiv i f) (fun t ht=>by
-   rw[←partial_append]
+   rw[←lVf]
    apply hf
    simpa using Nat.succ_le_succ ht)
   have hc:=(mem_pow_idealOfVars_iff' _ _).mp hmem k hsmall
@@ -6089,10 +6089,10 @@ private theorem origin_order{E:Type*} [CommRing E]
    omega
   exact hcast.mul_left_eq_zero.mp hc
 set_option maxHeartbeats 500000 in
-private theorem contact_of_formallySmooth{A:Type*} [Field A][CharP A p]
+private theorem lRY{A:Type*} [Field A][CharP A p]
   (J:Ideal (MvPolynomial (Fin 2) A))
   [Algebra.FormallySmooth A (MvPolynomial (Fin 2) A ⧸ J)]
-  (f:MvPolynomial (Fin 2) A)(r:ℕ)(hr:r<p)(hf:fibreContact J f r):
+  (f:MvPolynomial (Fin 2) A)(r:ℕ)(hr:r<p)(hf:lSq J f r):
   f∈J^(r+1):=by
  let R:=MvPolynomial (Fin 2) A
  let E:=R ⧸ J
@@ -6127,11 +6127,11 @@ private theorem contact_of_formallySmooth{A:Type*} [Field A][CharP A p]
   rw[←map_natCast (algebraMap A E)]
   exact(isUnit_iff_ne_zero.mpr (natCast_ne_zero hpos hlt:(n:A)≠0)).map (algebraMap A E)
  have hF:F∈idealOfVars (Fin 2) E^(r+1):=by
-  refine origin_order hunit r hr F ?_
+  refine lUK hunit r hr F ?_
   intro t ht
-  change constantCoeff (partialWord F t)=0
-  rw[show F=translate a (map (algebraMap A E) f) from rfl,translate_word]
-  change (constantCoeff.comp ((translate a).comp (map (algebraMap A E)))) (partialWord f t)=0
+  change constantCoeff (lVe F t)=0
+  rw[show F=translate a (map (algebraMap A E) f) from rfl,lXC]
+  change (constantCoeff.comp ((translate a).comp (map (algebraMap A E)))) (lVe f t)=0
   rw[he]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (hf t ht)
  let w (i:Fin 2):=b (MvPolynomial.X i)-s (a i)
@@ -6161,56 +6161,56 @@ private theorem contact_of_formallySmooth{A:Type*} [Field A][CharP A p]
  apply Ideal.Quotient.eq_zero_iff_mem.mp
  change b f=0
  exact(RingHom.congr_fun hcomp f).symm.trans hzero
-theorem proof:K1_14_2_2_3.c1:=by
+theorem proof:lQd.c1:=by
  intro I hI hfinite hd hsize f r hr hf
- let J:=I.map mapGenericJets
- let:J.IsPrime:=jet_fibre_prime hI hd
- let:Module.Finite SeedField (FibreRing ⧸ J):=hfinite
- let:Field (FibreRing ⧸ J):=fieldOfFiniteDimensional SeedField _
+ let J:=I.map lFO
+ let:J.IsPrime:=lTI hI hd
+ let:Module.Finite SeedField (lEH ⧸ J):=hfinite
+ let:Field (lEH ⧸ J):=fieldOfFiniteDimensional SeedField _
  let:CharP SeedField p:=charP_of_injective_ringHom
-  ((algebraMap FX SeedField).comp seedEmbedding).injective p
- let:Algebra.IsSeparable SeedField (FibreRing ⧸ J):=separable_of_small_rank hsize
- let:Algebra.FormallyEtale SeedField (FibreRing ⧸ J):=
-  Algebra.FormallyEtale.of_isSeparable SeedField (FibreRing ⧸ J)
- exact contact_of_formallySmooth J f r hr hf
+  ((algebraMap FX SeedField).comp dLt).injective p
+ let:Algebra.IsSeparable SeedField (lEH ⧸ J):=lWK hsize
+ let:Algebra.FormallyEtale SeedField (lEH ⧸ J):=
+  Algebra.FormallyEtale.of_isSeparable SeedField (lEH ⧸ J)
+ exact lRY J f r hr hf
 end
-end K1_14_2_2_3_1
+end lQe
 end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 8
 section
-namespace K1_14_2_2_5
+namespace lQh
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 Polynomial
-def ordinatePolynomial(G:ODE):(Polynomial SectionField):=
- G.map (eval₂RingHom (algebraMap FX SectionField) (sliceParameter 3))
-def mixedPolynomial(G:ODE):(Polynomial SectionField):=
+open a6C dHs lEQ Polynomial
+def lUF(G:ODE):(Polynomial lE7):=
+ G.map (eval₂RingHom (algebraMap FX lE7) (lGe 3))
+def lUl(G:ODE):(Polynomial lE7):=
  G.eval₂
-  (eval₂RingHom (Polynomial.C.comp (algebraMap FX SectionField))
-   (Polynomial.C (sliceParameter 3)-Polynomial.C (sliceParameter 1) *
-    (Polynomial.X:(Polynomial SectionField))))
-  (Polynomial.X:(Polynomial SectionField))
-abbrev JetImage(I:Ideal Ambient):=
- CoordinateRing (R:=ODE) (I.comap jetPlaneIncl)
-def seedLineLift(I:Ideal Ambient):
-  MvPolynomial (Fin 3) (JetImage I) →+* MvPolynomial (Fin 2) (CoordinateRing I):=
+  (eval₂RingHom (Polynomial.C.comp (algebraMap FX lE7))
+   (Polynomial.C (lGe 3)-Polynomial.C (lGe 1) *
+    (Polynomial.X:(Polynomial lE7))))
+  (Polynomial.X:(Polynomial lE7))
+abbrev lP7(I:Ideal dJB):=
+ CoordinateRing (R:=ODE) (I.comap lFD)
+def lWt(I:Ideal dJB):
+  MvPolynomial (Fin 3) (lP7 I) →+* MvPolynomial (Fin 2) (CoordinateRing I):=
  MvPolynomial.eval₂Hom
-  (MvPolynomial.C.comp (Ideal.quotientMap I jetPlaneIncl le_rfl))
+  (MvPolynomial.C.comp (Ideal.quotientMap I lFD le_rfl))
   ![MvPolynomial.X 0,MvPolynomial.X 1,
    MvPolynomial.C (Ideal.Quotient.mk I (MvPolynomial.X 0)) +
     MvPolynomial.X 0*MvPolynomial.C (Ideal.Quotient.mk I (MvPolynomial.X 1))]
 end
-end K1_14_2_2_5
+end lQh
 end
 section
 set_option maxHeartbeats 800000
-namespace K1_14_2_2_5
+namespace lQh
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 Polynomial
+open a6C dHs lEQ Polynomial
 open scoped BigOperators
-theorem parameter_eval_injective(i:Fin 4):
-  Function.Injective (eval₂RingHom (algebraMap FX SectionField) (sliceParameter i)):=by
+theorem lU1(i:Fin 4):
+  Function.Injective (eval₂RingHom (algebraMap FX lE7) (lGe i)):=by
  let e:(Polynomial FX) →+* MvPolynomial (Fin 4) FX:=eval₂RingHom MvPolynomial.C (MvPolynomial.X i)
  let r:MvPolynomial (Fin 4) FX →+* (Polynomial FX):=MvPolynomial.eval₂Hom Polynomial.C fun _=>(Polynomial.X:(Polynomial FX))
  have hr:r.comp e=RingHom.id _:=by
@@ -6218,33 +6218,33 @@ theorem parameter_eval_injective(i:Fin 4):
   · intro a
     simp[r,e]
   · simp[r,e]
- have hh:eval₂RingHom (algebraMap FX SectionField) (sliceParameter i) =
-   (algebraMap (MvPolynomial (Fin 4) FX) SectionField).comp e:=by
+ have hh:eval₂RingHom (algebraMap FX lE7) (lGe i) =
+   (algebraMap (MvPolynomial (Fin 4) FX) lE7).comp e:=by
   apply Polynomial.ringHom_ext
   · intro a
     simp only[RingHom.comp_apply,e,coe_eval₂RingHom,eval₂_C]
-    exact IsScalarTower.algebraMap_apply FX (MvPolynomial (Fin 4) FX) SectionField a
-  · simp[e,sliceParameter]
+    exact IsScalarTower.algebraMap_apply FX (MvPolynomial (Fin 4) FX) lE7 a
+  · simp[e,lGe]
  have he:Function.Injective e:=
   (show Function.LeftInverse r e from fun p=>RingHom.congr_fun hr p).injective
  rw[hh]
- exact(IsFractionRing.injective (MvPolynomial (Fin 4) FX) SectionField).comp he
-theorem ordinatePolynomial_natDegree(G:ODE):
-  (ordinatePolynomial G).natDegree=G.natDegree:=
- natDegree_map_eq_of_injective (parameter_eval_injective 3) _
-theorem mixedPolynomial_monomial_le{G:ODE}(hG:G≠0){j i:ℕ}
-  (hij:(G.coeff j).coeff i≠0):i+j≤(mixedPolynomial G).natDegree:=by
+ exact(IsFractionRing.injective (MvPolynomial (Fin 4) FX) lE7).comp he
+theorem lUG(G:ODE):
+  (lUF G).natDegree=G.natDegree:=
+ natDegree_map_eq_of_injective (lU1 3) _
+theorem lUm{G:ODE}(hG:G≠0){j i:ℕ}
+  (hij:(G.coeff j).coeff i≠0):i+j≤(lUl G).natDegree:=by
  classical
- let k:=algebraMap FX SectionField
- let a:=sliceParameter 1
- let b:=sliceParameter 3
- let z:(Polynomial SectionField):=C b-C a*(Polynomial.X:(Polynomial SectionField))
- let e:(Polynomial FX) →+* (Polynomial SectionField):=eval₂RingHom (C.comp k) z
+ let k:=algebraMap FX lE7
+ let a:=lGe 1
+ let b:=lGe 3
+ let z:(Polynomial lE7):=C b-C a*(Polynomial.X:(Polynomial lE7))
+ let e:(Polynomial FX) →+* (Polynomial lE7):=eval₂RingHom (C.comp k) z
  have ha:a≠0:=by
-  have h:=(parameter_eval_injective 1).ne (X_ne_zero (R:=FX))
+  have h:=(lU1 1).ne (X_ne_zero (R:=FX))
   simpa[a] using h
  have hz:z.natDegree=1:=by
-  change (C b-C a*(Polynomial.X:(Polynomial SectionField))).natDegree=1
+  change (C b-C a*(Polynomial.X:(Polynomial lE7))).natDegree=1
   rw[sub_eq_add_neg,add_comm, ←neg_mul, ←RingHom.map_neg]
   exact natDegree_linear (neg_ne_zero.mpr ha)
  have hz':z.leadingCoeff= -a:=by
@@ -6291,17 +6291,17 @@ theorem mixedPolynomial_monomial_le{G:ODE}(hG:G≠0){j i:ℕ}
   exact htop' (by simp[h])
  let t:=eval₂RingHom k a
  have ht:t top≠0:=by
-  have h:t top≠t 0:=(parameter_eval_injective 1).ne htop
+  have h:t top≠t 0:=(lU1 1).ne htop
   simpa only[map_zero] using h
- have hcoeffD:(mixedPolynomial G).coeff D=t top:=by
-  change (G.eval₂ e (Polynomial.X:(Polynomial SectionField))).coeff D=t top
+ have hcoeffD:(lUl G).coeff D=t top:=by
+  change (G.eval₂ e (Polynomial.X:(Polynomial lE7))).coeff D=t top
   rw[eval₂_eq_sum,Polynomial.sum,finsetSum_coeff,htopDef,map_sum]
   apply Finset.sum_congr rfl
   intro v hv
   have hb:=hD v hv
   rw[coeff_mul_X_pow',ite_eq_left (show v≤D by omega),hcoeff _ _ (by omega)]
   simp[t,eval₂_monomial]
- have hDle:D≤(mixedPolynomial G).natDegree:=
+ have hDle:D≤(lUl G).natDegree:=
   le_natDegree_of_ne_zero (hcoeffD.trans_ne ht)
  have hj:j∈G.support:=by
   apply mem_support_iff.mpr
@@ -6309,112 +6309,112 @@ theorem mixedPolynomial_monomial_le{G:ODE}(hG:G≠0){j i:ℕ}
   exact hij (by simp[h])
  exact((Nat.add_le_add_right (le_natDegree_of_ne_zero hij) j).trans (hD _ hj)).trans hDle
 end
-end K1_14_2_2_5
+end lQh
 end
 section
-namespace K1_14_2_2_5
+namespace lQh
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 Polynomial
+open a6C dHs lEQ Polynomial
 open scoped nonZeroDivisors
-private def jetCoords:Seeds →+* Ambient:=
+private def lTg:Seeds →+* dJB:=
  (MvPolynomial.rename (fun i:Fin 2=>(Fin.castLE (by decide:2≤4) i)+2)).toRingHom
 private def toODE:Seeds →+* ODE:=
  MvPolynomial.eval₂Hom
   ((Polynomial.C:(Polynomial FX) →+* ODE).comp (Polynomial.C:FX →+* (Polynomial FX)))
   ![(Polynomial.C:(Polynomial FX) →+* ODE) (Polynomial.X:(Polynomial FX)),(Polynomial.X:ODE)]
-private theorem jetPlane_C(f:(Polynomial FX)):
-  jetPlaneIncl (C f)= ordinateIncl f:=by
- have h:(rootIncl.comp toRoot).comp (Polynomial.mapRingHom MvPolynomial.C) =
-   ordinateIncl:=by
+private theorem lTw(f:(Polynomial FX)):
+  lFD (C f)=lFW f:=by
+ have h:(dLk.comp toRoot).comp (Polynomial.mapRingHom MvPolynomial.C) =
+   lFW:=by
   apply Polynomial.ringHom_ext
   · intro a
-    simp[ordinateIncl,rootIncl,toRoot,rootSeeds]
-  · simp[ordinateIncl,rootIncl,toRoot]
- simpa[jetPlaneIncl,toJet,fixedIncl,K1_14_3.fixedEmbedding] using
+    simp[lFW,dLk,toRoot,dLl]
+  · simp[lFW,dLk,toRoot]
+ simpa[lFD,toJet,lFw,lER.lFv] using
   RingHom.congr_fun h f
-private theorem jetPlane_X:jetPlaneIncl (Polynomial.X:ODE)=MvPolynomial.X 3:=by
+private theorem lTx:lFD (Polynomial.X:ODE)=MvPolynomial.X 3:=by
  change ((Polynomial.X:ODE).map (Polynomial.mapRingHom MvPolynomial.C)).eval₂
-  (rootIncl.comp toRoot) (MvPolynomial.X 3)=_
+  (dLk.comp toRoot) (MvPolynomial.X 3)=_
  rw[Polynomial.map_X,Polynomial.eval₂_X]
-private theorem jetCoords_eq:jetCoords=jetPlaneIncl.comp toODE:=by
+private theorem lTh:lTg=lFD.comp toODE:=by
  apply MvPolynomial.ringHom_ext
  · intro c
-   simp[jetCoords,toODE,jetPlane_C,ordinateIncl]
+   simp[lTg,toODE,lTw,lFW]
  · intro i
-   fin_cases i<;>simp[jetCoords,toODE,jetPlane_C,jetPlane_X,ordinateIncl]
-private theorem jetCoords_injective:Function.Injective jetCoords:=
+   fin_cases i<;>simp[lTg,toODE,lTw,lTx,lFW]
+private theorem lTi:Function.Injective lTg:=
  MvPolynomial.rename_injective _ (by
   intro i j h
   fin_cases i<;>fin_cases j<;>first | rfl | contradiction)
-private abbrev ParentField(I:Ideal Ambient):=FractionRing (Ambient ⧸ I)
-private def parentMap(I:Ideal Ambient):Ambient →+* ParentField I:=by
- let q:Ambient →+* (Ambient ⧸ I):=Ideal.Quotient.mk I
- let f:(Ambient ⧸ I) →+* ParentField I:=algebraMap _ _
+private abbrev lQN(I:Ideal dJB):=FractionRing (dJB ⧸ I)
+private def lVc(I:Ideal dJB):dJB →+* lQN I:=by
+ let q:dJB →+* (dJB ⧸ I):=Ideal.Quotient.mk I
+ let f:(dJB ⧸ I) →+* lQN I:=algebraMap _ _
  exact f.comp q
-private theorem comap_ne_bot{I:Ideal Ambient}(hI:Active I)(hn:¬ dual I):
-  I.comap jetPlaneIncl≠ ⊥ := by
+private theorem comap_ne_bot{I:Ideal dJB}(hI:Active I)(hn:¬ dual I):
+  I.comap lFD≠ ⊥ := by
  intro hz
  have:I.IsPrime:=hI.prime
- let q:=parentMap I
- have hq:Function.Injective ((Ideal.Quotient.mk I).comp jetCoords):=by
-  have hjet:Function.Injective ((Ideal.Quotient.mk I).comp jetPlaneIncl):=by
+ let q:=lVc I
+ have hq:Function.Injective ((Ideal.Quotient.mk I).comp lTg):=by
+  have hjet:Function.Injective ((Ideal.Quotient.mk I).comp lFD):=by
    apply(RingHom.injective_iff_ker_eq_bot _).2
    simpa[←RingHom.comap_ker,Ideal.mk_ker] using hz
-  rw[jetCoords_eq, ←RingHom.comp_assoc]
+  rw[lTh, ←RingHom.comp_assoc]
   refine hjet.comp ?_
   intro x y hxy
-  apply jetCoords_injective
-  rw[jetCoords_eq]
-  exact congrArg jetPlaneIncl hxy
- have hj:Function.Injective (q.comp jetCoords):=
-  (IsFractionRing.injective (Ambient ⧸ I) (ParentField I)).comp hq
- let t:SeedField →+* ParentField I:=IsFractionRing.lift hj
- let e:FibreRing →+* ParentField I:=
+  apply lTi
+  rw[lTh]
+  exact congrArg lFD hxy
+ have hj:Function.Injective (q.comp lTg):=
+  (IsFractionRing.injective (dJB ⧸ I) (lQN I)).comp hq
+ let t:SeedField →+* lQN I:=IsFractionRing.lift hj
+ let e:lEH →+* lQN I:=
   MvPolynomial.eval₂Hom t ![q (MvPolynomial.X 0),q (MvPolynomial.X 1)]
  have hC (a:FX):t (algebraMap FX SeedField a)=q (MvPolynomial.C a):=by
   rw[IsScalarTower.algebraMap_apply FX Seeds SeedField]
-  simp[t,jetCoords]
- have hX (i:Fin 2):t (generic i)=q (MvPolynomial.X
+  simp[t,lTg]
+ have hX (i:Fin 2):t (dIt i)=q (MvPolynomial.X
    (Fin.castLE (by decide:2≤4) i+2)):=by
-  simp[t,generic,jetCoords]
- have he:e.comp mapGenericJets=q:=by
+  simp[t,dIt,lTg]
+ have he:e.comp lFO=q:=by
   apply MvPolynomial.ringHom_ext
   · intro c
-    simpa[e,mapGenericJets] using hC c
+    simpa[e,lFO] using hC c
   · intro i
-    fin_cases i<;>simp[e,mapGenericJets,hX]
- have:Module.Finite SeedField (OverJets I):=hI.jet_finite
- have hzero:Module.finrank SeedField (OverJets I)=0:=Nat.eq_zero_of_not_pos hn
- have:Subsingleton (OverJets I):=
-  (Module.finrank_eq_zero_iff_of_free SeedField (OverJets I)).mp hzero
- have htop:(1:FibreRing)∈I.map mapGenericJets:=
+    fin_cases i<;>simp[e,lFO,hX]
+ have:Module.Finite SeedField (lEY I):=hI.lFE
+ have hzero:Module.finrank SeedField (lEY I)=0:=Nat.eq_zero_of_not_pos hn
+ have:Subsingleton (lEY I):=
+  (Module.finrank_eq_zero_iff_of_free SeedField (lEY I)).mp hzero
+ have htop:(1:lEH)∈I.map lFO:=
   Ideal.Quotient.eq_zero_iff_mem.mp (Subsingleton.elim _ _)
- have hle:I.map mapGenericJets≤RingHom.ker e:=by
+ have hle:I.map lFO≤RingHom.ker e:=by
   rw[Ideal.map_le_iff_le_comap,RingHom.comap_ker,he]
   intro x hx
   change q x=0
-  simp[q,parentMap,Ideal.Quotient.eq_zero_iff_mem.mpr hx]
+  simp[q,lVc,Ideal.Quotient.eq_zero_iff_mem.mpr hx]
  have hbad:e 1=0:=RingHom.mem_ker.mp (hle htop)
  rw[map_one] at hbad
- exact(one_ne_zero:(1:ParentField I)≠0) hbad
+ exact(one_ne_zero:(1:lQN I)≠0) hbad
 attribute [local instance] Polynomial.algebra in
-theorem jet_image_principal{I:Ideal Ambient}(hI:Active I)(hn:¬ dual I):
-  ∃G:ODE,G≠0∧I.comap jetPlaneIncl=Ideal.span {G}:=by
- let P:=I.comap jetPlaneIncl
+theorem lTJ{I:Ideal dJB}(hI:Active I)(hn:¬ dual I):
+  ∃G:ODE,G≠0∧I.comap lFD=Ideal.span {G}:=by
+ let P:=I.comap lFD
  have:I.IsPrime:=hI.prime
- have:P.IsPrime:=Ideal.comap_isPrime jetPlaneIncl I
+ have:P.IsPrime:=Ideal.comap_isPrime lFD I
  let F:=FractionRing ((Polynomial FX))
  let M:Submonoid ODE:=(nonZeroDivisors ((Polynomial FX))).map (Polynomial.C:(Polynomial FX) →+* ODE)
  have:=Polynomial.isLocalization (nonZeroDivisors ((Polynomial FX))) F
  have hdisj:Disjoint (M:Set ODE) (P:Set ODE):=by
   rw[Set.disjoint_left]
   rintro _ ⟨a,ha,rfl⟩ h
-  change jetPlaneIncl (C a)∈I at h
-  rw[jetPlane_C] at h
-  have hq:((Ideal.Quotient.mk I).comp ordinateIncl) a=0:=
+  change lFD (C a)∈I at h
+  rw[lTw] at h
+  have hq:((Ideal.Quotient.mk I).comp lFW) a=0:=
    Ideal.Quotient.eq_zero_iff_mem.mpr h
   exact(mem_nonZeroDivisors_iff_ne_zero.mp ha)
-   (hI.ordinate_dominant (hq.trans (map_zero _).symm))
+   (hI.lFX (hq.trans (map_zero _).symm))
  let Q:=P.map (algebraMap ODE (Polynomial F))
  have:Q.IsPrime:=IsLocalization.isPrime_of_isPrime_disjoint M (Polynomial F) P inferInstance hdisj
  have hle₀:=Ideal.height_le_ringKrullDim_of_isPrime (I:=Q)
@@ -6432,15 +6432,15 @@ theorem jet_image_principal{I:Ideal Ambient}(hI:Active I)(hn:¬ dual I):
  intro hzero
  exact hp (by simpa[hzero] using hG)
 end
-end K1_14_2_2_5
+end lQh
 end
 end
 section
-namespace K1_14_2_2_5
+namespace lQh
 noncomputable section
-open K1_14_2 K1_14_2_2 Polynomial
+open dHs lEQ Polynomial
 open scoped BigOperators
-private theorem caps_one:ODECaps (1:ODE) 0 0:=by
+private theorem lRu:lEU (1:ODE) 0 0:=by
  refine⟨one_ne_zero,by simp, ?_⟩
  intro j i h
  by_cases hj:j=0
@@ -6449,9 +6449,9 @@ private theorem caps_one:ODECaps (1:ODE) 0 0:=by
    · simp[hi]
    · simp[coeff_one,hi] at h
  · simp[coeff_one,hj] at h
-private theorem caps_mul{F G:ODE}{B J B' J':ℕ}
-  (hF:ODECaps F B J)(hG:ODECaps G B' J'):
-  ODECaps (F*G) (B+B') (J+J'):=by
+private theorem lRt{F G:ODE}{B J B' J':ℕ}
+  (hF:lEU F B J)(hG:lEU G B' J'):
+  lEU (F*G) (B+B') (J+J'):=by
  classical
  refine⟨mul_ne_zero hF.1 hG.1,natDegree_mul_le_of_le hF.2.1 hG.2.1, ?_⟩
  intro j i h
@@ -6472,61 +6472,61 @@ private theorem caps_mul{F G:ODE}{B J B' J':ℕ}
  have hF':=hF.2.2 _ _ h1
  have hG':=hG.2.2 _ _ h2
  omega
-theorem product_caps{α:Type*}(S:Finset α)(g:α→ODE)(b j:α→ℕ)
-  (h:∀i∈S,ODECaps (g i) (b i) (j i)):
-  ODECaps (∏i∈S,g i) (∑i∈S,b i) (∑i∈S,j i):=by
+theorem lVQ{α:Type*}(S:Finset α)(g:α→ODE)(b j:α→ℕ)
+  (h:∀i∈S,lEU (g i) (b i) (j i)):
+  lEU (∏i∈S,g i) (∑i∈S,b i) (∑i∈S,j i):=by
  classical
  induction S using Finset.induction_on with
- | empty=>simpa using caps_one
+ | empty=>simpa using lRu
  | @insert a S ha ih=>
   rw[Finset.prod_insert ha,Finset.sum_insert ha,Finset.sum_insert ha]
-  exact caps_mul (h _ (Finset.mem_insert_self _ _))
+  exact lRt (h _ (Finset.mem_insert_self _ _))
    (ih fun i hi=>h i (Finset.mem_insert_of_mem hi))
-theorem product_fixedOn{α:Type*}{S:Finset α}{a:α}(ha:a∈S)
-  (g:α→ODE){I:Ideal Ambient}(h:fixedOn (g a) I):
-  fixedOn (∏i∈S,g i) I:=by
+theorem lVR{α:Type*}{S:Finset α}{a:α}(ha:a∈S)
+  (g:α→ODE){I:Ideal dJB}(h:lFx (g a) I):
+  lFx (∏i∈S,g i) I:=by
  obtain⟨q,hq⟩:=Finset.dvd_prod_of_mem g ha
- change jetPlaneIncl (∏i∈S,g i)∈I
+ change lFD (∏i∈S,g i)∈I
  rw[hq,map_mul,mul_comm]
  exact I.mul_mem_left _ h
 end
-end K1_14_2_2_5
+end lQh
 end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 8
-namespace K1_14_2_2_5
+namespace lQh
 noncomputable section
-open K1_14_2 K1_14_2_2 Polynomial
+open dHs lEQ Polynomial
 open scoped BigOperators
 def c1:Prop:=
- ∀(I:Ideal Ambient) (G:ODE),Active I→G≠0 →
-  I.comap jetPlaneIncl=Ideal.span {G} →
-  Function.Injective (seedLineLift I)
+ ∀(I:Ideal dJB) (G:ODE),Active I→G≠0 →
+  I.comap lFD=Ideal.span {G} →
+  Function.Injective (lWt I)
 def c2:Prop:=
- ∀(I:Ideal Ambient) (G:ODE),
-  I.comap jetPlaneIncl=Ideal.span {G}→Function.Injective (seedLineLift I) →
-  (∃f:((Polynomial SectionField) ⧸ Ideal.span {ordinatePolynomial G}) →ₗ[SectionField]
-   OverOrdinate I,Function.Injective f) ∧
-  (∃f:((Polynomial SectionField) ⧸ Ideal.span {mixedPolynomial G}) →ₗ[SectionField]
-   OverMixed I,Function.Injective f)
-theorem parent_caps(h1:c1)(h2:c2){I:Ideal Ambient}
+ ∀(I:Ideal dJB) (G:ODE),
+  I.comap lFD=Ideal.span {G}→Function.Injective (lWt I) →
+  (∃f:((Polynomial lE7) ⧸ Ideal.span {lUF G}) →ₗ[lE7]
+   lE0 I,Function.Injective f) ∧
+  (∃f:((Polynomial lE7) ⧸ Ideal.span {lUl G}) →ₗ[lE7]
+   lEZ I,Function.Injective f)
+theorem lVd(h1:c1)(h2:c2){I:Ideal dJB}
   (hI:Active I)(hn:¬ dual I):
-  ∃G:ODE,ODECaps G (sectionDegree I 2) (sectionDegree I 1)∧fixedOn G I:=by
- obtain⟨G,hG,hi⟩:=jet_image_principal hI hn
+  ∃G:ODE,lEU G (lF2 I 2) (lF2 I 1)∧lFx G I:=by
+ obtain⟨G,hG,hi⟩:=lTJ hI hn
  obtain⟨⟨f,hf⟩,⟨g,hg⟩⟩:=h2 I G hi (h1 I G hI hG hi)
- have:=hI.ordinate_finite
- have:=hI.mixed_finite
+ have:=hI.lFY
+ have:=hI.lFR
  have ho:=LinearMap.finrank_le_finrank_of_injective (f:=f) hf
  have hm:=LinearMap.finrank_le_finrank_of_injective (f:=g) hg
- rw[finrank_quotient_span_eq_natDegree,ordinatePolynomial_natDegree] at ho
+ rw[finrank_quotient_span_eq_natDegree,lUG] at ho
  rw[finrank_quotient_span_eq_natDegree] at hm
- refine⟨G,⟨hG,ho,fun j i h=>(mixedPolynomial_monomial_le hG h).trans hm⟩, ?_⟩
- change G∈I.comap jetPlaneIncl
+ refine⟨G,⟨hG,ho,fun j i h=>(lUm hG h).trans hm⟩, ?_⟩
+ change G∈I.comap lFD
  rw[hi]
  exact Ideal.subset_span rfl
 end
-end K1_14_2_2_5
+end lQh
 end
 section
 set_option autoImplicit false
@@ -6534,110 +6534,110 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 8
 set_option maxHeartbeats 800000
-namespace K1_14_2_2_5_1
+namespace kW7
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2 K1_14_2_2_5 Polynomial
-private abbrev seedIncl:Seeds →+* Ambient:=rootIncl.comp rootSeeds
-private theorem seed_dominant{I:Ideal Ambient}(hI:Active I):
-  Function.Injective ((Ideal.Quotient.mk I).comp seedIncl):=by
- let q:=(Ideal.Quotient.mk (I.map mapGenericSeed)).comp mapGenericSeed
- let e:SeedField →+* OverSeeds I:=algebraMap SeedField (OverSeeds I)
- have he:q.comp seedIncl=e.comp (algebraMap Seeds SeedField):=by
+open a6C dHs lEQ lQh Polynomial
+private abbrev lWs:Seeds →+* dJB:=dLk.comp dLl
+private theorem lWF{I:Ideal dJB}(hI:Active I):
+  Function.Injective ((Ideal.Quotient.mk I).comp lWs):=by
+ let q:=(Ideal.Quotient.mk (I.map lFP)).comp lFP
+ let e:SeedField →+* lE1 I:=algebraMap SeedField (lE1 I)
+ have he:q.comp lWs=e.comp (algebraMap Seeds SeedField):=by
   apply MvPolynomial.ringHom_ext
   · intro c
     simp only[RingHom.comp_apply]
     rw[←MvPolynomial.algebraMap_eq, ←IsScalarTower.algebraMap_apply FX Seeds SeedField]
-    simp[q,rootIncl,rootSeeds,mapGenericSeed]
+    simp[q,dLk,dLl,lFP]
     rfl
   · intro i
-    fin_cases i<;>simp[q,seedIncl,rootIncl,rootSeeds,mapGenericSeed,e,generic]<;>rfl
- let:Nontrivial (OverSeeds I):=Module.nontrivial_of_finrank_pos hI.seed_size.1
- apply(injective_iff_map_eq_zero ((Ideal.Quotient.mk I).comp seedIncl)).2
+    fin_cases i<;>simp[q,lWs,dLk,dLl,lFP,e,dIt]<;>rfl
+ let:Nontrivial (lE1 I):=Module.nontrivial_of_finrank_pos hI.lGc.1
+ apply(injective_iff_map_eq_zero ((Ideal.Quotient.mk I).comp lWs)).2
  intro f hf
- have hmem:seedIncl f∈I:=Ideal.Quotient.eq_zero_iff_mem.mp hf
- have hz:q (seedIncl f)=0:=
-  Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem mapGenericSeed hmem)
+ have hmem:lWs f∈I:=Ideal.Quotient.eq_zero_iff_mem.mp hf
+ have hz:q (lWs f)=0:=
+  Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem lFP hmem)
  have hzero:(e.comp (algebraMap Seeds SeedField)) f=0:=by
   rw[←he]
   exact hz
  have hinj:Function.Injective (e.comp (algebraMap Seeds SeedField)):=
   e.injective.comp (IsFractionRing.injective Seeds SeedField)
  exact hinj (hzero.trans (map_zero (e.comp (algebraMap Seeds SeedField))).symm)
-private theorem jetPlane_C(f:(Polynomial FX)):
-  jetPlaneIncl (C f)= ordinateIncl f:=by
- have h:(rootIncl.comp toRoot).comp (Polynomial.mapRingHom MvPolynomial.C) =
-   ordinateIncl:=by
+private theorem lTw(f:(Polynomial FX)):
+  lFD (C f)=lFW f:=by
+ have h:(dLk.comp toRoot).comp (Polynomial.mapRingHom MvPolynomial.C) =
+   lFW:=by
   apply Polynomial.ringHom_ext
   · intro a
-    simp[ordinateIncl,rootIncl,toRoot,rootSeeds]
-  · simp[ordinateIncl,rootIncl,toRoot]
- simpa[jetPlaneIncl,toJet,fixedIncl,K1_14_3.fixedEmbedding] using
+    simp[lFW,dLk,toRoot,dLl]
+  · simp[lFW,dLk,toRoot]
+ simpa[lFD,toJet,lFw,lER.lFv] using
   RingHom.congr_fun h f
-private instance jetImagePrime (I:Ideal Ambient)[I.IsPrime]:
-  (I.comap jetPlaneIncl).IsPrime:=
- (inferInstance:I.IsPrime).comap jetPlaneIncl
-private abbrev JetField(I:Ideal Ambient):=FractionRing (JetImage I)
-private abbrev ParentField(I:Ideal Ambient):=FractionRing (CoordinateRing I)
-private def jetMap(I:Ideal Ambient):ODE →+* JetField I:=
- (algebraMap (JetImage I) (JetField I)).comp (Ideal.Quotient.mk _)
-private def parentMap(I:Ideal Ambient):Ambient →+* ParentField I:=
- (algebraMap (CoordinateRing I) (ParentField I)).comp (Ideal.Quotient.mk I)
-private def jetToParent(I:Ideal Ambient)[I.IsPrime]:JetField I →+* ParentField I:=
+private instance lTr (I:Ideal dJB)[I.IsPrime]:
+  (I.comap lFD).IsPrime:=
+ (inferInstance:I.IsPrime).comap lFD
+private abbrev JetField(I:Ideal dJB):=FractionRing (lP7 I)
+private abbrev lQN(I:Ideal dJB):=FractionRing (CoordinateRing I)
+private def lTu(I:Ideal dJB):ODE →+* JetField I:=
+ (algebraMap (lP7 I) (JetField I)).comp (Ideal.Quotient.mk _)
+private def lVc(I:Ideal dJB):dJB →+* lQN I:=
+ (algebraMap (CoordinateRing I) (lQN I)).comp (Ideal.Quotient.mk I)
+private def lTG(I:Ideal dJB)[I.IsPrime]:JetField I →+* lQN I:=
  IsFractionRing.lift (K:=JetField I)
-  (g:=(algebraMap (CoordinateRing I) (ParentField I)).comp
-   (Ideal.quotientMap I jetPlaneIncl le_rfl))
-  ((IsFractionRing.injective (CoordinateRing I) (ParentField I)).comp
+  (g:=(algebraMap (CoordinateRing I) (lQN I)).comp
+   (Ideal.quotientMap I lFD le_rfl))
+  ((IsFractionRing.injective (CoordinateRing I) (lQN I)).comp
    Ideal.quotientMap_injective)
-private theorem jetToParent_jetMap(I:Ideal Ambient)[I.IsPrime](f:ODE):
-  jetToParent I (jetMap I f)=parentMap I (jetPlaneIncl f):=by
- simp[jetToParent,jetMap,parentMap,Ideal.quotientMap_mk]
-private theorem ordinate_injective{I:Ideal Ambient} [I.IsPrime](hI:Active I):
-  Function.Injective ((jetMap I).comp (C:(Polynomial FX) →+* ODE)):=by
+private theorem lTH(I:Ideal dJB)[I.IsPrime](f:ODE):
+  lTG I (lTu I f)=lVc I (lFD f):=by
+ simp[lTG,lTu,lVc,Ideal.quotientMap_mk]
+private theorem lUH{I:Ideal dJB} [I.IsPrime](hI:Active I):
+  Function.Injective ((lTu I).comp (C:(Polynomial FX) →+* ODE)):=by
  intro f g h
- apply hI.ordinate_dominant
- have h':=congrArg (jetToParent I) h
- simp only[RingHom.comp_apply,jetToParent_jetMap,jetPlane_C,parentMap] at h'
- exact IsFractionRing.injective (CoordinateRing I) (ParentField I) h'
-private theorem jet_trdeg{I:Ideal Ambient} [I.IsPrime](hI:Active I)
-  {G:ODE}(hG:G≠0)(hGI:G∈I.comap jetPlaneIncl):
+ apply hI.lFX
+ have h':=congrArg (lTG I) h
+ simp only[RingHom.comp_apply,lTH,lTw,lVc] at h'
+ exact IsFractionRing.injective (CoordinateRing I) (lQN I) h'
+private theorem lTL{I:Ideal dJB} [I.IsPrime](hI:Active I)
+  {G:ODE}(hG:G≠0)(hGI:G∈I.comap lFD):
   Algebra.trdeg FX (JetField I)=1:=by
  let:FaithfulSMul ((Polynomial FX)) (JetField I):=
-  (faithfulSMul_iff_algebraMap_injective _ _).mpr (ordinate_injective hI)
- let v:=jetMap I (Polynomial.X:ODE)
- have hπ:(aeval v:ODE →ₐ[(Polynomial FX)] JetField I).toRingHom=jetMap I:=by
+  (faithfulSMul_iff_algebraMap_injective _ _).mpr (lUH hI)
+ let v:=lTu I (Polynomial.X:ODE)
+ have hπ:(aeval v:ODE →ₐ[(Polynomial FX)] JetField I).toRingHom=lTu I:=by
   apply Polynomial.ringHom_ext
   · intro a
     change aeval v (C a)=_
     rw[aeval_C]
     rfl
-  · change aeval v (Polynomial.X:ODE)=jetMap I (Polynomial.X:ODE)
+  · change aeval v (Polynomial.X:ODE)=lTu I (Polynomial.X:ODE)
     exact aeval_X v
  have hv:IsAlgebraic ((Polynomial FX)) v:=by
   refine⟨G,hG, ?_⟩
   change (aeval v:ODE →ₐ[(Polynomial FX)] JetField I).toRingHom G=0
   rw[hπ]
-  change algebraMap (JetImage I) (JetField I) (Ideal.Quotient.mk _ G)=0
+  change algebraMap (lP7 I) (JetField I) (Ideal.Quotient.mk _ G)=0
   rw[Ideal.Quotient.eq_zero_iff_mem.mpr hGI,map_zero]
- have hpoly (f:ODE):IsAlgebraic ((Polynomial FX)) (jetMap I f):=by
+ have hpoly (f:ODE):IsAlgebraic ((Polynomial FX)) (lTu I f):=by
   rw[←hπ]
   exact(Algebra.isAlgebraic_adjoin_singleton_iff.mpr hv) _
    (Polynomial.aeval_mem_adjoin_singleton _ _)
  let:Algebra.IsAlgebraic ((Polynomial FX)) (JetField I):=by
   constructor
   intro z
-  obtain⟨f,g, -,rfl⟩:=IsFractionRing.div_surjective (JetImage I) z
+  obtain⟨f,g, -,rfl⟩:=IsFractionRing.div_surjective (lP7 I) z
   obtain⟨f,rfl⟩:=Ideal.Quotient.mk_surjective f
   obtain⟨g,rfl⟩:=Ideal.Quotient.mk_surjective g
   rw[div_eq_mul_inv]
   exact(hpoly f).mul (hpoly g).inv
  rw[←trdeg_add_eq FX ((Polynomial FX)),
   Polynomial.trdeg_of_isDomain,trdeg_eq_zero (R:=(Polynomial FX)),add_zero]
-private theorem jetBase_toParent(I:Ideal Ambient)[I.IsPrime](a:FX):
-  jetToParent I (algebraMap FX (JetField I) a)=parentMap I (MvPolynomial.C a):=by
- change jetToParent I (jetMap I (C (C a)))=_
- rw[jetToParent_jetMap,jetPlane_C]
- simp[ordinateIncl]
-private theorem not_both_algebraic{k M E:Type} [Field k][Field M][Field E]
+private theorem lS9(I:Ideal dJB)[I.IsPrime](a:FX):
+  lTG I (algebraMap FX (JetField I) a)=lVc I (MvPolynomial.C a):=by
+ change lTG I (lTu I (C (C a)))=_
+ rw[lTH,lTw]
+ simp[lFW]
+private theorem lUr{k M E:Type} [Field k][Field M][Field E]
   [Algebra k M][Algebra M E](hM:Algebra.trdeg k M=1)(x y:E)
   (hseed:Function.Injective
    (MvPolynomial.eval₂Hom ((algebraMap M E).comp (algebraMap k M)) (![x,y]:Fin 2→E))):
@@ -6672,107 +6672,107 @@ private theorem not_both_algebraic{k M E:Type} [Field k][Field M][Field E]
   simpa only[Cardinal.lift_id,Cardinal.mk_fin,Nat.cast_ofNat] using htr
  have hn:(2:ℕ)≤1:=by exact_mod_cast hbad
  omega
-theorem proof:K1_14_2_2_5.c1:=by
+theorem proof:lQh.c1:=by
  intro I G hI hG he
  let:I.IsPrime:=hI.prime
- let:Algebra (JetField I) (ParentField I):=(jetToParent I).toAlgebra
- let:Infinite (JetField I):=Infinite.of_injective _ (ordinate_injective hI)
- have hGI:G∈I.comap jetPlaneIncl:=by
+ let:Algebra (JetField I) (lQN I):=(lTG I).toAlgebra
+ let:Infinite (JetField I):=Infinite.of_injective _ (lUH hI)
+ have hGI:G∈I.comap lFD:=by
   rw[he]
   exact Ideal.subset_span rfl
- let x:=parentMap I (MvPolynomial.X 0)
- let y:=parentMap I (MvPolynomial.X 1)
- let m:JetImage I →+* JetField I:=algebraMap _ _
- let n:CoordinateRing I →+* ParentField I:=algebraMap _ _
- have hcomp:(MvPolynomial.map n).comp (seedLineLift I) =
-   (genericLine (M:=JetField I) x y).comp (MvPolynomial.map m):=by
-  letI:AddMonoidHomClass (MvPolynomial (Fin 2) (CoordinateRing I) →+* MvPolynomial (Fin 2) (ParentField I)) (MvPolynomial (Fin 2) (CoordinateRing I)) (MvPolynomial (Fin 2) (ParentField I)):=RingHomClass.toAddMonoidHomClass
-  letI:MonoidHomClass (MvPolynomial (Fin 2) (CoordinateRing I) →+* MvPolynomial (Fin 2) (ParentField I)) (MvPolynomial (Fin 2) (CoordinateRing I)) (MvPolynomial (Fin 2) (ParentField I)):=RingHomClass.toMonoidHomClass
+ let x:=lVc I (MvPolynomial.X 0)
+ let y:=lVc I (MvPolynomial.X 1)
+ let m:lP7 I →+* JetField I:=algebraMap _ _
+ let n:CoordinateRing I →+* lQN I:=algebraMap _ _
+ have hcomp:(MvPolynomial.map n).comp (lWt I) =
+   (kXB (M:=JetField I) x y).comp (MvPolynomial.map m):=by
+  letI:AddMonoidHomClass (MvPolynomial (Fin 2) (CoordinateRing I) →+* MvPolynomial (Fin 2) (lQN I)) (MvPolynomial (Fin 2) (CoordinateRing I)) (MvPolynomial (Fin 2) (lQN I)):=RingHomClass.toAddMonoidHomClass
+  letI:MonoidHomClass (MvPolynomial (Fin 2) (CoordinateRing I) →+* MvPolynomial (Fin 2) (lQN I)) (MvPolynomial (Fin 2) (CoordinateRing I)) (MvPolynomial (Fin 2) (lQN I)):=RingHomClass.toMonoidHomClass
   apply MvPolynomial.ringHom_ext
   · intro b
-    simp[seedLineLift,genericLine,m,n,jetToParent,RingHom.algebraMap_toAlgebra]
+    simp[lWt,kXB,m,n,lTG,RingHom.algebraMap_toAlgebra]
   · intro i
-    fin_cases i<;>simp[seedLineLift,genericLine,x,y,n,parentMap]
+    fin_cases i<;>simp[lWt,kXB,x,y,n,lVc]
  have hseed:MvPolynomial.eval₂Hom
-   ((algebraMap (JetField I) (ParentField I)).comp (algebraMap FX (JetField I)))
-    (![x,y]:Fin 2→ ParentField I)=(parentMap I).comp seedIncl:=by
+   ((algebraMap (JetField I) (lQN I)).comp (algebraMap FX (JetField I)))
+    (![x,y]:Fin 2→lQN I)=(lVc I).comp lWs:=by
   apply MvPolynomial.ringHom_ext
   · intro a
     simp only[MvPolynomial.eval₂Hom_C,RingHom.comp_apply]
-    change jetToParent I (algebraMap FX (JetField I) a) =
-     parentMap I (seedIncl (MvPolynomial.C a))
-    rw[jetBase_toParent]
-    simp[seedIncl,rootIncl,rootSeeds]
+    change lTG I (algebraMap FX (JetField I) a) =
+     lVc I (lWs (MvPolynomial.C a))
+    rw[lS9]
+    simp[lWs,dLk,dLl]
   · intro i
-    fin_cases i<;>simp[x,y,seedIncl,rootIncl,rootSeeds]
+    fin_cases i<;>simp[x,y,lWs,dLk,dLl]
  have hseed_inj:Function.Injective (MvPolynomial.eval₂Hom
-   ((algebraMap (JetField I) (ParentField I)).comp (algebraMap FX (JetField I)))
-    (![x,y]:Fin 2→ ParentField I)):=by
+   ((algebraMap (JetField I) (lQN I)).comp (algebraMap FX (JetField I)))
+    (![x,y]:Fin 2→lQN I)):=by
   rw[hseed]
-  exact(IsFractionRing.injective (CoordinateRing I) (ParentField I)).comp (seed_dominant hI)
+  exact(IsFractionRing.injective (CoordinateRing I) (lQN I)).comp (lWF hI)
  have ht:¬ (IsAlgebraic (JetField I) x∧IsAlgebraic (JetField I) y):=
-  not_both_algebraic (k:=FX) (M:=JetField I) (E:=ParentField I)
-   (jet_trdeg hI hG hGI) x y hseed_inj
- have hinj:Function.Injective ((MvPolynomial.map n).comp (seedLineLift I)):=by
+  lUr (k:=FX) (M:=JetField I) (E:=lQN I)
+   (lTL hI hG hGI) x y hseed_inj
+ have hinj:Function.Injective ((MvPolynomial.map n).comp (lWt I)):=by
   rw[hcomp]
-  exact(genericLine_injective (M:=JetField I) (E:=ParentField I) x y ht).comp
-   (MvPolynomial.map_injective m (IsFractionRing.injective (JetImage I) (JetField I)))
+  exact(kXC (M:=JetField I) (E:=lQN I) x y ht).comp
+   (MvPolynomial.map_injective m (IsFractionRing.injective (lP7 I) (JetField I)))
  intro p q hpq
  apply hinj
  exact congrArg (MvPolynomial.map n) hpq
 end
-end K1_14_2_2_5_1
+end kW7
 end
 section
-namespace K1_14_2_2_4_5
+namespace lQg
 noncomputable section
-open K1_14 K1_14_2 K1_14_2_2
+open a6C dHs lEQ
 abbrev Plane(F:Type) [Field F]:=MvPolynomial (Fin 2) F
-abbrev PlaneSection{F:Type} [Field F] (φ:Ambient →+* Plane F) (I:Ideal Ambient):=
+abbrev lQR{F:Type} [Field F] (φ:dJB →+* Plane F) (I:Ideal dJB):=
  Plane F ⧸ I.map φ
-abbrev RowIdeal(P Q:Jet):Ideal Ambient:=Ideal.span {toJet P,toJet Q}
-abbrev PlaneIntersection{F:Type} [Field F] (f g:Plane F):=
+abbrev lQW(P Q:Jet):Ideal dJB:=Ideal.span {toJet P,toJet Q}
+abbrev lQQ{F:Type} [Field F] (f g:Plane F):=
  Plane F ⧸ Ideal.span {f,g}
-def lineValues(mixed:Bool):Fin 4→ Plane SectionField:=
- ![MvPolynomial.C (sliceParameter 2)-MvPolynomial.C (sliceParameter 0)*MvPolynomial.X 0,
+def lT4(mixed:Bool):Fin 4→Plane lE7:=
+ ![MvPolynomial.C (lGe 2)-MvPolynomial.C (lGe 0)*MvPolynomial.X 0,
   MvPolynomial.X 0,
   if mixed then
-   MvPolynomial.C (sliceParameter 3)-MvPolynomial.C (sliceParameter 1)*MvPolynomial.X 1
-  else MvPolynomial.C (sliceParameter 3),
+   MvPolynomial.C (lGe 3)-MvPolynomial.C (lGe 1)*MvPolynomial.X 1
+  else MvPolynomial.C (lGe 3),
   MvPolynomial.X 1]
-def lineMap(mixed:Bool):Ambient →+* Plane SectionField:=
- MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap FX SectionField)) (lineValues mixed)
-structure SectionChart(F:Type) [Field F] (φ:Ambient →+* Plane F) (k:Fin 4):Prop where
- flat:letI:=φ.toAlgebra;Module.Flat Ambient (Plane F)
- finite_rank:∀I:Ideal Ambient,Active I →
-  Module.Finite F (PlaneSection φ I) ∧
-   Module.finrank F (PlaneSection φ I)=sectionDegree I k
- prime_over:∀I:Ideal Ambient,I.IsPrime→I.map φ≠ ⊤ →
+def lineMap(mixed:Bool):dJB →+* Plane lE7:=
+ MvPolynomial.eval₂Hom (MvPolynomial.C.comp (algebraMap FX lE7)) (lT4 mixed)
+structure lQX(F:Type) [Field F] (φ:dJB →+* Plane F) (k:Fin 4):Prop where
+ flat:letI:=φ.toAlgebra;Module.Flat dJB (Plane F)
+ lSC:∀I:Ideal dJB,Active I →
+  Module.Finite F (lQR φ I) ∧
+   Module.finrank F (lQR φ I)=lF2 I k
+ lVM:∀I:Ideal dJB,I.IsPrime→I.map φ≠ ⊤ →
   (I.map φ).IsPrime∧(I.map φ).comap φ=I
- relPrime:∀a b:Ambient,IsRelPrime a b→IsRelPrime (φ a) (φ b)
+ lV6:∀a b:dJB,IsRelPrime a b→IsRelPrime (φ a) (φ b)
 end
-end K1_14_2_2_4_5
+end lQg
 end
 end
 section
 set_option backward.isDefEq.respectTransparency false
-namespace K1_14_2_2_4_3
-open K1_14 K1_14_2 K1_14_2_2 Polynomial
-noncomputable def ordinaryIncl:Equation →+* Ambient:=toJet.comp C
-@[simp] theorem ordinaryIncl_apply (f:Equation):
-  ordinaryIncl f=toJet (C f):=rfl
-abbrev ParentLocal(I:Ideal Ambient) [I.IsPrime]:=Localization.AtPrime I
-noncomputable abbrev parentLocalMap(I:Ideal Ambient)[I.IsPrime]:
-  Ambient →+* ParentLocal I:=algebraMap Ambient (ParentLocal I)
-noncomputable def jetImageIdeal(I:Ideal Ambient):Ideal Ambient:=
- (I.comap jetPlaneIncl).map jetPlaneIncl
-noncomputable abbrev JetQuotient(I:Ideal Ambient)[I.IsPrime]:=
- let R:=ParentLocal I
+namespace lQf
+open a6C dHs lEQ Polynomial
+noncomputable def lUx:Equation →+* dJB:=toJet.comp C
+@[simp] theorem lUy (f:Equation):
+  lUx f=toJet (C f):=rfl
+abbrev lQO(I:Ideal dJB) [I.IsPrime]:=Localization.AtPrime I
+noncomputable abbrev lVb(I:Ideal dJB)[I.IsPrime]:
+  dJB →+* lQO I:=algebraMap dJB (lQO I)
+noncomputable def lTp(I:Ideal dJB):Ideal dJB:=
+ (I.comap lFD).map lFD
+noncomputable abbrev lQb(I:Ideal dJB)[I.IsPrime]:=
+ let R:=lQO I
  letI:CommRing R:=inferInstanceAs (CommRing (Localization.AtPrime I))
- let J:Ideal R:=(jetImageIdeal I).map (parentLocalMap I)
+ let J:Ideal R:=(lTp I).map (lVb I)
  R ⧸ (J:Submodule R R)
-noncomputable abbrev jetQuotientMap(I:Ideal Ambient)[I.IsPrime]:
-  ParentLocal I →+* JetQuotient I:=Ideal.Quotient.mk _
-end K1_14_2_2_4_3
+noncomputable abbrev lTD(I:Ideal dJB)[I.IsPrime]:
+  lQO I →+* lQb I:=Ideal.Quotient.mk _
+end lQf
 end
 end

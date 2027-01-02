@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionLower.LegacyPart115
 import ProximityPrize.SubmissionLower.LegacyPart071
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Polynomial.ClassicalWronskian
-set_option Elab.async false
-set_option linter.all false
 private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 private theorem Dp{p:Prop}(h:p:=by decide):p:=h
 set_option linter.all false
@@ -17,44 +15,44 @@ set_option autoImplicit false
 section
 set_option maxRecDepth 24000
 set_option linter.constructorNameAsVariable false
-namespace Koala73.Protocol
-open Code CoreDefinitions LinearCode ToyProblem FrobeniusLocator ProximityPrize.Benchmark
-open Sol1.OneCount Sol1.FiniteRowProjection
+namespace abk.Protocol
+open Code CoreDefinitions LinearCode ToyProblem ieG ProximityPrize.Benchmark
+open ieN.ieL ieN.ieF
 open scoped NNReal
 noncomputable section
 abbrev A:ℕ:=176547
 abbrev I:=P1.I
 abbrev K:=P1.K
-abbrev Words:=P1.Words
+abbrev dNw:=P1.dNw
 end
-end Koala73.Protocol
+end abk.Protocol
 end
 section
 set_option maxRecDepth 20000
 section
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
+namespace abk.a5m
 /- Adapted from the local Slices83 argument with revised numerical bounds. -/
 section
-open Polynomial ProximityPrize.Benchmark FrobeniusLocator Koala73.Protocol
+open Polynomial ProximityPrize.Benchmark ieG abk.Protocol
 noncomputable section
 open scoped Classical
-abbrev Decoders:=K→ Polynomial K
-def err(u:Words)(f:Decoders)(a:K)(i:I):K:=
+abbrev a5j:=K→ Polynomial K
+def err(u:dNw)(f:a5j)(a:K)(i:I):K:=
  eval (P1.node i) (f a)-(u 0 i+a*u 1 i)
-def zeros(u:Words)(f:Decoders)(a:K):Finset I:=
+def zeros(u:dNw)(f:a5j)(a:K):Finset I:=
  Finset.univ.filter fun i=>err u f a i=0
-def common(u:Words)(f:Decoders)(s:Finset K):Finset I:=
+def common(u:dNw)(f:a5j)(s:Finset K):Finset I:=
  Finset.univ.filter fun i=> ∀a∈s,err u f a i=0
-structure Family(u:Words) (f:Decoders) (s:Finset K):Prop where
+structure Family(u:dNw) (f:a5j) (s:Finset K):Prop where
  deg:∀a∈s,(f a).degree<(P1.k:WithBot ℕ)
  mass:∀a∈s,A≤(zeros u f a).card
- bad:∀a∈s, ¬ (ExtendsOn P1.node (u 0) P1.k (zeros u f a) ∧
-           ExtendsOn P1.node (u 1) P1.k (zeros u f a))
-variable{u:Words}{f:Decoders}{s t:Finset K}
+ bad:∀a∈s, ¬ (kW0 P1.node (u 0) P1.k (zeros u f a) ∧
+           kW0 P1.node (u 1) P1.k (zeros u f a))
+variable{u:dNw}{f:a5j}{s t:Finset K}
 theorem Family.sub(h:Family u f s)(ht:t⊆s):Family u f t:=
  ⟨fun a ha=>h.deg a (ht ha),fun a ha=>h.mass a (ht ha),fun a ha=>h.bad a (ht ha)⟩
-theorem pair_extension(h:Family u f s){a b:K}(ha:a∈s)(hb:b∈s)
+theorem lH8(h:Family u f s){a b:K}(ha:a∈s)(hb:b∈s)
   (hne:a≠b):
   ∃U V:Polynomial K,U.degree<(P1.k:WithBot ℕ)∧V.degree<(P1.k:WithBot ℕ) ∧
    ∀i,err u f a i=0→err u f b i=0 →
@@ -75,19 +73,19 @@ theorem pair_extension(h:Family u f s){a b:K}(ha:a∈s)(hb:b∈s)
    inv_mul_cancel_left₀ (sub_ne_zero.mpr hne)]
  refine⟨?_,hv'⟩
  simp only[U,eval_sub,eval_smul,smul_eq_mul,hv',ea,add_sub_cancel_right]
-theorem private_hit(h:Family u f s){a b:K}(ha:a∈s)(hb:b∈s)
+theorem lIf(h:Family u f s){a b:K}(ha:a∈s)(hb:b∈s)
   (hne:a≠b):∃i∈zeros u f a,i∉zeros u f b:=by
  by_contra! hall
- obtain⟨U,V,hu,hv,he⟩:=pair_extension h ha hb hne
+ obtain⟨U,V,hu,hv,he⟩:=lH8 h ha hb hne
  have both (i:I) (hi:i∈zeros u f a):=
   he i (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp (hall i hi)).2
  exact h.bad a ha ⟨⟨U,hu,fun i hi=>(both i hi).1⟩,⟨V,hv,fun i hi=>(both i hi).2⟩⟩
-theorem two_hits_force_all(h:Family u f s)
+theorem lIX(h:Family u f s)
   (hk:P1.k≤(common u f s).card)
   {a b:K}(ha:a∈s)(hb:b∈s)(hne:a≠b)
   {i:I}(hi:i∈zeros u f a)(hj:i∈zeros u f b):
   i∈common u f s:=by
- obtain⟨U,V,hu,hv,he⟩:=pair_extension h ha hb hne
+ obtain⟨U,V,hu,hv,he⟩:=lH8 h ha hb hne
  have hpk:(P1.k:WithBot ℕ)≤ ↑(common u f s).card:=by exact_mod_cast hk
  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
  intro c hc
@@ -103,7 +101,7 @@ theorem two_hits_force_all(h:Family u f s)
  obtain⟨evU,evV⟩:=he i (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2
  unfold err
  rw[heq,eval_add,eval_smul,evU,evV,smul_eq_mul,sub_self]
-theorem common_bound(h:Family u f s)(hk:P1.k≤(common u f s).card):
+theorem lHH(h:Family u f s)(hk:P1.k≤(common u f s).card):
   s.card≤85598:=by
  rcases s.eq_empty_or_nonempty with he | ⟨b,hb⟩
  · simp[he]
@@ -111,11 +109,11 @@ theorem common_bound(h:Family u f s)(hk:P1.k≤(common u f s).card):
   apply Finset.card_le_card_of_forall_subsingleton (fun a i=>i∈zeros u f a)
   · intro a ha
     obtain⟨hne,ha⟩:=Finset.mem_erase.mp ha
-    obtain⟨i,hi,hj⟩:=private_hit h ha hb hne
+    obtain⟨i,hi,hj⟩:=lIf h ha hb hne
     exact⟨i,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hj⟩,hi⟩
   · intro i hi x hx y hy
     by_contra ne
-    have hc:=two_hits_force_all h hk (Finset.mem_of_mem_erase hx.1)
+    have hc:=lIX h hk (Finset.mem_of_mem_erase hx.1)
      (Finset.mem_of_mem_erase hy.1) ne hx.2 hy.2
     exact(Finset.mem_sdiff.mp hi).2 (Finset.mem_filter.mpr
      ⟨Finset.mem_univ _,(Finset.mem_filter.mp hc).2 b hb⟩)
@@ -127,13 +125,13 @@ end
 end
 /- Adapted from the local Incidence83 argument with revised numerical bounds. -/
 section
-open ProximityPrize.Benchmark Koala73.Protocol
+open ProximityPrize.Benchmark abk.Protocol
 noncomputable section
 open scoped Classical
-variable{u:Words}{f:Decoders}{s:Finset K}
-def slice(u:Words)(f:Decoders)(s:Finset K)(i:I):Finset K:=
+variable{u:dNw}{f:a5j}{s:Finset K}
+def slice(u:dNw)(f:a5j)(s:Finset K)(i:I):Finset K:=
  s.filter fun a=>err u f a i=0
-private theorem cut_arith{x y b:ℕ}(hc:y≤131071)
+private theorem lHO{x y b:ℕ}(hc:y≤131071)
   (hsum:x*176547≤y*x+(262144-y)*b):
   x*45476≤131073*b:=by
  rcases le_total x b with he | he
@@ -162,7 +160,7 @@ private theorem cut_arith{x y b:ℕ}(hc:y≤131071)
    _=_:=by ring
  rw[Nat.mul_comm x]
  exact Nat.le_of_add_le_add_right h4
-theorem count_outside(h:Family u f s){c:Finset I}(hk:c.card<P1.k)
+theorem lHL(h:Family u f s){c:Finset I}(hk:c.card<P1.k)
   {b:ℕ}(hcut:∀i∉c,(slice u f s i).card≤b):
   s.card*45476≤131073*b:=by
  have hc:c.card≤131071:=Nat.le_of_lt_succ hk
@@ -182,24 +180,24 @@ theorem count_outside(h:Family u f s){c:Finset I}(hk:c.card<P1.k)
    _=_:=by
     rw[Finset.sum_const,Finset.sum_const,smul_eq_mul,smul_eq_mul,
      Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,IRSProfile.card_index]
- exact cut_arith hc hsum
-theorem count_from_slices(h:Family u f s)(hk:(common u f s).card<P1.k)
+ exact lHO hc hsum
+theorem lHK(h:Family u f s)(hk:(common u f s).card<P1.k)
   {b:ℕ}(hcut:∀i∉common u f s,(slice u f s i).card≤b):
   s.card*45476≤131073*b:=by
- exact count_outside h hk hcut
+ exact lHL h hk hcut
 def cost:ℕ→ℕ
  | 0=>85598
  | d+1=>131073*cost d/45476
-theorem cost_ge(d:ℕ):85598≤cost d:=by
+theorem lHJ(d:ℕ):85598≤cost d:=by
  induction d with
  | zero=>exact le_rfl
  | succ d ih=>
   rw[cost,Nat.le_div_iff_mul_le Dp]
   omega
 abbrev Space:=Submodule K (I→K)
-def Within(u:Words)(f:Decoders)(s:Finset K)(W:Space):Prop:=
+def Within(u:dNw)(f:a5j)(s:Finset K)(W:Space):Prop:=
  ∀a∈s,err u f a∈W
-theorem cut_rank{W:Space}(hw:Within u f s W)
+theorem kuw{W:Space}(hw:Within u f s W)
   {i:I}(hi:i∉common u f s):
   ∃V:Space,Module.finrank K V<Module.finrank K W∧Within u f (slice u f s i) V:=by
  let P:(I→K) →ₗ[K] K:=LinearMap.proj i
@@ -213,57 +211,57 @@ theorem cut_rank{W:Space}(hw:Within u f s W)
  · intro a ha
    obtain⟨hs,hz⟩:=Finset.mem_filter.mp ha
    exact⟨hw a hs,LinearMap.mem_ker.mpr hz⟩
-theorem dim_one(h:Family u f s){W:Space}(hw:Within u f s W)
+theorem lHR(h:Family u f s){W:Space}(hw:Within u f s W)
   (hd:Module.finrank K W≤1):s.card≤1:=by
  apply Finset.card_le_one.mpr
  intro a ha b hb
  by_contra hne
- obtain⟨i,hi,hj⟩:=private_hit h ha hb hne
- obtain⟨j,hj',hi'⟩:=private_hit h hb ha (Ne.symm hne)
+ obtain⟨i,hi,hj⟩:=lIf h ha hb hne
+ obtain⟨j,hj',hi'⟩:=lIf h hb ha (Ne.symm hne)
  have hnc:i∉common u f s:=fun hc=>
   hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hc).2 b hb⟩)
- obtain⟨V,hv,hV⟩:=cut_rank hw hnc
+ obtain⟨V,hv,hV⟩:=kuw hw hnc
  have hm:=hV a (Finset.mem_filter.mpr ⟨ha,(Finset.mem_filter.mp hi).2⟩)
  have hvz:Module.finrank K V=0:=by omega
  have hbot:V= ⊥ := Submodule.finrank_eq_zero.mp hvz
  rw[hbot,Submodule.mem_bot] at hm
  exact hi' (Finset.mem_filter.mpr ⟨Finset.mem_univ _,congrFun hm j⟩)
-theorem rank_bound(h:Family u f s)(d:ℕ){W:Space}(hw:Within u f s W)
+theorem lIi(h:Family u f s)(d:ℕ){W:Space}(hw:Within u f s W)
   (hd:Module.finrank K W≤d+2):s.card≤cost d:=by
  induction d generalizing s W with
  | zero=>
   by_cases hk:P1.k≤(common u f s).card
-  · exact common_bound h hk
-  have hp:=count_from_slices h (lt_of_not_ge hk) (b:=1) (by
+  · exact lHH h hk
+  have hp:=lHK h (lt_of_not_ge hk) (b:=1) (by
    intro i hi
-   obtain⟨V,hv,hw'⟩:=cut_rank hw hi
-   exact dim_one (h.sub (Finset.filter_subset _ _)) hw' (by omega))
+   obtain⟨V,hv,hw'⟩:=kuw hw hi
+   exact lHR (h.sub (Finset.filter_subset _ _)) hw' (by omega))
   rw[cost]
   omega
  | succ d ih=>
   by_cases hk:P1.k≤(common u f s).card
-  · exact(common_bound h hk).trans (cost_ge _)
+  · exact(lHH h hk).trans (lHJ _)
   rw[cost,Nat.le_div_iff_mul_le Dp]
-  refine count_from_slices h (lt_of_not_ge hk) ?_
+  refine lHK h (lt_of_not_ge hk) ?_
   intro i hi
-  obtain⟨V,hv,hw'⟩:=cut_rank hw hi
+  obtain⟨V,hv,hw'⟩:=kuw hw hi
   exact ih (h.sub (Finset.filter_subset _ _)) hw' (by omega)
 end
 end
-end Koala73.Slices
+end abk.a5m
 end
 section
 set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
-open ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m
+open ProximityPrize.Benchmark abk.Protocol
 noncomputable section
 open scoped Classical
 open Finset
-variable{u:Words}{f:Decoders}{s:Finset K}
-def triple(u:Words)(f:Decoders)(R:Finset I)(a b c:K):Finset I:=
+variable{u:dNw}{f:a5j}{s:Finset K}
+def triple(u:dNw)(f:a5j)(R:Finset I)(a b c:K):Finset I:=
  R.filter fun i=>err u f a i=0∧err u f b i=0∧err u f c i=0
-theorem triple_line (h : Family u f s) {B : Finset I}
+theorem lIT (h : Family u f s) {B : Finset I}
     (hB : B ⊆ common u f s) (hn : B.card = 0)
     {a b : K} (ha : a ∈ s) (hb : b ∈ s) (hne : a ≠ b) :
     (s.filter fun c => 131072 ≤ (triple u f (univ \ B) a b c).card).card ≤ 85598 := by
@@ -298,14 +296,14 @@ theorem triple_line (h : Family u f s) {B : Finset I}
     have hc' : c ∈ s := (mem_filter.mp hc).1
     have h3 : Family u f ({a,b,c} : Finset K) :=
       h.sub (by simp only [insert_subset_iff, singleton_subset_iff]; exact ⟨ha,hb,hc'⟩)
-    have hhit := two_hits_force_all h3 ((hk c hc).trans (card_le_card (hinc c hc)))
+    have hhit := lIX h3 ((hk c hc).trans (card_le_card (hinc c hc)))
       (by simp : a ∈ ({a,b,c} : Finset K)) (by simp : b ∈ ({a,b,c} : Finset K))
       hne (mem_inter.mp hi).1 (mem_inter.mp hi).2
     exact (mem_filter.mp hhit).2 c (by simp)
   change L.card ≤ _
   rcases L.eq_empty_or_nonempty with he|⟨c,hc⟩
   · simp [he]
-  apply common_bound (h.sub (filter_subset _ _))
+  apply lHH (h.sub (filter_subset _ _))
   apply (hk c hc).trans
   apply card_le_card
   intro i hi
@@ -313,7 +311,7 @@ theorem triple_line (h : Family u f s) {B : Finset I}
   exact hcom (mem_inter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hit a (by simp)⟩,
     mem_filter.mpr ⟨mem_univ _, hit b (by simp)⟩⟩)
 end
-end Koala73.Slices
+end abk.a5m
 end
 end
 section
@@ -321,16 +319,16 @@ set_option maxHeartbeats 850000
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices
-open Finset ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m
+open Finset ProximityPrize.Benchmark abk.Protocol
 open scoped Classical
-variable{u:Words}{f:Decoders}{s:Finset K}
+variable{u:dNw}{f:a5j}{s:Finset K}
  {α:Type*}{T:Finset α}{l:α→K}
-def holes(u:Words)(f:Decoders)(J:Finset I)(a:K):=
+def holes(u:dNw)(f:a5j)(J:Finset I)(a:K):=
  J.filter fun i=>err u f a i≠0
-def weights(u:Words)(f:Decoders)(T:Finset α)(l:α→K)(i:I):=
+def weights(u:dNw)(f:a5j)(T:Finset α)(l:α→K)(i:I):=
  (T.filter fun x=>err u f (l x) i=0).card
-end Koala73.Slices
+end abk.a5m
 end
 end
 section
@@ -338,12 +336,12 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices
-open Finset ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m
+open Finset ProximityPrize.Benchmark abk.Protocol
 open scoped Classical
-variable{u:Words}{f:Decoders}{s:Finset K}
+variable{u:dNw}{f:a5j}{s:Finset K}
  {α:Type*}{T:Finset α}{l:α→K}
-theorem atom_group{U:Finset α}(hs:U⊆T)(V:Finset K)
+theorem lG1{U:Finset α}(hs:U⊆T)(V:Finset K)
   (hv:∀x∈U,l x∈V)
   (ha:∀z,(T.filter fun x=>l x=z).card*128400≤T.card):
   U.card*128400≤V.card*T.card:=by
@@ -351,7 +349,7 @@ theorem atom_group{U:Finset α}(hs:U⊆T)(V:Finset K)
  refine(sum_le_sum fun z _=>(Nat.mul_le_mul_right 128400 (card_le_card
    (filter_subset_filter (fun x=>l x=z) hs))).trans (ha z)).trans ?_
  rw[sum_const,smul_eq_mul]
-theorem holes_triple(J:Finset I)(a b c:K)
+theorem lHZ(J:Finset I)(a b c:K)
   (ht:(triple u f (univ \ (∅ : Finset I)) a b c).card<131072):
   J.card≤131071+(holes u f J a).card+(holes u f J b).card+(holes u f J c).card:=by
  let L:=holes u f J a ∪ holes u f J b ∪ holes u f J c
@@ -365,23 +363,23 @@ theorem holes_triple(J:Finset I)(a b c:K)
  have hu:=card_le_card_sdiff_add_card (s:=J) (t:=L)
  have:=card_le_card hsub
  omega
-theorem holes_average(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
+theorem lHY(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
   (ha:∀z,(T.filter fun x=>l x=z).card*128400≤T.card)(J:Finset I):
   128399*((J.card-131071)*T.card) ≤
    385200 * ∑x∈T,(holes u f J (l x)).card:=by
  let H:=fun z=>(holes u f J z).card
  have hpos:=card_pos.mpr ht
- have hj:=atom_group (l:=l) (Subset.refl T) s hl ha
+ have hj:=lG1 (l:=l) (Subset.refl T) s hl ha
  have hmany:128400≤ s.card:=Nat.le_of_mul_le_mul_right (by rw[Nat.mul_comm];exact hj) hpos
  obtain⟨a,ha₀,hbest⟩:=s.exists_min_image H (card_pos.mp (by omega))
  obtain⟨b,hb,hsecond⟩:=(s.erase a).exists_min_image H
   (card_pos.mp (by rw[card_erase_of_mem ha₀];omega))
  obtain⟨hne,hb₀⟩:=mem_erase.mp hb
  let L:=s.filter fun c=>131072≤(triple u f (univ \ (∅ : Finset I)) a b c).card
- have he:L.card≤85598:=triple_line h (empty_subset _) rfl ha₀ hb₀ hne.symm
+ have he:L.card≤85598:=lIT h (empty_subset _) rfl ha₀ hb₀ hne.symm
  let B:=T.filter fun x=>l x∈L
  have hB:B.card*128400≤85598*T.card:=
-  (atom_group (filter_subset _ _) L (fun x hx=>(mem_filter.mp hx).2) ha).trans
+  (lG1 (filter_subset _ _) L (fun x hx=>(mem_filter.mp hx).2) ha).trans
    (Nat.mul_le_mul_right _ he)
  let C:=T.filter fun x=>l x=a
  have hC:C.card*128400≤T.card:=ha a
@@ -395,7 +393,7 @@ theorem holes_average(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
     ⟨fun hxa=>(mem_sdiff.mp hxx).2 (mem_filter.mpr ⟨hx,hxa⟩),hl x hx⟩)
   have hx':x∈T \ B→m+e≤H (l x)∨e=0:=by
    intro hxx
-   have hq:=holes_triple (u:=u) (f:=f) J a b (l x)
+   have hq:=lHZ (u:=u) (f:=f) J a b (l x)
     (not_le.mp fun hxo=>(mem_sdiff.mp hxx).2
      (mem_filter.mpr ⟨hx,mem_filter.mpr ⟨hl x hx,hxo⟩⟩))
    change J.card≤131071+H a+m+H (l x) at hq
@@ -425,7 +423,7 @@ theorem holes_average(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
    (show J.card-131071≤3*m+e by dsimp[e];omega)
  change _≤385200 * ∑x∈T,H (l x)
  nlinarith only[hr,hp',hq',hs]
-end Koala73.Slices
+end abk.a5m
 end
 end
 section
@@ -433,12 +431,12 @@ set_option maxHeartbeats 1200000
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices
-open Finset ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m
+open Finset ProximityPrize.Benchmark abk.Protocol
 open scoped Classical
-variable{u:Words}{f:Decoders}{s:Finset K}
+variable{u:dNw}{f:a5j}{s:Finset K}
  {α:Type*}{T:Finset α}{l:α→K}
-theorem holes_weight(T:Finset α)(l:α→K)(J:Finset I):
+theorem lH0(T:Finset α)(l:α→K)(J:Finset I):
   (∑x∈T,(holes u f J (l x)).card)+(∑i∈J,weights u f T l i)=J.card*T.card:=by
  have he:(∑x∈T,(holes u f J (l x)).card) =
    ∑i∈J,(T.filter fun x=>err u f (l x) i≠0).card:=
@@ -448,10 +446,10 @@ theorem holes_weight(T:Finset α)(l:α→K)(J:Finset I):
   unfold weights
   rw[add_comm]
   exact card_filter_add_card_filter_not (fun x=>err u f (l x) i=0)
-def splitSites(u:Words)(f:Decoders)(T:Finset α)(l:α→K):Finset I:=
+def lIP(u:dNw)(f:a5j)(T:Finset α)(l:α→K):Finset I:=
  univ.filter fun i=>T.card<10*weights u f T l i ∧
   T.card<10*(T.filter fun x=>err u f (l x) i≠0).card
-private theorem estimate{c s m r h j:ℕ}
+private theorem bfK{c s m r h j:ℕ}
   (hp:0<c)(hs:c*176547≤ s)(hc:h≤j)
   (hh:128399*j≤128399*(131071*c)+385200*(j-h))
   (hl:9*j≤10*h)
@@ -460,25 +458,25 @@ private theorem estimate{c s m r h j:ℕ}
  by_contra! hr
  have:m≤670*c:=he.trans_le (Nat.mul_le_mul_right c (by omega))
  omega
-theorem many_splits(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
+theorem lH4(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
   (ha:∀z,(T.filter fun x=>l x=z).card*128400≤T.card):
-  671≤(splitSites u f T l).card:=by
+  671≤(lIP u f T l).card:=by
  let W:=weights u f T l
  let J:=univ.filter fun i=>9*T.card≤10*W i
- let M:=splitSites u f T l
+ let M:=lIP u f T l
  have hs:T.card*176547≤ ∑i,W i:=by
   calc
    _= ∑_x∈T,176547:=(sum_const_nat fun _ _=>rfl).symm
    _≤ ∑x∈T,(zeros u f (l x)).card:=sum_le_sum fun x hx=>h.mass _ (hl x hx)
    _=_:=sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (fun x i=>err u f (l x) i=0)
- have hu:=holes_average h ht hl ha J
+ have hu:=lHY h ht hl ha J
  rw[Nat.sub_mul] at hu
  have hh:(∑x∈T,(holes u f J (l x)).card)+(∑i∈J,W i)=J.card*T.card:=
-  holes_weight T l J
+  lH0 T l J
  have he:9*(J.card*T.card)≤10*(∑i∈J,W i):=by
   rw[←Nat.mul_assoc,Nat.mul_comm 9,Nat.mul_assoc,←smul_eq_mul,←sum_const,mul_sum]
   exact sum_le_sum fun i hi=>(mem_filter.mp hi).2
- refine estimate (r:=M.card) (m:=M.card*T.card) (card_pos.mpr ht) hs
+ refine bfK (r:=M.card) (m:=M.card*T.card) (card_pos.mpr ht) hs
   (by omega:(∑i∈J,W i)≤J.card*T.card) (by omega) he ?_ rfl
  have hest (i:I):10*W i+(if i∈J then T.card else 0) ≤
    (if i∈J then 10*W i else 0)+T.card+(if i∈M then 8*T.card else 0):=by
@@ -487,7 +485,7 @@ theorem many_splits(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
   have hj:i∈J↔9*T.card≤10*W i:=by simp[J]
   have hm:i∈M↔T.card<10*W i ∧
     T.card<10*(T.filter fun x=>err u f (l x) i≠0).card:=by
-   simp only[M,splitSites,W,mem_filter,mem_univ,true_and]
+   simp only[M,lIP,W,mem_filter,mem_univ,true_and]
   simp only[hj,hm]
   split_ifs<;>omega
  have hb:=sum_le_sum (s:=univ) (fun i _=>hest i)
@@ -495,28 +493,28 @@ theorem many_splits(h:Family u f s)(ht:T.Nonempty)(hl:∀x∈T,l x∈s)
   smul_eq_mul,card_univ,IRSProfile.card_index,←mul_sum] at hb
  convert hb using 1
  ring
-end Koala73.Slices
+end abk.a5m
 end
 end
 /- Adapted from the local Private83 argument with revised numerical bounds. -/
 section
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
-open ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m
+open ProximityPrize.Benchmark abk.Protocol
 noncomputable section
 open scoped Classical
-variable{u:Words}{f:Decoders}{s t:Finset K}{W:Space}
-theorem two_common(h:Family u f s)(hw:Within u f s W)
+variable{u:dNw}{f:a5j}{s t:Finset K}{W:Space}
+theorem lIW(h:Family u f s)(hw:Within u f s W)
   (hd:Module.finrank K W≤2)(hs:4≤ s.card):
   P1.k≤(common u f s).card:=by
  by_contra! hk
- have hp:=count_from_slices h hk (b:=1) (by
+ have hp:=lHK h hk (b:=1) (by
   intro i hi
-  obtain⟨V,hv,hw'⟩:=cut_rank hw hi
-  exact dim_one (h.sub (Finset.filter_subset _ _)) hw' (by omega))
+  obtain⟨V,hv,hw'⟩:=kuw hw hi
+  exact lHR (h.sub (Finset.filter_subset _ _)) hw' (by omega))
  omega
-theorem private_system(h:Family u f t)(hk:P1.k≤(common u f t).card)
+theorem lIg(h:Family u f t)(hk:P1.k≤(common u f t).card)
   (ht:1<t.card):
   ∃j:K→I, ∀a∈t,err u f a (j a)=0 ∧
     ∀b∈t,a≠b→err u f b (j a)≠0:=by
@@ -527,15 +525,15 @@ theorem private_system(h:Family u f t)(hk:P1.k≤(common u f t).card)
    by_cases hca:a=c
    · exact⟨d,hd,hca ▸ hcd⟩
    · exact⟨c,hc,hca⟩
-  obtain⟨i,hi,hn⟩:=private_hit h ha hb hne
+  obtain⟨i,hi,hn⟩:=lIf h ha hb hne
   refine⟨i,(Finset.mem_filter.mp hi).2,?_⟩
   intro c hc hne' hz
-  have hcommon:=two_hits_force_all h hk ha hc hne' hi
+  have hcommon:=lIX h hk ha hc hne' hi
    (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩)
   exact hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hcommon).2 b hb⟩)
  choose! j hj using hp
  exact⟨j,hj⟩
-theorem pair_budget(h:Family u f s)(hw:Within u f s W)
+theorem lH7(h:Family u f s)(hw:Within u f s W)
   (hd:Module.finrank K W≤3)(ht:t⊆s)(j:K→I)
   (hj:∀a∈t,err u f a (j a)=0∧ ∀b∈t,a≠b→err u f b (j a)≠0):
   (∑a∈t,(slice u f s (j a)).offDiag.card)≤ s.card*s.card:=by
@@ -544,13 +542,13 @@ theorem pair_budget(h:Family u f s)(hw:Within u f s W)
   intro a ha b hb hn
   have hnc:j a∉common u f s:=
    fun hc=>(hj a ha).2 b hb hn ((Finset.mem_filter.mp hc).2 b (ht hb))
-  obtain⟨V,hv,hV⟩:=cut_rank hw hnc
+  obtain⟨V,hv,hV⟩:=kuw hw hnc
   have hnc':j b∉common u f (slice u f s (j a)):=
    fun hc=>(hj b hb).2 a ha (Ne.symm hn) ((Finset.mem_filter.mp hc).2 a
     (Finset.mem_filter.mpr ⟨ht ha,(hj a ha).1⟩))
-  obtain⟨U,hu,hU⟩:=cut_rank hV hnc'
+  obtain⟨U,hu,hU⟩:=kuw hV hnc'
   have hs':=(h.sub (s:=s) (t:=slice u f s (j a)) (Finset.filter_subset _ _))
-  have h1:=dim_one (hs'.sub (Finset.filter_subset _ _)) hU (by omega)
+  have h1:=lHR (hs'.sub (Finset.filter_subset _ _)) hU (by omega)
   apply Finset.disjoint_left.mpr
   intro p hp hq
   obtain⟨hx,hy,hxy⟩:=Finset.mem_offDiag.mp hp
@@ -565,19 +563,19 @@ theorem pair_budget(h:Family u f s)(hw:Within u f s W)
  obtain⟨a,_,ha⟩:=Finset.mem_biUnion.mp hx
  obtain⟨hx,hy,_⟩:=Finset.mem_offDiag.mp ha
  exact Finset.mem_product.mpr ⟨(Finset.mem_filter.mp hx).1,(Finset.mem_filter.mp hy).1⟩
-private theorem lin_pair(b:Finset K):
+private theorem lH1(b:Finset K):
   b.card*1000≤b.offDiag.card+1000000:=by
  rw[Finset.offDiag_card]
  rcases le_or_gt b.card 1000 with h | h
  · omega
  have h1:=Nat.mul_le_mul_left b.card h
  omega
-theorem private_budget(h:Family u f s)(hw:Within u f s W)
+theorem lIe(h:Family u f s)(hw:Within u f s W)
   (hd:Module.finrank K W≤3)(ht:t⊆s)(ht':t.card≤85598)
   (ht2:1<t.card)(hk:P1.k≤(common u f t).card):
   ∃J:Finset I,J⊆Finset.univ \ common u f s∧J.card=t.card ∧
    (∑i∈J,(slice u f s i).card)≤147000000:=by
- obtain⟨j,hj⟩:=private_system (h.sub ht) hk ht2
+ obtain⟨j,hj⟩:=lIg (h.sub ht) hk ht2
  have hinj:Set.InjOn j (t:Set K):=by
   intro a ha b hb he
   by_contra hn
@@ -592,16 +590,16 @@ theorem private_budget(h:Family u f s)(hw:Within u f s W)
    · exact(hj a ha).2 c hc (hab ▸ hne) (hall c (ht hc))
    · exact(hj a ha).2 b hb hab (hall b (ht hb))
  · rw[Finset.sum_image hinj]
-   have hs:s.card≤246714:=(rank_bound h 1 hw hd).trans Kq
+   have hs:s.card≤246714:=(lIi h 1 hw hd).trans Kq
    have hh:(∑a∈t,(slice u f s (j a)).card)*1000≤246714*246714+85598*1000000:=by
     rw[Finset.sum_mul]
-    have hp:=(pair_budget h hw hd ht j hj).trans (Nat.mul_le_mul hs hs)
-    have h1:=Finset.sum_le_sum (s:=t) (fun a _=>lin_pair (slice u f s (j a)))
+    have hp:=(lH7 h hw hd ht j hj).trans (Nat.mul_le_mul hs hs)
+    have h1:=Finset.sum_le_sum (s:=t) (fun a _=>lH1 (slice u f s (j a)))
     rw[Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul] at h1
     exact h1.trans (Nat.add_le_add hp (Nat.mul_le_mul_right _ ht'))
    omega
 end
-end Koala73.Slices
+end abk.a5m
 end
 end
 end GroupLegacyPart116
@@ -614,12 +612,12 @@ section
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
-open ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m
+open ProximityPrize.Benchmark abk.Protocol
 noncomputable section
 open scoped Classical
-variable{u:Words}{f:Decoders}{s:Finset K}{W:Space}
-private theorem three_arith(x c m r:ℕ)(hc:c≤131071)(hm:m≤x)
+variable{u:dNw}{f:a5j}{s:Finset K}{W:Space}
+private theorem lIR(x c m r:ℕ)(hc:c≤131071)(hm:m≤x)
   (he:r+m+c=262144)
   (ht:x*176547≤c*x+(r*m+147000000)):x≤97680:=by
  have ha:=Nat.mul_le_mul_right m (le_of_eq he)
@@ -640,10 +638,10 @@ private theorem three_arith(x c m r:ℕ)(hc:c≤131071)(hm:m≤x)
     omega
  rw[Nat.add_mul,Nat.add_mul] at ha hb
  omega
-theorem rank_three(h:Family u f s)(hw:Within u f s W)
+theorem lIj(h:Family u f s)(hw:Within u f s W)
   (hd:Module.finrank K W≤3):s.card≤97680:=by
  by_cases hk:P1.k≤(common u f s).card
- · exact(common_bound h hk).trans Dp
+ · exact(lHH h hk).trans Dp
  have hc:(common u f s).card≤131071:=Nat.le_of_lt_succ (lt_of_not_ge hk)
  let c:=common u f s
  let r:=Finset.univ \ c
@@ -655,21 +653,21 @@ theorem rank_three(h:Family u f s)(hw:Within u f s W)
   change c.card≤131071 at hc
   omega
  obtain⟨i,hi,hmax⟩:=Finset.exists_max_image r n hr'
- obtain⟨V,hv,hV⟩:=cut_rank hw (Finset.mem_sdiff.mp hi).2
+ obtain⟨V,hv,hV⟩:=kuw hw (Finset.mem_sdiff.mp hi).2
  let t:=slice u f s i
  have ht:t⊆s:=Finset.filter_subset _ _
  have ht':=h.sub ht
  by_cases ht4:4≤t.card
  case neg=>
-  have h3:=count_from_slices h (lt_of_not_ge hk) (b:=3) (by
+  have h3:=lHK h (lt_of_not_ge hk) (b:=3) (by
    intro j hj
    exact(hmax j (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hj⟩)).trans (Nat.le_of_lt_succ (lt_of_not_ge ht4)))
   omega
- have hk':=two_common ht' hV (by omega) ht4
- obtain⟨J,hJ,hj,hp⟩:=private_budget h hw hd ht (common_bound ht' hk') (by omega) hk'
+ have hk':=lIW ht' hV (by omega) ht4
+ obtain⟨J,hJ,hj,hp⟩:=lIe h hw hd ht (lHH ht' hk') (by omega) hk'
  have hc':(r \ J).card+t.card+c.card=262144:=by
   rw[←hj,Finset.card_sdiff_add_card_eq_card hJ,hr]
- refine three_arith s.card c.card t.card (r \ J).card hc (Finset.card_le_card ht) hc' ?_
+ refine lIR s.card c.card t.card (r \ J).card hc (Finset.card_le_card ht) hc' ?_
  have hu:(∑l∈r \ J,n l)≤(r \ J).card*t.card:=by
   simpa only[smul_eq_mul] using Finset.sum_le_card_nsmul (r \ J) n t.card
    (fun l hl=>hmax l (Finset.mem_sdiff.mp hl).1)
@@ -688,50 +686,50 @@ theorem rank_three(h:Family u f s)(hw:Within u f s W)
 def refined:ℕ→ℕ
  | 0=>97680
  | d+1=>131073*refined d/45476
-theorem refined_ge(d:ℕ):85598≤refined d:=by
+theorem lIm(d:ℕ):85598≤refined d:=by
  induction d with
  | zero=>exact Dp
  | succ d ih=>
   rw[refined,Nat.le_div_iff_mul_le Dp]
   omega
-theorem refined_bound(h:Family u f s)(d:ℕ)(hw:Within u f s W)
+theorem lIl(h:Family u f s)(d:ℕ)(hw:Within u f s W)
   (hd:Module.finrank K W≤d+3):s.card≤refined d:=by
  induction d generalizing s W with
- | zero=>exact rank_three h hw hd
+ | zero=>exact lIj h hw hd
  | succ d ih=>
   by_cases hk:P1.k≤(common u f s).card
-  · exact(common_bound h hk).trans (refined_ge _)
+  · exact(lHH h hk).trans (lIm _)
   rw[refined,Nat.le_div_iff_mul_le Dp]
-  refine count_from_slices h (lt_of_not_ge hk) ?_
+  refine lHK h (lt_of_not_ge hk) ?_
   intro i hi
-  obtain⟨V,hv,hw'⟩:=cut_rank hw hi
+  obtain⟨V,hv,hw'⟩:=kuw hw hi
   exact ih (h.sub (Finset.filter_subset _ _)) hw' (by omega)
 end
-end Koala73.Slices
+end abk.a5m
 end
 /- Adapted from the local Short83 argument with revised numerical bounds. -/
 section
-namespace Koala73.Short
+namespace abk.Short
 open Polynomial Finset ReedSolomon ReedSolomon.HiddenDerivative
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 20000
-def Fits{K I:Type*} [Field K](x:I→K)(d:ℕ)(S:Finset I)(w:I→K):Prop:=
+def ajh{K I:Type*} [Field K](x:I→K)(d:ℕ)(S:Finset I)(w:I→K):Prop:=
  ∃P:Polynomial K,P.natDegree≤d∧ ∀i∈S,P.eval (x i)=w i
-theorem padded_at_least{L ι:Type*} [Field L][Fintype ι]{N D A m B H:ℕ}
+theorem lH6{L ι:Type*} [Field L][Fintype ι]{N D A m B H:ℕ}
   (cert:IsJohnsonWeightedCertificate N D A m B H)
   (hD:1≤D)(hDA:D+1≤A)(_hAn:A≤N)(hB:B≤2*D+1)
   (x:ι ↪ L)(u v:ι→ L)(T:Finset L)(S:L→Finset ι)(g:L→ L[X])
-  (active:Finset ι)(small:active.card≤N)(room:N≤Fintype.card ι)
+  (active:Finset ι)(small:active.card≤N)(agE:N≤Fintype.card ι)
   (sub:∀z∈T,S z⊆active)(size:∀z∈T,A≤(S z).card)
   (dg:∀z∈T,(g z).natDegree≤D)
   (hit:∀z∈T, ∀i∈S z,(g z).eval (x i)=u i+z*v i)
-  (bad:∀z∈T, ¬Fits x D (S z) v):
+  (bad:∀z∈T, ¬ajh x D (S z) v):
   (T.card:ℚ)≤johnsonWeightedRefinedExceptionCount N D A B H:=by
  classical
  obtain⟨U,includeU,_,length⟩:=exists_subsuperset_card_eq (subset_univ active) small
-  (room.trans_eq (card_univ (α:=ι)).symm)
+  (agE.trans_eq (card_univ (α:=ι)).symm)
  let enum:Fin N ≃ U:=(Fintype.equivFinOfCardEq (by simpa only[Fintype.card_coe] using length)).symm
  let idx:Fin N ↪ ι:=enum.toEmbedding.trans (Function.Embedding.subtype _)
  let y:=idx.trans x
@@ -741,7 +739,7 @@ theorem padded_at_least{L ι:Type*} [Field L][Fintype ι]{N D A m B H:ℕ}
  apply le_trans _ nex
  exact_mod_cast (show T.card≤ex.card from card_le_card (by
   intro z hz
-  by_contra outside
+  by_contra aCv
   let lift (i:ι) (hi:i∈S z):Fin N:=enum.symm ⟨i,includeU (sub z hz hi)⟩
   have cancel (i:ι) (hi:i∈S z):idx (lift i hi)=i:=by
    change (enum (enum.symm _)).val=i
@@ -757,7 +755,7 @@ theorem padded_at_least{L ι:Type*} [Field L][Fintype ι]{N D A m B H:ℕ}
   have many:A≤points.card:=by
    exact(size z hz).trans ((card_le_card cover).trans card_image_le)
   have degree:(g z).degree<D+1:=(degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.2 (Nat.lt_succ_of_le (dg z hz))))
-  obtain⟨pair,_,dv,_,sets⟩:=explain z outside (g z) degree many
+  obtain⟨pair,_,dv,_,sets⟩:=explain z aCv (g z) degree many
   apply bad z hz
   refine⟨pair.2,?_,?_⟩
   · by_cases zero:pair.2=0
@@ -773,7 +771,7 @@ theorem padded_at_least{L ι:Type*} [Field L][Fintype ι]{N D A m B H:ℕ}
     change pair.2.eval (x (idx (lift i hi)))=v (idx (lift i hi)) at direction
     simpa only[cancel] using direction))
 theorem quotient_identity{L I:Type*} [Field L](x:I ↪ L)(B:Finset I)
-  (P:L[X])(vanish:∀i∈B,P.eval (x i)=0):
+  (P:L[X])(acv:∀i∈B,P.eval (x i)=0):
   Lagrange.nodal B x*(P /ₘ Lagrange.nodal B x)=P:=by
  classical
  let H:=Lagrange.nodal B x
@@ -787,9 +785,9 @@ theorem quotient_identity{L I:Type*} [Field L](x:I ↪ L)(B:Finset I)
  apply eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ (x.injective.comp (Subtype.val_injective (p:=fun i=>i∈B)))
  · intro i
    have eq:=congrArg (Polynomial.eval (x i.val)) id
-   simpa[eval_add,eval_mul,H,Lagrange.eval_nodal_at_node i.property,vanish _ i.property] using eq
+   simpa[eval_add,eval_mul,H,Lagrange.eval_nodal_at_node i.property,acv _ i.property] using eq
  · simpa only[Fintype.card_coe,Nat.cast_lt] using low
-theorem shortenedOn{L I:Type*} [Field L][Fintype I](x:I ↪ L)
+theorem lIK{L I:Type*} [Field L][Fintype I](x:I ↪ L)
   (n d A b m j h:ℕ)(domain:Finset I)(length:domain.card≤n)(lengthBound:n≤Fintype.card I)
   (leD:b≤d)(leA:b≤A)(positive:1≤d-b)
   (da:d-b+1≤A-b)(an:A≤n)(jbound:j≤2*(d-b)+1)
@@ -799,7 +797,7 @@ theorem shortenedOn{L I:Type*} [Field L][Fintype I](x:I ↪ L)
   (common:∀z∈T,B⊆S z)(size:∀z∈T,A≤(S z).card)
   (degree:∀z∈T,(g z).natDegree≤d)
   (hit:∀z∈T, ∀i∈S z,(g z).eval (x i)=u i+z*v i)
-  (bad:∀z∈T, ¬Fits x d (S z) v):
+  (bad:∀z∈T, ¬ajh x d (S z) v):
   (T.card:ℚ)≤johnsonWeightedRefinedExceptionCount (n-b) (d-b) (A-b) j h:=by
  classical
  let H:=Lagrange.nodal B x
@@ -823,11 +821,11 @@ theorem shortenedOn{L I:Type*} [Field L][Fintype I](x:I ↪ L)
   apply quotient_identity
   intro i hi
   simp only[W,P,Q,eval_sub,eval_add,eval_mul,eval_C,interp u i hi,interp v i hi,hit z hz i (common z hz hi),sub_self]
- have unit (i) (outside:i∉B):H.eval (x i)≠0:=
-  Lagrange.eval_nodal_not_at_node (fun k hk eq=>outside (x.injective eq ▸ hk))
+ have unit (i) (aCv:i∉B):H.eval (x i)≠0:=
+  Lagrange.eval_nodal_not_at_node (fun k hk eq=>aCv (x.injective eq ▸ hk))
  let R (z:L):=S z \ B
  let active:Finset I:=domain \ B
- apply padded_at_least cert positive da (Nat.sub_le_sub_right an _) jbound
+ apply lH6 cert positive da (Nat.sub_le_sub_right an _) jbound
   x U V T R Xg active
  · unfold active
    rw[card_sdiff_of_subset hB,cardB]
@@ -840,11 +838,11 @@ theorem shortenedOn{L I:Type*} [Field L][Fintype I](x:I ↪ L)
    exact Nat.sub_le_sub_right (size z hz) _
  · exact bound
  · intro z hz i hi
-   obtain⟨inside,outside⟩:=mem_sdiff.mp hi
+   obtain⟨inside,aCv⟩:=mem_sdiff.mp hi
    have eq:=congrArg (Polynomial.eval (x i)) (id z hz)
    simp only[W,eval_mul,eval_sub,eval_add,eval_C,hit z hz i inside] at eq
    dsimp[U,V]
-   field_simp [unit i outside]
+   field_simp [unit i aCv]
    linear_combination eq
  · intro z hz fits
    obtain⟨q,dq,ag⟩:=fits
@@ -860,7 +858,7 @@ theorem shortenedOn{L I:Type*} [Field L][Fintype I](x:I ↪ L)
        have pr:=(eq_div_iff (unit i bin)).mp eq
        linear_combination pr
 end
-end Koala73.Short
+end abk.Short
 end
 section
 set_option autoImplicit false
@@ -869,22 +867,22 @@ section
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1500000
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
-open ProximityPrize.Benchmark Koala73.Protocol Polynomial
+namespace abk.a5m
+open ProximityPrize.Benchmark abk.Protocol Polynomial
 open ReedSolomon.HiddenDerivative
 noncomputable section
 open scoped Classical
-variable{u:Words}{f:Decoders}{s:Finset K}
-def SharedCap(b cap:ℕ):Prop:=
- ∀{u:Words} {f:Decoders} {s:Finset K},Family u f s →
+variable{u:dNw}{f:a5j}{s:Finset K}
+def lGO(b cap:ℕ):Prop:=
+ ∀{u:dNw} {f:a5j} {s:Finset K},Family u f s →
   b≤(common u f s).card→s.card≤cap
-def DimCap(d cap:ℕ):Prop:=
- ∀{u:Words} {f:Decoders} {s:Finset K} {W:Space},Family u f s →
+def lGM(d cap:ℕ):Prop:=
+ ∀{u:dNw} {f:a5j} {s:Finset K} {W:Space},Family u f s →
   Within u f s W→Module.finrank K W≤d→s.card≤cap
-theorem shortened_active{N b m j H cap:ℕ}
+theorem lIL{N b m j H cap:ℕ}
   (hn1:176547≤N)(hn2:N≤262144)(hb:b<131071)(hj:j≤2*(131071-b)+1)
   (cert:IsJohnsonWeightedCertificate (N-b) (131071-b) (176547-b) m j H)
-  (price:johnsonWeightedRefinedExceptionCount (N-b) (131071-b) (176547-b) j H <
+  (agx:johnsonWeightedRefinedExceptionCount (N-b) (131071-b) (176547-b) j H <
     ((cap+1:ℕ):ℚ))(h:Family u f s)(hg:b≤(common u f s).card)
   (R:Finset I)(hr:R.card≤N)(hh:∀a∈s,zeros u f a⊆R):
   s.card≤cap:=by
@@ -897,7 +895,7 @@ theorem shortened_active{N b m j H cap:ℕ}
   by_cases h0:f a=0
   · simp[h0]
   exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt h0).mpr (h.deg a ha))
- have hf (a:K) (ha:a∈s):¬Short.Fits P1.node 131071 (zeros u f a) (u 1):=by
+ have hf (a:K) (ha:a∈s):¬Short.ajh P1.node 131071 (zeros u f a) (u 1):=by
   rintro ⟨Q,hQ,hv⟩
   have hq:Q.degree<(P1.k:WithBot ℕ):=
    degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr (Nat.lt_succ_of_le hQ))
@@ -906,22 +904,22 @@ theorem shortened_active{N b m j H cap:ℕ}
    ((degree_smul_le _ _).trans_lt hq)),?_⟩,⟨Q,hq,hv⟩⟩
   intro i hi
   rw[eval_sub,eval_smul,smul_eq_mul,he a ha i hi,hv i hi,add_sub_cancel_right]
- have hc:=Short.shortenedOn P1.node N 131071 176547 b m j H R hr (hn2.trans_eq IRSProfile.card_index.symm)
+ have hc:=Short.lIK P1.node N 131071 176547 b m j H R hr (hn2.trans_eq IRSProfile.card_index.symm)
   (by omega) (by omega) (by omega) (by omega) hn1 hj cert (u 0) (u 1)
   s (zeros u f) f B hn
   (fun i hi=>hh a₀ h₀ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp (hB hi)).2 a₀ h₀⟩))
   hh (fun a ha i hi=>
    Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp (hB hi)).2 a ha⟩)
   h.mass hd he hf
- have hl:s.card<cap+1:=by exact_mod_cast hc.trans_lt price
+ have hl:s.card<cap+1:=by exact_mod_cast hc.trans_lt agx
  exact Nat.le_of_lt_succ hl
-theorem shortened{b m j H cap:ℕ}
+theorem j4K{b m j H cap:ℕ}
   (hb:b<131071)(hj:j≤2*(131071-b)+1)
   (cert:IsJohnsonWeightedCertificate (262144-b) (131071-b) (176547-b) m j H)
-  (price:johnsonWeightedRefinedExceptionCount (262144-b) (131071-b) (176547-b) j H <
-    ((cap+1:ℕ):ℚ)):SharedCap b cap:=by
+  (agx:johnsonWeightedRefinedExceptionCount (262144-b) (131071-b) (176547-b) j H <
+    ((cap+1:ℕ):ℚ)):lGO b cap:=by
  intro u f s h hg
- exact shortened_active (N:=262144) Dp le_rfl hb hj cert price h hg
+ exact lIL (N:=262144) Dp le_rfl hb hj cert agx h hg
   Finset.univ (le_of_eq (Finset.card_univ.trans IRSProfile.card_index)) (fun _ _=>Finset.subset_univ _)
 private theorem charge{x c b t:ℕ}(hc:c≤b)(hb:b<131071)
   (ha:t≤x)(hs:x*176547≤c*x+(262144-c)*t):
@@ -931,9 +929,9 @@ private theorem charge{x c b t:ℕ}(hc:c≤b)(hb:b<131071)
  have hba:b≤176547:=by omega
  zify [hbc,hbt,hba] at *
  linarith only[hs,mul_nonneg (sub_nonneg.mpr hc) (sub_nonneg.mpr ha)]
-theorem step{d b c v y:ℕ}(hprev:DimCap d v)(hshort:SharedCap b c)
+theorem step{d b c v y:ℕ}(hprev:lGM d v)(hshort:lGO b c)
   (hb:b<131071)(hc:c≤y)(hv:v≤y)
-  (hpay:(262144-b)*v<(y+1)*(176547-b)):DimCap (d+1) y:=by
+  (hpay:(262144-b)*v<(y+1)*(176547-b)):lGM (d+1) y:=by
  intro u f s W h hw hd
  by_cases hx:s.card≤v
  · exact hx.trans hv
@@ -941,7 +939,7 @@ theorem step{d b c v y:ℕ}(hprev:DimCap d v)(hshort:SharedCap b c)
  · exact(hshort h hk).trans hc
  let C:=common u f s
  have hcut (i:I) (hi:i∉C):(slice u f s i).card≤v:=by
-  obtain⟨V,hV,hv'⟩:=cut_rank hw hi
+  obtain⟨V,hV,hv'⟩:=kuw hw hi
   exact hprev (h.sub (Finset.filter_subset _ _)) hv' (by omega)
  have hsum:s.card*176547≤C.card*s.card+(262144-C.card)*v:=by
   calc
@@ -960,209 +958,209 @@ theorem step{d b c v y:ℕ}(hprev:DimCap d v)(hshort:SharedCap b c)
  have hlt:=(charge (le_of_not_ge hk) hb (le_of_not_ge hx) hsum).trans_lt hpay
  exact Nat.le_of_lt_succ (Nat.lt_of_mul_lt_mul_right hlt)
 end
-end Koala73.Slices
+end abk.a5m
 end
 section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 30000
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
-open ProximityPrize.Benchmark Koala73.Protocol ReedSolomon.HiddenDerivative
+namespace abk.a5m
+open ProximityPrize.Benchmark abk.Protocol ReedSolomon.HiddenDerivative
 noncomputable section
-theorem cap5:DimCap 5 811458:=by
+theorem lHA:lGM 5 811458:=by
  intro u f s W h hw hd
- exact(refined_bound h 2 hw hd).trans Kq
-theorem nBr6:SharedCap 122750 2072000:=by
- apply shortened (m:=1) (j:=3) (H:=7) Dp Dp
+ exact(lIl h 2 hw hd).trans Kq
+theorem lIs:lGO 122750 2072000:=by
+ apply j4K (m:=1) (j:=3) (H:=7) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr5:SharedCap 118250 5197064:=by
- apply shortened (m:=1) (j:=3) (H:=13) Dp Dp
+theorem lIr:lGO 118250 5197064:=by
+ apply j4K (m:=1) (j:=3) (H:=13) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr4:SharedCap 115000 11995830:=by
- apply shortened (m:=2) (j:=6) (H:=11) Dp Dp
+theorem lIq:lGO 115000 11995830:=by
+ apply j4K (m:=2) (j:=6) (H:=11) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr3:SharedCap 110250 27191036:=by
- apply shortened (m:=2) (j:=6) (H:=20) Dp Dp
+theorem lIp:lGO 110250 27191036:=by
+ apply j4K (m:=2) (j:=6) (H:=20) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr2:SharedCap 106000 61746943:=by
- apply shortened (m:=3) (j:=8) (H:=28) Dp Dp
+theorem lIo:lGO 106000 61746943:=by
+ apply j4K (m:=3) (j:=8) (H:=28) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr1:SharedCap 102250 131098563:=by
- apply shortened (m:=4) (j:=9) (H:=46) Dp Dp
+theorem lIn:lGO 102250 131098563:=by
+ apply j4K (m:=4) (j:=9) (H:=46) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBt1:SharedCap 98750 283146132:=by
- apply shortened (m:=5) (j:=11) (H:=72) Dp Dp
+theorem lIJ:lGO 98750 283146132:=by
+ apply j4K (m:=5) (j:=11) (H:=72) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBt0:SharedCap 95750 574709265:=by
- apply shortened (m:=7) (j:=15) (H:=97) Dp Dp
+theorem lII:lGO 95750 574709265:=by
+ apply j4K (m:=7) (j:=15) (H:=97) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs9:SharedCap 93250 1115685305:=by
- apply shortened (m:=9) (j:=19) (H:=138) Dp Dp
+theorem lIH:lGO 93250 1115685305:=by
+ apply j4K (m:=9) (j:=19) (H:=138) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs8:SharedCap 91000 2206631723:=by
- apply shortened (m:=11) (j:=23) (H:=212) Dp Dp
+theorem lIG:lGO 91000 2206631723:=by
+ apply j4K (m:=11) (j:=23) (H:=212) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs7:SharedCap 89000 4445352060:=by
- apply shortened (m:=14) (j:=28) (H:=333) Dp Dp
+theorem lIF:lGO 89000 4445352060:=by
+ apply j4K (m:=14) (j:=28) (H:=333) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs6:SharedCap 87250 9008027807:=by
- apply shortened (m:=18) (j:=36) (H:=502) Dp Dp
+theorem lIE:lGO 87250 9008027807:=by
+ apply j4K (m:=18) (j:=36) (H:=502) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs5:SharedCap 86000 16568493932:=by
- apply shortened (m:=22) (j:=43) (H:=750) Dp Dp
+theorem lID:lGO 86000 16568493932:=by
+ apply j4K (m:=22) (j:=43) (H:=750) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs4:SharedCap 84750 33564870771:=by
- apply shortened (m:=28) (j:=55) (H:=1153) Dp Dp
+theorem lIC:lGO 84750 33564870771:=by
+ apply j4K (m:=28) (j:=55) (H:=1153) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs3:SharedCap 84000 55601568822:=by
- apply shortened (m:=34) (j:=66) (H:=1564) Dp Dp
+theorem lIB:lGO 84000 55601568822:=by
+ apply j4K (m:=34) (j:=66) (H:=1564) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs2:SharedCap 83000 125282475284:=by
- apply shortened (m:=44) (j:=85) (H:=2675) Dp Dp
+theorem lIA:lGO 83000 125282475284:=by
+ apply j4K (m:=44) (j:=85) (H:=2675) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs1:SharedCap 82500 204996175802:=by
- apply shortened (m:=52) (j:=100) (H:=3679) Dp Dp
+theorem lIz:lGO 82500 204996175802:=by
+ apply j4K (m:=52) (j:=100) (H:=3679) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBs0:SharedCap 82250 289523192460:=by
- apply shortened (m:=50) (j:=96) (H:=5386) Dp Dp
+theorem lIy:lGO 82250 289523192460:=by
+ apply j4K (m:=50) (j:=96) (H:=5386) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nen8:SharedCap 81500 739883535285:=by
- apply shortened (m:=79) (j:=151) (H:=8602) Dp Dp
+theorem lIx:lGO 81500 739883535285:=by
+ apply j4K (m:=79) (j:=151) (H:=8602) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr9:SharedCap 81000 1822194764742:=by
- apply shortened (m:=109) (j:=207) (H:=15286) Dp Dp
+theorem lIw:lGO 81000 1822194764742:=by
+ apply j4K (m:=109) (j:=207) (H:=15286) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr8:SharedCap 80750 3222816268770:=by
- apply shortened (m:=130) (j:=247) (H:=22536) Dp Dp
+theorem lIv:lGO 80750 3222816268770:=by
+ apply j4K (m:=130) (j:=247) (H:=22536) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem nBr7:SharedCap 80500 6476219475472:=by
- apply shortened (m:=164) (j:=311) (H:=35774) Dp Dp
+theorem lIu:lGO 80500 6476219475472:=by
+ apply j4K (m:=164) (j:=311) (H:=35774) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem na0g:SharedCap 80250 15967182661905:=by
- apply shortened (m:=220) (j:=416) (H:=65588) Dp Dp
+theorem lIt:lGO 80250 15967182661905:=by
+ apply j4K (m:=220) (j:=416) (H:=65588) Dp Dp
  · unfold IsJohnsonWeightedCertificate
    decide+kernel
  · norm_num[johnsonWeightedRefinedExceptionCount]
-theorem cap6:DimCap 6 2102577:=
- step cap5 nBr6 Dp Dp Dp Kq
-theorem cap7:DimCap 7 5197064:=
- step cap6 nBr5 Dp Dp Dp Kq
-theorem cap8:DimCap 8 12424923:=
- step cap7 nBr4 Dp Dp Dp Kq
-theorem cap9:DimCap 9 28466917:=
- step cap8 nBr3 Dp Dp Dp Kq
-theorem cap10:DimCap 10 63006765:=
- step cap9 nBr2 Dp Dp Dp Kq
-theorem cap11:DimCap 11 135596372:=
- step cap10 nBr1 Dp Dp Dp Kq
-theorem cap12:DimCap 12 284787763:=
- step cap11 nBt1 Dp Dp Dp Kq
-theorem cap13:DimCap 13 586494239:=
- step cap12 nBt0 Dp Dp Dp Kq
-theorem cap14:DimCap 14 1189182779:=
- step cap13 nBs9 Dp Dp Dp Kq
-theorem cap15:DimCap 15 2379060604:=
- step cap14 nBs8 Dp Dp Dp Kq
-theorem cap16:DimCap 16 4705130606:=
- step cap15 nBs7 Dp Dp Dp Kq
-theorem cap17:DimCap 17 9215305242:=
- step cap16 nBs6 Dp Dp Dp Kq
-theorem cap18:DimCap 18 17926830558:=
- step cap17 nBs5 Dp Dp Dp Kq
-theorem cap19:DimCap 19 34642877000:=
- step cap18 nBs4 Dp Dp Dp Kq
-theorem cap20:DimCap 20 66684178636:=
- step cap19 nBs3 Dp Dp Dp Kq
-theorem cap21:DimCap 21 127701267785:=
- step cap20 nBs2 Dp Dp Dp Kq
-theorem cap22:DimCap 22 243928743606:=
- step cap21 nBs1 Dp Dp Dp Kq
-theorem cap23:DimCap 23 465352210592:=
- step cap22 nBs0 Dp Dp Dp Kq
-theorem cap24:DimCap 24 884437012532:=
- step cap23 nen8 Dp Dp Dp Kq
-theorem cap25:DimCap 25 1680939321512:=
- step cap24 nen8 Dp Dp Dp Kq
-theorem cap26:DimCap 26 3186830276784:=
- step cap25 nBr9 Dp Dp Dp Kq
-theorem cap27:DimCap 27 6034342319978:=
- step cap26 nBr8 Dp Dp Dp Kq
-theorem cap28:DimCap 28 11412142767291:=
- step cap27 nBr7 Dp Dp Dp Kq
-theorem cap29:DimCap 29 21556230168267:=
- step cap28 na0g Dp Dp Dp Kq
-theorem cap30:DimCap 30 40717249033996:=
- step cap29 na0g Dp Dp Dp Kq
-theorem cap31:DimCap 31 76910218343143:=
- step cap30 na0g Dp Dp Dp Kq
-theorem cap32:DimCap 32 145274590644647:=
- step cap31 na0g Dp Dp Dp Kq
-theorem cap33:DimCap 33 274407057236647:=
- step cap32 na0g Dp Dp Dp Kq
-theorem cap34:DimCap 34 518323491583358:=
- step cap33 na0g Dp Dp Dp Kq
-theorem cap35:DimCap 35 979053689918308:=
- step cap34 na0g Dp Dp Dp Kq
-theorem cap36:DimCap 36 1849320247505121:=
- step cap35 na0g Dp Dp Dp Kq
-theorem cap37:DimCap 37 3493154066063288:=
- step cap36 na0g Dp Dp Dp Kq
-theorem cap38:DimCap 38 6598167810965198:=
- step cap37 na0g Dp Dp Dp Kq
-theorem cap39:DimCap 39 12463183025511736:=
- step cap38 na0g Dp Dp Dp Kq
-theorem cap40:DimCap 40 23541524795605592:=
- step cap39 na0g Dp Dp Dp Kq
-theorem cap41:DimCap 41 44467243124623649:=
- step cap40 na0g Dp Dp Dp Kq
-theorem cap42:DimCap 42 83993527533674922:=
- step cap41 na0g Dp Dp Dp Kq
+theorem lHB:lGM 6 2102577:=
+ step lHA lIs Dp Dp Dp Kq
+theorem lHC:lGM 7 5197064:=
+ step lHB lIr Dp Dp Dp Kq
+theorem lHD:lGM 8 12424923:=
+ step lHC lIq Dp Dp Dp Kq
+theorem lHE:lGM 9 28466917:=
+ step lHD lIp Dp Dp Dp Kq
+theorem lG3:lGM 10 63006765:=
+ step lHE lIo Dp Dp Dp Kq
+theorem lG4:lGM 11 135596372:=
+ step lG3 lIn Dp Dp Dp Kq
+theorem lG5:lGM 12 284787763:=
+ step lG4 lIJ Dp Dp Dp Kq
+theorem lG6:lGM 13 586494239:=
+ step lG5 lII Dp Dp Dp Kq
+theorem lG7:lGM 14 1189182779:=
+ step lG6 lIH Dp Dp Dp Kq
+theorem lG8:lGM 15 2379060604:=
+ step lG7 lIG Dp Dp Dp Kq
+theorem lG9:lGM 16 4705130606:=
+ step lG8 lIF Dp Dp Dp Kq
+theorem lHa:lGM 17 9215305242:=
+ step lG9 lIE Dp Dp Dp Kq
+theorem lHb:lGM 18 17926830558:=
+ step lHa lID Dp Dp Dp Kq
+theorem lHc:lGM 19 34642877000:=
+ step lHb lIC Dp Dp Dp Kq
+theorem lHd:lGM 20 66684178636:=
+ step lHc lIB Dp Dp Dp Kq
+theorem lHe:lGM 21 127701267785:=
+ step lHd lIA Dp Dp Dp Kq
+theorem lHf:lGM 22 243928743606:=
+ step lHe lIz Dp Dp Dp Kq
+theorem lHg:lGM 23 465352210592:=
+ step lHf lIy Dp Dp Dp Kq
+theorem lHh:lGM 24 884437012532:=
+ step lHg lIx Dp Dp Dp Kq
+theorem lHi:lGM 25 1680939321512:=
+ step lHh lIx Dp Dp Dp Kq
+theorem lHj:lGM 26 3186830276784:=
+ step lHi lIw Dp Dp Dp Kq
+theorem lHk:lGM 27 6034342319978:=
+ step lHj lIv Dp Dp Dp Kq
+theorem lHl:lGM 28 11412142767291:=
+ step lHk lIu Dp Dp Dp Kq
+theorem lHm:lGM 29 21556230168267:=
+ step lHl lIt Dp Dp Dp Kq
+theorem lHn:lGM 30 40717249033996:=
+ step lHm lIt Dp Dp Dp Kq
+theorem lHo:lGM 31 76910218343143:=
+ step lHn lIt Dp Dp Dp Kq
+theorem lHp:lGM 32 145274590644647:=
+ step lHo lIt Dp Dp Dp Kq
+theorem lHq:lGM 33 274407057236647:=
+ step lHp lIt Dp Dp Dp Kq
+theorem lHr:lGM 34 518323491583358:=
+ step lHq lIt Dp Dp Dp Kq
+theorem lHs:lGM 35 979053689918308:=
+ step lHr lIt Dp Dp Dp Kq
+theorem lHt:lGM 36 1849320247505121:=
+ step lHs lIt Dp Dp Dp Kq
+theorem lHu:lGM 37 3493154066063288:=
+ step lHt lIt Dp Dp Dp Kq
+theorem lHv:lGM 38 6598167810965198:=
+ step lHu lIt Dp Dp Dp Kq
+theorem lHw:lGM 39 12463183025511736:=
+ step lHv lIt Dp Dp Dp Kq
+theorem lHx:lGM 40 23541524795605592:=
+ step lHw lIt Dp Dp Dp Kq
+theorem lHy:lGM 41 44467243124623649:=
+ step lHx lIt Dp Dp Dp Kq
+theorem lHz:lGM 42 83993527533674922:=
+ step lHy lIt Dp Dp Dp Kq
 end
-end Koala73.Slices
+end abk.a5m
 end
 end
 end GroupLegacyPart117
@@ -1176,146 +1174,146 @@ section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 30000
 set_option backward.isDefEq.respectTransparency false
-namespace Koala73.Slices
-open ProximityPrize.Benchmark Koala73.Protocol ReedSolomon.HiddenDerivative
+namespace abk.a5m
+open ProximityPrize.Benchmark abk.Protocol ReedSolomon.HiddenDerivative
 noncomputable section
 open scoped Classical
-def active(u:Words)(f:Decoders)(t:Finset K):Finset I:=
+def active(u:dNw)(f:a5j)(t:Finset K):Finset I:=
  t.biUnion (zeros u f)
-structure Spread(u:Words) (f:Decoders) (s:Finset K):Prop where
- rankBound:∀t⊆s, ∀W:Space,Within u f t W→Module.finrank K W≤42 →
+structure Spread(u:dNw) (f:a5j) (s:Finset K):Prop where
+ lIh:∀t⊆s, ∀W:Space,Within u f t W→Module.finrank K W≤42 →
   t.card≤83993527533674922
- coreBound:∀t⊆s,80250≤(common u f t).card→t.card≤15967182661905
- at237780:∀t⊆s,0≤(common u f t).card→(active u f t).card≤237780 →
+ lHI:∀t⊆s,80250≤(common u f t).card→t.card≤15967182661905
+ lGQ:∀t⊆s,0≤(common u f t).card→(active u f t).card≤237780 →
   t.card≤120755205555423613
- at262144:∀t⊆s,79562≤(common u f t).card→(active u f t).card≤262144 →
+ lGY:∀t⊆s,79562≤(common u f t).card→(active u f t).card≤262144 →
   t.card≤126816883145195756
- at238604:∀t⊆s,10000≤(common u f t).card→(active u f t).card≤238604 →
+ lGR:∀t⊆s,10000≤(common u f t).card→(active u f t).card≤238604 →
   t.card≤9341365625884
- at241984:∀t⊆s,30000≤(common u f t).card→(active u f t).card≤241984 →
+ lGS:∀t⊆s,30000≤(common u f t).card→(active u f t).card≤241984 →
   t.card≤10478670397933
- at247032:∀t⊆s,50000≤(common u f t).card→(active u f t).card≤247032 →
+ lGT:∀t⊆s,50000≤(common u f t).card→(active u f t).card≤247032 →
   t.card≤12750265594399
- at252823:∀t⊆s,65000≤(common u f t).card→(active u f t).card≤252823 →
+ lGU:∀t⊆s,65000≤(common u f t).card→(active u f t).card≤252823 →
   t.card≤16137856091811
- at257135:∀t⊆s,73000≤(common u f t).card→(active u f t).card≤257135 →
+ lGV:∀t⊆s,73000≤(common u f t).card→(active u f t).card≤257135 →
   t.card≤19311676442571
- at259075:∀t⊆s,76000≤(common u f t).card→(active u f t).card≤259075 →
+ lGW:∀t⊆s,76000≤(common u f t).card→(active u f t).card≤259075 →
   t.card≤20938029192411
- at261239:∀t⊆s,79000≤(common u f t).card→(active u f t).card≤261239 →
+ lGX:∀t⊆s,79000≤(common u f t).card→(active u f t).card≤261239 →
   t.card≤22965875514215
-theorem spread_of_family{u:Words}{f:Decoders}{s:Finset K}(h:Family u f s):
+theorem lIQ{u:dNw}{f:a5j}{s:Finset K}(h:Family u f s):
   Spread u f s where
- rankBound _ ht _ hw hd:=cap42 (h.sub ht) hw hd
- coreBound _ ht hc:=na0g (h.sub ht) hc
- at237780 t ht hc ha:=by
-  refine shortened_active (N:=237780) (m:=4325) (j:=5825) (H:=16852439)
+ lIh _ ht _ hw hd:=lHz (h.sub ht) hw hd
+ lHI _ ht hc:=lIt (h.sub ht) hc
+ lGQ t ht hc ha:=by
+  refine lIL (N:=237780) (m:=4325) (j:=5825) (H:=16852439)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at262144 t ht hc ha:=by
-  refine shortened_active (N:=262144) (m:=4485) (j:=8444) (H:=25292003)
+ lGY t ht hc ha:=by
+  refine lIL (N:=262144) (m:=4485) (j:=8444) (H:=25292003)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at238604 t ht hc ha:=by
-  refine shortened_active (N:=238604) (m:=185) (j:=254) (H:=32179)
+ lGR t ht hc ha:=by
+  refine lIL (N:=238604) (m:=185) (j:=254) (H:=32179)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at241984 t ht hc ha:=by
-  refine shortened_active (N:=241984) (m:=197) (j:=285) (H:=37354)
+ lGS t ht hc ha:=by
+  refine lIL (N:=241984) (m:=197) (j:=285) (H:=37354)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at247032 t ht hc ha:=by
-  refine shortened_active (N:=247032) (m:=210) (j:=327) (H:=47226)
+ lGT t ht hc ha:=by
+  refine lIL (N:=247032) (m:=210) (j:=327) (H:=47226)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at252823 t ht hc ha:=by
-  refine shortened_active (N:=252823) (m:=229) (j:=386) (H:=59164)
+ lGU t ht hc ha:=by
+  refine lIL (N:=252823) (m:=229) (j:=386) (H:=59164)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at257135 t ht hc ha:=by
-  refine shortened_active (N:=257135) (m:=241) (j:=429) (H:=69991)
+ lGV t ht hc ha:=by
+  refine lIL (N:=257135) (m:=241) (j:=429) (H:=69991)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at259075 t ht hc ha:=by
-  refine shortened_active (N:=259075) (m:=248) (j:=452) (H:=74792)
+ lGW t ht hc ha:=by
+  refine lIL (N:=259075) (m:=248) (j:=452) (H:=74792)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
- at261239 t ht hc ha:=by
-  refine shortened_active (N:=261239) (m:=254) (j:=475) (H:=81184)
+ lGX t ht hc ha:=by
+  refine lIL (N:=261239) (m:=254) (j:=475) (H:=81184)
    Dp Dp Dp Dp ?_ ?_ (h.sub ht) hc _ ha
    (fun a ha i hi=>Finset.mem_biUnion.mpr ⟨a,ha,hi⟩)
   · unfold IsJohnsonWeightedCertificate
     decide+kernel
   · norm_num[johnsonWeightedRefinedExceptionCount]
-abbrev criticalSize:ℕ:=137490364055697544
-structure Critical(u:Words) (f:Decoders) (s:Finset K):Prop extends Family u f s where
- size_eq:s.card=criticalSize
- high_rank:∀W:Space,Within u f s W→43≤Module.finrank K W
- small_core:(common u f s).card<80250
- few_shared:(common u f s).card<79562
- many_active:237781≤(active u f s).card
- spread:Spread u f s
-theorem critical_of_size{u:Words}{f:Decoders}{s:Finset K}
-  (h:Family u f s)(hs:s.card=criticalSize):Critical u f s:=by
- have he:=spread_of_family h
- unfold criticalSize at hs
+abbrev lHM:ℕ:=137490364055697544
+structure dNs(u:dNw) (f:a5j) (s:Finset K):Prop extends Family u f s where
+ size_eq:s.card=lHM
+ lHX:∀W:Space,Within u f s W→43≤Module.finrank K W
+ lIM:(common u f s).card<80250
+ lHV:(common u f s).card<79562
+ lH3:237781≤(active u f s).card
+ aNp:Spread u f s
+theorem lHN{u:dNw}{f:a5j}{s:Finset K}
+  (h:Family u f s)(hs:s.card=lHM):dNs u f s:=by
+ have he:=lIQ h
+ unfold lHM at hs
  refine⟨h,hs,?_,?_,?_,?_,he⟩
  · intro W hw
    by_contra! hd
-   have hx:=he.rankBound s (Finset.Subset.refl s) W hw (by omega)
+   have hx:=he.lIh s (Finset.Subset.refl s) W hw (by omega)
    omega
  · by_contra! hc
-   have hx:=he.coreBound s (Finset.Subset.refl s) hc
+   have hx:=he.lHI s (Finset.Subset.refl s) hc
    omega
  · by_contra! hc
-   have hx:=he.at262144 s (Finset.Subset.refl s) hc (by
+   have hx:=he.lGY s (Finset.Subset.refl s) hc (by
     exact(Finset.card_le_univ _).trans_eq IRSProfile.card_index)
    omega
  · by_contra! hu
-   have hx:=he.at237780 s (Finset.Subset.refl s) (Nat.zero_le _) (by omega)
+   have hx:=he.lGQ s (Finset.Subset.refl s) (Nat.zero_le _) (by omega)
    omega
 end
-end Koala73.Slices
+end abk.a5m
 end
 section
 set_option maxHeartbeats 600000
 set_option maxRecDepth 24000
 noncomputable section
-namespace Koala73.Slices
+namespace abk.a5m
 open Geometry PolynomialDifferential ReedSolomon.HiddenDerivative
-open ProximityPrize.Benchmark Koala73.Protocol
+open ProximityPrize.Benchmark abk.Protocol
 open scoped Polynomial Classical
-variable{u:Words}{f:Decoders}{s:Finset K}{E:Type} [Field E]
+variable{u:dNw}{f:a5j}{s:Finset K}{E:Type} [Field E]
 abbrev Generic:=AlgebraicClosure (RatFunc K)
 def toGeneric:K[X] →+* Generic:=
  (algebraMap (RatFunc K) Generic).comp (algebraMap K[X] (RatFunc K))
-theorem injGeneric:Function.Injective toGeneric:=
+theorem j4w:Function.Injective toGeneric:=
  (algebraMap (RatFunc K) Generic).injective.comp (IsFractionRing.injective _ _)
-end Koala73.Slices
+end abk.a5m
 end
 end
 section
@@ -1323,14 +1321,14 @@ set_option maxHeartbeats 700000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
 local notation "R" => MvPolynomial σ k
 variable[Finite σ]{P:Ideal (MvPolynomial σ k)}{f:MvPolynomial σ k}
 omit [Finite σ] in
-theorem prime_contains_factor(hp:P.IsPrime)(hf:f≠0)(hm:f∈P):
+theorem lId(hp:P.IsPrime)(hf:f≠0)(hm:f∈P):
   ∃h∈P,Prime h:=by
  induction f using WfDvdMonoid.induction_on_irreducible with
  | zero=>exact(hf rfl).elim
@@ -1339,9 +1337,9 @@ theorem prime_contains_factor(hp:P.IsPrime)(hf:f≠0)(hm:f∈P):
   rcases hp.mem_or_mem hm with hi'|ha'
   · exact⟨i,hi',hi.prime⟩
   · exact ih ha ha'
-theorem top_factor(hp:P.IsPrime)(hf:f≠0)(hm:f∈P)
+theorem lIS(hp:P.IsPrime)(hf:f≠0)(hm:f∈P)
   (hd:Nat.card σ-2<dim P):∃h,Prime h∧ ∀g,g∈P↔h∣g:=by
- obtain⟨h,hh,hp'⟩:=prime_contains_factor hp hf hm
+ obtain⟨h,hh,hp'⟩:=lId hp hf hm
  let J:=Ideal.span {h}
  have hj:J.IsPrime:=(Ideal.span_singleton_prime hp'.ne_zero).mpr hp'
  have hJ:J≤P:=(Ideal.span_singleton_le_iff_mem P).mpr hh
@@ -1355,7 +1353,7 @@ theorem top_factor(hp:P.IsPrime)(hf:f≠0)(hm:f∈P)
  have hv:dim P≤dim (J⊔Ideal.span {g}):=
   natDegree_affineHilbertPolynomial_le_of_le (sup_le hJ ((Ideal.span_singleton_le_iff_mem _).mpr hg))
  exact hd.not_ge ((hv.trans hu).trans ((Nat.sub_le_sub_right hd' 1).trans_eq (by omega)))
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 section
@@ -1363,20 +1361,20 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices
+namespace abk.a5m
 open Geometry PolynomialDifferential MvPolynomial Finset
-open ProximityPrize.Benchmark Koala73.Protocol
+open ProximityPrize.Benchmark abk.Protocol
 open scoped Polynomial Classical
-variable{u:Words}{f:Decoders}{s:Finset K}{b a j:ℕ}
-def allowance(B:ℕ→ℕ):ℕ→ℕ
+variable{u:dNw}{f:a5j}{s:Finset K}{b a j:ℕ}
+def dWr(B:ℕ→ℕ):ℕ→ℕ
  | 0=>1
- | n+1=>allowance B n*B (n+1)
-theorem allowance_pos(B:ℕ→ℕ)(hp:∀i,0<B i)(n:ℕ):
-  0<allowance B n:=by
+ | n+1=>dWr B n*B (n+1)
+theorem lGP(B:ℕ→ℕ)(hp:∀i,0<B i)(n:ℕ):
+  0<dWr B n:=by
  induction n with
  | zero=>exact Nat.zero_lt_one
  | succ n ih=>exact Nat.mul_pos ih (hp _)
-end Koala73.Slices
+end abk.a5m
 end
 end
 end
@@ -1392,20 +1390,20 @@ set_option maxHeartbeats 700000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Geometry
+namespace abk.Geometry
 open MvPolynomial Finset Filter
 open scoped Classical
 variable{σ k:Type*} [Field k]
 local notation "R" => MvPolynomial σ k
-theorem partial_vars{p:R}{i j:σ}(h:j∈(pderiv i p).vars):j∈p.vars:=by
- obtain⟨e,he,hpos⟩:=coord_term h
+theorem lH9{p:R}{i j:σ}(h:j∈(pderiv i p).vars):j∈p.vars:=by
+ obtain⟨e,he,hpos⟩:=an0 h
  have hh:e+Finsupp.single i 1∈p.support:=by
   rw[mem_support_iff,coeff_pderiv] at he
   exact mem_support_iff.mpr (left_ne_zero_of_mul he)
  have hl:=le_degreeOf_of_mem_support j hh
  rw[Finsupp.add_apply] at hl
  exact mem_vars_iff_degreeOf_ne_zero.mpr (by omega)
-end Koala73.Geometry
+end abk.Geometry
 end
 end
 section
@@ -1413,13 +1411,13 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices.Early
+namespace abk.a5m.lGN
 open Geometry PolynomialDifferential MvPolynomial Finset
-open ProximityPrize.Benchmark Koala73.Protocol
+open ProximityPrize.Benchmark abk.Protocol
 open scoped Polynomial Classical
-variable{u:Words}{f:Decoders}{s:Finset K}{b a j:ℕ}
+variable{u:dNw}{f:a5j}{s:Finset K}{b a j:ℕ}
 variable{H B ℓ:ℕ}
-theorem fac7{m:ℕ}(hm:m<2130706433):(m.factorial:K)≠0:=by
+theorem lHS{m:ℕ}(hm:m<2130706433):(m.factorial:K)≠0:=by
  induction m with
  | zero=>simp
  | succ m ih=>
@@ -1427,7 +1425,7 @@ theorem fac7{m:ℕ}(hm:m<2130706433):(m.factorial:K)≠0:=by
   apply mul_ne_zero _ (ih (by omega))
   intro hz
   exact Nat.not_dvd_of_pos_of_lt (by omega) hm ((CharP.cast_eq_zero_iff K 2130706433 _).mp hz)
-end Koala73.Slices.Early
+end abk.a5m.lGN
 end
 end
 section
@@ -1435,17 +1433,17 @@ set_option maxHeartbeats 2200000
 set_option maxRecDepth 20000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices.Soft
+namespace abk.a5m.a6J
 open Geometry Polynomial Finset Module PolynomialDifferential ReedSolomon ReedSolomon.HiddenDerivative
-open ProximityPrize.Benchmark Koala73.Protocol
+open ProximityPrize.Benchmark abk.Protocol
 open scoped Polynomial Classical
-variable{u:Words}{f:Decoders}{s:Finset K}{b a j:ℕ}
+variable{u:dNw}{f:a5j}{s:Finset K}{b a j:ℕ}
 variable{H B:ℕ}
-variable{g:Decoders}
+variable{g:a5j}
 section
-def low(s:Finset K)(g:Decoders)(H:ℕ):Prop:=
+def low(s:Finset K)(g:a5j)(H:ℕ):Prop:=
  ∀L:K[X] →ₗ[K] K, ∃r:K[X],r.natDegree≤H∧ ∀z∈s,eval z r=L (g z)
-theorem first_coeff(hg:∃z∈s,g z≠0)(x:K):
+theorem lHW(hg:∃z∈s,g z≠0)(x:K):
   ∃L:K[X] →ₗ[K] K,(∃z∈s,L (g z)≠0) ∧
    ∀z∈s, ∀p:K[X],L (g z*p)=L (g z)*eval x p:=by
  have he:∃j:ℕ, ∃z∈s,(taylor x (g z)).coeff j≠0:=by
@@ -1470,7 +1468,7 @@ theorem first_coeff(hg:∃z∈s,g z≠0)(x:K):
  have hv:(taylor x (g z)).coeff a.1=0:=
   by_contra fun hq=>Nat.not_lt_of_le (Nat.find_min' he ⟨z,hz,hq⟩) ha₁
  rw[hv,zero_mul]
-theorem rational_count(h:Family u f s)(hg:∃z∈s,g z≠0)
+theorem lIk(h:Family u f s)(hg:∃z∈s,g z≠0)
   (hr:low s g H)(hp:low s (fun z=>g z*f z) B):
   s.card≤ max 128399 (10*max B (H+1)):=by
  by_contra! hn
@@ -1481,10 +1479,10 @@ theorem rational_count(h:Family u f s)(hg:∃z∈s,g z≠0)
   have:=card_le_card hsub
   rw[card_singleton] at this
   omega
- have hm:=many_splits (l:=id) h (card_pos.mp (by omega)) (fun _ h=>h) ha
+ have hm:=lH4 (l:=id) h (card_pos.mp (by omega)) (fun _ h=>h) ha
  obtain⟨i,hi⟩:=card_pos.mp (lt_of_lt_of_le (by decide:0<671) hm)
  obtain⟨hh,hmiss⟩:=(mem_filter.mp hi).2
- obtain⟨L,hgL,hL⟩:=first_coeff hg (P1.node i)
+ obtain⟨L,hgL,hL⟩:=lHW hg (P1.node i)
  obtain⟨r,h₁,h₂⟩:=hr L
  obtain⟨p,h₃,h₄⟩:=hp L
  let q:K[X]:=p-r*(C (u 0 i)+Polynomial.X*C (u 1 i))
@@ -1515,51 +1513,51 @@ theorem rational_count(h:Family u f s)(hg:∃z∈s,g z≠0)
    omega
 end
 section
-theorem poly_bound(h:Family u f s)(z:K)(hz:z∈s):(f z).natDegree≤131071:=by
+theorem dN3(h:Family u f s)(z:K)(hz:z∈s):(f z).natDegree≤131071:=by
  by_cases hn:f z=0
  · simp[hn]
  exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt hn).mpr (h.deg _ hz))
 end
-namespace Twist
+namespace a6M
 section
 abbrev p:ℕ:=2130706433
-open FrobeniusLocator
+open ieG
 variable{d t k:ℕ}
 end
 section
-open FrobeniusLocator
+open ieG
 variable{d t k:ℕ}
 section
 abbrev σ:=frobenius K p
-abbrev primeMap(f:Decoders):Decoders:=fun z=>(f z).map σ
+abbrev dN5(f:a5j):a5j:=fun z=>(f z).map σ
 theorem conjugate(i:I)(q:K[X]):
   eval (P1.node i) (q.map σ)=eval (P1.node i) q^p:=
- Strata.eval_coefficient_map σ q _ (Native.native_domain_fixed i)
+ lEn.lEq σ q _ (Native.lEu i)
 end
 section
 variable{e v:ℕ}
-theorem low_eq(hf:low s f H)(he:∀z∈s,g z=f z):low s g H:=by
+theorem lH2(hf:low s f H)(he:∀z∈s,g z=f z):low s g H:=by
  intro L
  obtain⟨r,hr,er⟩:=hf L
  exact⟨r,hr,fun z hz=>(er z hz).trans (congrArg L (he z hz).symm)⟩
 end
 section
-def missed(u:Words)(f:Decoders)(z:K):=
+def bjN(u:dNw)(f:a5j)(z:K):=
  univ.filter fun i=>err u f z i≠0
-theorem few_near(h:Family u f s)(hh:∀z∈s,(missed u f z).card≤43690):
+theorem lHU(h:Family u f s)(hh:∀z∈s,(bjN u f z).card≤43690):
   s.card≤85598:=by
  by_contra! hs
  obtain⟨a,ha,b,hb,hab⟩:=one_lt_card.mp (show 1<s.card by omega)
- have hv:=triple_line (B:=∅) h (empty_subset _) rfl ha hb hab
+ have hv:=lIT (B:=∅) h (empty_subset _) rfl ha hb hab
  rw[sdiff_empty] at hv
  have hl (c:K) (hc:c∈s):131072≤(triple u f univ a b c).card:=by
-  let M:=(missed u f a ∪ missed u f b) ∪ missed u f c
+  let M:=(bjN u f a ∪ bjN u f b) ∪ bjN u f c
   have hu:M.card≤131070:=by
    refine(card_union_le ..).trans (Nat.add_le_add ?_ (hh c hc))
    exact(card_union_le ..).trans (Nat.add_le_add (hh a ha) (hh b hb))
   have ht:univ \ M⊆triple u f univ a b c:=by
    intro i hi
-   simp only[mem_sdiff,mem_univ,M,mem_union,missed,mem_filter,true_and] at hi
+   simp only[mem_sdiff,mem_univ,M,mem_union,bjN,mem_filter,true_and] at hi
    simp only[triple,mem_filter,mem_univ,true_and]
    exact⟨by_contra (fun h=>hi (.inl (.inl h))),by_contra (fun h=>hi (.inl (.inr h))),
     by_contra (fun h=>hi (.inr h))⟩
@@ -1570,8 +1568,8 @@ theorem few_near(h:Family u f s)(hh:∀z∈s,(missed u f z).card≤43690):
  omega
 end
 end
-end Twist
-end Koala73.Slices.Soft
+end a6M
+end abk.a5m.a6J
 end
 end
 section
@@ -1579,13 +1577,13 @@ set_option maxHeartbeats 200000
 set_option maxRecDepth 3500
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices.Orbit
-open Geometry MvPolynomial Finset ProximityPrize.Benchmark Koala73.Protocol
-open Soft.Twist (p σ primeMap)
+namespace abk.a5m.Orbit
+open Geometry MvPolynomial Finset ProximityPrize.Benchmark abk.Protocol
+open a6J.a6M (p σ dN5)
 open scoped Classical
-variable{u:Words}{f g h:Decoders}{s t:Finset K}{a b n:ℕ}
+variable{u:dNw}{f g h:a5j}{s t:Finset K}{a b n:ℕ}
 abbrev Vec:=Fin 6→K
-abbrev Expr:=RingN (Fin 6) K
+abbrev Expr:=kXb (Fin 6) K
 def orbit(z:K):Vec:=fun i=>σ^[i.val] z
 theorem first(z:K):orbit z 0=z:=rfl
 theorem second(z:K):orbit z 1=σ z:=by
@@ -1595,15 +1593,15 @@ theorem injective:Function.Injective orbit:=
  fun a b he=>(first a).symm.trans ((congrFun he 0).trans (first b))
 def Simple(s:Finset K)(a:ℕ)(φ:K→K):=
  ∃P:Expr,P.totalDegree≤a∧ ∀z∈s,eval (orbit z) P=φ z
-def Cost(s:Finset K)(a:ℕ)(f:Decoders):=
+def Cost(s:Finset K)(a:ℕ)(f:a5j):=
  ∀L:Polynomial K →ₗ[K] K,Simple s a (fun z=>L (f z))
 def level:=128400*70^6
-def large(t:Finset K):=128400<t.card ∧
+def aaS(t:Finset K):=128400<t.card ∧
  ∀P:Expr,P.totalDegree≤7 →
   t.card<10*(t.filter fun z=>eval (orbit z) P=0).card →
   ∀z∈t,eval (orbit z) P=0
-theorem focus(hs:level<s.card):∃t⊆s,large t:=focus_aux orbit injective hs
-end Koala73.Slices.Orbit
+theorem focus(hs:level<s.card):∃t⊆s,aaS t:=kXu orbit injective hs
+end abk.a5m.Orbit
 end
 end
 section
@@ -1611,15 +1609,15 @@ set_option maxHeartbeats 850000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices.Orbit
-open Geometry MvPolynomial Finset ProximityPrize.Benchmark Koala73.Protocol
-open Soft.Twist (p σ primeMap)
+namespace abk.a5m.Orbit
+open Geometry MvPolynomial Finset ProximityPrize.Benchmark abk.Protocol
+open a6J.a6M (p σ dN5)
 open scoped Classical
-variable{u:Words}{f g h:Decoders}{s t:Finset K}{a b n:ℕ}
+variable{u:dNw}{f g h:a5j}{s t:Finset K}{a b n:ℕ}
 section
-theorem bound_in(h:Family u f s)(hg:∀z∈s,g z≠0)
+theorem lG2(h:Family u f s)(hg:∀z∈s,g z≠0)
   (hr:Cost s 6 g)(hp:Cost s 7 (fun z=>g z*f z))
-  (ht:large t)(hs:t⊆s):False:=by
+  (ht:aaS t)(hs:t⊆s):False:=by
  have hn:=ht.1
  have hh:Family u f t:=h.sub hs
  have ha:∀z,(t.filter fun x=>id x=z).card*128400≤t.card:=by
@@ -1629,10 +1627,10 @@ theorem bound_in(h:Family u f s)(hg:∀z∈s,g z≠0)
   have:=card_le_card hsub
   rw[card_singleton] at this
   omega
- have hm:=many_splits (l:=id) hh (card_pos.mp (by omega)) (fun _ h=>h) ha
+ have hm:=lH4 (l:=id) hh (card_pos.mp (by omega)) (fun _ h=>h) ha
  obtain⟨i,hi⟩:=card_pos.mp (lt_of_lt_of_le (by decide:0<671) hm)
  obtain⟨hh,hmiss⟩:=(mem_filter.mp hi).2
- obtain⟨L,hgL,hL⟩:=Soft.first_coeff (g:=g) (s:=t) (by obtain⟨z,hz⟩:=card_pos.mp (show 0<t.card by omega);exact⟨z,hz,hg z (hs hz)⟩) (P1.node i)
+ obtain⟨L,hgL,hL⟩:=a6J.lHW (g:=g) (s:=t) (by obtain⟨z,hz⟩:=card_pos.mp (show 0<t.card by omega);exact⟨z,hz,hg z (hs hz)⟩) (P1.node i)
  obtain⟨r,h₁,h₂⟩:=hr L
  obtain⟨p,h₃,h₄⟩:=hp L
  let q:Expr:=p-r*(C (u 0 i)+MvPolynomial.X 0*C (u 1 i))
@@ -1662,7 +1660,7 @@ theorem bound(h:Family u f s)(hg:∀z∈s,g z≠0)
   (hr:Cost s 6 g)(hp:Cost s 7 (fun z=>g z*f z)):s.card≤level:=by
  by_contra! hn
  obtain⟨t,hs,ht⟩:=focus hn
- exact bound_in h hg hr hp ht hs
+ exact lG2 h hg hr hp ht hs
 end
 section
 variable{φ ψ:K→K}
@@ -1725,7 +1723,7 @@ section
 theorem six(x:K):σ^[6] x=x:=by
  change (frobenius K p)^[6] x=x
  rw[←coe_iterateFrobenius,iterateFrobenius_def]
- have hc:Fintype.card K=p^6:=Sol1.C64.native_field_card
+ have hc:Fintype.card K=p^6:=ieN.C64.ieY
  rw[←hc,FiniteField.pow_card]
 theorem cycle(z:K):orbit z ∘ (fun i:Fin 6=>i+1)=σ ∘ orbit z:=by
  funext i
@@ -1743,25 +1741,25 @@ theorem Simple.twist{φ:K→K}(hh:Simple s a φ):
    ((totalDegree_le_of_support_subset (support_map_subset ..)).trans hp),?_⟩
  intro z hz
  rw[eval_rename,cycle,eval_map,←eval₂_comp,he z hz]
-def turn:Polynomial K →+* Polynomial K:=Polynomial.mapRingHom σ
-theorem turn_coeff(P:Polynomial K)(i:ℕ):(turn P).coeff i=σ (P.coeff i):=
+def aNz:Polynomial K →+* Polynomial K:=Polynomial.mapRingHom σ
+theorem aNA(P:Polynomial K)(i:ℕ):(aNz P).coeff i=σ (P.coeff i):=
  Polynomial.coeff_map σ i
-theorem Cost.turn(hf:Cost s a f):Cost s a (fun z=>Orbit.turn (f z)):=by
+theorem Cost.aNz(hf:Cost s a f):Cost s a (fun z=>Orbit.aNz (f z)):=by
  apply Cost.of_coeff
  intro i
- exact(hf.coeff i).twist.congr (fun z _=>(turn_coeff _ _).symm)
-theorem turned(P:Polynomial K)(n j:ℕ):
-  (turn^[n] P).coeff j=σ^[n] (P.coeff j):=by
+ exact(hf.coeff i).twist.congr (fun z _=>(aNA _ _).symm)
+theorem lIV(P:Polynomial K)(n j:ℕ):
+  (aNz^[n] P).coeff j=σ^[n] (P.coeff j):=by
  induction n with
  | zero=>rfl
  | succ n ih=>
-  rw[Function.iterate_succ_apply',Function.iterate_succ_apply' σ,turn_coeff,ih]
-theorem turn_six(P:Polynomial K):turn^[6] P=P:=by
+  rw[Function.iterate_succ_apply',Function.iterate_succ_apply' σ,aNA,ih]
+theorem lIU(P:Polynomial K):aNz^[6] P=P:=by
  apply AddMonoidAlgebra.ext
  apply Finsupp.ext
  intro j
- rw[turned,six]
-theorem turn_degree(P:Polynomial K):(turn P).natDegree=P.natDegree:=
+ rw[lIV,six]
+theorem aNB(P:Polynomial K):(aNz P).natDegree=P.natDegree:=
  Polynomial.natDegree_map σ
 end
 section
@@ -1774,62 +1772,62 @@ theorem Cost.add(hf:Cost s a f)(hg:Cost s a g):
   rw[map_add,hp' z hz,hq' z hz];exact(map_add L _ _).symm⟩
 theorem Cost.neg(hf:Cost s a f):Cost s a (fun z=> -f z):=
  ((Cost.const 0).sub hf).congr (fun _z _=>zero_sub _)
-def cycleProd(P:Polynomial K):ℕ→ Polynomial K
+def dNE(P:Polynomial K):ℕ→ Polynomial K
  | 0=>1
- | n+1=>P*turn (cycleProd P n)
-theorem cycle_cost(hh:Cost s 1 h)(n:ℕ):
-  Cost s n (fun z=>cycleProd (h z) n):=by
+ | n+1=>P*aNz (dNE P n)
+theorem lHP(hh:Cost s 1 h)(n:ℕ):
+  Cost s n (fun z=>dNE (h z) n):=by
  induction n with
  | zero=>exact Cost.const 1
  | succ n ih=>
-  have hm:=hh.mul ih.turn
+  have hm:=hh.mul ih.aNz
   rw[add_comm 1] at hm
   exact hm
-theorem cycle_height{P:Polynomial K}(hp:P≠0)(n:ℕ):
-  cycleProd P n≠0∧(cycleProd P n).natDegree=n*P.natDegree:=by
+theorem dNF{P:Polynomial K}(hp:P≠0)(n:ℕ):
+  dNE P n≠0∧(dNE P n).natDegree=n*P.natDegree:=by
  induction n with
- | zero=>simp[cycleProd]
+ | zero=>simp[dNE]
  | succ n ih=>
-  have ht:turn (cycleProd P n)≠0:=Polynomial.map_ne_zero ih.1
-  rw[cycleProd,Polynomial.natDegree_mul hp ht,turn_degree,ih.2,Nat.succ_mul,add_comm]
+  have ht:aNz (dNE P n)≠0:=Polynomial.map_ne_zero ih.1
+  rw[dNE,Polynomial.natDegree_mul hp ht,aNB,ih.2,Nat.succ_mul,add_comm]
   exact⟨mul_ne_zero hp ht,rfl⟩
-variable{A B C:Decoders}
+variable{A B C:a5j}
 theorem telescope(P Q T:Polynomial K)(n:ℕ):
-  cycleProd P (n+1)*T-cycleProd Q (n+1)*turn^[n+1] T =
-  turn (cycleProd P n)*(P*T-Q*turn T) +
-   Q*turn (cycleProd P n*T-cycleProd Q n*turn^[n] T):=by
- rw[cycleProd,cycleProd,Function.iterate_succ_apply',map_sub,map_mul,map_mul]
+  dNE P (n+1)*T-dNE Q (n+1)*aNz^[n+1] T =
+  aNz (dNE P n)*(P*T-Q*aNz T) +
+   Q*aNz (dNE P n*T-dNE Q n*aNz^[n] T):=by
+ rw[dNE,dNE,Function.iterate_succ_apply',map_sub,map_mul,map_mul]
  ring
 theorem chain(ha:Cost s 1 A)(hb:Cost s 1 B)
-  (hr:Cost s 2 (fun z=>A z*f z-B z*turn (f z)))(n:ℕ):
-  Cost s (n+1) (fun z=>cycleProd (A z) n*f z-cycleProd (B z) n*turn^[n] (f z)):=by
+  (hr:Cost s 2 (fun z=>A z*f z-B z*aNz (f z)))(n:ℕ):
+  Cost s (n+1) (fun z=>dNE (A z) n*f z-dNE (B z) n*aNz^[n] (f z)):=by
  induction n with
  | zero=>
-  exact(Cost.const 0).congr (fun z _=>by simp[cycleProd])
+  exact(Cost.const 0).congr (fun z _=>by simp[dNE])
  | succ n ih=>
-  have h₁:=((cycle_cost ha n).turn).mul hr
-  have h₂:=hb.mul ih.turn
+  have h₁:=((lHP ha n).aNz).mul hr
+  have h₂:=hb.mul ih.aNz
   rw[add_comm 1] at h₂
   exact(h₁.add h₂).congr (fun z _=>(telescope _ _ _ _).symm)
-def det(A B:Decoders):Decoders:=
- fun z=>cycleProd (A z) 6-cycleProd (-B z) 6
-theorem det_bound(h:Family u f s)(ha:Cost s 1 A)(hb:Cost s 1 B)
-  (hc:Cost s 2 C)(he:∀z∈s,A z*f z+B z*primeMap f z=C z):
+def det(A B:a5j):a5j:=
+ fun z=>dNE (A z) 6-dNE (-B z) 6
+theorem bdI(h:Family u f s)(ha:Cost s 1 A)(hb:Cost s 1 B)
+  (hc:Cost s 2 C)(he:∀z∈s,A z*f z+B z*dN5 f z=C z):
   (s.filter (fun z=>det A B z≠0)).card≤level:=by
  let t:=s.filter fun z=>det A B z≠0
  have ht:t⊆s:=filter_subset _ _
- have hv:Cost s 2 (fun z=>A z*f z-(-B z)*turn (f z)):=by
+ have hv:Cost s 2 (fun z=>A z*f z-(-B z)*aNz (f z)):=by
   apply hc.congr
   intro z hz
   rw[neg_mul,sub_neg_eq_add,←he z hz]
   rfl
  refine bound (g:=det A B) (h.sub ht) (fun z hz=>(mem_filter.mp hz).2)
-  (((cycle_cost ha 6).sub (cycle_cost hb.neg 6)).subset ht) ?_
+  (((lHP ha 6).sub (lHP hb.neg 6)).subset ht) ?_
  refine((chain ha hb.neg hv 6).subset ht).congr ?_
  intro z hz
- rw[det,sub_mul,turn_six]
+ rw[det,sub_mul,lIU]
 end
-end Koala73.Slices.Orbit
+end abk.a5m.Orbit
 end
 end
 section
@@ -1837,33 +1835,33 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Slices.Cut
-open Geometry MvPolynomial Finset Module ProximityPrize.Benchmark Koala73.Protocol
+namespace abk.a5m.Cut
+open Geometry MvPolynomial Finset Module ProximityPrize.Benchmark abk.Protocol
 open scoped Polynomial Classical
-variable{u:Words}{f:Decoders}{s:Finset K}
+variable{u:dNw}{f:a5j}{s:Finset K}
 variable{a b d m n B H r:ℕ}
 variable{ι:Type*}{A:Type*} [CommRing A][IsDomain A]{w:ι→ℕ}
  {p q:MvPolynomial ι A}
 open Finsupp (weight)
 omit [IsDomain A] in
-theorem cap_iff:WeightCap w n p↔weightedTotalDegree w p≤n:=
+theorem lHF:abo w n p↔weightedTotalDegree w p≤n:=
  (Finset.sup_le_iff (f:=weight w) (s:=p.support)).symm
 omit [IsDomain A] in
-theorem face_ne{i:ι →₀ ℕ}(hi:i∈p.support)(hw:weight w i=n):
+theorem dfp{i:ι →₀ ℕ}(hi:i∈p.support)(hw:weight w i=n):
   weightedHomogeneousComponent w n p≠0:=by
  intro h
  have:=congrArg (fun p:MvPolynomial ι A=>p.coeff i) h
  rw[coeff_weightedHomogeneousComponent,ite_eq_left hw] at this
  exact MvPolynomial.mem_support_iff.mp hi this
-theorem face_mul{i j:ι →₀ ℕ}(hi:i∈p.support)(hj:j∈q.support)
+theorem lHT{i j:ι →₀ ℕ}(hi:i∈p.support)(hj:j∈q.support)
   (hs:∀x∈p.support, ∀y∈q.support,
     weight w x+weight w y=weight w i+weight w j →
     weight w x=weight w i∧weight w y=weight w j):
   ∃z∈(p*q).support,weight w z=weight w i+weight w j:=by
  let U:=weightedHomogeneousComponent w (weight w i) p
  let V:=weightedHomogeneousComponent w (weight w j) q
- have hu:U≠0:=face_ne hi rfl
- have hv:V≠0:=face_ne hj rfl
+ have hu:U≠0:=dfp hi rfl
+ have hv:V≠0:=dfp hj rfl
  obtain⟨z,hz⟩:=support_nonempty.mpr (mul_ne_zero hu hv)
  have he:weight w z=weight w i+weight w j:=
   ((weightedHomogeneousComponent_isWeightedHomogeneous (w:=w) _ p).mul
@@ -1884,9 +1882,9 @@ theorem face_mul{i j:ι →₀ ℕ}(hi:i∈p.support)(hj:j∈q.support)
  obtain⟨h₁,h₂⟩:=hs x (MvPolynomial.mem_support_iff.mpr hx) y (MvPolynomial.mem_support_iff.mpr hy)
   (by rw[←map_add,hz',he])
  rw[ite_eq_left h₁,ite_eq_left h₂]
-theorem cap_mul{w:ι→ℕ}(hp:p≠0)(hq:q≠0):
+theorem lHG{w:ι→ℕ}(hp:p≠0)(hq:q≠0):
   weightedTotalDegree w (p*q)=weightedTotalDegree w p+weightedTotalDegree w q:=by
- apply le_antisymm (cap_iff.mp ((cap_iff.mpr le_rfl).mul (cap_iff.mpr le_rfl)))
+ apply le_antisymm (lHF.mp ((lHF.mpr le_rfl).mul (lHF.mpr le_rfl)))
  obtain⟨i,hi,he⟩:=exists_mem_eq_sup _ (support_nonempty.mpr hp) (weight w)
  obtain⟨j,hj,hf⟩:=exists_mem_eq_sup _ (support_nonempty.mpr hq) (weight w)
  change weightedTotalDegree w p=_ at he
@@ -1897,17 +1895,17 @@ theorem cap_mul{w:ι→ℕ}(hp:p≠0)(hq:q≠0):
   have ha:=le_weightedTotalDegree w hx
   have hb:=le_weightedTotalDegree w hy
   omega
- obtain⟨z,hz,hz'⟩:=face_mul hi hj hs
+ obtain⟨z,hz,hz'⟩:=lHT hi hj hs
  rw[he,hf,←hz']
  exact le_weightedTotalDegree _ hz
 def depth(w:ι→ℕ)(m:ℕ)(p:MvPolynomial ι A):=
  ∀a∈p.support,m≤weight w a
-theorem depth_cancel{i:ι →₀ ℕ}(hi:i∈p.support)(hw:weight w i≤n)
+theorem lHQ{i:ι →₀ ℕ}(hi:i∈p.support)(hw:weight w i≤n)
   (hd:depth w (m+n) (p*q)):depth w m q:=by
  intro z hz
  obtain⟨x,hx,ha⟩:=exists_min_image _ (weight w) ⟨i,hi⟩
  obtain⟨y,hy,hb⟩:=exists_min_image _ (weight w) ⟨z,hz⟩
- obtain⟨v,hv,he⟩:=face_mul (w:=w) hx hy (by
+ obtain⟨v,hv,he⟩:=lHT (w:=w) hx hy (by
   intro l hl r hr hh
   have:=ha l hl
   have:=hb r hr
@@ -1916,7 +1914,7 @@ theorem depth_cancel{i:ι →₀ ℕ}(hi:i∈p.support)(hw:weight w i≤n)
  have:=ha _ hi
  have:=hb _ hz
  omega
-end Koala73.Slices.Cut
+end abk.a5m.Cut
 end
 end
 end
@@ -1931,7 +1929,7 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Square
+namespace abk.Square
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]
@@ -1959,15 +1957,15 @@ theorem narrow.zero(hR:narrow R H)(h:H<s.card)
  change (evalRingHom z) (R.coeff j)=0
  simpa only[coeff_map,coeff_zero] using
   congrArg (fun P:F[X]=>P.coeff j) (he z hz)
-abbrev Grid(F:Type*) (d a:ℕ):=Fin d→Fin a→F
-def poly(v:Grid F d a):Bi:=ofFn d (fun i=>ofFn a (v i))
-theorem poly_zero{v:Grid F d a}(hv:poly v=0):v=0:=by
+abbrev aAv(F:Type*) (d a:ℕ):=Fin d→Fin a→F
+def poly(v:aAv F d a):Bi:=ofFn d (fun i=>ofFn a (v i))
+theorem lIc{v:aAv F d a}(hv:poly v=0):v=0:=by
  have h:(fun i=>ofFn a (v i))=0:=
   injective_ofFn d (by rw[ofFn_zero];exact hv)
  funext i
  apply injective_ofFn a
  simpa using congrFun h i
-theorem poly_narrow(ha:0<a)(v:Grid F d a):narrow (poly v) (a-1):=by
+theorem lIb(ha:0<a)(v:aAv F d a):narrow (poly v) (a-1):=by
  intro j
  unfold poly
  by_cases h:j<d
@@ -1975,9 +1973,9 @@ theorem poly_narrow(ha:0<a)(v:Grid F d a):narrow (poly v) (a-1):=by
    have h':=ofFn_natDegree_lt ha (v ⟨j,h⟩)
    omega
  rw[ofFn_coeff_eq_zero_of_ge _ (le_of_not_gt h),natDegree_zero];omega
-def atZ(z:F)(v:Grid F d a):F[X]:=
+def atZ(z:F)(v:aAv F d a):F[X]:=
  ofFn d fun i=>eval z (ofFn a (v i))
-theorem poly_at(z:F)(v:Grid F d a):
+theorem lIa(z:F)(v:aAv F d a):
   (poly v).map (evalRingHom z)=atZ z v:=by
  ext j
  unfold poly atZ
@@ -1985,32 +1983,32 @@ theorem poly_at(z:F)(v:Grid F d a):
  by_cases h:j<d
  · rw[ofFn_coeff_eq_val_of_lt _ h,ofFn_coeff_eq_val_of_lt _ h];rfl
  rw[ofFn_coeff_eq_zero_of_ge _ (le_of_not_gt h),ofFn_coeff_eq_zero_of_ge _ (le_of_not_gt h),map_zero]
-theorem atZ_add(z:F)(v w:Grid F d a):atZ z (v+w)=atZ z v+atZ z w:=by
+theorem lGZ(z:F)(v w:aAv F d a):atZ z (v+w)=atZ z v+atZ z w:=by
  unfold atZ
  rw[←map_add]
  congr 1
  funext i
  simp[eval_add]
-theorem atZ_smul(z c:F)(v:Grid F d a):atZ z (c•v)=c•atZ z v:=by
+theorem lG0(z c:F)(v:aAv F d a):atZ z (c•v)=c•atZ z v:=by
  unfold atZ
  rw[←map_smul]
  congr 1
  funext i
  simp[eval_smul]
-def splice(s:Finset F)(p q:F→F[X])(d a n:ℕ):
-  Grid F d a×Grid F d a →ₗ[F] (s→Fin n→F) where
+def lIO(s:Finset F)(p q:F→F[X])(d a n:ℕ):
+  aAv F d a×aAv F d a →ₗ[F] (s→Fin n→F) where
  toFun v z i:=(atZ z.val v.1*p z.val+atZ z.val v.2*q z.val).coeff i
  map_add':=by
   intro v w
   funext z i
-  simp only[Prod.fst_add,Prod.snd_add,atZ_add,add_mul,coeff_add,Pi.add_apply]
+  simp only[Prod.fst_add,Prod.snd_add,lGZ,add_mul,coeff_add,Pi.add_apply]
   abel
  map_smul':=by
   intro c v
   funext z i
-  simp only[Prod.smul_fst,Prod.smul_snd,atZ_smul,smul_mul_assoc,←smul_add,
+  simp only[Prod.smul_fst,Prod.smul_snd,lG0,smul_mul_assoc,←smul_add,
    Polynomial.coeff_smul,RingHom.id_apply,Pi.smul_apply]
-end Koala73.Square
+end abk.Square
 end
 end
 end GroupLegacyPart120
@@ -2024,20 +2022,20 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Square
+namespace abk.Square
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]
 variable{a d e H n:ℕ}{s:Finset F}
 local notation "Bi" => Polynomial (Polynomial F)
-theorem small_kernel(s:Finset F)(p q:F→F[X])(hd:0<d)
+theorem lIN(s:Finset F)(p q:F→F[X])(hd:0<d)
   (hp:∀z∈s,(p z).natDegree≤e)(hq:∀z∈s,(q z).natDegree≤e)
   (hc:s.card*(d+e)<d*a+d*a):
-  ∃v w:Grid F d a,(v,w)≠0∧ ∀z∈s,atZ z v*p z+atZ z w*q z=0:=by
- let M:=splice s p q d a (d+e)
+  ∃v w:aAv F d a,(v,w)≠0∧ ∀z∈s,atZ z v*p z+atZ z w*q z=0:=by
+ let M:=lIO s p q d a (d+e)
  have hf:finrank F (s→Fin (d+e)→F) <
-   finrank F (Grid F d a×Grid F d a):=by
-  simpa only[Grid,finrank_prod,finrank_pi_fintype,finrank_pi,finrank_fin_fun,
+   finrank F (aAv F d a×aAv F d a):=by
+  simpa only[aAv,finrank_prod,finrank_pi_fintype,finrank_pi,finrank_fin_fun,
    finrank_self,sum_const,card_univ,Fintype.card_fin,Fintype.card_coe,smul_eq_mul,mul_one] using hc
  have hk:=LinearMap.ker_ne_bot_of_finrank_lt (f:=M) hf
  obtain⟨⟨v,w⟩,hv,hn⟩:=Submodule.exists_mem_ne_zero_of_ne_bot hk
@@ -2052,7 +2050,7 @@ theorem small_kernel(s:Finset F)(p q:F→F[X])(hd:0<d)
  · rw[coeff_zero]
    exact congrFun (congrFun hm ⟨z,hz⟩) ⟨i,hi⟩
  rw[coeff_eq_zero_of_natDegree_lt (hdeg.trans_le (le_of_not_gt hi)),coeff_zero]
-theorem price{R S:Polynomial (Polynomial F)}
+theorem agx{R S:Polynomial (Polynomial F)}
   (hR:narrow R H)(hS:narrow S H)
   (hf:∀U V:Bi,U.natDegree<d→V.natDegree<d→U*R+V*S=0→U=0∧V=0)
   (hd:0<d)(p q t:F→F[X])
@@ -2074,17 +2072,17 @@ theorem price{R S:Polynomial (Polynomial F)}
  have hlt:s.card*(d+e)<d*(s.card-H)+d*(s.card-H):=by
   rw[Nat.mul_sub,mul_add,mul_comm s.card d]
   omega
- obtain⟨v,w,hvw,h0⟩:=small_kernel s p q hd hp hq hlt
- have hz:=((poly_narrow (Nat.sub_pos_of_lt ha) v).mul hR).add
-  ((poly_narrow (Nat.sub_pos_of_lt ha) w).mul hS)
+ obtain⟨v,w,hvw,h0⟩:=lIN s p q hd hp hq hlt
+ have hz:=((lIb (Nat.sub_pos_of_lt ha) v).mul hR).add
+  ((lIb (Nat.sub_pos_of_lt ha) w).mul hS)
  have hzero:poly v*R+poly w*S=0:=by
   apply hz.zero (s:=s) (by omega)
   intro z hzs
-  rw[Polynomial.map_add,Polynomial.map_mul,Polynomial.map_mul,poly_at,poly_at,
+  rw[Polynomial.map_add,Polynomial.map_mul,Polynomial.map_mul,lIa,lIa,
    h₁ z hzs,h₂ z hzs,←mul_assoc,←mul_assoc,←add_mul,h0 z hzs,zero_mul]
  obtain⟨hv,hw⟩:=hf _ _ (ofFn_natDegree_lt hd _) (ofFn_natDegree_lt hd _) hzero
- exact hvw (Prod.ext (poly_zero hv) (poly_zero hw))
-end Koala73.Square
+ exact hvw (Prod.ext (lIc hv) (lIc hw))
+end abk.Square
 end
 end
 end GroupLegacyPart121
@@ -2098,7 +2096,7 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-namespace Koala73.Square
+namespace abk.Square
 open Polynomial Finset Module
 open scoped Polynomial Classical
 variable{F:Type*} [Field F]
@@ -2114,7 +2112,7 @@ theorem transpose(R:Bi)(i j:ℕ):
   by_cases h:i=n
   · simp[h]
   · simp[h,coeff_monomial_of_ne]
-theorem narrow_iff:narrow R H↔(Bivariate.swap R).natDegree≤H:=by
+theorem lH5:narrow R H↔(Bivariate.swap R).natDegree≤H:=by
  simp only[narrow,natDegree_le_iff_coeff_eq_zero]
  constructor
  · intro h j hj
@@ -2123,23 +2121,23 @@ theorem narrow_iff:narrow R H↔(Bivariate.swap R).natDegree≤H:=by
  intro h i j hj
  rw[←transpose,h j hj,coeff_zero]
 theorem narrow.factor(hn:R≠0)(h:narrow R H)(hd:S∣R):narrow S H:=by
- rw[narrow_iff] at h ⊢
+ rw[lH5] at h ⊢
  apply le_trans _ h
  apply natDegree_le_of_dvd (map_dvd Bivariate.swap hd)
  exact(map_ne_zero_iff Bivariate.swap Bivariate.swap.injective).mpr hn
 theorem narrow.pow(h:narrow R H)(m:ℕ):narrow (R^m) (m*H):=by
- rw[narrow_iff] at h ⊢
+ rw[lH5] at h ⊢
  rw[map_pow,natDegree_pow]
  exact Nat.mul_le_mul_left _ h
 theorem narrow.mono(hR:narrow R H)(h:H≤n):narrow R n:=
  fun i=>(hR i).trans h
 theorem narrow.const(f:F[X])(h:f.natDegree≤H):narrow (C f) H:=by
- rw[narrow_iff,Bivariate.swap_C]
+ rw[lH5,Bivariate.swap_C]
  exact natDegree_map_le.trans h
 theorem narrow.few(hn:R≠0)(h:narrow R H)(s:Finset F):
   (s.filter fun z=>R.map (evalRingHom z)=0).card≤H:=
  le_of_not_gt fun hc=>hn (h.zero hc fun z hz=>(mem_filter.mp hz).2)
-end Koala73.Square
+end abk.Square
 end
 end
 end GroupLegacyPart122

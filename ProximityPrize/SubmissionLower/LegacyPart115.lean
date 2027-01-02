@@ -16,11 +16,11 @@ section
 namespace CJ0
 noncomputable section
 open Polynomial Code LinearCode CoreDefinitions ToyProblem ProximityPrize.Benchmark
-open Sol1.OneCount (A16 R16 scalarCode squaredCode flatten flatten_injective flatten_rows_mem flatten_agreement_le)
-open Sol1.FiniteRowProjection
+open ieN.ieL (A16 R16 lEx ie2 flatten flatten_injective lEs lEr)
+open ieN.ieF
 open scoped NNReal
-theorem scalar_word_count{A cap}(hlist:ScalarList A cap)(w:Node→K)(P:Finset (Node→K))
-  (hP:∀f∈P,f∈scalarCode∧A≤agreementCard f w):P.card≤cap:=by
+theorem lGG{A cap}(hlist:ieM A cap)(w:Node→K)(P:Finset (Node→K))
+  (hP:∀f∈P,f∈lEx∧A≤ ieO f w):P.card≤cap:=by
  classical
  have:NeZero (k:ℕ):=⟨by decide⟩
  choose poly hdegree heval using fun f:P↦
@@ -33,12 +33,12 @@ theorem scalar_word_count{A cap}(hlist:ScalarList A cap)(w:Node→K)(P:Finset (N
    f.val i=(poly f).eval (IRSProfile.domain i):=(heval f i).symm
    _=(poly g).eval (IRSProfile.domain i):=by rw[hfg]
    _=g.val i:=heval g i
- let polys:Finset (Polynomial K):=Finset.univ.image poly
- have hpolyscard:polys.card=P.card:=by
-  dsimp[polys]
+ let dTe:Finset (Polynomial K):=Finset.univ.image poly
+ have hpolyscard:dTe.card=P.card:=by
+  dsimp[dTe]
   rw[Finset.card_image_of_injective _ hinj]
   simp
- have hpolys:(polys:Set (Polynomial K)) ⊆
+ have hpolys:(dTe:Set (Polynomial K)) ⊆
    close A w:=by
   intro q hq
   obtain⟨f,_hf,rfl⟩:=Finset.mem_image.mp hq
@@ -53,40 +53,40 @@ theorem scalar_word_count{A cap}(hlist:ScalarList A cap)(w:Node→K)(P:Finset (N
     exact(heval f i).trans hfw
  obtain⟨hfinite,hbound⟩:=hlist w
  have hcount:=(Set.ncard_le_ncard hpolys hfinite).trans hbound
- have hcount':polys.card≤cap:=by simpa only[Set.ncard_coe_finset] using hcount
+ have hcount':dTe.card≤cap:=by simpa only[Set.ncard_coe_finset] using hcount
  rwa[hpolyscard] at hcount'
-theorem squared_word_count{A cap}(hlist:ScalarList A cap)
+theorem lGI{A cap}(hlist:ieM A cap)
   (hroom:(cap+1)^2≤Fintype.card K)(w:Node→ A16)(P:Finset (Node→ A16))
-  (hP:∀f∈P,f∈squaredCode∧A≤agreementCard f w):P.card≤cap:=by
+  (hP:∀f∈P,f∈ie2∧A≤ ieO f w):P.card≤cap:=by
  classical
  let flattened:=P.image flatten
  have hflat:∀f∈flattened,
-   (∀r:R16,(fun i↦f i r)∈scalarCode) ∧
-    A≤agreementCard f (flatten w):=by
+   (∀r:R16,(fun i↦f i r)∈lEx) ∧
+    A≤ ieO f (flatten w):=by
   intro f hf
   obtain⟨g,hg,rfl⟩:=Finset.mem_image.mp hf
   obtain⟨hcode,hagree⟩:=hP g hg
-  exact⟨flatten_rows_mem g hcode,hagree.trans (flatten_agreement_le g w)⟩
- have hcount:=finset_vector_list_card_le scalarCode A cap hroom
-  (scalar_word_count hlist) (flatten w) flattened hflat
+  exact⟨lEs g hcode,hagree.trans (lEr g w)⟩
+ have hcount:=kXt lEx A cap hroom
+  (lGG hlist) (flatten w) flattened hflat
  have hcard:flattened.card=P.card:=Finset.card_image_of_injective P flatten_injective
  rwa[hcard] at hcount
-theorem squared_lambda_le{A cap}(hlist:ScalarList A cap)
+theorem ie3{A cap}(hlist:ieM A cap)
   (hroom:(cap+1)^2≤Fintype.card K)(radius:ℝ)
-  (hcut:∀f w:Node→ A16,(δᵣ(w,f):ℝ)≤radius→ A≤agreementCard f w):
-  Code.Lambda (squaredCode:Set (Node→ A16)) radius≤(cap:ℕ∞):=by
+  (hcut:∀f w:Node→ A16,(δᵣ(w,f):ℝ)≤radius→ A≤ ieO f w):
+  Code.Lambda (ie2:Set (Node→ A16)) radius≤(cap:ℕ∞):=by
  classical
  apply Code.Lambda_le_iff_forall_encard_le.mpr
  intro w
- have hfinite:(Code.closeCodewordsRel (squaredCode:Set (Node→ A16)) w radius).Finite:=
+ have hfinite:(Code.closeCodewordsRel (ie2:Set (Node→ A16)) w radius).Finite:=
   Set.toFinite _
  have hcard:hfinite.toFinset.card≤cap:=by
-  apply squared_word_count hlist hroom w hfinite.toFinset
+  apply lGI hlist hroom w hfinite.toFinset
   intro f hf
   obtain⟨hcode,hclose⟩:=Code.mem_closeCodewordsRel_iff.mp (hfinite.mem_toFinset.mp hf)
   exact⟨hcode,hcut f w hclose⟩
  calc
-  (Code.closeCodewordsRel (squaredCode:Set (Node→ A16)) w radius).encard =
+  (Code.closeCodewordsRel (ie2:Set (Node→ A16)) w radius).encard =
     (hfinite.toFinset.card:ℕ∞):=hfinite.encard_eq_coe_toFinset_card
   _≤(cap:ℕ∞):=by exact_mod_cast hcard
 end
@@ -97,17 +97,17 @@ set_option maxRecDepth 12000
 set_option backward.isDefEq.respectTransparency false
 namespace P1
 noncomputable section
-open Polynomial Matrix CoreDefinitions Code FrobeniusLocator ProximityPrize.Benchmark
+open Polynomial Matrix CoreDefinitions Code ieG ProximityPrize.Benchmark
 open scoped BigOperators NNReal
-export P0 (K I Words node p k twist amplitudeDegree)
-structure BadMarkAt(A:ℕ) (u:Words) (γ:K) where
+export P0 (K I dNw node p k twist lEz)
+structure ieE(A:ℕ) (u:dNw) (γ:K) where
  support:Finset I
  decoder:(Polynomial K)
- agreement:A≤ support.card
+ lGs:A≤ support.card
  degree:decoder.degree<k
- hits:∀i∈support,decoder.eval (node i)=u 0 i+γ*u 1 i
- nonjoint:¬ (ExtendsOn node (u 0) k support∧ExtendsOn node (u 1) k support)
-structure ModelAt(maxHeight:ℕ) (u:Words) (deleted:Finset I) where
+ akt:∀i∈support,decoder.eval (node i)=u 0 i+γ*u 1 i
+ lGC:¬ (kW0 node (u 0) k support∧kW0 node (u 1) k support)
+structure lGq(maxHeight:ℕ) (u:dNw) (deleted:Finset I) where
  shift:K
  pencil₀:(Polynomial K)
  pencil₁:(Polynomial K)
@@ -119,45 +119,45 @@ structure ModelAt(maxHeight:ℕ) (u:Words) (deleted:Finset I) where
  A₀:(Polynomial K)
  A₁:(Polynomial K)
  word:I→K
- word_fixed:∀i,twist (word i)=word i
- word_deleted:∀i∈deleted,word i=0
- E_monic:E.Monic
- E_nodes:∀i,E.eval (node i)≠0
- factor_nodes:∀i∉deleted,factor.eval (node i)≠0
- coprime_factor:IsCoprime E factor
- offset_proper:Q.degree<E.degree
- offset_reduced:IsCoprime Q E
- adjacent_coprime:IsCoprime E (E.map twist)
- amplitudes_primitive:IsCoprime A₀ A₁
- first_amplitude_unit:IsCoprime A₀ E
- height_bound:E.natDegree+amplitudeDegree A₀ A₁≤ maxHeight
- first_word:∀i∉deleted,
+ lGL:∀i,twist (word i)=word i
+ lGK:∀i∈deleted,word i=0
+ lGl:E.Monic
+ lGm:∀i,E.eval (node i)≠0
+ lGx:∀i∉deleted,factor.eval (node i)≠0
+ lGw:IsCoprime E factor
+ lGD:Q.degree<E.degree
+ lGE:IsCoprime Q E
+ lGr:IsCoprime E (E.map twist)
+ lGu:IsCoprime A₀ A₁
+ lGy:IsCoprime A₀ E
+ lGB:E.natDegree+lEz A₀ A₁≤ maxHeight
+ lGz:∀i∉deleted,
   E.eval (node i)*(u 0 i+shift*u 1 i-pencil₀.eval (node i)) =
    factor.eval (node i)*A₀.eval (node i)*word i
- second_word:∀i∉deleted,
+ lGH:∀i∉deleted,
   E.eval (node i)*(u 1 i-pencil₁.eval (node i)) =
    Q.eval (node i)+factor.eval (node i)*A₁.eval (node i)*word i
-def ModelAt.overhead{h u deleted}(M:ModelAt h u deleted):ℤ:=
- (M.E.natDegree:ℤ)-M.factor.natDegree-amplitudeDegree M.A₀ M.A₁
-def ModelAt.label{h u deleted}(M:ModelAt h u deleted)(γ:K):K:=
+def lGq.gfZ{h u deleted}(M:lGq h u deleted):ℤ:=
+ (M.E.natDegree:ℤ)-M.factor.natDegree-lEz M.A₀ M.A₁
+def lGq.label{h u deleted}(M:lGq h u deleted)(γ:K):K:=
  γ-M.shift
-def ModelAt.amplitude{h u deleted}(M:ModelAt h u deleted)(γ:K):(Polynomial K):=
+def lGq.lGt{h u deleted}(M:lGq h u deleted)(γ:K):(Polynomial K):=
  M.A₀+Polynomial.C (M.label γ)*M.A₁
-def ModelAt.decoder{h u deleted}(M:ModelAt h u deleted){A:ℕ}{γ:K}
-  (B:BadMarkAt A u γ):(Polynomial K):=
+def lGq.decoder{h u deleted}(M:lGq h u deleted){A:ℕ}{γ:K}
+  (B:ieE A u γ):(Polynomial K):=
  B.decoder-M.pencil₀-Polynomial.C (M.label γ)*M.pencil₁
-structure MarkAt{A h:ℕ} {u deleted} (M:ModelAt h u deleted) (γ:K) (S:(Polynomial K)) where
- bad:BadMarkAt A u γ
- avoids_deleted:Disjoint bad.support deleted
- scalar_fixed:S.map twist=S
- scalar_degree:S=0∨(S.natDegree:ℤ)≤(k:ℤ)-1+M.overhead
- scalar_hits:∀i∈bad.support,S.eval (node i)=M.word i
- pole_unit:IsCoprime (M.amplitude γ) M.E
+structure lGp{A h:ℕ} {u deleted} (M:lGq h u deleted) (γ:K) (S:(Polynomial K)) where
+ bad:ieE A u γ
+ lGv:Disjoint bad.support deleted
+ avK:S.map twist=S
+ ggZ:S=0∨(S.natDegree:ℤ)≤(k:ℤ)-1+M.gfZ
+ gg0:∀i∈bad.support,S.eval (node i)=M.word i
+ lGF:IsCoprime (M.lGt γ) M.E
  identity:M.E*M.decoder bad-Polynomial.C (M.label γ)*M.Q =
-  M.factor*M.amplitude γ*S
-structure FamilyAt(A:ℕ) {h:ℕ} {u deleted} (M:ModelAt h u deleted) (Γ:Finset K) where
+  M.factor*M.lGt γ*S
+structure lGn(A:ℕ) {h:ℕ} {u deleted} (M:lGq h u deleted) (Γ:Finset K) where
  scalar:K→(Polynomial K)
- mark:∀γ∈Γ,MarkAt (A:=A) M γ (scalar γ)
+ aqL:∀γ∈Γ,lGp (A:=A) M γ (scalar γ)
  distinct:Set.InjOn scalar (Γ:Set K)
 end
 end P1
@@ -170,15 +170,15 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 8
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4000
-namespace K1_14_3
+namespace lER
 noncomputable section
-open K1 K1_14 Polynomial
+open K1 a6C Polynomial
 open scoped BigOperators Classical
 def c7:Prop:=
- ∀qs:Finset Surface,qs.Nonempty→(∀q∈qs,Parent q) →
-  ∃f:Equation,ProjectedProduct qs f
+ ∀qs:Finset hEX,qs.Nonempty→(∀q∈qs,Parent q) →
+  ∃f:Equation,lE2 qs f
 end
-end K1_14_3
+end lER
 end
 end Merged_Pack_K1_14_3Split
 section Merged_Fast035
@@ -187,15 +187,15 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 8
 set_option maxHeartbeats 800000
-namespace K1_14_3_4
+namespace lGo
 noncomputable section
-open K1 K1_14 K1_14_3 K1_14_3_2 Polynomial
+open K1 a6C lER lES Polynomial
 open scoped BigOperators
-def graphCutter(g:ClearedEquation):Jet:=
- C (liftEquation (clearedDx g)) +
-  (Polynomial.X (R:=Equation))*C (liftEquation g.derivative)
+def lGA(g:lEC):Jet:=
+ C (lFN (lFf g)) +
+  (Polynomial.X (R:=Equation))*C (lFN g.derivative)
 end
-end K1_14_3_4
+end lGo
 end
 end Merged_Fast035
 end Merged_Fast042
@@ -203,9 +203,9 @@ section Merged_Pack_K1_14_3_2_7Proof
 section Merged_Pack_K1_14_2_1Arithmetic
 set_option autoImplicit true
 section
-namespace K1_14_2_1
-open K1 K1_14 K1_14_2 Finset
-theorem twice_sum_linear(a b:ℤ)(n:ℕ):
+namespace lEP
+open K1 a6C dHs Finset
+theorem lGJ(a b:ℤ)(n:ℕ):
   2*(∑j∈range n,(a+b*(j:ℤ))) =
    n*(2*a+b*((n:ℤ)-1)):=by
  induction n with
@@ -214,25 +214,25 @@ theorem twice_sum_linear(a b:ℤ)(n:ℕ):
   rw[sum_range_succ,mul_add,ih]
   push_cast
   ring
-end K1_14_2_1
+end lEP
 end
 end Merged_Pack_K1_14_2_1Arithmetic
 section Merged_Pack_K1_14_2_1Split
 set_option autoImplicit true
 section
 set_option maxSynthPendingDepth 8
-namespace K1_14_2_1
+namespace lEP
 noncomputable section
-open K1 K1_14 K1_14_2 Polynomial Finset
+open K1 a6C dHs Polynomial Finset
 def c1:Prop:=
  ∀(G P R:Jet) (U e:ℕ),
-  Irreducible G→0<G.natDegree→UsesSeed G →
+  Irreducible G→0<G.natDegree→lFd G →
   P≠0→G∣P→U<p →
   (∀j i,((P.coeff j).coeff i).totalDegree≤U) →
-  (∀(i:Fin 2)(r:ℕ),r<e→G∣seedHasse i r R) →
+  (∀(i:Fin 2)(r:ℕ),r<e→G∣lF7 i r R) →
   G^e∣R
 end
-end K1_14_2_1
+end lEP
 end
 end Merged_Pack_K1_14_2_1Split
 end Merged_Pack_K1_14_3_2_7Proof

@@ -1,105 +1,112 @@
-import ProximityPrize.SubmissionLower.OrchardTwin19
-set_option autoImplicit false
+import ProximityPrize.SubmissionLower.LinearFlexGCells13v19
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
 set_option linter.all false
 set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 18000000
 set_option maxRecDepth 28000
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem rowG_2:matchG 2:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3o:m3n 0:=by decide+kernel
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem rowG_3:matchG 3:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3K:m3n 1:=by decide+kernel
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem rowG_4:matchG 4:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3L:m3n 2:=by decide+kernel
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem rowG_5:matchG 5:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3M:m3n 3:=by decide+kernel
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem rowG_0:matchG 0:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3N:m3n 4:=by decide+kernel
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem rowG_1:matchG 1:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3O:m3n 5:=by decide+kernel
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem nz5X:matchG 10:=Sea19.collect (by decide+kernel)
-theorem nz5Y:matchG 11:=Sea19.collect (by decide+kernel)
-end Aster71.Contact.LinearFlex19
+namespace aaa.adI.hI3
+theorem m3A:m3n 21 :=Kq
+theorem m3B:m3n 22 :=Kq
+theorem m3C:m3n 23 :=Kq
+theorem m3D:m3n 24 :=Kq
+theorem m3E:m3n 25 :=Kq
+theorem m3F:m3n 26 :=Kq
+theorem m3G:m3n 27 :=Kq
+theorem m3H:m3n 28 :=Kq
+theorem m3I:m3n 29 :=Kq
+theorem m3J:m3n 30 :=Kq
+end aaa.adI.hI3
 end
 end
 section
 noncomputable section
-namespace Aster71.Contact.LinearFlex19
-theorem checkedG(d:ℕ)(hd:d<31):matchG d:=by
+namespace aaa.adI.hI3
+theorem m4R(d:ℕ)(hd:d<31):m3n d:=by
  interval_cases d
- · exact rowG_0
- · exact rowG_1
- · exact rowG_2
- · exact rowG_3
- · exact rowG_4
- · exact rowG_5
- · exact rowG_6
- · exact rowG_7
- · exact rowG_8
- · exact rowG_9
- · exact nz5X
- · exact nz5Y
- · exact nz5Z
- · exact nz50
- · exact nz51
- · exact nz52
- · exact nz53
- · exact nz54
- · exact nz55
- · exact nz56
- · exact nz57
- · exact nz58
- · exact nz59
- · exact nz6a
- · exact nz6b
- · exact nz6c
- · exact nz6d
- · exact nz6e
- · exact nz6f
- · exact nz6g
- · exact nz6h
-theorem side_count:spanSize (side 158) 132178 (158*178286-132178)=42938878718870 ∧
-   (side 158).bill 0≤166158143∧(side 148).bill 0≤141654813 ∧
-   pairCost=9796953:=by
- refine⟨?_,(bill_rows (side 158) tabG1 (fun d hd=>(checkedG d hd).2.1)).trans (by decide+kernel),
-  (bill_rows (side 148) tabG2 (fun d hd=>(checkedG d hd).2.2.1)).trans (by decide+kernel), ?_⟩
- · rw[area_rows (side 158) _ tabG0 (fun d hd=>(checkedG d hd).1)]
+ · exact m3o
+ · exact m3K
+ · exact m3L
+ · exact m3M
+ · exact m3N
+ · exact m3O
+ · exact m3P
+ · exact m3Q
+ · exact m3R
+ · exact m3S
+ · exact m3p
+ · exact m3q
+ · exact m3r
+ · exact m3s
+ · exact m3t
+ · exact m3u
+ · exact m3v
+ · exact m3w
+ · exact m3x
+ · exact m3y
+ · exact m3z
+ · exact m3A
+ · exact m3B
+ · exact m3C
+ · exact m3D
+ · exact m3E
+ · exact m3F
+ · exact m3G
+ · exact m3H
+ · exact m3I
+ · exact m3J
+theorem m4S:m2i (side 158) 132167 (158*178276-132167)=42938160339445 ∧
+   (side 158).aav 0≤166158143∧(side 148).aav 0≤141654813 ∧
+   m2u=9777044:=by
+ refine⟨?_,(m2p (side 158) m4U (fun d hd=>(m4R d hd).2.1)).trans (by decide+kernel),
+  (m2p (side 148) m4V (fun d hd=>(m4R d hd).2.2.1)).trans (by decide+kernel), ?_⟩
+ · rw[m2m (side 158) _ m4T (fun d hd=>(m4R d hd).1)]
    decide+kernel
- · rw[low_rows tabG3 (fun d hd=>(checkedG d hd).2.2.2)]
+ · rw[m2r m4W (fun d hd=>(m4R d hd).2.2.2)]
    decide+kernel
-end Aster71.Contact.LinearFlex19
+end aaa.adI.hI3
 end
 end

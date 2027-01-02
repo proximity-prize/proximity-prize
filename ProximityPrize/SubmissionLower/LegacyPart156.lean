@@ -6,67 +6,67 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace Koala6971.Order2
+namespace dZX.dZY
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
 set_option maxHeartbeats 1200000
 noncomputable section
 open K1 (I K p node)
-open K1_14 (L FX Seeds Shape Jet Equation liftPoly triangle)
-open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct crtPolynomial rawBlock seedWeight nodeL seedPair MarkResidues residueAt genericCoefficients otherBlock)
+open a6C (L FX Seeds Shape Jet Equation a7X triangle)
+open dZW (ftJ SeedField dZ0 dZR kfk l3Y l6k l67 d0b kfX kbG kfL l4Y ke9)
 open Polynomial MvPolynomial
 open scoped Polynomial BigOperators
-abbrev Source2:=MvPolynomial (Fin 3) (Polynomial SeedPoly)
-abbrev RawSource2:=MvPolynomial (Fin 3) (Polynomial SeedField)
-abbrev TrueSource2(F:Type) [CommSemiring F]:=
- MvPolynomial (Fin 3) (Polynomial (K1_14_1_7.Seed F))
-abbrev JetPolys2(R:Type) [CommSemiring R]:=MvPolynomial (Fin 3) (Polynomial R)
+abbrev dZ1:=MvPolynomial (Fin 3) (Polynomial ftJ)
+abbrev fuu:=MvPolynomial (Fin 3) (Polynomial SeedField)
+abbrev kbT(F:Type) [CommSemiring F]:=
+ MvPolynomial (Fin 3) (Polynomial (kbE.Seed F))
+abbrev ftH(R:Type) [CommSemiring R]:=MvPolynomial (Fin 3) (Polynomial R)
 def hasse2{R:Type*} [CommSemiring R](f:Polynomial R):Polynomial R:=
  Polynomial.hasseDeriv 2 f
-theorem hasse2_add{R:Type*} [CommSemiring R](f g:Polynomial R):
+theorem kdJ{R:Type*} [CommSemiring R](f g:Polynomial R):
   hasse2 (f+g)=hasse2 f+hasse2 g:=
  map_add (Polynomial.hasseDeriv 2) f g
-theorem hasse2_C{R:Type*} [CommSemiring R](a:R):
+theorem kdH{R:Type*} [CommSemiring R](a:R):
   hasse2 (Polynomial.C a)=0:=by
  unfold hasse2
  ext n
  rw[Polynomial.hasseDeriv_coeff,Polynomial.coeff_zero,Polynomial.coeff_C]
  have hne:n+2≠0:=by omega
  simp[hne]
-theorem hasse2_X{R:Type*} [CommSemiring R]:
+theorem kdI{R:Type*} [CommSemiring R]:
   hasse2 (Polynomial.X (R:=R))=0:=by
  unfold hasse2
  ext n
  rw[Polynomial.hasseDeriv_coeff,Polynomial.coeff_zero,Polynomial.coeff_X]
  have hne:n+2≠1:=by omega
  simp[hne]
-theorem hasse2_mul{R:Type*} [CommSemiring R](f g:Polynomial R):
+theorem kdL{R:Type*} [CommSemiring R](f g:Polynomial R):
   hasse2 (f*g)=f*hasse2 g+f.derivative*g.derivative+hasse2 f*g:=by
  unfold hasse2
  rw[Polynomial.hasseDeriv_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
  simp only[Finset.sum_range_succ,Finset.sum_range_zero,zero_add,Nat.reduceSub,
   Polynomial.hasseDeriv_zero,Polynomial.hasseDeriv_one,LinearMap.id_apply]
-theorem hasse2_map{R S:Type*} [CommSemiring R][CommSemiring S](φ:R →+* S)
+theorem kdK{R S:Type*} [CommSemiring R][CommSemiring S](φ:R →+* S)
   (f:Polynomial R):
   hasse2 (f.map φ)=(hasse2 f).map φ:=by
  unfold hasse2
  ext n
  simp[Polynomial.hasseDeriv_coeff,Polynomial.coeff_map]
-def grade2(e:Fin 3 →₀ ℕ):ℕ:=e 0+e 1+e 2
-def jetOrder2(e:Fin 3 →₀ ℕ):ℕ:=e 1+2*e 2
-def coeffAt2(P:Source2)(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):L:=
+def ftU(e:Fin 3 →₀ ℕ):ℕ:=e 0+e 1+e 2
+def ft0(e:Fin 3 →₀ ℕ):ℕ:=e 1+2*e 2
+def ftM(P:dZ1)(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):L:=
  ((P.coeff e).coeff a).coeff u
-theorem coeffAt2_zero(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):
-  coeffAt2 0 e a u=0:=by
- simp[coeffAt2]
-theorem coeffAt2_add(P Q:Source2)(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):
-  coeffAt2 (P+Q) e a u=coeffAt2 P e a u+coeffAt2 Q e a u:=by
- simp[coeffAt2]
-theorem coeffAt2_smul(b:L)(P:Source2)(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):
-  coeffAt2 (b•P) e a u=b*coeffAt2 P e a u:=by
- simp[coeffAt2,smul_eq_mul]
-def forward2Raw{R:Type*} [CommRing R](H lift:Polynomial R):
+theorem mjk(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):
+  ftM 0 e a u=0:=by
+ simp[ftM]
+theorem ftN(P Q:dZ1)(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):
+  ftM (P+Q) e a u=ftM P e a u+ftM Q e a u:=by
+ simp[ftM]
+theorem ftO(b:L)(P:dZ1)(e:Fin 3 →₀ ℕ)(a:ℕ)(u:Fin 2 →₀ ℕ):
+  ftM (b•P) e a u=b*ftM P e a u:=by
+ simp[ftM,smul_eq_mul]
+def kdn{R:Type*} [CommRing R](H lift:Polynomial R):
   MvPolynomial (Fin 3) (Polynomial R) →ₐ[Polynomial R] MvPolynomial (Fin 3) (Polynomial R):=
  MvPolynomial.aeval
   ![MvPolynomial.C H*MvPolynomial.X 0+MvPolynomial.C lift,
@@ -74,45 +74,45 @@ def forward2Raw{R:Type*} [CommRing R](H lift:Polynomial R):
     MvPolynomial.C lift.derivative,
    MvPolynomial.C H*MvPolynomial.X 2+MvPolynomial.C H.derivative*MvPolynomial.X 1 +
     MvPolynomial.C (hasse2 H)*MvPolynomial.X 0+MvPolynomial.C (hasse2 lift)]
-def atPhysical2(x r:L):Source2 →ₐ[L] Source2:=
- let base:Polynomial SeedPoly →ₐ[L] Polynomial SeedPoly:=
-  Polynomial.eval₂AlgHom (IsScalarTower.toAlgHom L SeedPoly (Polynomial SeedPoly))
-   (Polynomial.X (R:=SeedPoly)+Polynomial.C (MvPolynomial.C x))
+def ftL(x r:L):dZ1 →ₐ[L] dZ1:=
+ let base:Polynomial ftJ →ₐ[L] Polynomial ftJ:=
+  Polynomial.eval₂AlgHom (IsScalarTower.toAlgHom L ftJ (Polynomial ftJ))
+   (Polynomial.X (R:=ftJ)+Polynomial.C (MvPolynomial.C x))
    (fun _=>Commute.all _ _)
- let ev:Source2 →ₐ[Polynomial SeedPoly] Source2:=
+ let ev:dZ1 →ₐ[Polynomial ftJ] dZ1:=
   MvPolynomial.aeval
    ![MvPolynomial.C (Polynomial.C (MvPolynomial.C r))+MvPolynomial.X 0 +
-     MvPolynomial.C (Polynomial.X (R:=SeedPoly))*MvPolynomial.X 1 -
-     MvPolynomial.C ((Polynomial.X (R:=SeedPoly))^2)*MvPolynomial.X 2,
+     MvPolynomial.C (Polynomial.X (R:=ftJ))*MvPolynomial.X 1 -
+     MvPolynomial.C ((Polynomial.X (R:=ftJ))^2)*MvPolynomial.X 2,
     MvPolynomial.X 1,
     MvPolynomial.X 2]
  (ev.restrictScalars L).comp (MvPolynomial.mapAlgHom (R:=L) base)
-def physical2(word:I→ L)(m:ℕ):Submodule L Source2 where
+def ft7(word:I→ L)(m:ℕ):Submodule L dZ1 where
  carrier:={P | ∀i e a u,a+3*e 0< m →
-  coeffAt2 (atPhysical2 (nodeL i) (word i) P) e a u=0}
- zero_mem':=by intro _ _ _ _ _;simp[coeffAt2]
+  ftM (ftL (d0b i) (word i) P) e a u=0}
+ zero_mem':=by intro _ _ _ _ _;simp[ftM]
  add_mem':=by
   intro P Q hP hQ i e a u hlt
-  rw[map_add,coeffAt2_add,hP i e a u hlt,hQ i e a u hlt,add_zero]
+  rw[map_add,ftN,hP i e a u hlt,hQ i e a u hlt,add_zero]
  smul_mem':=by
   intro b P hP i e a u hlt
-  rw[map_smul,coeffAt2_smul,hP i e a u hlt,mul_zero]
-def evalSeedAt(z:K):SeedPoly →+* L:=
- (MvPolynomial.aeval (R:=L) (seedPair z)).toRingHom
-def evalAt2(P:Source2)(z:K)(S:Polynomial K):Polynomial L:=
- let base:Polynomial SeedPoly →+* Polynomial L:=Polynomial.mapRingHom (evalSeedAt z)
- let sL:=liftPoly S
+  rw[map_smul,ftO,hP i e a u hlt,mul_zero]
+def kc7(z:K):ftJ →+* L:=
+ (MvPolynomial.aeval (R:=L) (kfX z)).toRingHom
+def kc6(P:dZ1)(z:K)(S:Polynomial K):Polynomial L:=
+ let base:Polynomial ftJ →+* Polynomial L:=Polynomial.mapRingHom (kc7 z)
+ let sL:=a7X S
  MvPolynomial.eval₂Hom base ![sL,sL.derivative,hasse2 sL] P
-theorem evalAt2_add(P Q:Source2)(z:K)(S:Polynomial K):
-  evalAt2 (P+Q) z S=evalAt2 P z S+evalAt2 Q z S:=
+theorem mjr(P Q:dZ1)(z:K)(S:Polynomial K):
+  kc6 (P+Q) z S=kc6 P z S+kc6 Q z S:=
  map_add _ P Q
-theorem evalAt2_mul(P Q:Source2)(z:K)(S:Polynomial K):
-  evalAt2 (P*Q) z S=evalAt2 P z S*evalAt2 Q z S:=
+theorem mjs(P Q:dZ1)(z:K)(S:Polynomial K):
+  kc6 (P*Q) z S=kc6 P z S*kc6 Q z S:=
  map_mul _ P Q
-theorem evalAt2_C(f:Polynomial SeedPoly)(z:K)(S:Polynomial K):
-  evalAt2 (MvPolynomial.C f) z S=f.map (evalSeedAt z):=by
- simp[evalAt2]
-theorem cubic_remainder_dvd(f:Polynomial L)(x r:L)(hval:f.eval x=r):
+theorem mjq(f:Polynomial ftJ)(z:K)(S:Polynomial K):
+  kc6 (MvPolynomial.C f) z S=f.map (kc7 z):=by
+ simp[kc6]
+theorem mjp(f:Polynomial L)(x r:L)(hval:f.eval x=r):
   (Polynomial.X-Polynomial.C x)^3 ∣
    f-Polynomial.C r-(Polynomial.X-Polynomial.C x)*f.derivative +
     (Polynomial.X-Polynomial.C x)^2*hasse2 f:=by
@@ -220,11 +220,11 @@ theorem cubic_remainder_dvd(f:Polynomial L)(x r:L)(hval:f.eval x=r):
   rw[Polynomial.taylor_X,map_neg,sub_eq_add_neg]
  rw[hXneg] at hback
  exact hback
-def mapPolyCoeffFun(f:SeedPoly →ₗ[L] SeedPoly)(p:Polynomial SeedPoly):Polynomial SeedPoly:=
+def mjv(f:ftJ →ₗ[L] ftJ)(p:Polynomial ftJ):Polynomial ftJ:=
  ∑a∈p.support,Polynomial.monomial a (f (p.coeff a))
-theorem coeff_mapPolyCoeffFun(f:SeedPoly →ₗ[L] SeedPoly)(p:Polynomial SeedPoly)(a:ℕ):
-  (mapPolyCoeffFun f p).coeff a=f (p.coeff a):=by
- unfold mapPolyCoeffFun
+theorem mjm(f:ftJ →ₗ[L] ftJ)(p:Polynomial ftJ)(a:ℕ):
+  (mjv f p).coeff a=f (p.coeff a):=by
+ unfold mjv
  rw[Polynomial.finsetSum_coeff]
  by_cases ha:a∈p.support
  · rw[Finset.sum_eq_single a]
@@ -234,23 +234,23 @@ theorem coeff_mapPolyCoeffFun(f:SeedPoly →ₗ[L] SeedPoly)(p:Polynomial SeedPo
  · rw[Finset.sum_eq_zero]
    · rw[Polynomial.notMem_support_iff.mp ha,map_zero]
    · intro b hb;simp[Polynomial.coeff_monomial,show b≠a from fun h=>ha (h ▸ hb)]
-def mapPolyCoeff(f:SeedPoly →ₗ[L] SeedPoly):Polynomial SeedPoly →ₗ[L] Polynomial SeedPoly where
- toFun:=mapPolyCoeffFun f
+def mju(f:ftJ →ₗ[L] ftJ):Polynomial ftJ →ₗ[L] Polynomial ftJ where
+ toFun:=mjv f
  map_add' p q:=by
   apply Polynomial.ext;intro a
-  rw[Polynomial.coeff_add,coeff_mapPolyCoeffFun,coeff_mapPolyCoeffFun,coeff_mapPolyCoeffFun,
+  rw[Polynomial.coeff_add,mjm,mjm,mjm,
    Polynomial.coeff_add,map_add]
  map_smul' c p:=by
   apply Polynomial.ext;intro a
-  simp only[RingHom.id_apply,AddMonoidAlgebra.coeff_smul_apply,coeff_mapPolyCoeffFun,map_smul]
-theorem coeff_mapPolyCoeff(f:SeedPoly →ₗ[L] SeedPoly)(p:Polynomial SeedPoly)(a:ℕ):
-  (mapPolyCoeff f p).coeff a=f (p.coeff a):=coeff_mapPolyCoeffFun f p a
-def mapSource2CoeffFun(f:Polynomial SeedPoly →ₗ[L] Polynomial SeedPoly)(P:Source2):Source2:=
+  simp only[RingHom.id_apply,AddMonoidAlgebra.coeff_smul_apply,mjm,map_smul]
+theorem mjl(f:ftJ →ₗ[L] ftJ)(p:Polynomial ftJ)(a:ℕ):
+  (mju f p).coeff a=f (p.coeff a):=mjm f p a
+def mjx(f:Polynomial ftJ →ₗ[L] Polynomial ftJ)(P:dZ1):dZ1:=
  ∑e∈P.support,MvPolynomial.monomial e (f (P.coeff e))
-theorem coeff_mapSource2CoeffFun(f:Polynomial SeedPoly →ₗ[L] Polynomial SeedPoly)
-  (P:Source2)(e:Fin 3 →₀ ℕ):
-  (mapSource2CoeffFun f P).coeff e=f (P.coeff e):=by
- unfold mapSource2CoeffFun
+theorem mjo(f:Polynomial ftJ →ₗ[L] Polynomial ftJ)
+  (P:dZ1)(e:Fin 3 →₀ ℕ):
+  (mjx f P).coeff e=f (P.coeff e):=by
+ unfold mjx
  rw[MvPolynomial.coeff_sum]
  by_cases he:e∈P.support
  · rw[Finset.sum_eq_single e]
@@ -260,80 +260,80 @@ theorem coeff_mapSource2CoeffFun(f:Polynomial SeedPoly →ₗ[L] Polynomial Seed
  · rw[Finset.sum_eq_zero]
    · rw[MvPolynomial.notMem_support_iff.mp he,map_zero]
    · intro d hd;simp[MvPolynomial.coeff_monomial,show d≠e from fun h=>he (h ▸ hd)]
-def mapSource2Coeff(f:Polynomial SeedPoly →ₗ[L] Polynomial SeedPoly):Source2 →ₗ[L] Source2 where
- toFun:=mapSource2CoeffFun f
+def mjw(f:Polynomial ftJ →ₗ[L] Polynomial ftJ):dZ1 →ₗ[L] dZ1 where
+ toFun:=mjx f
  map_add' P Q:=by
   apply MvPolynomial.ext;intro e
-  rw[MvPolynomial.coeff_add,coeff_mapSource2CoeffFun,coeff_mapSource2CoeffFun,
-   coeff_mapSource2CoeffFun,MvPolynomial.coeff_add,map_add]
+  rw[MvPolynomial.coeff_add,mjo,mjo,
+   mjo,MvPolynomial.coeff_add,map_add]
  map_smul' c P:=by
   apply MvPolynomial.ext;intro e
-  simp only[RingHom.id_apply,MvPolynomial.coeff_smul,coeff_mapSource2CoeffFun,map_smul]
-theorem coeff_mapSource2Coeff(f:Polynomial SeedPoly →ₗ[L] Polynomial SeedPoly)
-  (P:Source2)(e:Fin 3 →₀ ℕ):
-  (mapSource2Coeff f P).coeff e=f (P.coeff e):=coeff_mapSource2CoeffFun f P e
-def sourceHasse2(i:Fin 2)(r:ℕ):Source2 →ₗ[L] Source2:=
- mapSource2Coeff (mapPolyCoeff (K1_14_1_3.seedCoeff (R:=L) i r))
-theorem nam8(i:Fin 2)(r:ℕ)(P:Source2)(e:Fin 3 →₀ ℕ)(a:ℕ)
+  simp only[RingHom.id_apply,MvPolynomial.coeff_smul,mjo,map_smul]
+theorem mjn(f:Polynomial ftJ →ₗ[L] Polynomial ftJ)
+  (P:dZ1)(e:Fin 3 →₀ ℕ):
+  (mjw f P).coeff e=f (P.coeff e):=mjo f P e
+def kgc(i:Fin 2)(r:ℕ):dZ1 →ₗ[L] dZ1:=
+ mjw (mju (kbD.kfS (R:=L) i r))
+theorem kco(i:Fin 2)(r:ℕ)(P:dZ1)(e:Fin 3 →₀ ℕ)(a:ℕ)
   (u:Fin 2 →₀ ℕ):
-  coeffAt2 (sourceHasse2 i r P) e a u =
-   ((K1_14_1_3.seedCoeff (R:=L) i r ((P.coeff e).coeff a))).coeff u:=by
- simp only[coeffAt2,sourceHasse2,coeff_mapSource2Coeff,coeff_mapPolyCoeff]
-theorem seedCoeff_coeff_eq(i:Fin 2)(r:ℕ)(P:SeedPoly)(u:Fin 2 →₀ ℕ):
-  (K1_14_1_3.seedCoeff (R:=L) i r P).coeff u =
+  ftM (kgc i r P) e a u =
+   ((kbD.kfS (R:=L) i r ((P.coeff e).coeff a))).coeff u:=by
+ simp only[ftM,kgc,mjn,mjl]
+theorem kfT(i:Fin 2)(r:ℕ)(P:ftJ)(u:Fin 2 →₀ ℕ):
+  (kbD.kfS (R:=L) i r P).coeff u =
    ((u i+r).choose r:L)*P.coeff (u+Finsupp.single i r):=by
- rw[K1_14_1_3.seedCoeff]
- change ((K1_14_1_3.translation i P).coeff r).coeff u=_
+ rw[kbD.kfS]
+ change ((kbD.translation i P).coeff r).coeff u=_
  rw[P.as_sum,map_sum,Polynomial.finsetSum_coeff,MvPolynomial.coeff_sum]
  have hterm:∀v∈P.support,
-   ((K1_14_1_3.translation i (MvPolynomial.monomial v (P.coeff v))).coeff r).coeff u =
+   ((kbD.translation i (MvPolynomial.monomial v (P.coeff v))).coeff r).coeff u =
     if v=u+Finsupp.single i r then ((u i+r).choose r:L)*P.coeff v else 0:=by
   intro v _
-  have htr:K1_14_1_3.translation i (MvPolynomial.monomial v (P.coeff v)) =
+  have htr:kbD.translation i (MvPolynomial.monomial v (P.coeff v)) =
     Polynomial.C (MvPolynomial.monomial (v-Finsupp.single i (v i)) (P.coeff v)) *
      (Polynomial.C (MvPolynomial.X i)+Polynomial.X)^(v i):=by
    rw[MvPolynomial.monomial_eq,map_mul,Finsupp.prod_fintype _ _ (by intro j;simp),
     Fin.prod_univ_two]
-   have hC:K1_14_1_3.translation i (MvPolynomial.C (P.coeff v)) =
+   have hC:kbD.translation i (MvPolynomial.C (P.coeff v)) =
      Polynomial.C (MvPolynomial.C (P.coeff v)):=by
-    simp[K1_14_1_3.translation]
+    simp[kbD.translation]
    fin_cases i
    · have hsub:MvPolynomial.monomial (v-Finsupp.single (0:Fin 2) (v 0)) (P.coeff v) =
        MvPolynomial.C (P.coeff v)*MvPolynomial.X 1^(v 1):=by
       rw[MvPolynomial.monomial_eq,Finsupp.prod_fintype _ _ (by intro j;simp),Fin.prod_univ_two]
       simp
-     change K1_14_1_3.translation (0:Fin 2) (MvPolynomial.C (P.coeff v)) *
-       K1_14_1_3.translation (0:Fin 2) (MvPolynomial.X 0^v 0*MvPolynomial.X 1^v 1) =
+     change kbD.translation (0:Fin 2) (MvPolynomial.C (P.coeff v)) *
+       kbD.translation (0:Fin 2) (MvPolynomial.X 0^v 0*MvPolynomial.X 1^v 1) =
       Polynomial.C (MvPolynomial.monomial (v-Finsupp.single (0:Fin 2) (v 0)) (P.coeff v)) *
        (Polynomial.C (MvPolynomial.X 0)+Polynomial.X)^v 0
      rw[hsub,map_mul,map_pow,map_pow,map_mul,map_pow]
-     simp only[K1_14_1_3.translation,MvPolynomial.aeval_C,MvPolynomial.aeval_X,ite_true]
+     simp only[kbD.translation,MvPolynomial.aeval_C,MvPolynomial.aeval_X,ite_true]
      have h10:((1:Fin 2)=0)=False:=by decide
      simp only[h10,ite_false,add_zero]
-     have halg:algebraMap L (Polynomial SeedPoly) (P.coeff v) =
+     have halg:algebraMap L (Polynomial ftJ) (P.coeff v) =
        Polynomial.C (MvPolynomial.C (P.coeff v)):=rfl
      rw[halg];ring
    · have hsub:MvPolynomial.monomial (v-Finsupp.single (1:Fin 2) (v 1)) (P.coeff v) =
        MvPolynomial.C (P.coeff v)*MvPolynomial.X 0^(v 0):=by
       rw[MvPolynomial.monomial_eq,Finsupp.prod_fintype _ _ (by intro j;simp),Fin.prod_univ_two]
       simp
-     change K1_14_1_3.translation (1:Fin 2) (MvPolynomial.C (P.coeff v)) *
-       K1_14_1_3.translation (1:Fin 2) (MvPolynomial.X 0^v 0*MvPolynomial.X 1^v 1) =
+     change kbD.translation (1:Fin 2) (MvPolynomial.C (P.coeff v)) *
+       kbD.translation (1:Fin 2) (MvPolynomial.X 0^v 0*MvPolynomial.X 1^v 1) =
       Polynomial.C (MvPolynomial.monomial (v-Finsupp.single (1:Fin 2) (v 1)) (P.coeff v)) *
        (Polynomial.C (MvPolynomial.X 1)+Polynomial.X)^v 1
      rw[hsub,map_mul,map_pow,map_pow,map_mul,map_pow]
-     simp only[K1_14_1_3.translation,MvPolynomial.aeval_C,MvPolynomial.aeval_X,ite_true]
+     simp only[kbD.translation,MvPolynomial.aeval_C,MvPolynomial.aeval_X,ite_true]
      have h01:((0:Fin 2)=1)=False:=by decide
      simp only[h01,ite_false,add_zero]
-     have halg:algebraMap L (Polynomial SeedPoly) (P.coeff v) =
+     have halg:algebraMap L (Polynomial ftJ) (P.coeff v) =
        Polynomial.C (MvPolynomial.C (P.coeff v)):=rfl
      rw[halg];ring
   rw[htr,Polynomial.coeff_C_mul]
   rw[add_comm (Polynomial.C (MvPolynomial.X i)),add_pow,Polynomial.finsetSum_coeff]
   have hbin:(∑m∈Finset.range (v i+1),
     (Polynomial.X^m*Polynomial.C (MvPolynomial.X i)^(v i-m) *
-     (((v i).choose m:ℕ):Polynomial SeedPoly)).coeff r) =
-    if r≤v i then MvPolynomial.X i^(v i-r)*((v i).choose r:SeedPoly) else 0:=by
+     (((v i).choose m:ℕ):Polynomial ftJ)).coeff r) =
+    if r≤v i then MvPolynomial.X i^(v i-r)*((v i).choose r:ftJ) else 0:=by
    split_ifs with hle
    · rw[Finset.sum_eq_single r]
      · rw[←map_pow Polynomial.C, ←Polynomial.C_eq_natCast,mul_assoc, ←map_mul Polynomial.C,
@@ -392,43 +392,43 @@ theorem seedCoeff_coeff_eq(i:Fin 2)(r:ℕ)(P:SeedPoly)(u:Fin 2 →₀ ℕ):
  · rw[Finset.sum_ite_eq' P.support (u+Finsupp.single i r)]
    have hz:P.coeff (u+Finsupp.single i r)=0:=MvPolynomial.notMem_support_iff.mp hmem
    simp[hmem,hz]
-theorem naE7(x rL:L)(i:Fin 2)(r:ℕ)(Q:Source2):
-  atPhysical2 x rL (sourceHasse2 i r Q)=sourceHasse2 i r (atPhysical2 x rL Q):=by
+theorem kb1(x rL:L)(i:Fin 2)(r:ℕ)(Q:dZ1):
+  ftL x rL (kgc i r Q)=kgc i r (ftL x rL Q):=by
  induction Q using MvPolynomial.induction_on' with
  | add P₁ P₂ h₁ h₂=>simp only[map_add,h₁,h₂]
  | monomial e f=>
   induction f using Polynomial.induction_on' with
   | add f₁ f₂ h₁ h₂=>simp only[map_add (MvPolynomial.monomial e),map_add,h₁,h₂]
   | monomial a c=>
-   have hfac (s:SeedPoly):MvPolynomial.monomial e (Polynomial.monomial a s) =
-     MvPolynomial.C (Polynomial.C s)*MvPolynomial.monomial e (Polynomial.monomial a (1:SeedPoly)):=by
+   have hfac (s:ftJ):MvPolynomial.monomial e (Polynomial.monomial a s) =
+     MvPolynomial.C (Polynomial.C s)*MvPolynomial.monomial e (Polynomial.monomial a (1:ftJ)):=by
     rw[MvPolynomial.C_mul_monomial,Polynomial.C_mul_monomial,mul_one]
-   have hsh_mon (s:SeedPoly):
-     sourceHasse2 i r (MvPolynomial.monomial e (Polynomial.monomial a s)) =
-      MvPolynomial.monomial e (Polynomial.monomial a (K1_14_1_3.seedCoeff i r s)):=by
+   have hsh_mon (s:ftJ):
+     kgc i r (MvPolynomial.monomial e (Polynomial.monomial a s)) =
+      MvPolynomial.monomial e (Polynomial.monomial a (kbD.kfS i r s)):=by
     apply MvPolynomial.ext;intro e'
     apply Polynomial.ext;intro a'
-    rw[sourceHasse2,coeff_mapSource2Coeff,coeff_mapPolyCoeff,
+    rw[kgc,mjn,mjl,
      MvPolynomial.coeff_monomial,MvPolynomial.coeff_monomial]
     split_ifs
     · simp only[Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs<;>simp
     · simp
-   have hsh_mul_L (s:SeedPoly) (M:Source2)
+   have hsh_mul_L (s:ftJ) (M:dZ1)
      (hM:∀e' a', ∃c':L,(M.coeff e').coeff a'=MvPolynomial.C c'):
-     sourceHasse2 i r (MvPolynomial.C (Polynomial.C s)*M) =
-      MvPolynomial.C (Polynomial.C (K1_14_1_3.seedCoeff i r s))*M:=by
+     kgc i r (MvPolynomial.C (Polynomial.C s)*M) =
+      MvPolynomial.C (Polynomial.C (kbD.kfS i r s))*M:=by
     apply MvPolynomial.ext;intro e'
     apply Polynomial.ext;intro a'
-    rw[sourceHasse2,coeff_mapSource2Coeff,coeff_mapPolyCoeff,MvPolynomial.coeff_C_mul,
+    rw[kgc,mjn,mjl,MvPolynomial.coeff_C_mul,
      MvPolynomial.coeff_C_mul,Polynomial.coeff_C_mul,Polynomial.coeff_C_mul]
     obtain⟨c',hc'⟩:=hM e' a'
     rw[hc',mul_comm s, ←MvPolynomial.smul_eq_C_mul,map_smul,MvPolynomial.smul_eq_C_mul,mul_comm]
-   have hat_C (s:SeedPoly):
-     atPhysical2 x rL (MvPolynomial.C (Polynomial.C s))=MvPolynomial.C (Polynomial.C s):=by
-    simp[atPhysical2]
-   let M:=atPhysical2 x rL (MvPolynomial.monomial e (Polynomial.monomial a (1:SeedPoly)))
+   have hat_C (s:ftJ):
+     ftL x rL (MvPolynomial.C (Polynomial.C s))=MvPolynomial.C (Polynomial.C s):=by
+    simp[ftL]
+   let M:=ftL x rL (MvPolynomial.monomial e (Polynomial.monomial a (1:ftJ)))
    have hM_const:∀e' a', ∃c':L,(M.coeff e').coeff a'=MvPolynomial.C c':=by
-    let emb:MvPolynomial (Fin 3) (Polynomial L) →+* Source2:=
+    let emb:MvPolynomial (Fin 3) (Polynomial L) →+* dZ1:=
      MvPolynomial.map (Polynomial.mapRingHom MvPolynomial.C)
     have hM_mem:∃M0:MvPolynomial (Fin 3) (Polynomial L),emb M0=M:=by
      let baseL:Polynomial L →ₐ[L] Polynomial L:=
@@ -442,14 +442,14 @@ theorem naE7(x rL:L)(i:Fin 2)(r:ℕ)(Q:Source2):
         MvPolynomial.X 1,MvPolynomial.X 2]
      let atL:=(evL.restrictScalars L).comp (MvPolynomial.mapAlgHom (R:=L) baseL)
      refine⟨atL (MvPolynomial.monomial e (Polynomial.monomial a (1:L))), ?_⟩
-     have hcomm:emb.comp atL.toRingHom=(atPhysical2 x rL).toRingHom.comp emb:=by
+     have hcomm:emb.comp atL.toRingHom=(ftL x rL).toRingHom.comp emb:=by
       apply MvPolynomial.ringHom_ext
       · intro p
         induction p using Polynomial.induction_on' with
         | add p₁ p₂ h₁ h₂=>simp only[map_add,h₁,h₂]
         | monomial k b=>
-         simp[emb,atL,atPhysical2,baseL,evL,Polynomial.eval₂_monomial]
-      · intro j;fin_cases j<;>simp[emb,atL,atPhysical2,evL]
+         simp[emb,atL,ftL,baseL,evL,Polynomial.eval₂_monomial]
+      · intro j;fin_cases j<;>simp[emb,atL,ftL,evL]
      have h1:=RingHom.congr_fun hcomm (MvPolynomial.monomial e (Polynomial.monomial a (1:L)))
      simpa[emb,M] using h1
     obtain⟨M0,hM0⟩:=hM_mem
@@ -457,42 +457,42 @@ theorem naE7(x rL:L)(i:Fin 2)(r:ℕ)(Q:Source2):
     refine⟨(M0.coeff e').coeff a', ?_⟩
     rw[←hM0]
     simp[emb,MvPolynomial.coeff_map,Polynomial.coeff_map]
-   rw[hsh_mon,hfac (K1_14_1_3.seedCoeff i r c),hfac c,map_mul,map_mul,hat_C,hat_C,
+   rw[hsh_mon,hfac (kbD.kfS i r c),hfac c,map_mul,map_mul,hat_C,hat_C,
     hsh_mul_L c M hM_const]
 end
-end Koala6971.Order2
-namespace Koala7000.IsolatedJet22J
+end dZX.dZY
+namespace dRo.dTh
 set_option autoImplicit false
 open Polynomial MvPolynomial
 open K1 (K)
-open K1_14 (L liftPoly)
-open Koala6971.Order2 (hasse2)
-abbrev p7000:ℕ:=2130706433
-def Support3Cap(d t u a:ℕ):Set (Fin 4 →₀ ℕ):=
+open a6C (L a7X)
+open dZX.dZY (hasse2)
+abbrev bb9:ℕ:=2130706433
+def mji(d t u a:ℕ):Set (Fin 4 →₀ ℕ):=
  {m | m 0+m 1+m 2≤d∧m 1+m 2≤t∧m 2≤u∧m 3≤a}
-def nbB7(d t u:ℕ):Set (Fin 3 →₀ ℕ):=
+def mjj(d t u:ℕ):Set (Fin 3 →₀ ℕ):=
  {m | m 0+m 1+m 2≤d∧m 1+m 2≤t∧m 2≤u}
-theorem support3Cap_finite(d t u a:ℕ):(Support3Cap d t u a).Finite:=by
+theorem mjz(d t u a:ℕ):(mji d t u a).Finite:=by
  refine(Finsupp.finite_of_degree_le (d+a)).subset ?_
  intro m hm
  rw[Set.mem_ofPred_eq,Finsupp.degree_eq_sum,Fin.sum_univ_four]
  exact Nat.add_le_add hm.1 hm.2.2.2
-instance instFiniteSupport3Cap (d t u a:ℕ):Finite (Support3Cap d t u a):=
- (support3Cap_finite d t u a).to_subtype
-theorem neq2(d t u:ℕ):(nbB7 d t u).Finite:=by
+instance mjt (d t u a:ℕ):Finite (mji d t u a):=
+ (mjz d t u a).to_subtype
+theorem mjy(d t u:ℕ):(mjj d t u).Finite:=by
  refine(Finsupp.finite_of_degree_le d).subset ?_
  intro m hm
  rw[Set.mem_ofPred_eq,Finsupp.degree_eq_sum,Fin.sum_univ_three]
  exact hm.1
 noncomputable section
-abbrev BaseField:=FractionRing (Polynomial L)
-abbrev Poly4:=MvPolynomial (Fin 4) BaseField
-abbrev RatZ:=FractionRing (Polynomial BaseField)
-abbrev Poly3Z:=MvPolynomial (Fin 3) RatZ
-def toPoly3Z:Poly4 →+* Poly3Z:=
+abbrev dVZ:=FractionRing (Polynomial L)
+abbrev bdH:=MvPolynomial (Fin 4) dVZ
+abbrev gdz:=FractionRing (Polynomial dVZ)
+abbrev Poly3Z:=MvPolynomial (Fin 3) gdz
+def toPoly3Z:bdH →+* Poly3Z:=
  MvPolynomial.eval₂Hom
-  (MvPolynomial.C.comp ((algebraMap (Polynomial BaseField) RatZ).comp Polynomial.C))
+  (MvPolynomial.C.comp ((algebraMap (Polynomial dVZ) gdz).comp Polynomial.C))
   ![MvPolynomial.X 0,MvPolynomial.X 1,MvPolynomial.X 2,
-   MvPolynomial.C (algebraMap (Polynomial BaseField) RatZ Polynomial.X)]
+   MvPolynomial.C (algebraMap (Polynomial dVZ) gdz Polynomial.X)]
 end
-end Koala7000.IsolatedJet22J
+end dRo.dTh

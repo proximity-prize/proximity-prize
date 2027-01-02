@@ -6,13 +6,13 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace CurveFiberDeg7000
+namespace ge0
 set_option autoImplicit false
 open IsLocalRing Polynomial
 open scoped Polynomial nonZeroDivisors
-open LocalSurface2D7000 SurfaceAtlas7000 SurfaceBlowup7000 SurfaceInter7000 SurfaceCanonical7000 SurfaceCover7000
+open k4t gfm gfn gfq gfo lfe
 section SwapAndFibers
-noncomputable def swapPoly2(C:Type*)[Field C]:
+noncomputable def lhe(C:Type*)[Field C]:
   Polynomial (Polynomial C) ≃ₐ[C] Polynomial (Polynomial C):=by
  let φC:Polynomial C →+* Polynomial (Polynomial C):=
   (Polynomial.aeval (R:=C) (Polynomial.X:Polynomial (Polynomial C))).toRingHom
@@ -48,44 +48,44 @@ noncomputable def swapPoly2(C:Type*)[Field C]:
    rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,map_mul,map_pow,hs_X,hs_C_X,
     hs_C_inv q]
  exact AlgEquiv.ofAlgHom s s hs_invol hs_invol
-lemma swapPoly2_C_X(C:Type*)[Field C]:
-  swapPoly2 C (Polynomial.C Polynomial.X)=Polynomial.X:=by
- unfold swapPoly2
+lemma lhf(C:Type*)[Field C]:
+  lhe C (Polynomial.C Polynomial.X)=Polynomial.X:=by
+ unfold lhe
  change Polynomial.eval₂
    (Polynomial.aeval (R:=C) (Polynomial.X:Polynomial (Polynomial C))).toRingHom
    (Polynomial.C Polynomial.X) (Polynomial.C Polynomial.X)=Polynomial.X
  rw[Polynomial.eval₂_C];exact Polynomial.aeval_X _
-lemma swapPoly2_X(C:Type*)[Field C]:
-  swapPoly2 C Polynomial.X=Polynomial.C Polynomial.X:=by
- unfold swapPoly2;exact Polynomial.eval₂_X _ _
-lemma nc0a(C:Type*)[Field C](p:Polynomial (Polynomial C)):
-  swapPoly2 C (swapPoly2 C p)=p:=
- (swapPoly2 C).symm_apply_apply p
-lemma nbB2(C:Type*)[Field C]:
-  (naY5 C 0 (Polynomial.C Polynomial.X)).1=K0Field.X0 C:=by
- unfold naY5;simpa using evalPoly2_C_X (C:=C) (K0Field.X0 C) (K0Field.z0 C)
-lemma nbB3(C:Type*)[Field C]:
-  (naY5 C 0 Polynomial.X).1=K0Field.z0 C:=by
- unfold naY5;simpa using evalPoly2_X (C:=C) (K0Field.X0 C) (K0Field.z0 C)
-noncomputable def swapK0(C:Type*)[Field C]:K0Field C ≃ₐ[C] K0Field C:=by
- let A0:=(nai2 C).affineChart 0
- have:IsFractionRing A0 (K0Field C):=(nai2 C).affineChart_isFractionRing 0
- let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=naY5 C 0
- let eA:A0 ≃ₐ[C] A0:=e0.symm.trans ((swapPoly2 C).trans e0)
+lemma lhg(C:Type*)[Field C]:
+  lhe C Polynomial.X=Polynomial.C Polynomial.X:=by
+ unfold lhe;exact Polynomial.eval₂_X _ _
+lemma lhh(C:Type*)[Field C](p:Polynomial (Polynomial C)):
+  lhe C (lhe C p)=p:=
+ (lhe C).symm_apply_apply p
+lemma lge(C:Type*)[Field C]:
+  (k77 C 0 (Polynomial.C Polynomial.X)).1=k74.X0 C:=by
+ unfold k77;simpa using k8n (C:=C) (k74.X0 C) (k74.z0 C)
+lemma lgf(C:Type*)[Field C]:
+  (k77 C 0 Polynomial.X).1=k74.z0 C:=by
+ unfold k77;simpa using k8o (C:=C) (k74.X0 C) (k74.z0 C)
+noncomputable def lg9(C:Type*)[Field C]:k74 C ≃ₐ[C] k74 C:=by
+ let A0:=(k76 C).k6K 0
+ have:IsFractionRing A0 (k74 C):=(k76 C).k6M 0
+ let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=k77 C 0
+ let eA:A0 ≃ₐ[C] A0:=e0.symm.trans ((lhe C).trans e0)
  have heA_invol:∀a:A0,eA (eA a)=a:=fun a=>by
-  change e0 (swapPoly2 C (e0.symm (e0 (swapPoly2 C (e0.symm a)))))=a
-  rw[e0.symm_apply_apply,nc0a,e0.apply_symm_apply]
+  change e0 (lhe C (e0.symm (e0 (lhe C (e0.symm a)))))=a
+  rw[e0.symm_apply_apply,lhh,e0.apply_symm_apply]
  have hu:∀s:nonZeroDivisors A0,IsUnit ((A0.val.toRingHom.comp eA.toRingHom) s.1):=fun s=>
   isUnit_iff_ne_zero.mpr fun h0=>
    nonZeroDivisors.ne_zero s.2 (eA.injective ((Subtype.ext h0).trans (map_zero eA).symm))
- let fRing:K0Field C →+* K0Field C:=IsLocalization.lift (M:=nonZeroDivisors A0) hu
+ let fRing:k74 C →+* k74 C:=IsLocalization.lift (M:=nonZeroDivisors A0) hu
  have hf_A0:∀a:A0,fRing a.1=(eA a).1:=fun a=>IsLocalization.lift_eq hu a
- let f:K0Field C →ₐ[C] K0Field C:=
+ let f:k74 C →ₐ[C] k74 C:=
   { fRing with
     commutes':=fun c=>by
-     change fRing (algebraMap C A0 c).1=algebraMap C (K0Field C) c
+     change fRing (algebraMap C A0 c).1=algebraMap C (k74 C) c
      rw[hf_A0,eA.commutes];rfl }
- have hf_invol:f.comp f=AlgHom.id C (K0Field C):=by
+ have hf_invol:f.comp f=AlgHom.id C (k74 C):=by
   refine AlgHom.ext fun x=> ?_
   change fRing (fRing x)=x
   obtain⟨⟨a,s⟩,hxs⟩:=IsLocalization.surj (nonZeroDivisors A0) x
@@ -94,38 +94,38 @@ noncomputable def swapK0(C:Type*)[Field C]:K0Field C ≃ₐ[C] K0Field C:=by
   rw[hx_eq,map_div₀,map_div₀,hf_A0 a,hf_A0 s.1,hf_A0 (eA a),hf_A0 (eA s.1),
    heA_invol a,heA_invol s.1]
  exact AlgEquiv.ofAlgHom f f hf_invol hf_invol
-lemma na2n(C:Type*)[Field C](x:K0Field C):
-  swapK0 C (swapK0 C x)=x:=
- (swapK0 C).symm_apply_apply x
-lemma nb5Q(C:Type*)[Field C]:
-  swapK0 C (K0Field.X0 C)=K0Field.z0 C:=by
- let A0:=(nai2 C).affineChart 0
- have:IsFractionRing A0 (K0Field C):=(nai2 C).affineChart_isFractionRing 0
- let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=naY5 C 0
+lemma lhc(C:Type*)[Field C](x:k74 C):
+  lg9 C (lg9 C x)=x:=
+ (lg9 C).symm_apply_apply x
+lemma lha(C:Type*)[Field C]:
+  lg9 C (k74.X0 C)=k74.z0 C:=by
+ let A0:=(k76 C).k6K 0
+ have:IsFractionRing A0 (k74 C):=(k76 C).k6M 0
+ let e0:Polynomial (Polynomial C) ≃ₐ[C] A0:=k77 C 0
  let xA:A0:=e0 (Polynomial.C Polynomial.X)
- have hxA:xA.1=K0Field.X0 C:=nbB2 C
+ have hxA:xA.1=k74.X0 C:=lge C
  rw[←hxA]
- unfold swapK0
- change IsLocalization.lift (M:=nonZeroDivisors A0) _ (algebraMap A0 (K0Field C) xA)=K0Field.z0 C
+ unfold lg9
+ change IsLocalization.lift (M:=nonZeroDivisors A0) _ (algebraMap A0 (k74 C) xA)=k74.z0 C
  rw[IsLocalization.lift_eq]
- change (e0 (swapPoly2 C (e0.symm (e0 (Polynomial.C Polynomial.X))))).1=K0Field.z0 C
- rw[e0.symm_apply_apply,swapPoly2_C_X]
- exact nbB3 C
-lemma nb5R(C:Type*)[Field C]:
-  swapK0 C (K0Field.z0 C)=K0Field.X0 C:=by
- rw[←nb5Q C,na2n]
-lemma neq5 (C : Type*) [Field C] :
-    (∀ r : K0Field C, derX0 C (swapK0 C r) = swapK0 C (derZ0 C r)) ∧
-    (∀ r : K0Field C, derZ0 C (swapK0 C r) = swapK0 C (derX0 C r)) := by
-  let A0 := (nai2 C).affineChart 0
-  have : IsFractionRing A0 (K0Field C) := (nai2 C).affineChart_isFractionRing 0
-  let e0 : Polynomial (Polynomial C) ≃ₐ[C] A0 := naY5 C 0
-  have hcheck : ∀ (D₁ D₂ : Derivation C (K0Field C) (K0Field C)),
-      D₁ (K0Field.X0 C) = D₂ (K0Field.X0 C) → D₁ (K0Field.z0 C) = D₂ (K0Field.z0 C) →
-      ∀ r : K0Field C, D₁ r = D₂ r := by
+ change (e0 (lhe C (e0.symm (e0 (Polynomial.C Polynomial.X))))).1=k74.z0 C
+ rw[e0.symm_apply_apply,lhf]
+ exact lgf C
+lemma lhd(C:Type*)[Field C]:
+  lg9 C (k74.z0 C)=k74.X0 C:=by
+ rw[←lha C,lhc]
+lemma lhb (C : Type*) [Field C] :
+    (∀ r : k74 C, lbw C (lg9 C r) = lg9 C (lbC C r)) ∧
+    (∀ r : k74 C, lbC C (lg9 C r) = lg9 C (lbw C r)) := by
+  let A0 := (k76 C).k6K 0
+  have : IsFractionRing A0 (k74 C) := (k76 C).k6M 0
+  let e0 : Polynomial (Polynomial C) ≃ₐ[C] A0 := k77 C 0
+  have hcheck : ∀ (D₁ D₂ : Derivation C (k74 C) (k74 C)),
+      D₁ (k74.X0 C) = D₂ (k74.X0 C) → D₁ (k74.z0 C) = D₂ (k74.z0 C) →
+      ∀ r : k74 C, D₁ r = D₂ r := by
     intro D₁ D₂ hX hz
-    have he0X : (e0 Polynomial.X).1 = K0Field.z0 C := nbB3 C
-    have he0CX : (e0 (Polynomial.C Polynomial.X)).1 = K0Field.X0 C := nbB2 C
+    have he0X : (e0 Polynomial.X).1 = k74.z0 C := lgf C
+    have he0CX : (e0 (Polynomial.C Polynomial.X)).1 = k74.X0 C := lge C
     have hA0 : ∀ a : A0, D₁ a.1 = D₂ a.1 := by
       intro a
       obtain ⟨p, rfl⟩ := e0.surjective a
@@ -142,7 +142,7 @@ lemma neq5 (C : Type*) [Field C] :
             rw [← Polynomial.C_mul_X_pow_eq_monomial, Polynomial.C_mul, Polynomial.C_pow,
               map_mul, map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow, he0CX,
               D₁.leibniz, D₂.leibniz, D₁.leibniz_pow, D₂.leibniz_pow, hX]
-            have hcc : (e0 (Polynomial.C (Polynomial.C c))).1 = algebraMap C (K0Field C) c := by
+            have hcc : (e0 (Polynomial.C (Polynomial.C c))).1 = algebraMap C (k74 C) c := by
               change (e0 (algebraMap C _ c)).1 = _; rw [e0.commutes]; rfl
             rw [hcc, D₁.map_algebraMap, D₂.map_algebraMap]
         rw [hq]
@@ -151,255 +151,255 @@ lemma neq5 (C : Type*) [Field C] :
     have hs0 : s.1.1 ≠ 0 := fun h0 => nonZeroDivisors.ne_zero s.2 (Subtype.ext h0)
     have hr_eq : r = a.1 / s.1.1 := eq_div_of_mul_eq hs0 hrs
     rw [hr_eq, D₁.leibniz_div, D₂.leibniz_div, hA0 a, hA0 s.1]
-  let conjDer : Derivation C (K0Field C) (K0Field C) → Derivation C (K0Field C) (K0Field C) := fun D =>
-    { toFun := fun r => swapK0 C (D (swapK0 C r))
+  let conjDer : Derivation C (k74 C) (k74 C) → Derivation C (k74 C) (k74 C) := fun D =>
+    { toFun := fun r => lg9 C (D (lg9 C r))
       map_add' := fun a b => by simp only [map_add]
       map_smul' := fun c a => by
         simp only [RingHom.id_apply]
         rw [map_smul, D.map_smul, map_smul]
       map_one_eq_zero' := by
-        change swapK0 C (D (swapK0 C 1)) = 0
+        change lg9 C (D (lg9 C 1)) = 0
         rw [map_one, D.map_one_eq_zero, map_zero]
       leibniz' := fun a b => by
-        change swapK0 C (D (swapK0 C (a * b))) =
-          a • swapK0 C (D (swapK0 C b)) + b • swapK0 C (D (swapK0 C a))
+        change lg9 C (D (lg9 C (a * b))) =
+          a • lg9 C (D (lg9 C b)) + b • lg9 C (D (lg9 C a))
         rw [map_mul, D.leibniz, map_add, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-          map_mul, map_mul, na2n, na2n] }
-  have h1 : ∀ r, derX0 C r = conjDer (derZ0 C) r :=
-    hcheck (derX0 C) (conjDer (derZ0 C))
-      (by change derX0 C (K0Field.X0 C) = swapK0 C (derZ0 C (swapK0 C (K0Field.X0 C)))
-          rw [nbE9, nb5Q, nbF0, map_one])
-      (by change derX0 C (K0Field.z0 C) = swapK0 C (derZ0 C (swapK0 C (K0Field.z0 C)))
-          rw [nb96, nb5R, nb97, map_zero])
-  have h2 : ∀ r, derZ0 C r = conjDer (derX0 C) r :=
-    hcheck (derZ0 C) (conjDer (derX0 C))
-      (by change derZ0 C (K0Field.X0 C) = swapK0 C (derX0 C (swapK0 C (K0Field.X0 C)))
-          rw [nb97, nb5Q, nb96, map_zero])
-      (by change derZ0 C (K0Field.z0 C) = swapK0 C (derX0 C (swapK0 C (K0Field.z0 C)))
-          rw [nbF0, nb5R, nbE9, map_one])
+          map_mul, map_mul, lhc, lhc] }
+  have h1 : ∀ r, lbw C r = conjDer (lbC C) r :=
+    hcheck (lbw C) (conjDer (lbC C))
+      (by change lbw C (k74.X0 C) = lg9 C (lbC C (lg9 C (k74.X0 C)))
+          rw [lbx, lha, lbE, map_one])
+      (by change lbw C (k74.z0 C) = lg9 C (lbC C (lg9 C (k74.z0 C)))
+          rw [lby, lhd, lbD, map_zero])
+  have h2 : ∀ r, lbC C r = conjDer (lbw C) r :=
+    hcheck (lbC C) (conjDer (lbw C))
+      (by change lbC C (k74.X0 C) = lg9 C (lbw C (lg9 C (k74.X0 C)))
+          rw [lbD, lha, lby, map_zero])
+      (by change lbC C (k74.z0 C) = lg9 C (lbw C (lg9 C (k74.z0 C)))
+          rw [lbE, lhd, lbx, map_one])
   refine ⟨fun r => ?_, fun r => ?_⟩
-  · have h := h1 (swapK0 C r)
-    change derX0 C (swapK0 C r) = swapK0 C (derZ0 C (swapK0 C (swapK0 C r))) at h
-    rw [na2n] at h; exact h
-  · have h := h2 (swapK0 C r)
-    change derZ0 C (swapK0 C r) = swapK0 C (derX0 C (swapK0 C (swapK0 C r))) at h
-    rw [na2n] at h; exact h
-def SwapK(C K:Type*)[Field C][Field K][Algebra C K][Algebra (K0Field C) K]:Type _:=K
-namespace SwapK
-variable(C K:Type*)[Field C][Field K][Algebra C K][Algebra (K0Field C) K]
-noncomputable instance instField:Field (SwapK C K):=inferInstanceAs (Field K)
-noncomputable instance instAlgebraC:Algebra C (SwapK C K):=inferInstanceAs (Algebra C K)
-noncomputable instance instAlgebraK0:Algebra (K0Field C) (SwapK C K):=
- ((algebraMap (K0Field C) K).comp (swapK0 C).toRingHom).toAlgebra
-instance instIsScalarTower [IsScalarTower C (K0Field C) K]:
-  IsScalarTower C (K0Field C) (SwapK C K):=
+  · have h := h1 (lg9 C r)
+    change lbw C (lg9 C r) = lg9 C (lbC C (lg9 C (lg9 C r))) at h
+    rw [lhc] at h; exact h
+  · have h := h2 (lg9 C r)
+    change lbC C (lg9 C r) = lg9 C (lbw C (lg9 C (lg9 C r))) at h
+    rw [lhc] at h; exact h
+def gfr(C K:Type*)[Field C][Field K][Algebra C K][Algebra (k74 C) K]:Type _:=K
+namespace gfr
+variable(C K:Type*)[Field C][Field K][Algebra C K][Algebra (k74 C) K]
+noncomputable instance instField:Field (gfr C K):=inferInstanceAs (Field K)
+noncomputable instance lgy:Algebra C (gfr C K):=inferInstanceAs (Algebra C K)
+noncomputable instance lgA:Algebra (k74 C) (gfr C K):=
+ ((algebraMap (k74 C) K).comp (lg9 C).toRingHom).toAlgebra
+instance instIsScalarTower [IsScalarTower C (k74 C) K]:
+  IsScalarTower C (k74 C) (gfr C K):=
  IsScalarTower.of_algebraMap_eq fun c=>by
-  change algebraMap C K c=algebraMap (K0Field C) K (swapK0 C (algebraMap C (K0Field C) c))
-  rw[(swapK0 C).commutes, ←IsScalarTower.algebraMap_apply C (K0Field C) K]
-abbrev toSwap{C K:Type*} [Field C] [Field K] [Algebra C K] [Algebra (K0Field C) K]
-  (S:SmoothProjSurface C K):SmoothProjSurface C (SwapK C K):=S
-lemma algebraMap_X0:
-  algebraMap (K0Field C) (SwapK C K) (K0Field.X0 C) =
-   algebraMap (K0Field C) K (K0Field.z0 C):=by
- change algebraMap (K0Field C) K (swapK0 C (K0Field.X0 C))=_
- rw[nb5Q]
-lemma algebraMap_z0:
-  algebraMap (K0Field C) (SwapK C K) (K0Field.z0 C) =
-   algebraMap (K0Field C) K (K0Field.X0 C):=by
- change algebraMap (K0Field C) K (swapK0 C (K0Field.z0 C))=_
- rw[nb5R]
-lemma finrank_eq[FiniteDimensional (K0Field C) K]:
-  FiniteDimensional (K0Field C) (SwapK C K) ∧
-   Module.finrank (K0Field C) (SwapK C K)=Module.finrank (K0Field C) K:=by
- let b:=Module.finBasis (K0Field C) K
- let bS:Fin (Module.finrank (K0Field C) K)→ SwapK C K:=fun i=>b i
- have hli:LinearIndependent (K0Field C) bS:=by
+  change algebraMap C K c=algebraMap (k74 C) K (lg9 C (algebraMap C (k74 C) c))
+  rw[(lg9 C).commutes, ←IsScalarTower.algebraMap_apply C (k74 C) K]
+abbrev toSwap{C K:Type*} [Field C] [Field K] [Algebra C K] [Algebra (k74 C) K]
+  (S:k6J C K):k6J C (gfr C K):=S
+lemma lgh:
+  algebraMap (k74 C) (gfr C K) (k74.X0 C) =
+   algebraMap (k74 C) K (k74.z0 C):=by
+ change algebraMap (k74 C) K (lg9 C (k74.X0 C))=_
+ rw[lha]
+lemma lgk:
+  algebraMap (k74 C) (gfr C K) (k74.z0 C) =
+   algebraMap (k74 C) K (k74.X0 C):=by
+ change algebraMap (k74 C) K (lg9 C (k74.z0 C))=_
+ rw[lhd]
+lemma finrank_eq[FiniteDimensional (k74 C) K]:
+  FiniteDimensional (k74 C) (gfr C K) ∧
+   Module.finrank (k74 C) (gfr C K)=Module.finrank (k74 C) K:=by
+ let b:=Module.finBasis (k74 C) K
+ let bS:Fin (Module.finrank (k74 C) K)→ gfr C K:=fun i=>b i
+ have hli:LinearIndependent (k74 C) bS:=by
   rw[Fintype.linearIndependent_iff]
   intro g hg i
-  have hgK: ∑j,swapK0 C (g j)•b j=0:=by
+  have hgK: ∑j,lg9 C (g j)•b j=0:=by
    simp only[Algebra.smul_def] at hg ⊢
    exact hg
-  have h0:=Fintype.linearIndependent_iff.mp b.linearIndependent (fun j=>swapK0 C (g j)) hgK i
-  exact(swapK0 C).injective (h0.trans (map_zero (swapK0 C)).symm)
- have hsp: ⊤ ≤ Submodule.span (K0Field C) (Set.range bS):=by
+  have h0:=Fintype.linearIndependent_iff.mp b.linearIndependent (fun j=>lg9 C (g j)) hgK i
+  exact(lg9 C).injective (h0.trans (map_zero (lg9 C)).symm)
+ have hsp: ⊤ ≤ Submodule.span (k74 C) (Set.range bS):=by
   intro x _
   let xK:K:=x
   have hx:=b.sum_repr xK
-  have hxS: ∑i,swapK0 C (b.repr xK i)•bS i=x:=by
+  have hxS: ∑i,lg9 C (b.repr xK i)•bS i=x:=by
    simp only[Algebra.smul_def]
-   change ∑i,algebraMap (K0Field C) K (swapK0 C (swapK0 C (b.repr xK i)))*b i=xK
-   simp_rw [na2n]
+   change ∑i,algebraMap (k74 C) K (lg9 C (lg9 C (b.repr xK i)))*b i=xK
+   simp_rw [lhc]
    simpa[Algebra.smul_def] using hx
   rw[←hxS]
   exact Submodule.sum_mem _ fun i _=>Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
- let B:Module.Basis (Fin (Module.finrank (K0Field C) K)) (K0Field C) (SwapK C K):=
+ let B:Module.Basis (Fin (Module.finrank (k74 C) K)) (k74 C) (gfr C K):=
   Module.Basis.mk hli hsp
  exact⟨Module.Finite.of_basis B,by rw[Module.finrank_eq_card_basis B,Fintype.card_fin]⟩
-instance instFiniteDimensional [FiniteDimensional (K0Field C) K]:
-  FiniteDimensional (K0Field C) (SwapK C K):=
+instance instFiniteDimensional [FiniteDimensional (k74 C) K]:
+  FiniteDimensional (k74 C) (gfr C K):=
  (finrank_eq C K).1
-instance instIsSeparable [FiniteDimensional (K0Field C) K] [hsep:Algebra.IsSeparable (K0Field C) K]:
-  Algebra.IsSeparable (K0Field C) (SwapK C K):=by
+instance instIsSeparable [FiniteDimensional (k74 C) K] [hsep:Algebra.IsSeparable (k74 C) K]:
+  Algebra.IsSeparable (k74 C) (gfr C K):=by
  refine⟨fun x=> ?_⟩
  let xK:K:=x
- have hsepK:(minpoly (K0Field C) xK).Separable:=hsep.1 xK
- let P:Polynomial (K0Field C):=minpoly (K0Field C) xK
- let P':Polynomial (K0Field C):=P.map (swapK0 C).toRingHom
+ have hsepK:(minpoly (k74 C) xK).Separable:=hsep.1 xK
+ let P:Polynomial (k74 C):=minpoly (k74 C) xK
+ let P':Polynomial (k74 C):=P.map (lg9 C).toRingHom
  have hP'_sep:P'.Separable:=Polynomial.Separable.map hsepK
- have hP'_aeval:Polynomial.aeval (R:=K0Field C) (A:=SwapK C K) x P'=0:=by
-  have heq:(Polynomial.aeval (R:=K0Field C) (A:=SwapK C K) x P':K) =
-    Polynomial.aeval (R:=K0Field C) (A:=K) xK P:=by
+ have hP'_aeval:Polynomial.aeval (R:=k74 C) (A:=gfr C K) x P'=0:=by
+  have heq:(Polynomial.aeval (R:=k74 C) (A:=gfr C K) x P':K) =
+    Polynomial.aeval (R:=k74 C) (A:=K) xK P:=by
    dsimp only[P']
    rw[Polynomial.aeval_def,Polynomial.eval₂_map]
-   have hcomp:(algebraMap (K0Field C) (SwapK C K)).comp (swapK0 C).toRingHom =
-     algebraMap (K0Field C) K:=RingHom.ext fun r=>by
-    change algebraMap (K0Field C) K (swapK0 C (swapK0 C r))=algebraMap (K0Field C) K r
-    rw[na2n]
+   have hcomp:(algebraMap (k74 C) (gfr C K)).comp (lg9 C).toRingHom =
+     algebraMap (k74 C) K:=RingHom.ext fun r=>by
+    change algebraMap (k74 C) K (lg9 C (lg9 C r))=algebraMap (k74 C) K r
+    rw[lhc]
    rw[hcomp];rfl
-  change (Polynomial.aeval (R:=K0Field C) (A:=SwapK C K) x P':K)=0
-  rw[heq];exact minpoly.aeval (K0Field C) xK
- exact hP'_sep.of_dvd (minpoly.dvd (K0Field C) x hP'_aeval)
-lemma derX_eq_derZ[IsScalarTower C (K0Field C) K]
-  [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K](x:K):
-  derX C (SwapK C K) x=derZ C K x:=by
- let D_sw:Derivation C (SwapK C K) (SwapK C K):=derZ C K
- have heq:derX C (SwapK C K)=D_sw:=by
-  apply derivation_ext_unique (E:=K0Field C)
+  change (Polynomial.aeval (R:=k74 C) (A:=gfr C K) x P':K)=0
+  rw[heq];exact minpoly.aeval (k74 C) xK
+ exact hP'_sep.of_dvd (minpoly.dvd (k74 C) x hP'_aeval)
+lemma lgs[IsScalarTower C (k74 C) K]
+  [FiniteDimensional (k74 C) K][Algebra.IsSeparable (k74 C) K](x:K):
+  lbv C (gfr C K) x=lbB C K x:=by
+ let D_sw:Derivation C (gfr C K) (gfr C K):=lbB C K
+ have heq:lbv C (gfr C K)=D_sw:=by
+  apply lbK (E:=k74 C)
   intro r
-  rw[derX,extDerivation_algebraMap]
-  change algebraMap (K0Field C) K (swapK0 C (derX0 C r)) =
-   derZ C K (algebraMap (K0Field C) K (swapK0 C r))
-  rw[derZ,extDerivation_algebraMap,(neq5 C).2 r]
- exact congr_arg (fun D:Derivation C (SwapK C K) (SwapK C K)=>D x) heq
-lemma derZ_eq_derX[IsScalarTower C (K0Field C) K]
-  [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K](x:K):
-  derZ C (SwapK C K) x=derX C K x:=by
- let D_sw:Derivation C (SwapK C K) (SwapK C K):=derX C K
- have heq:derZ C (SwapK C K)=D_sw:=by
-  apply derivation_ext_unique (E:=K0Field C)
+  rw[lbv,lbW]
+  change algebraMap (k74 C) K (lg9 C (lbw C r)) =
+   lbB C K (algebraMap (k74 C) K (lg9 C r))
+  rw[lbB,lbW,(lhb C).2 r]
+ exact congr_arg (fun D:Derivation C (gfr C K) (gfr C K)=>D x) heq
+lemma lgt[IsScalarTower C (k74 C) K]
+  [FiniteDimensional (k74 C) K][Algebra.IsSeparable (k74 C) K](x:K):
+  lbB C (gfr C K) x=lbv C K x:=by
+ let D_sw:Derivation C (gfr C K) (gfr C K):=lbv C K
+ have heq:lbB C (gfr C K)=D_sw:=by
+  apply lbK (E:=k74 C)
   intro r
-  rw[derZ,extDerivation_algebraMap]
-  change algebraMap (K0Field C) K (swapK0 C (derZ0 C r)) =
-   derX C K (algebraMap (K0Field C) K (swapK0 C r))
-  rw[derX,extDerivation_algebraMap,(neq5 C).1 r]
- exact congr_arg (fun D:Derivation C (SwapK C K) (SwapK C K)=>D x) heq
-lemma jac_eq_neg[IsScalarTower C (K0Field C) K]
-  [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K](u v:K):
-  jac (C:=C) (K:=SwapK C K) u v= - jac (C:=C) (K:=K) u v:=by
+  rw[lbB,lbW]
+  change algebraMap (k74 C) K (lg9 C (lbC C r)) =
+   lbv C K (algebraMap (k74 C) K (lg9 C r))
+  rw[lbv,lbW,(lhb C).1 r]
+ exact congr_arg (fun D:Derivation C (gfr C K) (gfr C K)=>D x) heq
+lemma lgR[IsScalarTower C (k74 C) K]
+  [FiniteDimensional (k74 C) K][Algebra.IsSeparable (k74 C) K](u v:K):
+  jac (C:=C) (K:=gfr C K) u v= - jac (C:=C) (K:=K) u v:=by
  unfold jac
- have h1:(derX C (SwapK C K) u:K)=derZ C K u:=derX_eq_derZ C K u
- have h2:(derZ C (SwapK C K) v:K)=derX C K v:=derZ_eq_derX C K v
- have h3:(derZ C (SwapK C K) u:K)=derX C K u:=derZ_eq_derX C K u
- have h4:(derX C (SwapK C K) v:K)=derZ C K v:=derX_eq_derZ C K v
- have hK:(derX C (SwapK C K) u:K)*(derZ C (SwapK C K) v:K) -
-   (derZ C (SwapK C K) u:K)*(derX C (SwapK C K) v:K) =
-  - (derX C K u*derZ C K v-derZ C K u*derX C K v):=by
+ have h1:(lbv C (gfr C K) u:K)=lbB C K u:=lgs C K u
+ have h2:(lbB C (gfr C K) v:K)=lbv C K v:=lgt C K v
+ have h3:(lbB C (gfr C K) u:K)=lbv C K u:=lgt C K u
+ have h4:(lbv C (gfr C K) v:K)=lbB C K v:=lgs C K v
+ have hK:(lbv C (gfr C K) u:K)*(lbB C (gfr C K) v:K) -
+   (lbB C (gfr C K) u:K)*(lbv C (gfr C K) v:K) =
+  - (lbv C K u*lbB C K v-lbB C K u*lbv C K v):=by
   rw[h1,h2,h3,h4]
-  exact(neg_sub (derX C K u*derZ C K v) (derZ C K u*derX C K v)).symm
+  exact(neg_sub (lbv C K u*lbB C K v) (lbB C K u*lbv C K v)).symm
  exact hK
-lemma canonicalDiv_eq[IsAlgClosed C][IsScalarTower C (K0Field C) K]
-  [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K]
-  (S:SmoothProjSurface C K):
-  canonicalDiv (toSwap S)=canonicalDiv S:=by
+lemma lgl[IsAlgClosed C][IsScalarTower C (k74 C) K]
+  [FiniteDimensional (k74 C) K][Algebra.IsSeparable (k74 C) K]
+  (S:k6J C K):
+  k1G (toSwap S)=k1G S:=by
  ext D
- let D_K:S.toProjModel.PrimeDiv:=D
- obtain⟨P,hPD⟩:=D.exists_closedPt_onDiv
- obtain⟨u,v,_,hmax,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=P.1)
- have h1:canonicalDiv (toSwap S) D =
-   - (toSwap S).ordVal D (jac (C:=C) (K:=SwapK C K) u.1 v.1):=
-  canonicalDiv_eq_neg_ordVal_jac (toSwap S) hPD hmax
- let P_K:S.toProjModel.ClosedPt:=P
- have hPD_K:P_K.onDiv D_K:=hPD
+ let D_K:S.toProjModel.gfg:=D
+ obtain⟨P,hPD⟩:=D.k7e
+ obtain⟨u,v,_,hmax,_,_⟩:=k4s.k4w (R:=P.1)
+ have h1:k1G (toSwap S) D =
+   - (toSwap S).k7P D (jac (C:=C) (K:=gfr C K) u.1 v.1):=
+  lbo (toSwap S) hPD hmax
+ let P_K:S.toProjModel.k6E:=P
+ have hPD_K:P_K.k7O D_K:=hPD
  have hmax_K:maximalIdeal P_K.1=Ideal.span ({(u:P_K.1),(v:P_K.1)}:Set P_K.1):=hmax
- have h2:canonicalDiv S D_K= - S.ordVal D_K (jac (C:=C) (K:=K) u.1 v.1):=
-  canonicalDiv_eq_neg_ordVal_jac S hPD_K hmax_K
+ have h2:k1G S D_K= - S.k7P D_K (jac (C:=C) (K:=K) u.1 v.1):=
+  lbo S hPD_K hmax_K
  rw[h1]
- change-S.ordVal D_K (jac (C:=C) (K:=SwapK C K) u.1 v.1)=canonicalDiv S D_K
- rw[h2,jac_eq_neg C K u.1 v.1,ordVal_neg]
-lemma poleDivX_eq[IsAlgClosed C](S:SmoothProjSurface C K):
-  poleDivX (toSwap S)=poleDivZ S:=by
+ change-S.k7P D_K (jac (C:=C) (K:=gfr C K) u.1 v.1)=k1G S D_K
+ rw[h2,lgR C K u.1 v.1,lcp]
+lemma lgW[IsAlgClosed C](S:k6J C K):
+  gf0 (toSwap S)=gf1 S:=by
  ext D
- let D_K:S.toProjModel.PrimeDiv:=D
- have h1:=poleDivX_apply (toSwap S) D
- have h2:=poleDivZ_apply S D_K
+ let D_K:S.toProjModel.gfg:=D
+ have h1:=lct (toSwap S) D
+ have h2:=lcv S D_K
  rw[h1]
- change max 0 (- S.ordVal D_K (algebraMap (K0Field C) (SwapK C K) (K0Field.X0 C)))=poleDivZ S D_K
- rw[h2,algebraMap_X0]
-lemma poleDivZ_eq[IsAlgClosed C](S:SmoothProjSurface C K):
-  poleDivZ (toSwap S)=poleDivX S:=by
+ change max 0 (- S.k7P D_K (algebraMap (k74 C) (gfr C K) (k74.X0 C)))=gf1 S D_K
+ rw[h2,lgh]
+lemma lgX[IsAlgClosed C](S:k6J C K):
+  gf1 (toSwap S)=gf0 S:=by
  ext D
- let D_K:S.toProjModel.PrimeDiv:=D
- have h1:=poleDivZ_apply (toSwap S) D
- have h2:=poleDivX_apply S D_K
+ let D_K:S.toProjModel.gfg:=D
+ have h1:=lcv (toSwap S) D
+ have h2:=lct S D_K
  rw[h1]
- change max 0 (- S.ordVal D_K (algebraMap (K0Field C) (SwapK C K) (K0Field.z0 C)))=poleDivX S D_K
- rw[h2,algebraMap_z0]
-end SwapK
-def FiberX(C K:Type*)[Field C][Field K][Algebra (K0Field C) K]:Type _:=K
-namespace FiberX
-variable(C K:Type*)[Field C][Field K][Algebra (K0Field C) K]
-noncomputable instance instField:Field (FiberX C K):=inferInstanceAs (Field K)
-noncomputable instance instAlgebraRatFunc:Algebra (RatFunc (RatFunc C)) (FiberX C K):=
- inferInstanceAs (Algebra (K0Field C) K)
-noncomputable instance instAlgebraBase:Algebra (RatFunc C) (FiberX C K):=
- ((algebraMap (RatFunc (RatFunc C)) (FiberX C K)).comp
+ change max 0 (- S.k7P D_K (algebraMap (k74 C) (gfr C K) (k74.z0 C)))=gf0 S D_K
+ rw[h2,lgk]
+end gfr
+def ge4(C K:Type*)[Field C][Field K][Algebra (k74 C) K]:Type _:=K
+namespace ge4
+variable(C K:Type*)[Field C][Field K][Algebra (k74 C) K]
+noncomputable instance instField:Field (ge4 C K):=inferInstanceAs (Field K)
+noncomputable instance k8u:Algebra (RatFunc (RatFunc C)) (ge4 C K):=
+ inferInstanceAs (Algebra (k74 C) K)
+noncomputable instance k8t:Algebra (RatFunc C) (ge4 C K):=
+ ((algebraMap (RatFunc (RatFunc C)) (ge4 C K)).comp
   (algebraMap (RatFunc C) (RatFunc (RatFunc C)))).toAlgebra
-instance instIsScalarTowerBase:IsScalarTower (RatFunc C) (RatFunc (RatFunc C)) (FiberX C K):=
+instance lgD:IsScalarTower (RatFunc C) (RatFunc (RatFunc C)) (ge4 C K):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-noncomputable instance instAlgebraPoly:Algebra (Polynomial (RatFunc C)) (FiberX C K):=
- ((algebraMap (RatFunc (RatFunc C)) (FiberX C K)).comp
+noncomputable instance lgB:Algebra (Polynomial (RatFunc C)) (ge4 C K):=
+ ((algebraMap (RatFunc (RatFunc C)) (ge4 C K)).comp
   (algebraMap (Polynomial (RatFunc C)) (RatFunc (RatFunc C)))).toAlgebra
-instance instIsScalarTowerPoly:
-  IsScalarTower (Polynomial (RatFunc C)) (RatFunc (RatFunc C)) (FiberX C K):=
+instance lgH:
+  IsScalarTower (Polynomial (RatFunc C)) (RatFunc (RatFunc C)) (ge4 C K):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-instance instIsScalarTowerBasePoly:
-  IsScalarTower (RatFunc C) (Polynomial (RatFunc C)) (FiberX C K):=
+instance lgF:
+  IsScalarTower (RatFunc C) (Polynomial (RatFunc C)) (ge4 C K):=
  IsScalarTower.of_algebraMap_eq fun c=>by
-  change algebraMap (RatFunc (RatFunc C)) (FiberX C K) (algebraMap (RatFunc C) _ c) =
-   algebraMap (RatFunc (RatFunc C)) (FiberX C K)
+  change algebraMap (RatFunc (RatFunc C)) (ge4 C K) (algebraMap (RatFunc C) _ c) =
+   algebraMap (RatFunc (RatFunc C)) (ge4 C K)
     (algebraMap (Polynomial (RatFunc C)) _ (algebraMap (RatFunc C) _ c))
   rw[←IsScalarTower.algebraMap_apply (RatFunc C) (Polynomial (RatFunc C)) (RatFunc (RatFunc C))]
-noncomputable instance instAlgebraInfty:
-  Algebra (CurveRR7000.InftyRing (RatFunc C)) (FiberX C K):=
- ((algebraMap (RatFunc (RatFunc C)) (FiberX C K)).comp
-  (algebraMap (CurveRR7000.InftyRing (RatFunc C)) (RatFunc (RatFunc C)))).toAlgebra
-instance instIsScalarTowerInfty:
-  IsScalarTower (CurveRR7000.InftyRing (RatFunc C)) (RatFunc (RatFunc C)) (FiberX C K):=
+noncomputable instance lgz:
+  Algebra (ge2.k1y (RatFunc C)) (ge4 C K):=
+ ((algebraMap (RatFunc (RatFunc C)) (ge4 C K)).comp
+  (algebraMap (ge2.k1y (RatFunc C)) (RatFunc (RatFunc C)))).toAlgebra
+instance lgG:
+  IsScalarTower (ge2.k1y (RatFunc C)) (RatFunc (RatFunc C)) (ge4 C K):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-instance instIsScalarTowerBaseInfty:
-  IsScalarTower (RatFunc C) (CurveRR7000.InftyRing (RatFunc C)) (FiberX C K):=
+instance lgE:
+  IsScalarTower (RatFunc C) (ge2.k1y (RatFunc C)) (ge4 C K):=
  IsScalarTower.of_algebraMap_eq fun c=>by
-  change algebraMap (RatFunc (RatFunc C)) (FiberX C K) (algebraMap (RatFunc C) _ c) =
-   algebraMap (RatFunc (RatFunc C)) (FiberX C K)
-    (algebraMap (CurveRR7000.InftyRing (RatFunc C)) _ (algebraMap (RatFunc C) _ c))
-  rw[←IsScalarTower.algebraMap_apply (RatFunc C) (CurveRR7000.InftyRing (RatFunc C))
+  change algebraMap (RatFunc (RatFunc C)) (ge4 C K) (algebraMap (RatFunc C) _ c) =
+   algebraMap (RatFunc (RatFunc C)) (ge4 C K)
+    (algebraMap (ge2.k1y (RatFunc C)) _ (algebraMap (RatFunc C) _ c))
+  rw[←IsScalarTower.algebraMap_apply (RatFunc C) (ge2.k1y (RatFunc C))
    (RatFunc (RatFunc C))]
-instance instFiniteDimensional [FiniteDimensional (K0Field C) K]:
-  FiniteDimensional (RatFunc (RatFunc C)) (FiberX C K):=
- inferInstanceAs (FiniteDimensional (K0Field C) K)
-lemma finrank_eq[FiniteDimensional (K0Field C) K]:
-  Module.finrank (RatFunc (RatFunc C)) (FiberX C K)=Module.finrank (K0Field C) K:=rfl
-instance instIsSeparable [Algebra.IsSeparable (K0Field C) K]:
-  Algebra.IsSeparable (RatFunc (RatFunc C)) (FiberX C K):=
- inferInstanceAs (Algebra.IsSeparable (K0Field C) K)
-lemma algebraMap_base_X:
-  algebraMap (RatFunc C) (FiberX C K) (RatFunc.X:RatFunc C) =
-   algebraMap (K0Field C) K (K0Field.X0 C):=rfl
-lemma algebraMap_curve_X:
-  algebraMap (RatFunc (RatFunc C)) (FiberX C K) (RatFunc.X:RatFunc (RatFunc C)) =
-   algebraMap (K0Field C) K (K0Field.z0 C):=rfl
-lemma ringChar_ratFunc:ringChar (RatFunc C)=ringChar C:=by
+instance instFiniteDimensional [FiniteDimensional (k74 C) K]:
+  FiniteDimensional (RatFunc (RatFunc C)) (ge4 C K):=
+ inferInstanceAs (FiniteDimensional (k74 C) K)
+lemma finrank_eq[FiniteDimensional (k74 C) K]:
+  Module.finrank (RatFunc (RatFunc C)) (ge4 C K)=Module.finrank (k74 C) K:=rfl
+instance instIsSeparable [Algebra.IsSeparable (k74 C) K]:
+  Algebra.IsSeparable (RatFunc (RatFunc C)) (ge4 C K):=
+ inferInstanceAs (Algebra.IsSeparable (k74 C) K)
+lemma lgi:
+  algebraMap (RatFunc C) (ge4 C K) (RatFunc.X:RatFunc C) =
+   algebraMap (k74 C) K (k74.X0 C):=rfl
+lemma lgj:
+  algebraMap (RatFunc (RatFunc C)) (ge4 C K) (RatFunc.X:RatFunc (RatFunc C)) =
+   algebraMap (k74 C) K (k74.z0 C):=rfl
+lemma lg8:ringChar (RatFunc C)=ringChar C:=by
  have:CharP (RatFunc C) (ringChar C):=
   (RingHom.charP_iff_charP (algebraMap C (RatFunc C)) (ringChar C)).mp (ringChar.charP C)
  exact ringChar.eq (RatFunc C) (ringChar C)
-end FiberX
-abbrev FiberZ(C K:Type*) [Field C] [Field K] [Algebra C K] [Algebra (K0Field C) K]:Type _:=
- FiberX C (SwapK C K)
+end ge4
+abbrev ge5(C K:Type*) [Field C] [Field K] [Algebra C K] [Algebra (k74 C) K]:Type _:=
+ ge4 C (gfr C K)
 end SwapAndFibers
 section CurvePoleDegree
 variable{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
-lemma derRatFuncX_algebraMap_poly(C:Type*)[Field C](p:C[X]):
-  derRatFuncX C (algebraMap C[X] (RatFunc C) p)=algebraMap C[X] (RatFunc C) p.derivative:=by
+lemma lgq(C:Type*)[Field C](p:C[X]):
+  lbt C (algebraMap C[X] (RatFunc C) p)=algebraMap C[X] (RatFunc C) p.derivative:=by
  induction p using Polynomial.induction_on' with
  | add f g hf hg=>simp only[map_add,hf,hg]
  | monomial n c=>
@@ -407,7 +407,7 @@ lemma derRatFuncX_algebraMap_poly(C:Type*)[Field C](p:C[X]):
    Derivation.leibniz,show algebraMap C[X] (RatFunc C) (Polynomial.C c)=algebraMap C (RatFunc C) c from rfl,
    Derivation.map_algebraMap,smul_eq_mul,smul_eq_mul,mul_zero,add_zero,Derivation.leibniz_pow,
    show algebraMap C[X] (RatFunc C) Polynomial.X=(RatFunc.X:RatFunc C) from rfl,
-   derRatFuncX_X]
+   lbu]
   cases n with
   | zero=>simp
   | succ k=>
@@ -415,7 +415,7 @@ lemma derRatFuncX_algebraMap_poly(C:Type*)[Field C](p:C[X]):
    rw[show algebraMap C[X] (RatFunc C) (Polynomial.C c)=algebraMap C (RatFunc C) c from rfl,
      show algebraMap C[X] (RatFunc C) Polynomial.X=(RatFunc.X:RatFunc C) from rfl]
    ring
-lemma aeval_injective_of_notMem_range{x:L}(hx:x∉Set.range (algebraMap C L)):
+lemma lgg{x:L}(hx:x∉Set.range (algebraMap C L)):
   Function.Injective (Polynomial.aeval (R:=C) x):=by
  rw[RingHom.injective_iff_ker_eq_bot,eq_bot_iff]
  intro p hp
@@ -448,9 +448,9 @@ lemma aeval_injective_of_notMem_range{x:L}(hx:x∉Set.range (algebraMap C L)):
     rw[hr,map_mul,map_sub,Polynomial.aeval_X,Polynomial.aeval_C] at hev
     have hxc:x-algebraMap C L c≠0:=fun h=>hx ⟨c,(sub_eq_zero.mp h).symm⟩
     exact ih r hdeg_r hr0 ((mul_eq_zero.mp hev).resolve_left hxc)
-noncomputable def ratFuncHomOfTrans{x:L}(hx:x∉Set.range (algebraMap C L)):
+noncomputable def lg4{x:L}(hx:x∉Set.range (algebraMap C L)):
   RatFunc C →ₐ[C] L:=by
- have hinj:=aeval_injective_of_notMem_range (C:=C) hx
+ have hinj:=lgg (C:=C) hx
  have hu:∀s:nonZeroDivisors C[X],IsUnit (Polynomial.aeval (R:=C) x s.1):=fun s=>
   isUnit_iff_ne_zero.mpr fun h0=>nonZeroDivisors.ne_zero s.2 (hinj (h0.trans (map_zero _).symm))
  exact
@@ -459,45 +459,45 @@ noncomputable def ratFuncHomOfTrans{x:L}(hx:x∉Set.range (algebraMap C L)):
      change IsLocalization.lift (M:=nonZeroDivisors C[X]) _ (algebraMap C[X] (RatFunc C) (Polynomial.C c))=_
      rw[IsLocalization.lift_eq]
      exact Polynomial.aeval_C x c }
-lemma ratFuncHomOfTrans_algebraMap_poly{x:L}(hx:x∉Set.range (algebraMap C L))(p:C[X]):
-  ratFuncHomOfTrans hx (algebraMap C[X] (RatFunc C) p)=Polynomial.aeval x p:=by
- unfold ratFuncHomOfTrans;exact IsLocalization.lift_eq _ p
-lemma ratFuncHomOfTrans_X{x:L}(hx:x∉Set.range (algebraMap C L)):
-  ratFuncHomOfTrans hx (RatFunc.X:RatFunc C)=x:=by
- have h1:=ratFuncHomOfTrans_algebraMap_poly hx Polynomial.X
+lemma lg6{x:L}(hx:x∉Set.range (algebraMap C L))(p:C[X]):
+  lg4 hx (algebraMap C[X] (RatFunc C) p)=Polynomial.aeval x p:=by
+ unfold lg4;exact IsLocalization.lift_eq _ p
+lemma lg5{x:L}(hx:x∉Set.range (algebraMap C L)):
+  lg4 hx (RatFunc.X:RatFunc C)=x:=by
+ have h1:=lg6 hx Polynomial.X
  rw[Polynomial.aeval_X] at h1;exact h1
-def LxOf{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
+def lgc{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
   {x:L}(_hx:x∉Set.range (algebraMap C L)):Type _:=L
-namespace LxOf
+namespace lgc
 variable{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
 variable{x:L}(hx:x∉Set.range (algebraMap C L))
-noncomputable instance instField:Field (LxOf hx):=inferInstanceAs (Field L)
-noncomputable instance instAlgebraC:Algebra C (LxOf hx):=inferInstanceAs (Algebra C L)
-noncomputable instance instAlgebraRF:Algebra (RatFunc C) (LxOf hx):=
- (ratFuncHomOfTrans hx).toRingHom.toAlgebra
-instance instTower1:IsScalarTower C (RatFunc C) (LxOf hx):=
- IsScalarTower.of_algebraMap_eq fun c=>((ratFuncHomOfTrans hx).commutes c).symm
-noncomputable instance instAlgebraPoly:Algebra C[X] (LxOf hx):=
- ((algebraMap (RatFunc C) (LxOf hx)).comp (algebraMap C[X] (RatFunc C))).toAlgebra
-instance instTowerP1:IsScalarTower C[X] (RatFunc C) (LxOf hx):=
+noncomputable instance instField:Field (lgc hx):=inferInstanceAs (Field L)
+noncomputable instance lgy:Algebra C (lgc hx):=inferInstanceAs (Algebra C L)
+noncomputable instance lgC:Algebra (RatFunc C) (lgc hx):=
+ (lg4 hx).toRingHom.toAlgebra
+instance lgI:IsScalarTower C (RatFunc C) (lgc hx):=
+ IsScalarTower.of_algebraMap_eq fun c=>((lg4 hx).commutes c).symm
+noncomputable instance lgB:Algebra C[X] (lgc hx):=
+ ((algebraMap (RatFunc C) (lgc hx)).comp (algebraMap C[X] (RatFunc C))).toAlgebra
+instance lgL:IsScalarTower C[X] (RatFunc C) (lgc hx):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-instance instTowerP2:IsScalarTower C C[X] (LxOf hx):=
+instance lgM:IsScalarTower C C[X] (lgc hx):=
  IsScalarTower.of_algebraMap_eq fun c=>by
-  change algebraMap C L c=ratFuncHomOfTrans hx (algebraMap C[X] (RatFunc C) (algebraMap C C[X] c))
-  rw[←IsScalarTower.algebraMap_apply C C[X] (RatFunc C),(ratFuncHomOfTrans hx).commutes]
-noncomputable instance instAlgebraInfty:Algebra (CurveRR7000.InftyRing C) (LxOf hx):=
- ((algebraMap (RatFunc C) (LxOf hx)).comp (algebraMap (CurveRR7000.InftyRing C) (RatFunc C))).toAlgebra
-instance instTowerI1:IsScalarTower (CurveRR7000.InftyRing C) (RatFunc C) (LxOf hx):=
+  change algebraMap C L c=lg4 hx (algebraMap C[X] (RatFunc C) (algebraMap C C[X] c))
+  rw[←IsScalarTower.algebraMap_apply C C[X] (RatFunc C),(lg4 hx).commutes]
+noncomputable instance lgz:Algebra (ge2.k1y C) (lgc hx):=
+ ((algebraMap (RatFunc C) (lgc hx)).comp (algebraMap (ge2.k1y C) (RatFunc C))).toAlgebra
+instance lgJ:IsScalarTower (ge2.k1y C) (RatFunc C) (lgc hx):=
  IsScalarTower.of_algebraMap_eq fun _=>rfl
-instance instTowerI2:IsScalarTower C (CurveRR7000.InftyRing C) (LxOf hx):=
+instance lgK:IsScalarTower C (ge2.k1y C) (lgc hx):=
  IsScalarTower.of_algebraMap_eq fun c=>by
   change algebraMap C L c =
-   ratFuncHomOfTrans hx (algebraMap (CurveRR7000.InftyRing C) (RatFunc C)
-    (algebraMap C (CurveRR7000.InftyRing C) c))
-  rw[←IsScalarTower.algebraMap_apply C (CurveRR7000.InftyRing C) (RatFunc C),
-   (ratFuncHomOfTrans hx).commutes]
-end LxOf
-lemma valuation_eq_of_valuationSubring_eq_general{F:Type*} [Field F]
+   lg4 hx (algebraMap (ge2.k1y C) (RatFunc C)
+    (algebraMap C (ge2.k1y C) c))
+  rw[←IsScalarTower.algebraMap_apply C (ge2.k1y C) (RatFunc C),
+   (lg4 hx).commutes]
+end lgc
+lemma lhk{F:Type*} [Field F]
   (v₁ v₂:Valuation F (WithZero (Multiplicative ℤ)))
   (hsurj₁:∃π₁:F,v₁ π₁=WithZero.exp (-1:ℤ))
   (hsurj₂:∃π₂:F,v₂ π₂=WithZero.exp (-1:ℤ))
@@ -577,17 +577,17 @@ lemma valuation_eq_of_valuationSubring_eq_general{F:Type*} [Field F]
    have hres:=congr_arg (· * WithZero.exp (Multiplicative.toAdd k)) hmul
    rw[mul_assoc, ←WithZero.exp_add,neg_add_cancel,WithZero.exp_zero,mul_one,one_mul] at hres
    rw[hk_eq,hres]
-def LxOf.toValSubring{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
+def lgc.toValSubring{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
   {x:L}(hx:x∉Set.range (algebraMap C L))(V:ValuationSubring L):
-  ValuationSubring (LxOf hx):=
+  ValuationSubring (lgc hx):=
  { toSubring:=V.toSubring
    mem_or_inv_mem':=V.mem_or_inv_mem' }
-def LxOf.ofValSubring{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
-  {x:L}(hx:x∉Set.range (algebraMap C L))(V:ValuationSubring (LxOf hx)):
+def lgc.lgT{C L:Type*} [Field C][IsAlgClosed C][Field L][Algebra C L]
+  {x:L}(hx:x∉Set.range (algebraMap C L))(V:ValuationSubring (lgc hx)):
   ValuationSubring L:=
  { toSubring:=V.toSubring
    mem_or_inv_mem':=V.mem_or_inv_mem' }
-lemma exists_pow_char_poly_of_deriv_eq_zero{p:ℕ} [Fact p.Prime][CharP C p]
+lemma lgu{p:ℕ} [Fact p.Prime][CharP C p]
   {f:C[X]}(hf:f.derivative=0):
   ∃g:C[X],g^p=f:=by
  have hdiv:∀k:ℕ, ¬ (p∣k)→f.coeff k=0:=by
@@ -643,7 +643,7 @@ lemma exists_pow_char_poly_of_deriv_eq_zero{p:ℕ} [Fact p.Prime][CharP C p]
    intro i _
    rw[Polynomial.monomial_pow,Polynomial.coeff_monomial]
    exact Finsupp.single_eq_of_ne fun (h:k=i*p)=>hpk ⟨i,by rw[mul_comm p i];exact h⟩
-lemma derRatFuncX_eq_zero_dichotomy{r:RatFunc C}(hr:derRatFuncX C r=0):
+lemma lgr{r:RatFunc C}(hr:lbt C r=0):
   (ringChar C=0→ r∈Set.range (algebraMap C (RatFunc C))) ∧
   (∀p:ℕ,[Fact p.Prime]→ [CharP C p]→ ∃s:RatFunc C,s^p=r):=by
  classical
@@ -675,7 +675,7 @@ lemma derRatFuncX_eq_zero_dichotomy{r:RatFunc C}(hr:derRatFuncX C r=0):
   exact mul_div_mul_left _ _ hdK
  have hderiv_rel:b*a.derivative=a*b.derivative:=by
   have hD:=hr
-  rw[hr_ab,Derivation.leibniz_div,derRatFuncX_algebraMap_poly,derRatFuncX_algebraMap_poly] at hD
+  rw[hr_ab,Derivation.leibniz_div,lgq,lgq] at hD
   have hbK:algebraMap C[X] (RatFunc C) b≠0:=
    (map_ne_zero_iff _ (IsFractionRing.injective C[X] (RatFunc C))).mpr hb0
   have hnum0:algebraMap C[X] (RatFunc C) (b*a.derivative-a*b.derivative)=0:=by
@@ -716,200 +716,200 @@ lemma derRatFuncX_eq_zero_dichotomy{r:RatFunc C}(hr:derRatFuncX C r=0):
    conv_rhs=>rw[haC,hbC]
    rfl
  · intro p hp hcp
-   obtain⟨ga,hga⟩:=exists_pow_char_poly_of_deriv_eq_zero (p:=p) ha'_eq0
-   obtain⟨gb,hgb⟩:=exists_pow_char_poly_of_deriv_eq_zero (p:=p) hb'_eq0
+   obtain⟨ga,hga⟩:=lgu (p:=p) ha'_eq0
+   obtain⟨gb,hgb⟩:=lgu (p:=p) hb'_eq0
    refine⟨algebraMap C[X] (RatFunc C) ga/algebraMap C[X] (RatFunc C) gb, ?_⟩
    rw[div_pow, ←map_pow, ←map_pow,hga,hgb, ←hr_ab]
-lemma curve_poleDeg_of_separable
+lemma lgo
   [Algebra (RatFunc C) L][IsScalarTower C (RatFunc C) L]
   [Algebra C[X] L][IsScalarTower C[X] (RatFunc C) L][IsScalarTower C C[X] L]
-  [Algebra (CurveRR7000.InftyRing C) L][IsScalarTower (CurveRR7000.InftyRing C) (RatFunc C) L]
-  [IsScalarTower C (CurveRR7000.InftyRing C) L]
+  [Algebra (ge2.k1y C) L][IsScalarTower (ge2.k1y C) (RatFunc C) L]
+  [IsScalarTower C (ge2.k1y C) L]
   [FiniteDimensional (RatFunc C) L][Algebra.IsSeparable (RatFunc C) L]
   {x:L}(hx:x∉Set.range (algebraMap C L))
-  [FiniteDimensional (RatFunc C) (LxOf hx)][Algebra.IsSeparable (RatFunc C) (LxOf hx)]:
-  ∑v∈(CurveRR7000.principalDiv C L x).support,
-   max 0 (-CurveRR7000.Place.ord C L v x) =
-    (Module.finrank (RatFunc C) (LxOf hx):ℤ):=by
+  [FiniteDimensional (RatFunc C) (lgc hx)][Algebra.IsSeparable (RatFunc C) (lgc hx)]:
+  ∑v∈(ge2.k3D C L x).support,
+   max 0 (-ge2.Place.ord C L v x) =
+    (Module.finrank (RatFunc C) (lgc hx):ℤ):=by
  classical
  have hx0:x≠0:=fun h0=>hx ⟨0,by rw[map_zero,h0]⟩
- have hval_ne_top_t:∀v:CurveRR7000.Place C L,(CurveRR7000.Place.val C L v).valuationSubring≠ ⊤ := by
+ have hval_ne_top_t:∀v:ge2.Place C L,(ge2.Place.val C L v).valuationSubring≠ ⊤ := by
   intro v htop
-  obtain⟨π,_,hπ⟩:=CurveRR7000.Place.exists_uniformizer C L v
-  have hmem:π⁻¹∈(CurveRR7000.Place.val C L v).valuationSubring:=
+  obtain⟨π,_,hπ⟩:=ge2.Place.k2j C L v
+  have hmem:π⁻¹∈(ge2.Place.val C L v).valuationSubring:=
    htop.symm ▸ ValuationSubring.mem_top π⁻¹
-  have hle:CurveRR7000.Place.val C L v π⁻¹≤1:=hmem
+  have hle:ge2.Place.val C L v π⁻¹≤1:=hmem
   rw[map_inv₀,hπ, ←WithZero.exp_zero, ←WithZero.exp_neg,neg_neg,WithZero.exp_le_exp] at hle
   omega
- have hval_C_t:∀(v:CurveRR7000.Place C L) (c:C),
-   algebraMap C L c∈(CurveRR7000.Place.val C L v).valuationSubring:=fun v c=>by
+ have hval_C_t:∀(v:ge2.Place C L) (c:C),
+   algebraMap C L c∈(ge2.Place.val C L v).valuationSubring:=fun v c=>by
   cases v with
   | inl v₀=>
    change v₀.valuation L (algebraMap C L c)≤1
-   rw[IsScalarTower.algebraMap_apply C (CurveRR7000.O_fin C L) L];exact v₀.valuation_le_one _
+   rw[IsScalarTower.algebraMap_apply C (ge2.gfb C L) L];exact v₀.valuation_le_one _
   | inr w₀=>
    change w₀.valuation L (algebraMap C L c)≤1
-   rw[IsScalarTower.algebraMap_apply C (CurveRR7000.O_inf C L) L];exact w₀.valuation_le_one _
- have hto_x:∀v:CurveRR7000.Place C L,
-   ∃! w:CurveRR7000.Place C (LxOf hx),
-    (CurveRR7000.Place.val C (LxOf hx) w).valuationSubring =
-     LxOf.toValSubring hx (CurveRR7000.Place.val C L v).valuationSubring:=fun v=>
-  exists_unique_place_of_valuationSubring (C:=C) (L:=LxOf hx)
-   (LxOf.toValSubring hx (CurveRR7000.Place.val C L v).valuationSubring)
+   rw[IsScalarTower.algebraMap_apply C (ge2.k1A C L) L];exact w₀.valuation_le_one _
+ have hto_x:∀v:ge2.Place C L,
+   ∃! w:ge2.Place C (lgc hx),
+    (ge2.Place.val C (lgc hx) w).valuationSubring =
+     lgc.toValSubring hx (ge2.Place.val C L v).valuationSubring:=fun v=>
+  lal (C:=C) (L:=lgc hx)
+   (lgc.toValSubring hx (ge2.Place.val C L v).valuationSubring)
    (fun c=>hval_C_t v c)
    (fun htop=>hval_ne_top_t v (SetLike.ext fun z=>by
-    have h1:(z:LxOf hx)∈LxOf.toValSubring hx (CurveRR7000.Place.val C L v).valuationSubring:=
-     htop.symm ▸ ValuationSubring.mem_top (z:LxOf hx)
+    have h1:(z:lgc hx)∈lgc.toValSubring hx (ge2.Place.val C L v).valuationSubring:=
+     htop.symm ▸ ValuationSubring.mem_top (z:lgc hx)
     exact⟨fun _=>ValuationSubring.mem_top z,fun _=>h1⟩))
- let toX:CurveRR7000.Place C L→ CurveRR7000.Place C (LxOf hx):=fun v=>(hto_x v).choose
- have htoX_sub:∀v,(CurveRR7000.Place.val C (LxOf hx) (toX v)).valuationSubring =
-   LxOf.toValSubring hx (CurveRR7000.Place.val C L v).valuationSubring:=fun v=>(hto_x v).choose_spec.1
+ let toX:ge2.Place C L→ ge2.Place C (lgc hx):=fun v=>(hto_x v).choose
+ have htoX_sub:∀v,(ge2.Place.val C (lgc hx) (toX v)).valuationSubring =
+   lgc.toValSubring hx (ge2.Place.val C L v).valuationSubring:=fun v=>(hto_x v).choose_spec.1
  have htoX_val:∀v (z:L),
-   CurveRR7000.Place.val C (LxOf hx) (toX v) (z:LxOf hx)=CurveRR7000.Place.val C L v z:=fun v z=>by
-  let v1:Valuation L (WithZero (Multiplicative ℤ)):=CurveRR7000.Place.val C (LxOf hx) (toX v)
-  let v2:Valuation L (WithZero (Multiplicative ℤ)):=CurveRR7000.Place.val C L v
+   ge2.Place.val C (lgc hx) (toX v) (z:lgc hx)=ge2.Place.val C L v z:=fun v z=>by
+  let v1:Valuation L (WithZero (Multiplicative ℤ)):=ge2.Place.val C (lgc hx) (toX v)
+  let v2:Valuation L (WithZero (Multiplicative ℤ)):=ge2.Place.val C L v
   have hsub12:v1.valuationSubring=v2.valuationSubring:=
    SetLike.ext fun u=>
-    show(u:LxOf hx)∈(CurveRR7000.Place.val C (LxOf hx) (toX v)).valuationSubring↔_ by
+    show(u:lgc hx)∈(ge2.Place.val C (lgc hx) (toX v)).valuationSubring↔_ by
      rw[htoX_sub v];rfl
-  obtain⟨π₁,_,hπ₁⟩:=CurveRR7000.Place.exists_uniformizer C (LxOf hx) (toX v)
-  obtain⟨π₂,_,hπ₂⟩:=CurveRR7000.Place.exists_uniformizer C L v
-  exact valuation_eq_of_valuationSubring_eq_general v1 v2 ⟨π₁,hπ₁⟩ ⟨π₂,hπ₂⟩ hsub12 z
+  obtain⟨π₁,_,hπ₁⟩:=ge2.Place.k2j C (lgc hx) (toX v)
+  obtain⟨π₂,_,hπ₂⟩:=ge2.Place.k2j C L v
+  exact lhk v1 v2 ⟨π₁,hπ₁⟩ ⟨π₂,hπ₂⟩ hsub12 z
  have htoX_ord:∀v (z:L),
-   CurveRR7000.Place.ord C (LxOf hx) (toX v) (z:LxOf hx)=CurveRR7000.Place.ord C L v z:=fun v z=>by
-  let zLx:LxOf hx:=z
-  unfold CurveRR7000.Place.ord
+   ge2.Place.ord C (lgc hx) (toX v) (z:lgc hx)=ge2.Place.ord C L v z:=fun v z=>by
+  let zLx:lgc hx:=z
+  unfold ge2.Place.ord
   by_cases hz:z=0
   · subst hz
     have hz0:zLx=0:=rfl
     change (if zLx=0 then 0 else _)=(if (0:L)=0 then 0 else _)
     rw[ite_eq_left hz0,ite_eq_left rfl]
   · have hzLx:zLx≠0:=hz
-    change (if zLx=0 then 0 else -WithZero.log (CurveRR7000.Place.val C (LxOf hx) (toX v) zLx)) =
-     (if z=0 then 0 else -WithZero.log (CurveRR7000.Place.val C L v z))
+    change (if zLx=0 then 0 else -WithZero.log (ge2.Place.val C (lgc hx) (toX v) zLx)) =
+     (if z=0 then 0 else -WithZero.log (ge2.Place.val C L v z))
     rw[ite_eq_right hzLx,ite_eq_right hz,htoX_val v z]
  have htoX_inj:Function.Injective toX:=fun v₁ v₂ h=>by
-  have hEq:(CurveRR7000.Place.val C L v₁).valuationSubring =
-    (CurveRR7000.Place.val C L v₂).valuationSubring:=by
+  have hEq:(ge2.Place.val C L v₁).valuationSubring =
+    (ge2.Place.val C L v₂).valuationSubring:=by
    refine SetLike.ext fun z=> ?_
-   change (z:LxOf hx)∈LxOf.toValSubring hx (CurveRR7000.Place.val C L v₁).valuationSubring↔
-    (z:LxOf hx)∈LxOf.toValSubring hx (CurveRR7000.Place.val C L v₂).valuationSubring
+   change (z:lgc hx)∈lgc.toValSubring hx (ge2.Place.val C L v₁).valuationSubring↔
+    (z:lgc hx)∈lgc.toValSubring hx (ge2.Place.val C L v₂).valuationSubring
    rw[←htoX_sub v₁, ←htoX_sub v₂,h]
-  exact(exists_unique_place_of_valuationSubring (C:=C) (L:=L)
-   (CurveRR7000.Place.val C L v₂).valuationSubring (hval_C_t v₂) (hval_ne_top_t v₂)).unique hEq rfl
+  exact(lal (C:=C) (L:=L)
+   (ge2.Place.val C L v₂).valuationSubring (hval_C_t v₂) (hval_ne_top_t v₂)).unique hEq rfl
  have htoX_surj:Function.Surjective toX:=fun w=>by
-  have hne:LxOf.ofValSubring hx (CurveRR7000.Place.val C (LxOf hx) w).valuationSubring≠ ⊤ := by
+  have hne:lgc.lgT hx (ge2.Place.val C (lgc hx) w).valuationSubring≠ ⊤ := by
    intro htop
-   obtain⟨π,_,hπ⟩:=CurveRR7000.Place.exists_uniformizer C (LxOf hx) w
-   have hmem:(π⁻¹:L)∈LxOf.ofValSubring hx (CurveRR7000.Place.val C (LxOf hx) w).valuationSubring:=
+   obtain⟨π,_,hπ⟩:=ge2.Place.k2j C (lgc hx) w
+   have hmem:(π⁻¹:L)∈lgc.lgT hx (ge2.Place.val C (lgc hx) w).valuationSubring:=
     htop.symm ▸ ValuationSubring.mem_top (π⁻¹:L)
-   have hle:CurveRR7000.Place.val C (LxOf hx) w π⁻¹≤1:=hmem
+   have hle:ge2.Place.val C (lgc hx) w π⁻¹≤1:=hmem
    rw[map_inv₀,hπ, ←WithZero.exp_zero, ←WithZero.exp_neg,neg_neg,WithZero.exp_le_exp] at hle
    omega
   have hC_w:∀c:C,algebraMap C L c ∈
-    LxOf.ofValSubring hx (CurveRR7000.Place.val C (LxOf hx) w).valuationSubring:=fun c=>by
+    lgc.lgT hx (ge2.Place.val C (lgc hx) w).valuationSubring:=fun c=>by
    cases w with
    | inl v'=>
-    change v'.valuation (LxOf hx) (algebraMap C (LxOf hx) c)≤1
-    rw[IsScalarTower.algebraMap_apply C (CurveRR7000.O_fin C (LxOf hx)) (LxOf hx)]
+    change v'.valuation (lgc hx) (algebraMap C (lgc hx) c)≤1
+    rw[IsScalarTower.algebraMap_apply C (ge2.gfb C (lgc hx)) (lgc hx)]
     exact v'.valuation_le_one _
    | inr w'=>
-    change w'.valuation (LxOf hx) (algebraMap C (LxOf hx) c)≤1
-    rw[IsScalarTower.algebraMap_apply C (CurveRR7000.O_inf C (LxOf hx)) (LxOf hx)]
+    change w'.valuation (lgc hx) (algebraMap C (lgc hx) c)≤1
+    rw[IsScalarTower.algebraMap_apply C (ge2.k1A C (lgc hx)) (lgc hx)]
     exact w'.valuation_le_one _
-  obtain⟨v,hv,_⟩:=exists_unique_place_of_valuationSubring (C:=C) (L:=L)
-   (LxOf.ofValSubring hx (CurveRR7000.Place.val C (LxOf hx) w).valuationSubring) hC_w hne
-  have hback:(CurveRR7000.Place.val C (LxOf hx) w).valuationSubring =
-    LxOf.toValSubring hx (CurveRR7000.Place.val C L v).valuationSubring:=by
+  obtain⟨v,hv,_⟩:=lal (C:=C) (L:=L)
+   (lgc.lgT hx (ge2.Place.val C (lgc hx) w).valuationSubring) hC_w hne
+  have hback:(ge2.Place.val C (lgc hx) w).valuationSubring =
+    lgc.toValSubring hx (ge2.Place.val C L v).valuationSubring:=by
    refine SetLike.ext fun z=> ?_
-   change (z:L)∈LxOf.ofValSubring hx (CurveRR7000.Place.val C (LxOf hx) w).valuationSubring↔
-    (z:L)∈(CurveRR7000.Place.val C L v).valuationSubring
+   change (z:L)∈lgc.lgT hx (ge2.Place.val C (lgc hx) w).valuationSubring↔
+    (z:L)∈(ge2.Place.val C L v).valuationSubring
    rw[hv]
   exact⟨v,(hto_x v).unique (htoX_sub v) hback⟩
- let xLx:LxOf hx:=x
+ let xLx:lgc hx:=x
  have hxLx0:xLx≠0:=hx0
- have hord_x_eq:∀w:CurveRR7000.Place C (LxOf hx),
-   max 0 (-CurveRR7000.Place.ord C (LxOf hx) w xLx) =
-    CurveRR7000.poleDivX C (LxOf hx) w:=by
+ have hord_x_eq:∀w:ge2.Place C (lgc hx),
+   max 0 (-ge2.Place.ord C (lgc hx) w xLx) =
+    ge2.gf0 C (lgc hx) w:=by
   intro w
-  have hx_alg:xLx=algebraMap (RatFunc C) (LxOf hx) (RatFunc.X:RatFunc C):=
-   (ratFuncHomOfTrans_X hx).symm
+  have hx_alg:xLx=algebraMap (RatFunc C) (lgc hx) (RatFunc.X:RatFunc C):=
+   (lg5 hx).symm
   cases w with
   | inl v'=>
-   rw[CurveRR7000.poleDivX_inl C (LxOf hx) v']
-   have hle1:v'.valuation (LxOf hx) xLx≤1:=by
+   rw[ge2.k3B C (lgc hx) v']
+   have hle1:v'.valuation (lgc hx) xLx≤1:=by
     rw[hx_alg]
-    change v'.valuation (LxOf hx) (algebraMap C[X] (LxOf hx) Polynomial.X)≤1
-    rw[IsScalarTower.algebraMap_apply C[X] (CurveRR7000.O_fin C (LxOf hx)) (LxOf hx)]
+    change v'.valuation (lgc hx) (algebraMap C[X] (lgc hx) Polynomial.X)≤1
+    rw[IsScalarTower.algebraMap_apply C[X] (ge2.gfb C (lgc hx)) (lgc hx)]
     exact v'.valuation_le_one _
-   have hge0:0≤CurveRR7000.Place.ord C (LxOf hx) (Sum.inl v') xLx:=by
-    have h:=(CurveRR7000.Place.val_le_exp_iff C (LxOf hx) (Sum.inl v') hxLx0 0).mp
-     (by simpa[CurveRR7000.Place.val] using hle1)
+   have hge0:0≤ge2.Place.ord C (lgc hx) (Sum.inl v') xLx:=by
+    have h:=(ge2.Place.k4j C (lgc hx) (Sum.inl v') hxLx0 0).mp
+     (by simpa[ge2.Place.val] using hle1)
     omega
    exact max_eq_left (by omega)
   | inr w'=>
-   rw[CurveRR7000.poleDivX_inr C (LxOf hx) w']
-   have:=CurveRR7000.inftyPlace_liesOver C (LxOf hx) w'
-   have hval_inv:w'.valuation (LxOf hx) xLx⁻¹ =
-     WithZero.exp (-(w'.asIdeal.ramificationIdx (CurveRR7000.InftyRing C):ℤ)):=by
-    have hxinv:xLx⁻¹=algebraMap (CurveRR7000.InftyRing C) (LxOf hx) (CurveRR7000.tInv C):=by
-     rw[hx_alg,IsScalarTower.algebraMap_apply (CurveRR7000.InftyRing C) (RatFunc C) (LxOf hx)]
-     change (algebraMap (RatFunc C) (LxOf hx) RatFunc.X)⁻¹ =
-      algebraMap (RatFunc C) (LxOf hx) (RatFunc.X:RatFunc C)⁻¹
+   rw[ge2.k3C C (lgc hx) w']
+   have:=ge2.k2M C (lgc hx) w'
+   have hval_inv:w'.valuation (lgc hx) xLx⁻¹ =
+     WithZero.exp (-(w'.asIdeal.ramificationIdx (ge2.k1y C):ℤ)):=by
+    have hxinv:xLx⁻¹=algebraMap (ge2.k1y C) (lgc hx) (ge2.k39 C):=by
+     rw[hx_alg,IsScalarTower.algebraMap_apply (ge2.k1y C) (RatFunc C) (lgc hx)]
+     change (algebraMap (RatFunc C) (lgc hx) RatFunc.X)⁻¹ =
+      algebraMap (RatFunc C) (lgc hx) (RatFunc.X:RatFunc C)⁻¹
      rw[map_inv₀]
-    rw[hxinv,IsScalarTower.algebraMap_apply (CurveRR7000.InftyRing C) (RatFunc C) (LxOf hx),
-     ←IsDedekindDomain.HeightOneSpectrum.valuation_liesOver (A:=CurveRR7000.InftyRing C)
-      (K:=RatFunc C) (L:=LxOf hx) (CurveRR7000.inftyMaxIdeal C) w',
-     CurveRR7000.inftyMaxIdeal_valuation_eq_inftyVal]
-    change CurveRR7000.inftyVal C (RatFunc.X:RatFunc C)⁻¹ ^
-     w'.asIdeal.ramificationIdx (CurveRR7000.InftyRing C)=_
-    rw[CurveRR7000.inftyVal_X_inv, ←WithZero.exp_nsmul];simp
-   have hval_x:w'.valuation (LxOf hx) xLx =
-     WithZero.exp (w'.asIdeal.ramificationIdx (CurveRR7000.InftyRing C):ℤ):=by
-    have h1:(w'.valuation (LxOf hx) xLx)⁻¹ =
-      WithZero.exp (-(w'.asIdeal.ramificationIdx (CurveRR7000.InftyRing C):ℤ)):=by
+    rw[hxinv,IsScalarTower.algebraMap_apply (ge2.k1y C) (RatFunc C) (lgc hx),
+     ←IsDedekindDomain.HeightOneSpectrum.valuation_liesOver (A:=ge2.k1y C)
+      (K:=RatFunc C) (L:=lgc hx) (ge2.k2K C) w',
+     ge2.k2L]
+    change ge2.k2S C (RatFunc.X:RatFunc C)⁻¹ ^
+     w'.asIdeal.ramificationIdx (ge2.k1y C)=_
+    rw[ge2.k2W, ←WithZero.exp_nsmul];simp
+   have hval_x:w'.valuation (lgc hx) xLx =
+     WithZero.exp (w'.asIdeal.ramificationIdx (ge2.k1y C):ℤ):=by
+    have h1:(w'.valuation (lgc hx) xLx)⁻¹ =
+      WithZero.exp (-(w'.asIdeal.ramificationIdx (ge2.k1y C):ℤ)):=by
      rw[←map_inv₀,hval_inv]
     have h2:=congr_arg Inv.inv h1
     rw[inv_inv, ←WithZero.exp_neg,neg_neg] at h2
     exact h2
-   have hord_eq:CurveRR7000.Place.ord C (LxOf hx) (Sum.inr w') xLx =
-     -(w'.asIdeal.ramificationIdx (CurveRR7000.InftyRing C):ℤ):=by
-    unfold CurveRR7000.Place.ord;rw[ite_eq_right hxLx0]
-    change -WithZero.log (w'.valuation (LxOf hx) xLx)=_
+   have hord_eq:ge2.Place.ord C (lgc hx) (Sum.inr w') xLx =
+     -(w'.asIdeal.ramificationIdx (ge2.k1y C):ℤ):=by
+    unfold ge2.Place.ord;rw[ite_eq_right hxLx0]
+    change -WithZero.log (w'.valuation (lgc hx) xLx)=_
     rw[hval_x,WithZero.log_exp]
    rw[hord_eq,neg_neg];exact max_eq_right (Nat.cast_nonneg _)
- rw[←CurveRR7000.deg_poleDivX C (LxOf hx)]
- unfold CurveRR7000.Divisor.deg
+ rw[←ge2.k1W C (lgc hx)]
+ unfold ge2.Divisor.deg
  rw[Finsupp.sum]
- have hsupp_sub:(CurveRR7000.poleDivX C (LxOf hx)).support ⊆
-   (CurveRR7000.principalDiv C L x).support.image toX:=by
+ have hsupp_sub:(ge2.gf0 C (lgc hx)).support ⊆
+   (ge2.k3D C L x).support.image toX:=by
   intro w hw
   obtain⟨v,rfl⟩:=htoX_surj w
   refine Finset.mem_image.mpr ⟨v, ?_,rfl⟩
-  rw[Finsupp.mem_support_iff,CurveRR7000.principalDiv_apply C L hx0]
+  rw[Finsupp.mem_support_iff,ge2.k3E C L hx0]
   intro h0
   apply Finsupp.mem_support_iff.mp hw
   rw[←hord_x_eq (toX v),htoX_ord v x,h0,neg_zero,max_self]
  rw[Finset.sum_subset hsupp_sub]
  · rw[Finset.sum_image (fun _ _ _ _ h=>htoX_inj h)]
    refine Finset.sum_congr rfl fun v _=> ?_
-   rw[CurveRR7000.Place.deg_eq_one_of_isAlgClosed C (LxOf hx) (toX v),Nat.cast_one,mul_one,
+   rw[ge2.Place.k1T C (lgc hx) (toX v),Nat.cast_one,mul_one,
     ←hord_x_eq (toX v),htoX_ord v x]
  · intro w _ hnot
    rw[Finsupp.notMem_support_iff.mp hnot,zero_mul]
-lemma curve_finite_and_separable_of_der_ne_zero
+lemma lgm
   [Algebra (RatFunc C) L][IsScalarTower C (RatFunc C) L]
   [FiniteDimensional (RatFunc C) L][Algebra.IsSeparable (RatFunc C) L]
   {x:L}(hx:x∉Set.range (algebraMap C L))
-  (hDx:extDerivation (C:=C) (E:=RatFunc C) (L:=L) (derRatFuncX C) x≠0):
-  FiniteDimensional (RatFunc C) (LxOf hx)∧Algebra.IsSeparable (RatFunc C) (LxOf hx):=by
+  (hDx:lbU (C:=C) (E:=RatFunc C) (L:=L) (lbt C) x≠0):
+  FiniteDimensional (RatFunc C) (lgc hx)∧Algebra.IsSeparable (RatFunc C) (lgc hx):=by
  let t:L:=algebraMap (RatFunc C) L RatFunc.X
- let tLx:LxOf hx:=t
- let Dt:Derivation C L L:=extDerivation (C:=C) (E:=RatFunc C) (L:=L) (derRatFuncX C)
+ let tLx:lgc hx:=t
+ let Dt:Derivation C L L:=lbU (C:=C) (E:=RatFunc C) (L:=L) (lbt C)
  have hDt_t:Dt t=1:=by
-  change extDerivation (L:=L) (derRatFuncX C) (algebraMap (RatFunc C) L RatFunc.X)=1
-  rw[extDerivation_algebraMap,derRatFuncX_X,map_one]
- let φx:=ratFuncHomOfTrans hx
+  change lbU (L:=L) (lbt C) (algebraMap (RatFunc C) L RatFunc.X)=1
+  rw[lbW,lbu,map_one]
+ let φx:=lg4 hx
  have hCx_alg_t:IsAlgebraic (RatFunc C) tLx:=by
   obtain⟨P,hP0,hPx⟩:=(Algebra.IsAlgebraic.isAlgebraic (R:=RatFunc C) x)
   have hclear:∀i:ℕ, ∃a b:C[X],b≠0 ∧
@@ -967,35 +967,35 @@ lemma curve_finite_and_separable_of_der_ne_zero
      rw[←Polynomial.algebraMap_eq, ←IsScalarTower.algebraMap_apply C C[X] (RatFunc C),
       ←IsScalarTower.algebraMap_apply C (RatFunc C) L]
     rw[h1];rfl
-  have hQ_eval:evalPoly2 t x Q=0:=by
+  have hQ_eval:k8l t x Q=0:=by
    have hDK:algebraMap (RatFunc C) L (algebraMap C[X] (RatFunc C) D_den) *
-     Polynomial.aeval (R:=RatFunc C) x P=evalPoly2 t x Q:=by
+     Polynomial.aeval (R:=RatFunc C) x P=k8l t x Q:=by
     rw[Polynomial.aeval_eq_sum_range,Finset.mul_sum]
     dsimp only[Q]
     rw[map_sum]
     refine Finset.sum_congr rfl fun i _=> ?_
-    rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,evalPoly2_C,evalPoly2_X,
+    rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,k8m,k8o,
      Algebra.smul_def, ←mul_assoc, ←map_mul,hcq_spec i,hpoly_t]
    rw[←hDK,hPx,mul_zero]
-  let Qs:Polynomial (Polynomial C):=swapPoly2 C Q
-  have hQs0:Qs≠0:=(map_ne_zero_iff (swapPoly2 C) (swapPoly2 C).injective).mpr hQ0
-  have hQs_eval:evalPoly2 x t Qs=evalPoly2 t x Q:=by
+  let Qs:Polynomial (Polynomial C):=lhe C Q
+  have hQs0:Qs≠0:=(map_ne_zero_iff (lhe C) (lhe C).injective).mpr hQ0
+  have hQs_eval:k8l x t Qs=k8l t x Q:=by
    dsimp only[Qs]
    induction Q using Polynomial.induction_on' with
    | add q₁ q₂ h₁ h₂=>simp only[map_add,h₁,h₂]
    | monomial i p=>
     rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,map_mul,map_pow,
-     swapPoly2_X,evalPoly2_C_X,map_mul,map_pow,evalPoly2_C,evalPoly2_X]
+     lhg,k8n,map_mul,map_pow,k8m,k8o]
     congr 1
     induction p using Polynomial.induction_on' with
     | add p₁ p₂ h₁ h₂=>simp only[map_add,h₁,h₂]
     | monomial m c=>
      rw[←Polynomial.C_mul_X_pow_eq_monomial,Polynomial.C_mul,Polynomial.C_pow,
-      map_mul,map_pow,swapPoly2_C_X,map_mul,map_pow,evalPoly2_X,
+      map_mul,map_pow,lhf,map_mul,map_pow,k8o,
       map_mul,map_pow,Polynomial.aeval_C,Polynomial.aeval_X]
-     have hcc:swapPoly2 C (Polynomial.C (Polynomial.C c))=Polynomial.C (Polynomial.C c):=
-      (swapPoly2 C).commutes c
-     rw[hcc,evalPoly2_C,Polynomial.aeval_C]
+     have hcc:lhe C (Polynomial.C (Polynomial.C c))=Polynomial.C (Polynomial.C c):=
+      (lhe C).commutes c
+     rw[hcc,k8m,Polynomial.aeval_C]
   let R_poly:Polynomial (RatFunc C):=Qs.map (algebraMap C[X] (RatFunc C))
   have hR0:R_poly≠0:=by
    intro h0
@@ -1004,29 +1004,29 @@ lemma curve_finite_and_separable_of_der_ne_zero
    rw[Polynomial.coeff_map,Polynomial.coeff_zero] at hlc
    exact IsFractionRing.injective C[X] (RatFunc C) (hlc.trans (map_zero _).symm)
   refine⟨R_poly,hR0, ?_⟩
-  have hR_eq:(Polynomial.aeval (R:=RatFunc C) tLx R_poly:L)=evalPoly2 x t Qs:=by
+  have hR_eq:(Polynomial.aeval (R:=RatFunc C) tLx R_poly:L)=k8l x t Qs:=by
    dsimp only[R_poly]
    rw[Polynomial.aeval_def,Polynomial.eval₂_map]
-   have hcomp:(algebraMap (RatFunc C) (LxOf hx)).comp (algebraMap C[X] (RatFunc C)) =
+   have hcomp:(algebraMap (RatFunc C) (lgc hx)).comp (algebraMap C[X] (RatFunc C)) =
      (Polynomial.aeval (R:=C) x).toRingHom:=RingHom.ext fun p=>
-    ratFuncHomOfTrans_algebraMap_poly hx p
-   change Polynomial.eval₂ ((algebraMap (RatFunc C) (LxOf hx)).comp (algebraMap C[X] (RatFunc C))) t Qs=_
+    lg6 hx p
+   change Polynomial.eval₂ ((algebraMap (RatFunc C) (lgc hx)).comp (algebraMap C[X] (RatFunc C))) t Qs=_
    rw[hcomp];rfl
   exact hR_eq.trans (hQs_eval.trans hQ_eval)
- let E:IntermediateField (RatFunc C) (LxOf hx):=
-  IntermediateField.adjoin (RatFunc C) ({tLx}:Set (LxOf hx))
- have ht_E:tLx∈E:=IntermediateField.subset_adjoin (RatFunc C) ({tLx}:Set (LxOf hx)) rfl
- have hCt_in_E:∀p:C[X],(Polynomial.aeval (R:=C) t p:LxOf hx)∈E:=fun p=>by
+ let E:IntermediateField (RatFunc C) (lgc hx):=
+  IntermediateField.adjoin (RatFunc C) ({tLx}:Set (lgc hx))
+ have ht_E:tLx∈E:=IntermediateField.subset_adjoin (RatFunc C) ({tLx}:Set (lgc hx)) rfl
+ have hCt_in_E:∀p:C[X],(Polynomial.aeval (R:=C) t p:lgc hx)∈E:=fun p=>by
   induction p using Polynomial.induction_on' with
   | add f g hf hg=>rw[map_add];exact E.add_mem hf hg
   | monomial n c=>
    rw[Polynomial.aeval_monomial]
-   have hcE:(algebraMap C L c:LxOf hx)∈E:=by
-    have:(algebraMap C L c:LxOf hx)=algebraMap (RatFunc C) (LxOf hx) (algebraMap C (RatFunc C) c):=
-     ((ratFuncHomOfTrans hx).commutes c).symm
+   have hcE:(algebraMap C L c:lgc hx)∈E:=by
+    have:(algebraMap C L c:lgc hx)=algebraMap (RatFunc C) (lgc hx) (algebraMap C (RatFunc C) c):=
+     ((lg4 hx).commutes c).symm
     rw[this];exact E.algebraMap_mem _
    exact E.mul_mem hcE (E.toSubring.pow_mem ht_E n)
- have hRat_in_E:∀r:RatFunc C,(algebraMap (RatFunc C) L r:LxOf hx)∈E:=fun r=>by
+ have hRat_in_E:∀r:RatFunc C,(algebraMap (RatFunc C) L r:lgc hx)∈E:=fun r=>by
   obtain⟨p,q,_,rfl⟩:=IsFractionRing.div_surjective (A:=C[X]) r
   rw[map_div₀]
   have hpoly:∀f:C[X],algebraMap (RatFunc C) L (algebraMap C[X] (RatFunc C) f) =
@@ -1042,40 +1042,40 @@ lemma curve_finite_and_separable_of_der_ne_zero
     rw[hc];rfl
   rw[hpoly p,hpoly q]
   exact E.div_mem (hCt_in_E p) (hCt_in_E q)
- have hfin_L:FiniteDimensional (RatFunc C) (LxOf hx):=by
+ have hfin_L:FiniteDimensional (RatFunc C) (lgc hx):=by
   have:FiniteDimensional (RatFunc C) E:=
    IntermediateField.adjoin.finiteDimensional (IsAlgebraic.isIntegral hCx_alg_t)
   let bL:=Module.finBasis (RatFunc C) L
-  let bLx:Fin (Module.finrank (RatFunc C) L)→ LxOf hx:=fun i=>bL i
-  have:FiniteDimensional E (LxOf hx):=by
+  let bLx:Fin (Module.finrank (RatFunc C) L)→lgc hx:=fun i=>bL i
+  have:FiniteDimensional E (lgc hx):=by
    refine Module.Finite.of_fg_top
     (Submodule.fg_def.mpr ⟨Set.range bLx,Set.finite_range _, ?_⟩)
    rw[eq_top_iff]
    intro z _
    let zL:L:=z
    have hz:=bL.sum_repr zL
-   have hz': ∑i,(⟨(algebraMap (RatFunc C) L (bL.repr zL i):LxOf hx),hRat_in_E (bL.repr zL i)⟩:E) •
+   have hz': ∑i,(⟨(algebraMap (RatFunc C) L (bL.repr zL i):lgc hx),hRat_in_E (bL.repr zL i)⟩:E) •
      bLx i=z:=by
     change ∑i,(algebraMap (RatFunc C) L (bL.repr zL i))*(bL i)=zL
     simpa[Algebra.smul_def] using hz
    rw[←hz']
    exact Submodule.sum_mem _ fun i _=>Submodule.smul_mem _ _ (Submodule.subset_span ⟨i,rfl⟩)
-  exact Module.Finite.trans E (LxOf hx)
+  exact Module.Finite.trans E (lgc hx)
  have hsep_t:IsSeparable (RatFunc C) tLx:=by
   let P:Polynomial (RatFunc C):=minpoly (RatFunc C) tLx
   have hP_irred:Irreducible P:=minpoly.irreducible (IsAlgebraic.isIntegral hCx_alg_t)
   have hP_mon:P.Monic:=minpoly.monic (IsAlgebraic.isIntegral hCx_alg_t)
   have hP_deriv_ne0:P.derivative≠0:=by
    intro hderiv0
-   have hDt_rf:∀r:RatFunc C,Dt (φx r)=φx (derRatFuncX C r)*Dt x:=by
+   have hDt_rf:∀r:RatFunc C,Dt (φx r)=φx (lbt C r)*Dt x:=by
     have hpoly:∀q:C[X],Dt (φx (algebraMap C[X] (RatFunc C) q)) =
-      φx (derRatFuncX C (algebraMap C[X] (RatFunc C) q))*Dt x:=fun q=>by
-     rw[ratFuncHomOfTrans_algebraMap_poly hx,derRatFuncX_algebraMap_poly,
-      ratFuncHomOfTrans_algebraMap_poly hx]
-     have h:=derivation_aeval_eq (C:=C) (A:=C) (B:=L) 0 Dt (fun c=>by
+      φx (lbt C (algebraMap C[X] (RatFunc C) q))*Dt x:=fun q=>by
+     rw[lg6 hx,lgq,
+      lg6 hx]
+     have h:=lbH (C:=C) (A:=C) (B:=L) 0 Dt (fun c=>by
       change Dt (algebraMap C L c)=algebraMap C L 0;rw[Dt.map_algebraMap,map_zero]) q x
-     have hcoeff0:polyCoeffDer (0:Derivation C C C) q=0:=by
-      ext i;rw[coeff_polyCoeffDer];rfl
+     have hcoeff0:lcw (0:Derivation C C C) q=0:=by
+      ext i;rw[lbq];rfl
      rw[hcoeff0,map_zero,zero_add] at h
      exact h
     intro r
@@ -1083,19 +1083,19 @@ lemma curve_finite_and_separable_of_der_ne_zero
     rw[map_div₀,Dt.leibniz_div,Derivation.leibniz_div,hpoly a,hpoly b]
     simp only[smul_eq_mul,map_mul,map_sub,map_pow,map_inv₀]
     ring
-   let toL:LxOf hx→ L:=id
+   let toL:lgc hx→ L:=id
    have hDt_aeval:∀Q:Polynomial (RatFunc C),
      Dt (toL (Polynomial.aeval (R:=RatFunc C) tLx Q)) =
-      toL (Polynomial.aeval (R:=RatFunc C) tLx (polyCoeffDer (derRatFuncX C) Q))*Dt x +
+      toL (Polynomial.aeval (R:=RatFunc C) tLx (lcw (lbt C) Q))*Dt x +
       toL (Polynomial.aeval (R:=RatFunc C) tLx Q.derivative)*Dt t:=fun Q=>by
     induction Q using Polynomial.induction_on' with
     | add f g hf hg=>
      have h1:toL (Polynomial.aeval (R:=RatFunc C) tLx (f+g)) =
        toL (Polynomial.aeval (R:=RatFunc C) tLx f)+toL (Polynomial.aeval (R:=RatFunc C) tLx g):=
       map_add _ _ _
-     have h2:toL (Polynomial.aeval (R:=RatFunc C) tLx (polyCoeffDer (derRatFuncX C) (f+g))) =
-       toL (Polynomial.aeval (R:=RatFunc C) tLx (polyCoeffDer (derRatFuncX C) f)) +
-       toL (Polynomial.aeval (R:=RatFunc C) tLx (polyCoeffDer (derRatFuncX C) g)):=by
+     have h2:toL (Polynomial.aeval (R:=RatFunc C) tLx (lcw (lbt C) (f+g))) =
+       toL (Polynomial.aeval (R:=RatFunc C) tLx (lcw (lbt C) f)) +
+       toL (Polynomial.aeval (R:=RatFunc C) tLx (lcw (lbt C) g)):=by
       rw[map_add,map_add];rfl
      have h3:toL (Polynomial.aeval (R:=RatFunc C) tLx (f+g).derivative) =
        toL (Polynomial.aeval (R:=RatFunc C) tLx f.derivative) +
@@ -1104,36 +1104,36 @@ lemma curve_finite_and_separable_of_der_ne_zero
      rw[h1,map_add,h2,h3,hf,hg];ring
     | monomial n r=>
      rw[Polynomial.aeval_monomial,Polynomial.derivative_monomial,Polynomial.aeval_monomial]
-     have hc:polyCoeffDer (derRatFuncX C) (Polynomial.monomial n r) =
-       Polynomial.monomial n (derRatFuncX C r):=by
-      ext i;rw[coeff_polyCoeffDer,Polynomial.coeff_monomial,Polynomial.coeff_monomial]
+     have hc:lcw (lbt C) (Polynomial.monomial n r) =
+       Polynomial.monomial n (lbt C r):=by
+      ext i;rw[lbq,Polynomial.coeff_monomial,Polynomial.coeff_monomial]
       by_cases h:n=i<;>simp[h]
      rw[hc,Polynomial.aeval_monomial]
-     change Dt (φx r*t^n)=(φx (derRatFuncX C r)*t^n)*Dt x +
+     change Dt (φx r*t^n)=(φx (lbt C r)*t^n)*Dt x +
       (φx (r*(n:RatFunc C))*t^(n-1))*Dt t
      rw[Dt.leibniz,Dt.leibniz_pow,hDt_rf r]
      cases n with
      | zero=>simp[smul_eq_mul]
      | succ k=>
-      change φx r*((k+1:ℕ)•(t^k*Dt t))+t^(k+1)*(φx (derRatFuncX C r)*Dt x) =
-       φx (derRatFuncX C r)*t^(k+1)*Dt x+φx (r*((k+1:ℕ):RatFunc C))*t^k*Dt t
+      change φx r*((k+1:ℕ)•(t^k*Dt t))+t^(k+1)*(φx (lbt C r)*Dt x) =
+       φx (lbt C r)*t^(k+1)*Dt x+φx (r*((k+1:ℕ):RatFunc C))*t^k*Dt t
       simp only[nsmul_eq_mul,map_mul,map_natCast];ring
    have hDt_P:=hDt_aeval P
    have hmin0:toL (Polynomial.aeval (R:=RatFunc C) tLx P)=0:=minpoly.aeval (RatFunc C) tLx
    rw[hmin0,map_zero,hderiv0,map_zero] at hDt_P
-   have hzeroL:toL (0:LxOf hx)=0:=rfl
+   have hzeroL:toL (0:lgc hx)=0:=rfl
    rw[hzeroL,zero_mul,add_zero] at hDt_P
-   have hpc_eval0:Polynomial.aeval (R:=RatFunc C) tLx (polyCoeffDer (derRatFuncX C) P)=0:=
+   have hpc_eval0:Polynomial.aeval (R:=RatFunc C) tLx (lcw (lbt C) P)=0:=
     (mul_eq_zero.mp hDt_P.symm).resolve_right hDx
-   have hpc_eq0:polyCoeffDer (derRatFuncX C) P=0:=by
+   have hpc_eq0:lcw (lbt C) P=0:=by
     by_contra hne
-    have hlt:(polyCoeffDer (derRatFuncX C) P).natDegree<P.natDegree:=by
+    have hlt:(lcw (lbt C) P).natDegree<P.natDegree:=by
      apply lt_of_le_of_ne
      · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk=> ?_
-       rw[coeff_polyCoeffDer,Polynomial.coeff_eq_zero_of_natDegree_lt hk,map_zero]
+       rw[lbq,Polynomial.coeff_eq_zero_of_natDegree_lt hk,map_zero]
      · intro heq
        have hlead:=Polynomial.leadingCoeff_ne_zero.mpr hne
-       rw[Polynomial.leadingCoeff,heq,coeff_polyCoeffDer] at hlead
+       rw[Polynomial.leadingCoeff,heq,lbq] at hlead
        have h1:P.coeff P.natDegree=1:=hP_mon.leadingCoeff
        rw[h1,Derivation.map_one_eq_zero] at hlead
        exact hlead rfl
@@ -1155,9 +1155,9 @@ lemma curve_finite_and_separable_of_der_ne_zero
    have:CharP (RatFunc C) p:=
     (RingHom.charP_iff_charP (algebraMap C (RatFunc C)) p).mp (ringChar.charP C)
    have hcoeff_root:∀k:ℕ, ∃s:RatFunc C,s^p=P.coeff k:=fun k=>by
-    have hdk:derRatFuncX C (P.coeff k)=0:=by
-     rw[←coeff_polyCoeffDer,hpc_eq0,Polynomial.coeff_zero]
-    exact(derRatFuncX_eq_zero_dichotomy hdk).2 p
+    have hdk:lbt C (P.coeff k)=0:=by
+     rw[←lbq,hpc_eq0,Polynomial.coeff_zero]
+    exact(lgr hdk).2 p
    choose sr hsr using hcoeff_root
    have hdiv_k:∀k:ℕ, ¬ (p∣k)→ P.coeff k=0:=fun k hk=>by
     cases k with
@@ -1215,8 +1215,8 @@ lemma curve_finite_and_separable_of_der_ne_zero
    omega
   exact hP_irred.coprime_iff_not_dvd.mpr hnot_dvd
  have:Algebra.IsSeparable (RatFunc C) E:=
-  (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable (RatFunc C) (LxOf hx)).mpr hsep_t
- have:Algebra.IsSeparable E (LxOf hx):=by
+  (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable (RatFunc C) (lgc hx)).mpr hsep_t
+ have:Algebra.IsSeparable E (lgc hx):=by
   refine⟨fun z=> ?_⟩
   let zL:L:=z
   have hz_sep:(minpoly (RatFunc C) zL).Separable:=Algebra.IsSeparable.isSeparable (RatFunc C) zL
@@ -1228,35 +1228,35 @@ lemma curve_finite_and_separable_of_der_ne_zero
    rw[Polynomial.aeval_def,Polynomial.eval₂_map]
    exact minpoly.aeval (RatFunc C) zL
   exact(Polynomial.Separable.map hz_sep).of_dvd (minpoly.dvd E z hPE_ev)
- exact⟨hfin_L,Algebra.IsSeparable.trans (RatFunc C) E (LxOf hx)⟩
-lemma exists_pth_root_of_der_eq_zero
+ exact⟨hfin_L,Algebra.IsSeparable.trans (RatFunc C) E (lgc hx)⟩
+lemma lgv
   [Algebra (RatFunc C) L][IsScalarTower C (RatFunc C) L]
   [FiniteDimensional (RatFunc C) L][Algebra.IsSeparable (RatFunc C) L]
   {x:L}(hx:x∉Set.range (algebraMap C L))
-  (hDx:extDerivation (C:=C) (E:=RatFunc C) (L:=L) (derRatFuncX C) x=0):
+  (hDx:lbU (C:=C) (E:=RatFunc C) (L:=L) (lbt C) x=0):
   ∃(p:ℕ) (_:p.Prime) (_:CharP C p) (y:L),y^p=x:=by
  let t:L:=algebraMap (RatFunc C) L RatFunc.X
- let Dt:Derivation C L L:=extDerivation (C:=C) (E:=RatFunc C) (L:=L) (derRatFuncX C)
+ let Dt:Derivation C L L:=lbU (C:=C) (E:=RatFunc C) (L:=L) (lbt C)
  have hDt_t:Dt t=1:=by
-  change extDerivation (L:=L) (derRatFuncX C) (algebraMap (RatFunc C) L RatFunc.X)=1
-  rw[extDerivation_algebraMap,derRatFuncX_X,map_one]
+  change lbU (L:=L) (lbt C) (algebraMap (RatFunc C) L RatFunc.X)=1
+  rw[lbW,lbu,map_one]
  have hchar_ne0:ringChar C≠0:=by
   intro h0
   let P:Polynomial (RatFunc C):=minpoly (RatFunc C) x
   have hP_mon:P.Monic:=minpoly.monic (Algebra.IsIntegral.isIntegral x)
   have hP_irred:Irreducible P:=minpoly.irreducible (Algebra.IsIntegral.isIntegral x)
-  have hDt_aeval:=derivation_aeval_eq (C:=C) (A:=RatFunc C) (B:=L)
-   (derRatFuncX C) Dt (fun r=>extDerivation_algebraMap (L:=L) (derRatFuncX C) r) P x
+  have hDt_aeval:=lbH (C:=C) (A:=RatFunc C) (B:=L)
+   (lbt C) Dt (fun r=>lbW (L:=L) (lbt C) r) P x
   rw[minpoly.aeval,map_zero,hDx,mul_zero,add_zero] at hDt_aeval
-  have hpc0:polyCoeffDer (derRatFuncX C) P=0:=by
+  have hpc0:lcw (lbt C) P=0:=by
    by_contra hne
-   have hlt:(polyCoeffDer (derRatFuncX C) P).natDegree<P.natDegree:=by
+   have hlt:(lcw (lbt C) P).natDegree<P.natDegree:=by
     apply lt_of_le_of_ne
     · refine Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk=> ?_
-      rw[coeff_polyCoeffDer,Polynomial.coeff_eq_zero_of_natDegree_lt hk,map_zero]
+      rw[lbq,Polynomial.coeff_eq_zero_of_natDegree_lt hk,map_zero]
     · intro heq
       have hlead:=Polynomial.leadingCoeff_ne_zero.mpr hne
-      rw[Polynomial.leadingCoeff,heq,coeff_polyCoeffDer] at hlead
+      rw[Polynomial.leadingCoeff,heq,lbq] at hlead
       have h1:P.coeff P.natDegree=1:=hP_mon.leadingCoeff
       rw[h1,Derivation.map_one_eq_zero] at hlead
       exact hlead rfl
@@ -1264,9 +1264,9 @@ lemma exists_pth_root_of_der_eq_zero
    dsimp only[P] at hlt hle
    omega
   have hcoeffC:∀k:ℕ, ∃c:C,algebraMap C (RatFunc C) c=P.coeff k:=fun k=>by
-   have hdk:derRatFuncX C (P.coeff k)=0:=by
-    rw[←coeff_polyCoeffDer,hpc0,Polynomial.coeff_zero]
-   exact(derRatFuncX_eq_zero_dichotomy hdk).1 h0
+   have hdk:lbt C (P.coeff k)=0:=by
+    rw[←lbq,hpc0,Polynomial.coeff_zero]
+   exact(lgr hdk).1 h0
   choose cc hcc using hcoeffC
   let PC:C[X]:= ∑k∈Finset.range (P.natDegree+1),Polynomial.monomial k (cc k)
   have hPC_map:PC.map (algebraMap C (RatFunc C))=P:=by
@@ -1290,7 +1290,7 @@ lemma exists_pth_root_of_der_eq_zero
      RingHom.ext fun c=>(IsScalarTower.algebraMap_apply C (RatFunc C) L c).symm
     rw[hcomp];rfl
    rw[←h1,hPC_map];exact minpoly.aeval (RatFunc C) x
-  exact hPC0 (aeval_injective_of_notMem_range hx (hPC_ev.trans (map_zero _).symm))
+  exact hPC0 (lgg hx (hPC_ev.trans (map_zero _).symm))
  let p:=ringChar C
  have hp_pr:p.Prime:=(CharP.char_is_prime_or_zero C p).resolve_right hchar_ne0
  have:Fact p.Prime:=⟨hp_pr⟩
@@ -1596,7 +1596,7 @@ lemma exists_pth_root_of_der_eq_zero
  obtain⟨y,hy⟩:=(c ⟨0,hp_pr.pos⟩).2
  exact⟨p,hp_pr,inferInstance,y,by rw[hx_c0];exact hy⟩
 omit [IsAlgClosed C] in
-lemma ratFunc_X_pow_notMem_range{p:ℕ}(hp:0<p):
+lemma lg7{p:ℕ}(hp:0<p):
   (RatFunc.X:RatFunc C)^p∉Set.range (algebraMap C (RatFunc C)):=by
  rintro ⟨c,hc⟩
  have h1:algebraMap C[X] (RatFunc C) ((Polynomial.X:C[X])^p-Polynomial.C c)=0:=by
@@ -1606,12 +1606,12 @@ lemma ratFunc_X_pow_notMem_range{p:ℕ}(hp:0<p):
  have h0:=IsFractionRing.injective C[X] (RatFunc C) (h1.trans (map_zero _).symm)
  have hc_p:=congr_arg (fun f:C[X]=>f.coeff p) h0
  simp[Polynomial.coeff_C,show p≠0 by omega] at hc_p
-lemma finrank_ratFunc_pow_self(p:ℕ)(hp:0<p):
-  FiniteDimensional (RatFunc C) (LxOf (ratFunc_X_pow_notMem_range (C:=C) hp)) ∧
-  Module.finrank (RatFunc C) (LxOf (ratFunc_X_pow_notMem_range (C:=C) hp))=p:=by
- let hx_not:=ratFunc_X_pow_notMem_range (C:=C) hp
- let φp:RatFunc C →ₐ[C] RatFunc C:=ratFuncHomOfTrans hx_not
- let Lxp:=LxOf hx_not
+lemma lgx(p:ℕ)(hp:0<p):
+  FiniteDimensional (RatFunc C) (lgc (lg7 (C:=C) hp)) ∧
+  Module.finrank (RatFunc C) (lgc (lg7 (C:=C) hp))=p:=by
+ let hx_not:=lg7 (C:=C) hp
+ let φp:RatFunc C →ₐ[C] RatFunc C:=lg4 hx_not
+ let Lxp:=lgc hx_not
  let b:Fin p→ Lxp:=fun j=>(RatFunc.X:RatFunc C)^(j:ℕ)
  have hli:LinearIndependent (RatFunc C) b:=by
   rw[Fintype.linearIndependent_iff]
@@ -1623,7 +1623,7 @@ lemma finrank_ratFunc_pow_self(p:ℕ)(hp:0<p):
   choose ca cd hcd hgj using hcl
   let D:C[X]:= ∏j:Fin p,cd j
   have hD0:D≠0:=Finset.prod_ne_zero_iff.mpr fun j _=>hcd j
-  have hnum:∀j:Fin p, ∃q:C[X],
+  have ad4:∀j:Fin p, ∃q:C[X],
     algebraMap C[X] (RatFunc C) D*g j=algebraMap C[X] (RatFunc C) q:=fun j=>by
    obtain⟨rem,hrem⟩:=Finset.dvd_prod_of_mem cd (Finset.mem_univ j)
    refine⟨ca j*rem, ?_⟩
@@ -1631,10 +1631,10 @@ lemma finrank_ratFunc_pow_self(p:ℕ)(hp:0<p):
    have hcdK:algebraMap C[X] (RatFunc C) (cd j)≠0:=
     (map_ne_zero_iff _ (IsFractionRing.injective C[X] (RatFunc C))).mpr (hcd j)
    field_simp [hcdK]
-  choose cq hcq using hnum
+  choose cq hcq using ad4
   have hpoly_eq:∀f:C[X],
     φp (algebraMap C[X] (RatFunc C) f)=algebraMap C[X] (RatFunc C) (f.comp (Polynomial.X^p)):=fun f=>by
-   rw[ratFuncHomOfTrans_algebraMap_poly hx_not]
+   rw[lg6 hx_not]
    induction f using Polynomial.induction_on' with
    | add f₁ f₂ h₁ h₂=>simp only[map_add,Polynomial.add_comp,h₁,h₂]
    | monomial n c=>
@@ -1741,7 +1741,7 @@ lemma finrank_ratFunc_pow_self(p:ℕ)(hp:0<p):
      change algebraMap C[X] (RatFunc C) (Polynomial.monomial n c) =
       φp (algebraMap C[X] (RatFunc C) (Polynomial.monomial q c))*(RatFunc.X:RatFunc C)^rem
      rw[←Polynomial.C_mul_X_pow_eq_monomial,map_mul,map_pow,
-      ratFuncHomOfTrans_algebraMap_poly hx_not,Polynomial.aeval_monomial, ←pow_mul,mul_assoc,
+      lg6 hx_not,Polynomial.aeval_monomial, ←pow_mul,mul_assoc,
       ←pow_add, ←hn_eq]
      rfl
     rw[hpow_eq]
@@ -1765,7 +1765,7 @@ lemma finrank_ratFunc_pow_self(p:ℕ)(hp:0<p):
               (RatFunc.X:RatFunc C)•b ⟨(i:ℕ)+(j:ℕ)-p,hlt2⟩:=by
              change (RatFunc.X:RatFunc C)^((i:ℕ)+(j:ℕ)) =
               φp (RatFunc.X:RatFunc C)*(RatFunc.X:RatFunc C)^((i:ℕ)+(j:ℕ)-p)
-             rw[ratFuncHomOfTrans_X hx_not, ←pow_add, ←hsub]
+             rw[lg5 hx_not, ←pow_add, ←hsub]
             rw[heq]
             exact Submodule.smul_mem _ (RatFunc.X:RatFunc C)
              (Submodule.subset_span ⟨⟨(i:ℕ)+(j:ℕ)-p,hlt2⟩,rfl⟩)
@@ -1816,27 +1816,27 @@ lemma finrank_ratFunc_pow_self(p:ℕ)(hp:0<p):
  let B:Module.Basis (Fin p) (RatFunc C) Lxp:=Module.Basis.mk hli hsp
  exact⟨Module.Finite.of_basis B,by rw[Module.finrank_eq_card_basis B,Fintype.card_fin]⟩
 omit [IsAlgClosed C] in
-private lemma place_ord_pow
+private lemma lgU
   [Algebra (RatFunc C) L][IsScalarTower C (RatFunc C) L]
   [Algebra C[X] L][IsScalarTower C[X] (RatFunc C) L][IsScalarTower C C[X] L]
-  [Algebra (CurveRR7000.InftyRing C) L][IsScalarTower (CurveRR7000.InftyRing C) (RatFunc C) L]
-  [IsScalarTower C (CurveRR7000.InftyRing C) L]
+  [Algebra (ge2.k1y C) L][IsScalarTower (ge2.k1y C) (RatFunc C) L]
+  [IsScalarTower C (ge2.k1y C) L]
   [FiniteDimensional (RatFunc C) L][Algebra.IsSeparable (RatFunc C) L]
-  (v:CurveRR7000.Place C L){y:L}(hy0:y≠0):
-  ∀k:ℕ,CurveRR7000.Place.ord C L v (y^k)=(k:ℤ)*CurveRR7000.Place.ord C L v y
- | 0=>by simp[CurveRR7000.Place.ord_one]
+  (v:ge2.Place C L){y:L}(hy0:y≠0):
+  ∀k:ℕ,ge2.Place.ord C L v (y^k)=(k:ℤ)*ge2.Place.ord C L v y
+ | 0=>by simp[ge2.Place.ord_one]
  | m+1=>by
-  rw[pow_succ,CurveRR7000.Place.ord_mul C L v (pow_ne_zero m hy0) hy0,place_ord_pow v hy0 m]
+  rw[pow_succ,ge2.Place.ord_mul C L v (pow_ne_zero m hy0) hy0,lgU v hy0 m]
   push_cast;ring
-private lemma finrank_LxOf_pow{y z:L}{p:ℕ}(hp:0<p)(hyp:y^p=z)
+private lemma lgw{y z:L}{p:ℕ}(hp:0<p)(hyp:y^p=z)
   (hy:y∉Set.range (algebraMap C L))(hz:z∉Set.range (algebraMap C L))
-  (hfin_y:FiniteDimensional (RatFunc C) (LxOf hy)):
-  FiniteDimensional (RatFunc C) (LxOf hz) ∧
-   Module.finrank (RatFunc C) (LxOf hz)=p*Module.finrank (RatFunc C) (LxOf hy):=by
- let hxp_not:=ratFunc_X_pow_notMem_range (C:=C) hp
- let φz:=ratFuncHomOfTrans hz
- let φy:=ratFuncHomOfTrans hy
- let φp:=ratFuncHomOfTrans hxp_not
+  (hfin_y:FiniteDimensional (RatFunc C) (lgc hy)):
+  FiniteDimensional (RatFunc C) (lgc hz) ∧
+   Module.finrank (RatFunc C) (lgc hz)=p*Module.finrank (RatFunc C) (lgc hy):=by
+ let hxp_not:=lg7 (C:=C) hp
+ let φz:=lg4 hz
+ let φy:=lg4 hy
+ let φp:=lg4 hxp_not
  have hcomp_zy:φy.comp φp=φz:=by
   refine AlgHom.ext fun r=> ?_
   obtain⟨a,b,_,rfl⟩:=IsFractionRing.div_surjective (A:=C[X]) r
@@ -1844,112 +1844,112 @@ private lemma finrank_LxOf_pow{y z:L}{p:ℕ}(hp:0<p)(hyp:y^p=z)
    φz (algebraMap C[X] (RatFunc C) a/algebraMap C[X] (RatFunc C) b)
   have hpoly:∀f:C[X],φy (φp (algebraMap C[X] (RatFunc C) f))=φz (algebraMap C[X] (RatFunc C) f):=by
    intro f
-   rw[ratFuncHomOfTrans_algebraMap_poly hxp_not,ratFuncHomOfTrans_algebraMap_poly hz]
+   rw[lg6 hxp_not,lg6 hz]
    induction f using Polynomial.induction_on' with
    | add f₁ f₂ h₁ h₂=>simp only[map_add,h₁,h₂]
    | monomial k c=>
     rw[Polynomial.aeval_monomial,Polynomial.aeval_monomial,map_mul,map_pow,
-     φy.commutes,map_pow,ratFuncHomOfTrans_X hy,hyp]
+     φy.commutes,map_pow,lg5 hy,hyp]
   rw[map_div₀,map_div₀,map_div₀,hpoly a,hpoly b]
- obtain⟨hfin_p,hrank_p⟩:=finrank_ratFunc_pow_self (C:=C) p hp
- let Lxp:=LxOf hxp_not
- let:Algebra Lxp (LxOf hz):=φy.toRingHom.toAlgebra
- have:IsScalarTower (RatFunc C) Lxp (LxOf hz):=
+ obtain⟨hfin_p,hrank_p⟩:=lgx (C:=C) p hp
+ let Lxp:=lgc hxp_not
+ let:Algebra Lxp (lgc hz):=φy.toRingHom.toAlgebra
+ have:IsScalarTower (RatFunc C) Lxp (lgc hz):=
   IsScalarTower.of_algebraMap_eq fun r=>(AlgHom.congr_fun hcomp_zy r).symm
- have:FiniteDimensional Lxp (LxOf hz):=hfin_y
- have hfin_z:FiniteDimensional (RatFunc C) (LxOf hz):=Module.Finite.trans Lxp (LxOf hz)
- have hrank_mul:=Module.finrank_mul_finrank (RatFunc C) Lxp (LxOf hz)
+ have:FiniteDimensional Lxp (lgc hz):=hfin_y
+ have hfin_z:FiniteDimensional (RatFunc C) (lgc hz):=Module.Finite.trans Lxp (lgc hz)
+ have hrank_mul:=Module.finrank_mul_finrank (RatFunc C) Lxp (lgc hz)
  refine⟨hfin_z, ?_⟩
  rw[←hrank_mul,hrank_p]
  rfl
-private lemma curve_poleDeg_pos
+private lemma lgp
   [Algebra (RatFunc C) L][IsScalarTower C (RatFunc C) L]
   [Algebra C[X] L][IsScalarTower C[X] (RatFunc C) L][IsScalarTower C C[X] L]
-  [Algebra (CurveRR7000.InftyRing C) L][IsScalarTower (CurveRR7000.InftyRing C) (RatFunc C) L]
-  [IsScalarTower C (CurveRR7000.InftyRing C) L]
+  [Algebra (ge2.k1y C) L][IsScalarTower (ge2.k1y C) (RatFunc C) L]
+  [IsScalarTower C (ge2.k1y C) L]
   [FiniteDimensional (RatFunc C) L][Algebra.IsSeparable (RatFunc C) L]
   {z:L}(hz:z∉Set.range (algebraMap C L)):
-  0 < ∑v∈(CurveRR7000.principalDiv C L z).support,
-   max 0 (-CurveRR7000.Place.ord C L v z):=by
+  0 < ∑v∈(ge2.k3D C L z).support,
+   max 0 (-ge2.Place.ord C L v z):=by
  classical
  have hz0:z≠0:=fun h0=>hz ⟨0,by rw[map_zero,h0]⟩
- have hnn:0≤ ∑v∈(CurveRR7000.principalDiv C L z).support,
-   max 0 (-CurveRR7000.Place.ord C L v z):=
+ have hnn:0≤ ∑v∈(ge2.k3D C L z).support,
+   max 0 (-ge2.Place.ord C L v z):=
   Finset.sum_nonneg fun _ _=>le_max_left 0 _
  by_contra hle;push Not at hle
- have hzero: ∑v∈(CurveRR7000.principalDiv C L z).support,
-   max 0 (-CurveRR7000.Place.ord C L v z)=0:=le_antisymm hle hnn
- have hord_ge0:∀v:CurveRR7000.Place C L,0≤CurveRR7000.Place.ord C L v z:=by
+ have hzero: ∑v∈(ge2.k3D C L z).support,
+   max 0 (-ge2.Place.ord C L v z)=0:=le_antisymm hle hnn
+ have hord_ge0:∀v:ge2.Place C L,0≤ge2.Place.ord C L v z:=by
   intro v
-  by_cases hv:v∈(CurveRR7000.principalDiv C L z).support
-  · have hle0:max 0 (-CurveRR7000.Place.ord C L v z)≤0:=by
-     have h1:=Finset.single_le_sum (f:=fun w=>max 0 (-CurveRR7000.Place.ord C L w z))
+  by_cases hv:v∈(ge2.k3D C L z).support
+  · have hle0:max 0 (-ge2.Place.ord C L v z)≤0:=by
+     have h1:=Finset.single_le_sum (f:=fun w=>max 0 (-ge2.Place.ord C L w z))
       (fun _ _=>le_max_left 0 _) hv
      omega
-    have:=le_trans (le_max_right 0 (-CurveRR7000.Place.ord C L v z)) hle0
+    have:=le_trans (le_max_right 0 (-ge2.Place.ord C L v z)) hle0
     omega
   · have h0:=Finsupp.notMem_support_iff.mp hv
-    rw[CurveRR7000.principalDiv_apply C L hz0] at h0;omega
- have hinf_nonempty:Nonempty (IsDedekindDomain.HeightOneSpectrum (CurveRR7000.O_inf C L)):=by
-  have hdeg:=CurveRR7000.deg_poleDivX C L
+    rw[ge2.k3E C L hz0] at h0;omega
+ have hinf_nonempty:Nonempty (IsDedekindDomain.HeightOneSpectrum (ge2.k1A C L)):=by
+  have hdeg:=ge2.k1W C L
   have hpos:0<(Module.finrank (RatFunc C) L:ℤ):=Nat.cast_pos.mpr Module.finrank_pos
-  have hne:(CurveRR7000.poleDivX C L).support.Nonempty:=by
+  have hne:(ge2.gf0 C L).support.Nonempty:=by
    by_contra hemp
    rw[Finset.not_nonempty_iff_eq_empty] at hemp
-   unfold CurveRR7000.Divisor.deg at hdeg
+   unfold ge2.Divisor.deg at hdeg
    rw[Finsupp.sum,hemp,Finset.sum_empty] at hdeg;omega
   obtain⟨P,hP⟩:=hne
   cases P with
-  | inl v=>exact absurd (CurveRR7000.poleDivX_inl C L v) (Finsupp.mem_support_iff.mp hP)
+  | inl v=>exact absurd (ge2.k3B C L v) (Finsupp.mem_support_iff.mp hP)
   | inr w=>exact⟨w⟩
  obtain⟨w₀⟩:=hinf_nonempty
  have hz_le1:w₀.valuation L z≤1:=by
-  have h1:=(CurveRR7000.Place.val_le_exp_iff C L (Sum.inr w₀) hz0 0).mpr (by simpa using hord_ge0 (Sum.inr w₀))
-  simpa[CurveRR7000.Place.val] using h1
- have hdeg1:Module.finrank C (CurveRR7000.O_inf C L ⧸ w₀.asIdeal)=1:=
-  CurveRR7000.Place.deg_eq_one_of_isAlgClosed C L (Sum.inr w₀)
- have hsurj_w:Function.Surjective (algebraMap C (CurveRR7000.O_inf C L ⧸ w₀.asIdeal)):=by
-  let:Field (CurveRR7000.O_inf C L ⧸ w₀.asIdeal):=Ideal.Quotient.field w₀.asIdeal
-  have:FiniteDimensional C (CurveRR7000.O_inf C L ⧸ w₀.asIdeal):=
+  have h1:=(ge2.Place.k4j C L (Sum.inr w₀) hz0 0).mpr (by simpa using hord_ge0 (Sum.inr w₀))
+  simpa[ge2.Place.val] using h1
+ have hdeg1:Module.finrank C (ge2.k1A C L ⧸ w₀.asIdeal)=1:=
+  ge2.Place.k1T C L (Sum.inr w₀)
+ have hsurj_w:Function.Surjective (algebraMap C (ge2.k1A C L ⧸ w₀.asIdeal)):=by
+  let:Field (ge2.k1A C L ⧸ w₀.asIdeal):=Ideal.Quotient.field w₀.asIdeal
+  have:FiniteDimensional C (ge2.k1A C L ⧸ w₀.asIdeal):=
    Module.finite_of_finrank_pos (by omega)
-  have hinj:Function.Injective (Algebra.linearMap C (CurveRR7000.O_inf C L ⧸ w₀.asIdeal)):=
-   (algebraMap C (CurveRR7000.O_inf C L ⧸ w₀.asIdeal)).injective
+  have hinj:Function.Injective (Algebra.linearMap C (ge2.k1A C L ⧸ w₀.asIdeal)):=
+   (algebraMap C (ge2.k1A C L ⧸ w₀.asIdeal)).injective
   exact(LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rw[Module.finrank_self,hdeg1])).mp hinj
- have hloc_surj:∃a b:CurveRR7000.O_inf C L,b∉w₀.asIdeal ∧
-   z=algebraMap (CurveRR7000.O_inf C L) L a/algebraMap (CurveRR7000.O_inf C L) L b:=by
-  obtain⟨a₀,b₀,hb₀,hab⟩:=IsFractionRing.div_surjective (A:=CurveRR7000.O_inf C L) z
+ have hloc_surj:∃a b:ge2.k1A C L,b∉w₀.asIdeal ∧
+   z=algebraMap (ge2.k1A C L) L a/algebraMap (ge2.k1A C L) L b:=by
+  obtain⟨a₀,b₀,hb₀,hab⟩:=IsFractionRing.div_surjective (A:=ge2.k1A C L) z
   have hb₀_ne:b₀≠0:=nonZeroDivisors.ne_zero hb₀
   have hba:w₀.intValuation a₀≤w₀.intValuation b₀:=by
-   have h1:w₀.valuation L (algebraMap (CurveRR7000.O_inf C L) L a₀ /
-     algebraMap (CurveRR7000.O_inf C L) L b₀)≤1:=by rwa[hab]
+   have h1:w₀.valuation L (algebraMap (ge2.k1A C L) L a₀ /
+     algebraMap (ge2.k1A C L) L b₀)≤1:=by rwa[hab]
    rw[map_div₀,IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
     IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap] at h1
    exact(div_le_one₀ (WithZero.pos_iff_ne_zero.mpr (w₀.intValuation_ne_zero' ⟨b₀,hb₀⟩))).mp h1
   let Lw:=Localization.AtPrime w₀.asIdeal
   let φLw:Lw →+* L:=IsLocalization.lift (M:=w₀.asIdeal.primeCompl)
-   (g:=algebraMap (CurveRR7000.O_inf C L) L)
-   (fun s=>isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _ (IsFractionRing.injective (CurveRR7000.O_inf C L) L)).mpr
+   (g:=algebraMap (ge2.k1A C L) L)
+   (fun s=>isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _ (IsFractionRing.injective (ge2.k1A C L) L)).mpr
     (nonZeroDivisors.ne_zero (w₀.asIdeal.primeCompl_le_nonZeroDivisors s.2))))
-  have hφLw:∀r:CurveRR7000.O_inf C L,
-    φLw (algebraMap (CurveRR7000.O_inf C L) Lw r)=algebraMap (CurveRR7000.O_inf C L) L r:=
+  have hφLw:∀r:ge2.k1A C L,
+    φLw (algebraMap (ge2.k1A C L) Lw r)=algebraMap (ge2.k1A C L) L r:=
    fun r=>IsLocalization.lift_eq _ r
   have:IsDiscreteValuationRing Lw:=IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain
-   (CurveRR7000.O_inf C L) w₀.ne_bot Lw
-  have ha_dvd:(algebraMap (CurveRR7000.O_inf C L) Lw b₀)∣(algebraMap (CurveRR7000.O_inf C L) Lw a₀):=by
+   (ge2.k1A C L) w₀.ne_bot Lw
+  have ha_dvd:(algebraMap (ge2.k1A C L) Lw b₀)∣(algebraMap (ge2.k1A C L) Lw a₀):=by
    rw[←Ideal.span_singleton_le_span_singleton]
    obtain⟨ϖ,hϖ⟩:=IsDiscreteValuationRing.exists_irreducible Lw
-   have hbL0:algebraMap (CurveRR7000.O_inf C L) Lw b₀≠0:=
+   have hbL0:algebraMap (ge2.k1A C L) Lw b₀≠0:=
     (map_ne_zero_iff _ (IsLocalization.injective Lw w₀.asIdeal.primeCompl_le_nonZeroDivisors)).mpr hb₀_ne
    rcases eq_or_ne a₀ 0 with rfl | ha₀_ne
    · simp
-   have haL0:algebraMap (CurveRR7000.O_inf C L) Lw a₀≠0:=
+   have haL0:algebraMap (ge2.k1A C L) Lw a₀≠0:=
     (map_ne_zero_iff _ (IsLocalization.injective Lw w₀.asIdeal.primeCompl_le_nonZeroDivisors)).mpr ha₀_ne
    obtain⟨na,ua,hua⟩:=IsDiscreteValuationRing.eq_unit_mul_pow_irreducible haL0 hϖ
    obtain⟨nb,ub,hub⟩:=IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hbL0 hϖ
    have hle_n:nb≤na:=by
     by_contra hlt;push Not at hlt
-    have hmul_b:algebraMap (CurveRR7000.O_inf C L) Lw b₀ =
-      (ub*ua⁻¹:Lwˣ).1*ϖ^(nb-na)*algebraMap (CurveRR7000.O_inf C L) Lw a₀:=by
+    have hmul_b:algebraMap (ge2.k1A C L) Lw b₀ =
+      (ub*ua⁻¹:Lwˣ).1*ϖ^(nb-na)*algebraMap (ge2.k1A C L) Lw a₀:=by
      rw[hua,hub]
      have hpow:ϖ^(nb-na)*ϖ^na=ϖ^nb:=by rw[←pow_add,Nat.sub_add_cancel (by omega)]
      calc (ub:Lw)*ϖ^nb=(ub:Lw)*(1*(ϖ^(nb-na)*ϖ^na)):=by rw[one_mul,hpow]
@@ -1960,13 +1960,13 @@ private lemma curve_poleDeg_pos
      (maximalIdeal Lw).mul_mem_left _ (Ideal.pow_mem_of_mem (maximalIdeal Lw) hϖ_m (nb-na) (by omega))
     rw[←Localization.AtPrime.map_eq_maximalIdeal] at hmem_m
     obtain⟨⟨⟨r,hr⟩,s⟩,hs⟩:=(IsLocalization.mem_map_algebraMap_iff w₀.asIdeal.primeCompl Lw).mp hmem_m
-    have hEqL:algebraMap (CurveRR7000.O_inf C L) L b₀*algebraMap (CurveRR7000.O_inf C L) L s.1 =
-      algebraMap (CurveRR7000.O_inf C L) L r*algebraMap (CurveRR7000.O_inf C L) L a₀:=by
-     have hLw:algebraMap (CurveRR7000.O_inf C L) Lw b₀*algebraMap (CurveRR7000.O_inf C L) Lw s.1 =
-       algebraMap (CurveRR7000.O_inf C L) Lw r*algebraMap (CurveRR7000.O_inf C L) Lw a₀:=by
-      calc _=((ub*ua⁻¹:Lwˣ).1*ϖ^(nb-na)*algebraMap (CurveRR7000.O_inf C L) Lw s.1) *
-         algebraMap (CurveRR7000.O_inf C L) Lw a₀:=by rw[hmul_b];ring
-       _=algebraMap (CurveRR7000.O_inf C L) Lw r*algebraMap (CurveRR7000.O_inf C L) Lw a₀:=by rw[hs]
+    have hEqL:algebraMap (ge2.k1A C L) L b₀*algebraMap (ge2.k1A C L) L s.1 =
+      algebraMap (ge2.k1A C L) L r*algebraMap (ge2.k1A C L) L a₀:=by
+     have hLw:algebraMap (ge2.k1A C L) Lw b₀*algebraMap (ge2.k1A C L) Lw s.1 =
+       algebraMap (ge2.k1A C L) Lw r*algebraMap (ge2.k1A C L) Lw a₀:=by
+      calc _=((ub*ua⁻¹:Lwˣ).1*ϖ^(nb-na)*algebraMap (ge2.k1A C L) Lw s.1) *
+         algebraMap (ge2.k1A C L) Lw a₀:=by rw[hmul_b];ring
+       _=algebraMap (ge2.k1A C L) Lw r*algebraMap (ge2.k1A C L) Lw a₀:=by rw[hs]
      have:=congr_arg φLw hLw
      simpa only[map_mul,hφLw] using this
     have hv:=congr_arg (w₀.valuation L) hEqL
@@ -2000,129 +2000,129 @@ private lemma curve_poleDeg_pos
   obtain⟨q,hq⟩:=ha_dvd
   obtain⟨⟨a,s⟩,hqs⟩:=IsLocalization.surj w₀.asIdeal.primeCompl q
   refine⟨a,s.1,s.2, ?_⟩
-  have hLw_eq:algebraMap (CurveRR7000.O_inf C L) Lw a₀*algebraMap (CurveRR7000.O_inf C L) Lw s.1 =
-    algebraMap (CurveRR7000.O_inf C L) Lw b₀*algebraMap (CurveRR7000.O_inf C L) Lw a:=by
+  have hLw_eq:algebraMap (ge2.k1A C L) Lw a₀*algebraMap (ge2.k1A C L) Lw s.1 =
+    algebraMap (ge2.k1A C L) Lw b₀*algebraMap (ge2.k1A C L) Lw a:=by
    rw[hq,mul_assoc,hqs]
-  have hL_eq:algebraMap (CurveRR7000.O_inf C L) L a₀*algebraMap (CurveRR7000.O_inf C L) L s.1 =
-    algebraMap (CurveRR7000.O_inf C L) L b₀*algebraMap (CurveRR7000.O_inf C L) L a:=by
+  have hL_eq:algebraMap (ge2.k1A C L) L a₀*algebraMap (ge2.k1A C L) L s.1 =
+    algebraMap (ge2.k1A C L) L b₀*algebraMap (ge2.k1A C L) L a:=by
    have:=congr_arg φLw hLw_eq
    simpa only[map_mul,hφLw] using this
-  have hb0L:algebraMap (CurveRR7000.O_inf C L) L b₀≠0:=
-   (map_ne_zero_iff _ (IsFractionRing.injective (CurveRR7000.O_inf C L) L)).mpr hb₀_ne
-  have hs0L:algebraMap (CurveRR7000.O_inf C L) L s.1≠0:=
-   (map_ne_zero_iff _ (IsFractionRing.injective (CurveRR7000.O_inf C L) L)).mpr
+  have hb0L:algebraMap (ge2.k1A C L) L b₀≠0:=
+   (map_ne_zero_iff _ (IsFractionRing.injective (ge2.k1A C L) L)).mpr hb₀_ne
+  have hs0L:algebraMap (ge2.k1A C L) L s.1≠0:=
+   (map_ne_zero_iff _ (IsFractionRing.injective (ge2.k1A C L) L)).mpr
     (fun h0=>s.2 (by rw[h0];exact w₀.asIdeal.zero_mem))
   rw[←hab,div_eq_div_iff hb0L hs0L];rw[hL_eq];ring
  obtain⟨a,b,hb_not,hz_ab⟩:=hloc_surj
- let:Field (CurveRR7000.O_inf C L ⧸ w₀.asIdeal):=Ideal.Quotient.field w₀.asIdeal
+ let:Field (ge2.k1A C L ⧸ w₀.asIdeal):=Ideal.Quotient.field w₀.asIdeal
  have hb_q0:Ideal.Quotient.mk w₀.asIdeal b≠0:=
   mt Ideal.Quotient.eq_zero_iff_mem.mp hb_not
  obtain⟨c,hc⟩:=hsurj_w (Ideal.Quotient.mk w₀.asIdeal a/Ideal.Quotient.mk w₀.asIdeal b)
  have hzc0:z-algebraMap C L c≠0:=fun h0=>hz ⟨c,(sub_eq_zero.mp h0).symm⟩
- have hzc_ge0:∀v:CurveRR7000.Place C L,0≤CurveRR7000.Place.ord C L v (z-algebraMap C L c):=by
+ have hzc_ge0:∀v:ge2.Place C L,0≤ge2.Place.ord C L v (z-algebraMap C L c):=by
   intro v
-  have hz_le:CurveRR7000.Place.val C L v z≤1:=by
-   have:=(CurveRR7000.Place.val_le_exp_iff C L v hz0 0).mpr (by simpa using hord_ge0 v)
+  have hz_le:ge2.Place.val C L v z≤1:=by
+   have:=(ge2.Place.k4j C L v hz0 0).mpr (by simpa using hord_ge0 v)
    simpa using this
-  have hc_le:CurveRR7000.Place.val C L v (algebraMap C L c)≤1:=by
+  have hc_le:ge2.Place.val C L v (algebraMap C L c)≤1:=by
    cases v with
    | inl v₀=>
     change v₀.valuation L (algebraMap C L c)≤1
-    rw[IsScalarTower.algebraMap_apply C (CurveRR7000.O_fin C L) L];exact v₀.valuation_le_one _
+    rw[IsScalarTower.algebraMap_apply C (ge2.gfb C L) L];exact v₀.valuation_le_one _
    | inr w=>
     change w.valuation L (algebraMap C L c)≤1
-    rw[IsScalarTower.algebraMap_apply C (CurveRR7000.O_inf C L) L];exact w.valuation_le_one _
-  have hsub_le:CurveRR7000.Place.val C L v (z-algebraMap C L c)≤1:=
+    rw[IsScalarTower.algebraMap_apply C (ge2.k1A C L) L];exact w.valuation_le_one _
+  have hsub_le:ge2.Place.val C L v (z-algebraMap C L c)≤1:=
    (Valuation.map_sub _ _ _).trans (max_le hz_le hc_le)
-  have:=(CurveRR7000.Place.val_le_exp_iff C L v hzc0 0).mp (by simpa using hsub_le)
+  have:=(ge2.Place.k4j C L v hzc0 0).mp (by simpa using hsub_le)
   omega
- have hzc_pos_w₀:0<CurveRR7000.Place.ord C L (Sum.inr w₀) (z-algebraMap C L c):=by
-  have hmem:a-algebraMap C (CurveRR7000.O_inf C L) c*b∈w₀.asIdeal:=by
+ have hzc_pos_w₀:0<ge2.Place.ord C L (Sum.inr w₀) (z-algebraMap C L c):=by
+  have hmem:a-algebraMap C (ge2.k1A C L) c*b∈w₀.asIdeal:=by
    rw[←Ideal.Quotient.eq_zero_iff_mem,map_sub,map_mul]
-   change Ideal.Quotient.mk w₀.asIdeal a-algebraMap C (CurveRR7000.O_inf C L ⧸ w₀.asIdeal) c *
+   change Ideal.Quotient.mk w₀.asIdeal a-algebraMap C (ge2.k1A C L ⧸ w₀.asIdeal) c *
     Ideal.Quotient.mk w₀.asIdeal b=0
    rw[hc,div_mul_cancel₀ _ hb_q0,sub_self]
   have hval_lt:w₀.valuation L (z-algebraMap C L c)<1:=by
-   have hb0L:algebraMap (CurveRR7000.O_inf C L) L b≠0:=
-    (map_ne_zero_iff _ (IsFractionRing.injective (CurveRR7000.O_inf C L) L)).mpr
+   have hb0L:algebraMap (ge2.k1A C L) L b≠0:=
+    (map_ne_zero_iff _ (IsFractionRing.injective (ge2.k1A C L) L)).mpr
      (fun h0=>hb_not (by rw[h0];exact w₀.asIdeal.zero_mem))
    have heq:z-algebraMap C L c =
-     algebraMap (CurveRR7000.O_inf C L) L (a-algebraMap C (CurveRR7000.O_inf C L) c*b) /
-      algebraMap (CurveRR7000.O_inf C L) L b:=by
-    rw[hz_ab,map_sub,map_mul, ←IsScalarTower.algebraMap_apply C (CurveRR7000.O_inf C L) L]
+     algebraMap (ge2.k1A C L) L (a-algebraMap C (ge2.k1A C L) c*b) /
+      algebraMap (ge2.k1A C L) L b:=by
+    rw[hz_ab,map_sub,map_mul, ←IsScalarTower.algebraMap_apply C (ge2.k1A C L) L]
     field_simp [hb0L]
    rw[heq,map_div₀,IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
     IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
     w₀.intValuation_eq_one_iff.mpr hb_not,div_one]
    exact(w₀.intValuation_lt_one_iff_mem _).mpr hmem
-  have hne1:CurveRR7000.Place.ord C L (Sum.inr w₀) (z-algebraMap C L c)≠0:=by
+  have hne1:ge2.Place.ord C L (Sum.inr w₀) (z-algebraMap C L c)≠0:=by
    intro h0
-   have:=CurveRR7000.Place.val_eq_exp_neg_ord C L (Sum.inr w₀) hzc0
+   have:=ge2.Place.ggk C L (Sum.inr w₀) hzc0
    rw[h0,neg_zero,WithZero.exp_zero] at this
    exact ne_of_lt hval_lt this
   have:=hzc_ge0 (Sum.inr w₀)
   omega
- have hdeg0:=CurveRR7000.deg_principalDiv C L hzc0
- unfold CurveRR7000.Divisor.deg at hdeg0
+ have hdeg0:=ge2.k1X C L hzc0
+ unfold ge2.Divisor.deg at hdeg0
  rw[Finsupp.sum] at hdeg0
- have hw₀_supp:Sum.inr w₀∈(CurveRR7000.principalDiv C L (z-algebraMap C L c)).support:=
-  Finsupp.mem_support_iff.mpr (by rw[CurveRR7000.principalDiv_apply C L hzc0];omega)
- have hge_single:CurveRR7000.Place.ord C L (Sum.inr w₀) (z-algebraMap C L c) ≤
-   ∑v∈(CurveRR7000.principalDiv C L (z-algebraMap C L c)).support,
-    CurveRR7000.principalDiv C L (z-algebraMap C L c) v*(CurveRR7000.Place.deg C L v:ℤ):=by
+ have hw₀_supp:Sum.inr w₀∈(ge2.k3D C L (z-algebraMap C L c)).support:=
+  Finsupp.mem_support_iff.mpr (by rw[ge2.k3E C L hzc0];omega)
+ have hge_single:ge2.Place.ord C L (Sum.inr w₀) (z-algebraMap C L c) ≤
+   ∑v∈(ge2.k3D C L (z-algebraMap C L c)).support,
+    ge2.k3D C L (z-algebraMap C L c) v*(ge2.Place.deg C L v:ℤ):=by
   have h1:=Finset.single_le_sum (f:=fun v=>
-    CurveRR7000.principalDiv C L (z-algebraMap C L c) v*(CurveRR7000.Place.deg C L v:ℤ))
+    ge2.k3D C L (z-algebraMap C L c) v*(ge2.Place.deg C L v:ℤ))
    (fun v _=>by
-    rw[CurveRR7000.principalDiv_apply C L hzc0]
+    rw[ge2.k3E C L hzc0]
     exact mul_nonneg (hzc_ge0 v) (Nat.cast_nonneg _)) hw₀_supp
-  rw[CurveRR7000.principalDiv_apply C L hzc0,
-   CurveRR7000.Place.deg_eq_one_of_isAlgClosed C L (Sum.inr w₀),Nat.cast_one,mul_one] at h1
+  rw[ge2.k3E C L hzc0,
+   ge2.Place.k1T C L (Sum.inr w₀),Nat.cast_one,mul_one] at h1
   exact h1
  omega
-theorem curve_poleDeg_eq_finrank
+theorem lgn
   [Algebra (RatFunc C) L][IsScalarTower C (RatFunc C) L]
   [Algebra C[X] L][IsScalarTower C[X] (RatFunc C) L][IsScalarTower C C[X] L]
-  [Algebra (CurveRR7000.InftyRing C) L][IsScalarTower (CurveRR7000.InftyRing C) (RatFunc C) L]
-  [IsScalarTower C (CurveRR7000.InftyRing C) L]
+  [Algebra (ge2.k1y C) L][IsScalarTower (ge2.k1y C) (RatFunc C) L]
+  [IsScalarTower C (ge2.k1y C) L]
   [FiniteDimensional (RatFunc C) L][Algebra.IsSeparable (RatFunc C) L]
   {x:L}(hx:x∉Set.range (algebraMap C L)):
-  FiniteDimensional (RatFunc C) (LxOf hx) ∧
-  ∑v∈(CurveRR7000.principalDiv C L x).support,
-   max 0 (-CurveRR7000.Place.ord C L v x) =
-    (Module.finrank (RatFunc C) (LxOf hx):ℤ):=by
+  FiniteDimensional (RatFunc C) (lgc hx) ∧
+  ∑v∈(ge2.k3D C L x).support,
+   max 0 (-ge2.Place.ord C L v x) =
+    (Module.finrank (RatFunc C) (lgc hx):ℤ):=by
  classical
  let poleDeg:L→ℤ:=fun z=>
-  ∑v∈(CurveRR7000.principalDiv C L z).support,max 0 (-CurveRR7000.Place.ord C L v z)
+  ∑v∈(ge2.k3D C L z).support,max 0 (-ge2.Place.ord C L v z)
  have hpoleDeg_pos:∀z:L,z∉Set.range (algebraMap C L)→0<poleDeg z:=
-  fun _ hz=>curve_poleDeg_pos hz
+  fun _ hz=>lgp hz
  suffices ∀n:ℕ, ∀z:L,(hz:z∉Set.range (algebraMap C L))→(poleDeg z).toNat≤n →
-   FiniteDimensional (RatFunc C) (LxOf hz)∧poleDeg z=(Module.finrank (RatFunc C) (LxOf hz):ℤ) from
+   FiniteDimensional (RatFunc C) (lgc hz)∧poleDeg z=(Module.finrank (RatFunc C) (lgc hz):ℤ) from
   this (poleDeg x).toNat x hx le_rfl
  intro n
  induction n using Nat.strong_induction_on with
  | ind n ih=>
   intro z hz hle
-  let Dt:=extDerivation (C:=C) (E:=RatFunc C) (L:=L) (derRatFuncX C)
+  let Dt:=lbU (C:=C) (E:=RatFunc C) (L:=L) (lbt C)
   by_cases hDz:Dt z≠0
-  · obtain⟨hfin_z,hsep_z⟩:=curve_finite_and_separable_of_der_ne_zero hz hDz
-    exact⟨hfin_z,curve_poleDeg_of_separable hz⟩
+  · obtain⟨hfin_z,hsep_z⟩:=lgm hz hDz
+    exact⟨hfin_z,lgo hz⟩
   · push Not at hDz
-    obtain⟨p,hp_pr,hcp,y,hyp⟩:=exists_pth_root_of_der_eq_zero hz hDz
+    obtain⟨p,hp_pr,hcp,y,hyp⟩:=lgv hz hDz
     have hy_not:y∉Set.range (algebraMap C L):=by
      rintro ⟨c,rfl⟩;exact hz ⟨c^p,by rw[map_pow,hyp]⟩
-    have hord_pow:∀v:CurveRR7000.Place C L,
-      CurveRR7000.Place.ord C L v z=(p:ℤ)*CurveRR7000.Place.ord C L v y:=by
+    have hord_pow:∀v:ge2.Place C L,
+      ge2.Place.ord C L v z=(p:ℤ)*ge2.Place.ord C L v y:=by
      intro v
      have hy0:y≠0:=fun h0=>hy_not ⟨0,by rw[map_zero,h0]⟩
      rw[←hyp]
-     exact place_ord_pow v hy0 p
+     exact lgU v hy0 p
     have hpole_mul:poleDeg z=(p:ℤ)*poleDeg y:=by
      have hy0:y≠0:=fun h0=>hy_not ⟨0,by rw[map_zero,h0]⟩
      have hz0:z≠0:=fun h0=>hz ⟨0,by rw[map_zero,h0]⟩
-     have hsupp_eq:(CurveRR7000.principalDiv C L z).support=(CurveRR7000.principalDiv C L y).support:=by
+     have hsupp_eq:(ge2.k3D C L z).support=(ge2.k3D C L y).support:=by
       ext v
-      simp only[Finsupp.mem_support_iff,CurveRR7000.principalDiv_apply C L hz0,
-       CurveRR7000.principalDiv_apply C L hy0,hord_pow v]
+      simp only[Finsupp.mem_support_iff,ge2.k3E C L hz0,
+       ge2.k3E C L hy0,hord_pow v]
       constructor<;>intro h h0
       · exact h (by rw[h0,mul_zero])
       · exact h ((mul_eq_zero.mp h0).resolve_left (Nat.cast_ne_zero.mpr hp_pr.ne_zero))
@@ -2130,7 +2130,7 @@ theorem curve_poleDeg_eq_finrank
      rw[hsupp_eq,Finset.mul_sum]
      refine Finset.sum_congr rfl fun v _=> ?_
      rw[hord_pow v]
-     set m:ℤ:=CurveRR7000.Place.ord C L v y
+     set m:ℤ:=ge2.Place.ord C L v y
      have hp_nn:(0:ℤ)≤p:=Nat.cast_nonneg p
      by_cases hneg:m≤0
      · have hm1:0≤ -(p*m):=by nlinarith
@@ -2149,79 +2149,79 @@ theorem curve_poleDeg_eq_finrank
      have hy_toNat_pos:0<(poleDeg y).toNat:=by omega
      nlinarith
     obtain⟨hfin_y,hdeg_y⟩:=ih (poleDeg y).toNat hlt_n y hy_not le_rfl
-    obtain⟨hfin_z,hrank_z⟩:=finrank_LxOf_pow hp_pr.pos hyp hy_not hz hfin_y
+    obtain⟨hfin_z,hrank_z⟩:=lgw hp_pr.pos hyp hy_not hz hfin_y
     refine⟨hfin_z, ?_⟩
     calc poleDeg z=(p:ℤ)*poleDeg y:=hpole_mul
-     _=(p:ℤ)*(Module.finrank (RatFunc C) (LxOf hy_not):ℤ):=congrArg ((p:ℤ) * ·) hdeg_y
-     _=((p*Module.finrank (RatFunc C) (LxOf hy_not):ℕ):ℤ):=(Nat.cast_mul p _).symm
-     _=(Module.finrank (RatFunc C) (LxOf hz):ℤ):=congrArg Nat.cast hrank_z.symm
+     _=(p:ℤ)*(Module.finrank (RatFunc C) (lgc hy_not):ℤ):=congrArg ((p:ℤ) * ·) hdeg_y
+     _=((p*Module.finrank (RatFunc C) (lgc hy_not):ℕ):ℤ):=(Nat.cast_mul p _).symm
+     _=(Module.finrank (RatFunc C) (lgc hz):ℤ):=congrArg Nat.cast hrank_z.symm
 end CurvePoleDegree
 section BasepointFreePencils
 variable{C K:Type*} [Field C][IsAlgClosed C][Field K][Algebra C K]
-def NoBasePt(S:SmoothProjSurface C K)(f:K):Prop:=
- ∀P:S.toProjModel.ClosedPt,f∈P.1∨f⁻¹∈P.1
-lemma nr2V
-  [Algebra (K0Field C) K][IsScalarTower C (K0Field C) K]
-  [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K]
-  {Y:SmoothProjSurface C (K0Field C)}
-  (hdomY:Dominates Y.toProjModel (P1xP1 C).toProjModel)
-  {S:SmoothProjSurface C K}
-  (hdomS:Dominates S.toProjModel (normCover (K:=K) Y)):
-  NoBasePt S (algebraMap (K0Field C) K (K0Field.X0 C)) ∧
-  NoBasePt S (algebraMap (K0Field C) K (K0Field.z0 C)):=by
- have hP0_mem:∀P₀:(P1xP1 C).toProjModel.ClosedPt,
-   (K0Field.X0 C∈P₀.1∨(K0Field.X0 C)⁻¹∈P₀.1) ∧
-   (K0Field.z0 C∈P₀.1∨(K0Field.z0 C)⁻¹∈P₀.1):=by
+def lgd(S:k6J C K)(f:K):Prop:=
+ ∀P:S.toProjModel.k6E,f∈P.1∨f⁻¹∈P.1
+lemma lgS
+  [Algebra (k74 C) K][IsScalarTower C (k74 C) K]
+  [FiniteDimensional (k74 C) K][Algebra.IsSeparable (k74 C) K]
+  {Y:k6J C (k74 C)}
+  (hdomY:k73 Y.toProjModel (k75 C).toProjModel)
+  {S:k6J C K}
+  (hdomS:k73 S.toProjModel (lfL (K:=K) Y)):
+  lgd S (algebraMap (k74 C) K (k74.X0 C)) ∧
+  lgd S (algebraMap (k74 C) K (k74.z0 C)):=by
+ have hP0_mem:∀P₀:(k75 C).toProjModel.k6E,
+   (k74.X0 C∈P₀.1∨(k74.X0 C)⁻¹∈P₀.1) ∧
+   (k74.z0 C∈P₀.1∨(k74.z0 C)⁻¹∈P₀.1):=by
   intro P₀
   obtain⟨j,mj,hmj,hPj⟩:=P₀.2
-  have hAj:(P1xP1 C).affineChart j≤P₀.1:=
-   hPj.symm ▸ @le_locSubalgebra C (K0Field C) _ _ _ ((P1xP1 C).affineChart j) mj hmj.isPrime
-  have hX0:=K0Field.X0_ne_zero C
-  have hz0:=K0Field.z0_ne_zero C
+  have hAj:(k75 C).k6K j≤P₀.1:=
+   hPj.symm ▸ @k7z C (k74 C) _ _ _ ((k75 C).k6K j) mj hmj.isPrime
+  have hX0:=k74.k78 C
+  have hz0:=k74.k8S C
   fin_cases j
   · refine⟨Or.inl (hAj ?_),Or.inl (hAj ?_)⟩
-    · have h:=(P1xP1 C).ratio_mem_affineChart 1 0
-      have heq:(P1xP1 C).coords 1/(P1xP1 C).coords 0=K0Field.X0 C:=by
-       change K0Field.X0 C/1=K0Field.X0 C;ring
+    · have h:=(k75 C).k7X 1 0
+      have heq:(k75 C).coords 1/(k75 C).coords 0=k74.X0 C:=by
+       change k74.X0 C/1=k74.X0 C;ring
       exact heq ▸ h
-    · have h:=(P1xP1 C).ratio_mem_affineChart 2 0
-      have heq:(P1xP1 C).coords 2/(P1xP1 C).coords 0=K0Field.z0 C:=by
-       change K0Field.z0 C/1=K0Field.z0 C;ring
+    · have h:=(k75 C).k7X 2 0
+      have heq:(k75 C).coords 2/(k75 C).coords 0=k74.z0 C:=by
+       change k74.z0 C/1=k74.z0 C;ring
       exact heq ▸ h
   · refine⟨Or.inr (hAj ?_),Or.inl (hAj ?_)⟩
-    · have h:=(P1xP1 C).ratio_mem_affineChart 0 1
-      have heq:(P1xP1 C).coords 0/(P1xP1 C).coords 1=(K0Field.X0 C)⁻¹:=by
-       change 1/K0Field.X0 C=(K0Field.X0 C)⁻¹;exact one_div _
+    · have h:=(k75 C).k7X 0 1
+      have heq:(k75 C).coords 0/(k75 C).coords 1=(k74.X0 C)⁻¹:=by
+       change 1/k74.X0 C=(k74.X0 C)⁻¹;exact one_div _
       exact heq ▸ h
-    · have h:=(P1xP1 C).ratio_mem_affineChart 3 1
-      have heq:(P1xP1 C).coords 3/(P1xP1 C).coords 1=K0Field.z0 C:=by
-       change K0Field.X0 C*K0Field.z0 C/K0Field.X0 C=K0Field.z0 C;field_simp [hX0]
+    · have h:=(k75 C).k7X 3 1
+      have heq:(k75 C).coords 3/(k75 C).coords 1=k74.z0 C:=by
+       change k74.X0 C*k74.z0 C/k74.X0 C=k74.z0 C;field_simp [hX0]
       exact heq ▸ h
   · refine⟨Or.inl (hAj ?_),Or.inr (hAj ?_)⟩
-    · have h:=(P1xP1 C).ratio_mem_affineChart 3 2
-      have heq:(P1xP1 C).coords 3/(P1xP1 C).coords 2=K0Field.X0 C:=by
-       change K0Field.X0 C*K0Field.z0 C/K0Field.z0 C=K0Field.X0 C;field_simp [hz0]
+    · have h:=(k75 C).k7X 3 2
+      have heq:(k75 C).coords 3/(k75 C).coords 2=k74.X0 C:=by
+       change k74.X0 C*k74.z0 C/k74.z0 C=k74.X0 C;field_simp [hz0]
       exact heq ▸ h
-    · have h:=(P1xP1 C).ratio_mem_affineChart 0 2
-      have heq:(P1xP1 C).coords 0/(P1xP1 C).coords 2=(K0Field.z0 C)⁻¹:=by
-       change 1/K0Field.z0 C=(K0Field.z0 C)⁻¹;exact one_div _
+    · have h:=(k75 C).k7X 0 2
+      have heq:(k75 C).coords 0/(k75 C).coords 2=(k74.z0 C)⁻¹:=by
+       change 1/k74.z0 C=(k74.z0 C)⁻¹;exact one_div _
       exact heq ▸ h
   · refine⟨Or.inr (hAj ?_),Or.inr (hAj ?_)⟩
-    · have h:=(P1xP1 C).ratio_mem_affineChart 2 3
-      have heq:(P1xP1 C).coords 2/(P1xP1 C).coords 3=(K0Field.X0 C)⁻¹:=by
-       change K0Field.z0 C/(K0Field.X0 C*K0Field.z0 C)=(K0Field.X0 C)⁻¹;field_simp [hX0,hz0]
+    · have h:=(k75 C).k7X 2 3
+      have heq:(k75 C).coords 2/(k75 C).coords 3=(k74.X0 C)⁻¹:=by
+       change k74.z0 C/(k74.X0 C*k74.z0 C)=(k74.X0 C)⁻¹;field_simp [hX0,hz0]
       exact heq ▸ h
-    · have h:=(P1xP1 C).ratio_mem_affineChart 1 3
-      have heq:(P1xP1 C).coords 1/(P1xP1 C).coords 3=(K0Field.z0 C)⁻¹:=by
-       change K0Field.X0 C/(K0Field.X0 C*K0Field.z0 C)=(K0Field.z0 C)⁻¹;field_simp [hX0,hz0]
+    · have h:=(k75 C).k7X 1 3
+      have heq:(k75 C).coords 1/(k75 C).coords 3=(k74.z0 C)⁻¹:=by
+       change k74.X0 C/(k74.X0 C*k74.z0 C)=(k74.z0 C)⁻¹;field_simp [hX0,hz0]
       exact heq ▸ h
- have hlift:∀P:S.toProjModel.ClosedPt, ∃P₀:(P1xP1 C).toProjModel.ClosedPt,
-   ∀x∈P₀.1,algebraMap (K0Field C) K x∈P.1:=fun P=>by
-  let Q:=mapClosedPt hdomS P
-  have hQP:Q.1≤P.1:=mapClosedPt_le hdomS P
-  obtain⟨PY,hPYQ,_⟩:=normCover_exists_unique_base_pt Y Q
-  let P₀:=mapClosedPt hdomY PY
-  have hP₀Y:P₀.1≤PY.1:=mapClosedPt_le hdomY PY
+ have hlift:∀P:S.toProjModel.k6E, ∃P₀:(k75 C).toProjModel.k6E,
+   ∀x∈P₀.1,algebraMap (k74 C) K x∈P.1:=fun P=>by
+  let Q:=k8B hdomS P
+  have hQP:Q.1≤P.1:=k8D hdomS P
+  obtain⟨PY,hPYQ,_⟩:=lfU Y Q
+  let P₀:=k8B hdomY PY
+  have hP₀Y:P₀.1≤PY.1:=k8D hdomY PY
   exact⟨P₀,fun x hx=>hQP (hPYQ.1 x (hP₀Y hx))⟩
  constructor<;>intro P
  · obtain⟨P₀,hP₀⟩:=hlift P
@@ -2232,46 +2232,46 @@ lemma nr2V
    rcases (hP0_mem P₀).2 with h | h
    · exact Or.inl (hP₀ _ h)
    · exact Or.inr (by rw[←map_inv₀];exact hP₀ _ h)
-noncomputable def poleDiv(S:SmoothProjSurface C K)(f:K):S.Div:=
+noncomputable def lgV(S:k6J C K)(f:K):S.Div:=
   open scoped Classical in
- Finsupp.onFinset (S.principalDiv f).support (fun D=>max 0 (-S.ordVal D f))
+ Finsupp.onFinset (S.k3D f).support (fun D=>max 0 (-S.k7P D f))
   (fun D h=>by
    by_cases hf0:f=0
-   · subst hf0;simp[SmoothProjSurface.ordVal,dvrOrd_zero] at h
-   · rw[Finsupp.mem_support_iff,S.principalDiv_apply hf0]
+   · subst hf0;simp[k6J.k7P,k68] at h
+   · rw[Finsupp.mem_support_iff,S.k3E hf0]
      intro h0;exact h (by simp[h0]))
-noncomputable def zeroDiv(S:SmoothProjSurface C K)(f:K):S.Div:=
+noncomputable def lhl(S:k6J C K)(f:K):S.Div:=
   open scoped Classical in
- Finsupp.onFinset (S.principalDiv f).support (fun D=>max 0 (S.ordVal D f))
+ Finsupp.onFinset (S.k3D f).support (fun D=>max 0 (S.k7P D f))
   (fun D h=>by
    by_cases hf0:f=0
-   · subst hf0;simp[SmoothProjSurface.ordVal,dvrOrd_zero] at h
-   · rw[Finsupp.mem_support_iff,S.principalDiv_apply hf0]
+   · subst hf0;simp[k6J.k7P,k68] at h
+   · rw[Finsupp.mem_support_iff,S.k3E hf0]
      intro h0;exact h (by simp[h0]))
-lemma poleDiv_apply(S:SmoothProjSurface C K)(f:K)(D:S.toProjModel.PrimeDiv):
-  poleDiv S f D=max 0 (-S.ordVal D f):=rfl
-lemma zeroDiv_apply(S:SmoothProjSurface C K)(f:K)(D:S.toProjModel.PrimeDiv):
-  zeroDiv S f D=max 0 (S.ordVal D f):=rfl
-lemma zeroDiv_nonneg(S:SmoothProjSurface C K)(f:K):0≤zeroDiv S f:=
- fun D=>by rw[Finsupp.zero_apply,zeroDiv_apply];exact le_max_left 0 _
-lemma poleDiv_X0_eq[Algebra (K0Field C) K](S:SmoothProjSurface C K):
-  poleDiv S (algebraMap (K0Field C) K (K0Field.X0 C))=poleDivX S:=by
+lemma lgZ(S:k6J C K)(f:K)(D:S.toProjModel.gfg):
+  lgV S f D=max 0 (-S.k7P D f):=rfl
+lemma lhm(S:k6J C K)(f:K)(D:S.toProjModel.gfg):
+  lhl S f D=max 0 (S.k7P D f):=rfl
+lemma lhn(S:k6J C K)(f:K):0≤lhl S f:=
+ fun D=>by rw[Finsupp.zero_apply,lhm];exact le_max_left 0 _
+lemma lgY[Algebra (k74 C) K](S:k6J C K):
+  lgV S (algebraMap (k74 C) K (k74.X0 C))=gf0 S:=by
  ext D;rfl
-lemma poleDiv_z0_eq[Algebra (K0Field C) K](S:SmoothProjSurface C K):
-  poleDiv S (algebraMap (K0Field C) K (K0Field.z0 C))=poleDivZ S:=by
+lemma lg1[Algebra (k74 C) K](S:k6J C K):
+  lgV S (algebraMap (k74 C) K (k74.z0 C))=gf1 S:=by
  ext D;rfl
-lemma principalDiv_eq_zeroDiv_sub_poleDiv(S:SmoothProjSurface C K){f:K}(hf0:f≠0):
-  S.principalDiv f=zeroDiv S f-poleDiv S f:=by
+lemma lg3(S:k6J C K){f:K}(hf0:f≠0):
+  S.k3D f=lhl S f-lgV S f:=by
  ext D
- rw[S.principalDiv_apply hf0,Finsupp.sub_apply,zeroDiv_apply,poleDiv_apply]
- by_cases h:0≤S.ordVal D f
+ rw[S.k3E hf0,Finsupp.sub_apply,lhm,lgZ]
+ by_cases h:0≤S.k7P D f
  · rw[max_eq_right h,max_eq_left (by omega),sub_zero]
  · rw[max_eq_left (by omega),max_eq_right (by omega),zero_sub,neg_neg]
-lemma poleDiv_sub_const (S : SmoothProjSurface C K) {f : K} (c : C)
+lemma lg0 (S : k6J C K) {f : K} (c : C)
     (hfc : f - algebraMap C K c ≠ 0) :
-    poleDiv S (f - algebraMap C K c) = poleDiv S f := by
+    lgV S (f - algebraMap C K c) = lgV S f := by
   ext D
-  rw [poleDiv_apply, poleDiv_apply]
+  rw [lgZ, lgZ]
   rcases eq_or_ne f 0 with rfl | hf0
   · have hcc : (0 : K) - algebraMap C K c = algebraMap C K (-c) := by rw [map_neg]; ring
     have hc0 : -c ≠ 0 := fun h0 => hfc (by rw [hcc, h0, map_zero])
@@ -2279,19 +2279,19 @@ lemma poleDiv_sub_const (S : SmoothProjSurface C K) {f : K} (c : C)
       isUnit_iff_exists_inv.mpr ⟨⟨algebraMap C K (-c)⁻¹, D.1.algebraMap_mem (-c)⁻¹⟩,
         Subtype.ext (by change algebraMap C K (-c) * algebraMap C K (-c)⁻¹ = 1
                         rw [← map_mul, mul_inv_cancel₀ hc0, map_one])⟩
-    have h0 : S.ordVal D (0 - algebraMap C K c) = 0 := by
+    have h0 : S.k7P D (0 - algebraMap C K c) = 0 := by
       rw [hcc]
-      exact (dvrOrd_eq_zero_iff_unit D.1 (by rwa [← hcc])).mpr ⟨D.1.algebraMap_mem (-c), hu⟩
-    rw [h0]; simp [SmoothProjSurface.ordVal, dvrOrd_zero]
-  · by_cases hnn : 0 ≤ S.ordVal D f
-    · have hf_in : f ∈ D.1 := (dvrOrd_nonneg_iff D.1 hf0).mp hnn
+      exact (k61 D.1 (by rwa [← hcc])).mpr ⟨D.1.algebraMap_mem (-c), hu⟩
+    rw [h0]; simp [k6J.k7P, k68]
+  · by_cases hnn : 0 ≤ S.k7P D f
+    · have hf_in : f ∈ D.1 := (k64 D.1 hf0).mp hnn
       have hsub_in : f - algebraMap C K c ∈ D.1 := D.1.sub_mem hf_in (D.1.algebraMap_mem c)
-      have hsub_nn : 0 ≤ S.ordVal D (f - algebraMap C K c) := (dvrOrd_nonneg_iff D.1 hfc).mpr hsub_in
+      have hsub_nn : 0 ≤ S.k7P D (f - algebraMap C K c) := (k64 D.1 hfc).mpr hsub_in
       rw [max_eq_left (by omega), max_eq_left (by omega)]
-    · have hinv_pos : 0 < S.ordVal D f⁻¹ := by
-        unfold SmoothProjSurface.ordVal at hnn ⊢; rw [dvrOrd_inv D.1 f]; omega
-      have hinv_m : f⁻¹ ∈ D.1 ∧ (⟨f⁻¹, (dvrOrd_nonneg_iff D.1 (inv_ne_zero hf0)).mp hinv_pos.le⟩ : D.1) ∈ maximalIdeal D.1 := by
-        obtain ⟨h1, h2⟩ := (dvrOrd_pos_iff D.1 (inv_ne_zero hf0)).mp hinv_pos
+    · have hinv_pos : 0 < S.k7P D f⁻¹ := by
+        unfold k6J.k7P at hnn ⊢; rw [k62 D.1 f]; omega
+      have hinv_m : f⁻¹ ∈ D.1 ∧ (⟨f⁻¹, (k64 D.1 (inv_ne_zero hf0)).mp hinv_pos.le⟩ : D.1) ∈ maximalIdeal D.1 := by
+        obtain ⟨h1, h2⟩ := (k67 D.1 (inv_ne_zero hf0)).mp hinv_pos
         exact ⟨h1, h2⟩
       let w : D.1 := ⟨1 - algebraMap C K c * f⁻¹, D.1.sub_mem D.1.one_mem (D.1.mul_mem (D.1.algebraMap_mem c) hinv_m.1)⟩
       have hw_unit : IsUnit w := by
@@ -2308,37 +2308,37 @@ lemma poleDiv_sub_const (S : SmoothProjSurface C K) {f : K} (c : C)
       have hfac : f - algebraMap C K c = f * w.1 := by
         change f - algebraMap C K c = f * (1 - algebraMap C K c * f⁻¹)
         field_simp [hf0]
-      have hw_ord : S.ordVal D w.1 = 0 := (dvrOrd_eq_zero_iff_unit D.1 hw0).mpr ⟨w.2, hw_unit⟩
-      have heq_ord : S.ordVal D (f - algebraMap C K c) = S.ordVal D f := by
-        rw [hfac, ordVal_mul S D hf0 hw0, hw_ord, add_zero]
+      have hw_ord : S.k7P D w.1 = 0 := (k61 D.1 hw0).mpr ⟨w.2, hw_unit⟩
+      have heq_ord : S.k7P D (f - algebraMap C K c) = S.k7P D f := by
+        rw [hfac, lco S D hf0 hw0, hw_ord, add_zero]
       rw [heq_ord]
-lemma primeInter_zeroDiv_poleDiv_eq_zero(S:SmoothProjSurface C K){f:K}(hf0:f≠0)
-  (hno:NoBasePt S f)(c:C)(hfc:f-algebraMap C K c≠0)
-  {D₁ D₂:S.toProjModel.PrimeDiv}
-  (h1:0<S.ordVal D₁ (f-algebraMap C K c))
-  (h2:S.ordVal D₂ f<0):
-  primeInter S D₁ D₂=0:=by
+lemma lg2(S:k6J C K){f:K}(hf0:f≠0)
+  (hno:lgd S f)(c:C)(hfc:f-algebraMap C K c≠0)
+  {D₁ D₂:S.toProjModel.gfg}
+  (h1:0<S.k7P D₁ (f-algebraMap C K c))
+  (h2:S.k7P D₂ f<0):
+  la0 S D₁ D₂=0:=by
  have hne:D₁≠D₂:=by
   rintro rfl
   have hf_in:f∈D₁.1:=by
-   have hsub:=(dvrOrd_nonneg_iff D₁.1 hfc).mp h1.le
+   have hsub:=(k64 D₁.1 hfc).mp h1.le
    have heq:f=(f-algebraMap C K c)+algebraMap C K c:=by ring
    rw[heq];exact D₁.1.add_mem hsub (D₁.1.algebraMap_mem c)
-  have hnn:0≤S.ordVal D₁ f:=(dvrOrd_nonneg_iff D₁.1 hf0).mpr hf_in
+  have hnn:0≤S.k7P D₁ f:=(k64 D₁.1 hf0).mpr hf_in
   omega
- rw[primeInter_of_ne S hne]
- suffices h0:primeInterDistinct S D₁ D₂=0 by rw[h0];rfl
- rw[primeInterDistinct_eq_sum_of_subset S hne ∅]
+ rw[la8 S hne]
+ suffices h0:la1 S D₁ D₂=0 by rw[h0];rfl
+ rw[la3 S hne ∅]
  · simp
  · intro P hP1 hP2
    rcases hno P with hfP | hfinvP
-   · have hnn:0≤S.ordVal D₂ f:=(dvrOrd_nonneg_iff D₂.1 hf0).mpr (hP2 hfP)
+   · have hnn:0≤S.k7P D₂ f:=(k64 D₂.1 hf0).mpr (hP2 hfP)
      omega
    · have hfinv_m:(⟨f⁻¹,hfinvP⟩:P.1)∈maximalIdeal P.1:=by
       by_contra hnot
       have hfP:f∈P.1:=by
-       have:=inv_mem_of_notMem_maximalIdeal hfinvP hnot;rwa[inv_inv] at this
-      have hnn:0≤S.ordVal D₂ f:=(dvrOrd_nonneg_iff D₂.1 hf0).mpr (hP2 hfP)
+       have:=k8v hfinvP hnot;rwa[inv_inv] at this
+      have hnn:0≤S.k7P D₂ f:=(k64 D₂.1 hf0).mpr (hP2 hfP)
       omega
      let w:P.1:=⟨1-algebraMap C K c*f⁻¹,P.1.sub_mem P.1.one_mem (P.1.mul_mem (P.1.algebraMap_mem c) hfinvP)⟩
      have hw_not_m:w∉maximalIdeal P.1:=by
@@ -2350,7 +2350,7 @@ lemma primeInter_zeroDiv_poleDiv_eq_zero(S:SmoothProjSurface C K){f:K}(hf0:f≠0
         Subtype.ext (by change (1:K)=(1-algebraMap C K c*f⁻¹)+algebraMap C K c*f⁻¹;ring)
        rw[heq];exact(maximalIdeal P.1).add_mem hwm hcf
       exact(IsLocalRing.maximalIdeal.isMaximal P.1).ne_top (Ideal.eq_top_of_isUnit_mem _ h1m isUnit_one)
-     have hwinv_P:w.1⁻¹∈P.1:=inv_mem_of_notMem_maximalIdeal w.2 hw_not_m
+     have hwinv_P:w.1⁻¹∈P.1:=k8v w.2 hw_not_m
      have hsub_inv_P:(f-algebraMap C K c)⁻¹∈P.1:=by
       have heq:(f-algebraMap C K c)⁻¹=f⁻¹*w.1⁻¹:=by
        change (f-algebraMap C K c)⁻¹=f⁻¹*(1-algebraMap C K c*f⁻¹)⁻¹
@@ -2360,49 +2360,49 @@ lemma primeInter_zeroDiv_poleDiv_eq_zero(S:SmoothProjSurface C K){f:K}(hf0:f≠0
         rw[h1,h0,mul_zero]
        field_simp [hf0,hfc,hw0]
       rw[heq];exact P.1.mul_mem hfinvP hwinv_P
-     have hnn:0≤S.ordVal D₁ (f-algebraMap C K c)⁻¹:=
-      (dvrOrd_nonneg_iff D₁.1 (inv_ne_zero hfc)).mpr (hP1 hsub_inv_P)
-     rw[ordVal_inv S D₁ hfc] at hnn
+     have hnn:0≤S.k7P D₁ (f-algebraMap C K c)⁻¹:=
+      (k64 D₁.1 (inv_ne_zero hfc)).mpr (hP1 hsub_inv_P)
+     rw[lcj S D₁ hfc] at hnn
      omega
-theorem inter_poleDiv_self_eq_zero(S:SmoothProjSurface C K){f:K}(hf0:f≠0)
-  (hno:NoBasePt S f):
-  inter S (poleDiv S f) (poleDiv S f)=0:=by
- have hlin:poleDiv S f=zeroDiv S f-S.principalDiv f:=by
-  rw[principalDiv_eq_zeroDiv_sub_poleDiv S hf0];abel
+theorem lgN(S:k6J C K){f:K}(hf0:f≠0)
+  (hno:lgd S f):
+  inter S (lgV S f) (lgV S f)=0:=by
+ have hlin:lgV S f=lhl S f-S.k3D f:=by
+  rw[lg3 S hf0];abel
  conv_lhs=>arg 1;rw[hlin]
- rw[map_sub,LinearMap.sub_apply,inter_principalDiv_left S f (poleDiv S f),sub_zero]
+ rw[map_sub,LinearMap.sub_apply,laz S f (lgV S f),sub_zero]
  have hsum:∀(E₁ E₂:S.Div),
-   (∀D₁∈E₁.support, ∀D₂∈E₂.support,primeInter S D₁ D₂=0) →
+   (∀D₁∈E₁.support, ∀D₂∈E₂.support,la0 S D₁ D₂=0) →
    inter S E₁ E₂=0:=by
   intro E₁ E₂ hzero
   rw[←Finsupp.sum_single E₁,Finsupp.sum,map_sum,LinearMap.sum_apply]
   refine Finset.sum_eq_zero fun D₁ hD₁=> ?_
   rw[show Finsupp.single D₁ (E₁ D₁)=(E₁ D₁)•Finsupp.single D₁ 1 by
    rw[Finsupp.smul_single,smul_eq_mul,mul_one],map_smul,LinearMap.smul_apply,smul_eq_mul,
-   inter_comm,inter_single_one_right,Finsupp.sum]
-  have h0: ∑D₂∈E₂.support,E₂ D₂*primeInter S D₂ D₁=0:=
+   inter_comm,laD,Finsupp.sum]
+  have h0: ∑D₂∈E₂.support,E₂ D₂*la0 S D₂ D₁=0:=
    Finset.sum_eq_zero fun D₂ hD₂=>by
-    rw[primeInter_comm,hzero D₁ hD₁ D₂ hD₂,mul_zero]
+    rw[la6,hzero D₁ hD₁ D₂ hD₂,mul_zero]
   rw[h0,mul_zero]
- refine hsum (zeroDiv S f) (poleDiv S f) fun D₁ hD₁ D₂ hD₂=> ?_
- have h1:0<S.ordVal D₁ f:=by
-  have hne:=Finsupp.mem_support_iff.mp hD₁;rw[zeroDiv_apply] at hne;omega
- have h2:S.ordVal D₂ f<0:=by
-  have hne:=Finsupp.mem_support_iff.mp hD₂;rw[poleDiv_apply] at hne;omega
+ refine hsum (lhl S f) (lgV S f) fun D₁ hD₁ D₂ hD₂=> ?_
+ have h1:0<S.k7P D₁ f:=by
+  have hne:=Finsupp.mem_support_iff.mp hD₁;rw[lhm] at hne;omega
+ have h2:S.k7P D₂ f<0:=by
+  have hne:=Finsupp.mem_support_iff.mp hD₂;rw[lgZ] at hne;omega
  have hfc:f-algebraMap C K 0≠0:=by simpa using hf0
- exact primeInter_zeroDiv_poleDiv_eq_zero S hf0 hno 0 hfc (by simpa using h1) h2
-theorem inter_poleDiv_single_nonneg (S : SmoothProjSurface C K) {f : K}
+ exact lg2 S hf0 hno 0 hfc (by simpa using h1) h2
+theorem lgP (S : k6J C K) {f : K}
     (hf_nc : f ∉ Set.range (algebraMap C K))
-    (D : S.toProjModel.PrimeDiv) :
-    0 ≤ inter S (poleDiv S f) (Finsupp.single D 1) := by
+    (D : S.toProjModel.gfg) :
+    0 ≤ inter S (lgV S f) (Finsupp.single D 1) := by
   have hfc : ∀ c : C, f - algebraMap C K c ≠ 0 := fun c h0 => hf_nc ⟨c, (sub_eq_zero.mp h0).symm⟩
-  have hex_c : ∃ c : C, S.ordVal D (f - algebraMap C K c) ≤ 0 := by
-    by_cases h0 : S.ordVal D (f - algebraMap C K 0) ≤ 0
+  have hex_c : ∃ c : C, S.k7P D (f - algebraMap C K c) ≤ 0 := by
+    by_cases h0 : S.k7P D (f - algebraMap C K 0) ≤ 0
     · exact ⟨0, h0⟩
     · refine ⟨1, ?_⟩
       by_contra h1; push Not at h0 h1
-      obtain ⟨hf0_in, hf0_m⟩ := (dvrOrd_pos_iff D.1 (hfc 0)).mp h0
-      obtain ⟨hf1_in, hf1_m⟩ := (dvrOrd_pos_iff D.1 (hfc 1)).mp h1
+      obtain ⟨hf0_in, hf0_m⟩ := (k67 D.1 (hfc 0)).mp h0
+      obtain ⟨hf1_in, hf1_m⟩ := (k67 D.1 (hfc 1)).mp h1
       have h1m : (1 : D.1) ∈ maximalIdeal D.1 := by
         have heq : (1 : D.1) = ⟨f - algebraMap C K 0, hf0_in⟩ - ⟨f - algebraMap C K 1, hf1_in⟩ :=
           Subtype.ext (by change (1 : K) = (f - algebraMap C K 0) - (f - algebraMap C K 1)
@@ -2410,46 +2410,46 @@ theorem inter_poleDiv_single_nonneg (S : SmoothProjSurface C K) {f : K}
         rw [heq]; exact (maximalIdeal D.1).sub_mem hf0_m hf1_m
       exact (IsLocalRing.maximalIdeal.isMaximal D.1).ne_top (Ideal.eq_top_of_isUnit_mem _ h1m isUnit_one)
   obtain ⟨c, hc⟩ := hex_c
-  rw [← poleDiv_sub_const S c (hfc c)]
-  have hlin : poleDiv S (f - algebraMap C K c) = zeroDiv S (f - algebraMap C K c) - S.principalDiv (f - algebraMap C K c) := by
-    rw [principalDiv_eq_zeroDiv_sub_poleDiv S (hfc c)]; abel
-  rw [hlin, map_sub, LinearMap.sub_apply, inter_principalDiv_left, sub_zero, inter_single_one_right, Finsupp.sum]
+  rw [← lg0 S c (hfc c)]
+  have hlin : lgV S (f - algebraMap C K c) = lhl S (f - algebraMap C K c) - S.k3D (f - algebraMap C K c) := by
+    rw [lg3 S (hfc c)]; abel
+  rw [hlin, map_sub, LinearMap.sub_apply, laz, sub_zero, laD, Finsupp.sum]
   refine Finset.sum_nonneg fun D₁ hD₁ => ?_
   have hne : D₁ ≠ D := by
     rintro rfl
-    have hne0 := Finsupp.mem_support_iff.mp hD₁; rw [zeroDiv_apply] at hne0; omega
-  exact mul_nonneg (zeroDiv_nonneg S (f - algebraMap C K c) D₁) (primeInter_nonneg_of_ne S hne)
-theorem inter_poleDiv_single_vertical_eq_zero (S : SmoothProjSurface C K) {f : K}
-    (hf_nc : f ∉ Set.range (algebraMap C K)) (hno : NoBasePt S f)
-    {D : S.toProjModel.PrimeDiv}
-    (hvert : S.ordVal D f < 0 ∨ ∃ c₀ : C, 0 < S.ordVal D (f - algebraMap C K c₀)) :
-    inter S (poleDiv S f) (Finsupp.single D 1) = 0 := by
+    have hne0 := Finsupp.mem_support_iff.mp hD₁; rw [lhm] at hne0; omega
+  exact mul_nonneg (lhn S (f - algebraMap C K c) D₁) (la7 S hne)
+theorem lgQ (S : k6J C K) {f : K}
+    (hf_nc : f ∉ Set.range (algebraMap C K)) (hno : lgd S f)
+    {D : S.toProjModel.gfg}
+    (hvert : S.k7P D f < 0 ∨ ∃ c₀ : C, 0 < S.k7P D (f - algebraMap C K c₀)) :
+    inter S (lgV S f) (Finsupp.single D 1) = 0 := by
   have hf0 : f ≠ 0 := fun h0 => hf_nc ⟨0, by rw [map_zero, h0]⟩
   have hfc : ∀ c : C, f - algebraMap C K c ≠ 0 := fun c h0 => hf_nc ⟨c, (sub_eq_zero.mp h0).symm⟩
   rcases hvert with hneg | ⟨c₀, hpos⟩
-  · have hlin : poleDiv S f = zeroDiv S f - S.principalDiv f := by
-      rw [principalDiv_eq_zeroDiv_sub_poleDiv S hf0]; abel
-    rw [hlin, map_sub, LinearMap.sub_apply, inter_principalDiv_left, sub_zero,
-      inter_single_one_right, Finsupp.sum]
+  · have hlin : lgV S f = lhl S f - S.k3D f := by
+      rw [lg3 S hf0]; abel
+    rw [hlin, map_sub, LinearMap.sub_apply, laz, sub_zero,
+      laD, Finsupp.sum]
     refine Finset.sum_eq_zero fun D₁ hD₁ => ?_
-    have h1 : 0 < S.ordVal D₁ f := by
-      have hne := Finsupp.mem_support_iff.mp hD₁; rw [zeroDiv_apply] at hne; omega
-    rw [primeInter_zeroDiv_poleDiv_eq_zero S hf0 hno 0 (hfc 0) (by simpa using h1) hneg, mul_zero]
+    have h1 : 0 < S.k7P D₁ f := by
+      have hne := Finsupp.mem_support_iff.mp hD₁; rw [lhm] at hne; omega
+    rw [lg2 S hf0 hno 0 (hfc 0) (by simpa using h1) hneg, mul_zero]
   · let c₁ : C := c₀ + 1
     have hc_ne : c₁ ≠ c₀ := fun h => one_ne_zero (add_left_cancel (h.trans (add_zero c₀).symm))
-    rw [← poleDiv_sub_const S c₁ (hfc c₁)]
-    have hlin : poleDiv S (f - algebraMap C K c₁) =
-        zeroDiv S (f - algebraMap C K c₁) - S.principalDiv (f - algebraMap C K c₁) := by
-      rw [principalDiv_eq_zeroDiv_sub_poleDiv S (hfc c₁)]; abel
-    rw [hlin, map_sub, LinearMap.sub_apply, inter_principalDiv_left, sub_zero,
-      inter_single_one_right, Finsupp.sum]
+    rw [← lg0 S c₁ (hfc c₁)]
+    have hlin : lgV S (f - algebraMap C K c₁) =
+        lhl S (f - algebraMap C K c₁) - S.k3D (f - algebraMap C K c₁) := by
+      rw [lg3 S (hfc c₁)]; abel
+    rw [hlin, map_sub, LinearMap.sub_apply, laz, sub_zero,
+      laD, Finsupp.sum]
     refine Finset.sum_eq_zero fun D₁ hD₁ => ?_
-    have h1 : 0 < S.ordVal D₁ (f - algebraMap C K c₁) := by
-      have hne := Finsupp.mem_support_iff.mp hD₁; rw [zeroDiv_apply] at hne; omega
+    have h1 : 0 < S.k7P D₁ (f - algebraMap C K c₁) := by
+      have hne := Finsupp.mem_support_iff.mp hD₁; rw [lhm] at hne; omega
     have hne : D₁ ≠ D := by
       rintro rfl
-      obtain ⟨h1_in, h1_m⟩ := (dvrOrd_pos_iff D₁.1 (hfc c₁)).mp h1
-      obtain ⟨h0_in, h0_m⟩ := (dvrOrd_pos_iff D₁.1 (hfc c₀)).mp hpos
+      obtain ⟨h1_in, h1_m⟩ := (k67 D₁.1 (hfc c₁)).mp h1
+      obtain ⟨h0_in, h0_m⟩ := (k67 D₁.1 (hfc c₀)).mp hpos
       have hdiff_m : (⟨algebraMap C K (c₁ - c₀), D₁.1.algebraMap_mem _⟩ : D₁.1) ∈ maximalIdeal D₁.1 := by
         have heq : (⟨algebraMap C K (c₁ - c₀), D₁.1.algebraMap_mem _⟩ : D₁.1) =
             ⟨f - algebraMap C K c₀, h0_in⟩ - ⟨f - algebraMap C K c₁, h1_in⟩ :=
@@ -2461,20 +2461,20 @@ theorem inter_poleDiv_single_vertical_eq_zero (S : SmoothProjSurface C K) {f : K
           Subtype.ext (by change algebraMap C K (c₁ - c₀) * algebraMap C K (c₁ - c₀)⁻¹ = 1
                           rw [← map_mul, mul_inv_cancel₀ (sub_ne_zero.mpr hc_ne), map_one])⟩
       exact (IsLocalRing.mem_maximalIdeal _).mp hdiff_m hu
-    have hzero : primeInter S D₁ D = 0 := by
-      rw [primeInter_of_ne S hne]
-      suffices primeInterDistinct S D₁ D = 0 by rw [this]; rfl
-      rw [primeInterDistinct_eq_sum_of_subset S hne ∅]
+    have hzero : la0 S D₁ D = 0 := by
+      rw [la8 S hne]
+      suffices la1 S D₁ D = 0 by rw [this]; rfl
+      rw [la3 S hne ∅]
       · simp
       · intro P hP1 hP0
         have hcontra_fP : f ∈ P.1 → False := fun hfP => by
           have hf0_P : (⟨f - algebraMap C K c₀, P.1.sub_mem hfP (P.1.algebraMap_mem c₀)⟩ : P.1) ∈ maximalIdeal P.1 := by
             rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]; intro hu
-            obtain ⟨_, hmD⟩ := (dvrOrd_pos_iff D.1 (hfc c₀)).mp hpos
+            obtain ⟨_, hmD⟩ := (k67 D.1 (hfc c₀)).mp hpos
             exact (IsLocalRing.mem_maximalIdeal _).mp hmD (hu.map (Subalgebra.inclusion hP0).toRingHom)
           have hf1_P : (⟨f - algebraMap C K c₁, P.1.sub_mem hfP (P.1.algebraMap_mem c₁)⟩ : P.1) ∈ maximalIdeal P.1 := by
             rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]; intro hu
-            obtain ⟨_, hmD⟩ := (dvrOrd_pos_iff D₁.1 (hfc c₁)).mp h1
+            obtain ⟨_, hmD⟩ := (k67 D₁.1 (hfc c₁)).mp h1
             exact (IsLocalRing.mem_maximalIdeal _).mp hmD (hu.map (Subalgebra.inclusion hP1).toRingHom)
           have hdiff_m : (⟨algebraMap C K (c₁ - c₀), P.1.algebraMap_mem _⟩ : P.1) ∈ maximalIdeal P.1 := by
             have heq : (⟨algebraMap C K (c₁ - c₀), P.1.algebraMap_mem _⟩ : P.1) =
@@ -2492,7 +2492,7 @@ theorem inter_poleDiv_single_vertical_eq_zero (S : SmoothProjSurface C K) {f : K
         · exact (hcontra_fP hfP).elim
         · have hfinv_m : (⟨f⁻¹, hfinvP⟩ : P.1) ∈ maximalIdeal P.1 := by
             by_contra hnot
-            exact hcontra_fP (by have := inv_mem_of_notMem_maximalIdeal hfinvP hnot; rwa [inv_inv] at this)
+            exact hcontra_fP (by have := k8v hfinvP hnot; rwa [inv_inv] at this)
           let w : P.1 := ⟨1 - algebraMap C K c₀ * f⁻¹, P.1.sub_mem P.1.one_mem (P.1.mul_mem (P.1.algebraMap_mem c₀) hfinvP)⟩
           have hw_not_m : w ∉ maximalIdeal P.1 := by
             intro hwm
@@ -2511,12 +2511,12 @@ theorem inter_poleDiv_single_vertical_eq_zero (S : SmoothProjSurface C K) {f : K
                 have h1 : f - algebraMap C K c₀ = f * (1 - algebraMap C K c₀ * f⁻¹) := by field_simp [hf0]
                 rw [h1, h0, mul_zero]
               field_simp [hf0, hfc c₀, hw0]
-            rw [heq]; exact P.1.mul_mem hfinvP (inv_mem_of_notMem_maximalIdeal w.2 hw_not_m)
-          have hnn : 0 ≤ S.ordVal D (f - algebraMap C K c₀)⁻¹ :=
-            (dvrOrd_nonneg_iff D.1 (inv_ne_zero (hfc c₀))).mpr (hP0 hsub_inv_P)
-          rw [ordVal_inv S D (hfc c₀)] at hnn; omega
+            rw [heq]; exact P.1.mul_mem hfinvP (k8v w.2 hw_not_m)
+          have hnn : 0 ≤ S.k7P D (f - algebraMap C K c₀)⁻¹ :=
+            (k64 D.1 (inv_ne_zero (hfc c₀))).mpr (hP0 hsub_inv_P)
+          rw [lcj S D (hfc c₀)] at hnn; omega
     rw [hzero, mul_zero]
-private lemma finite_and_separable_of_algEquiv{C F L:Type*} [Field C][Field F][Field L]
+private lemma lao{C F L:Type*} [Field C][Field F][Field L]
   [Algebra C F][Algebra C L]
   (e:F ≃ₐ[C] L)(ψ₀:RatFunc C →ₐ[C] F)
   (hfin₀: @FiniteDimensional (RatFunc C) F _ _ ψ₀.toRingHom.toAlgebra.toModule)
@@ -2549,23 +2549,23 @@ private lemma finite_and_separable_of_algEquiv{C F L:Type*} [Field C][Field F][F
    rw[←heq];exact h1
   exact hx_sep.of_dvd (minpoly.dvd (RatFunc C) x hP_ev)
  exact⟨hfin,hsep⟩
-theorem inter_poleDiv_single_horiz_eq_finrank(S:SmoothProjSurface C K){f:K}
-  (hf_nc:f∉Set.range (algebraMap C K))(hno:NoBasePt S f)
-  {C₀:S.toProjModel.PrimeDiv}
-  (hfC₀:S.ordVal C₀ f=0)
-  (hhoriz:∀c:C,S.ordVal C₀ (f-algebraMap C K c)=0):
+theorem lgO(S:k6J C K){f:K}
+  (hf_nc:f∉Set.range (algebraMap C K))(hno:lgd S f)
+  {C₀:S.toProjModel.gfg}
+  (hfC₀:S.k7P C₀ f=0)
+  (hhoriz:∀c:C,S.k7P C₀ (f-algebraMap C K c)=0):
   let hf0:f≠0:=fun h0=>hf_nc ⟨0,by rw[map_zero,h0]⟩
   let L:=IsLocalRing.ResidueField C₀.1
   let fbar:L:=IsLocalRing.residue C₀.1
-   ⟨f,(dvrOrd_nonneg_iff C₀.1 hf0).mp (by unfold SmoothProjSurface.ordVal at hfC₀;omega)⟩
+   ⟨f,(k64 C₀.1 hf0).mp (by unfold k6J.k7P at hfC₀;omega)⟩
   ∃hfbar_nc:fbar∉Set.range (algebraMap C L),
-   FiniteDimensional (RatFunc C) (LxOf hfbar_nc) ∧
-   inter S (poleDiv S f) (Finsupp.single C₀ 1) =
-    (Module.finrank (RatFunc C) (LxOf hfbar_nc):ℤ):=by
+   FiniteDimensional (RatFunc C) (lgc hfbar_nc) ∧
+   inter S (lgV S f) (Finsupp.single C₀ 1) =
+    (Module.finrank (RatFunc C) (lgc hfbar_nc):ℤ):=by
  classical
  have hf0:f≠0:=fun h0=>hf_nc ⟨0,by rw[map_zero,h0]⟩
  let L:=IsLocalRing.ResidueField C₀.1
- have hf_in:f∈C₀.1:=(dvrOrd_nonneg_iff C₀.1 hf0).mp (by unfold SmoothProjSurface.ordVal at hfC₀;omega)
+ have hf_in:f∈C₀.1:=(k64 C₀.1 hf0).mp (by unfold k6J.k7P at hfC₀;omega)
  let fbar:L:=IsLocalRing.residue C₀.1 ⟨f,hf_in⟩
  have hfbar_nc:fbar∉Set.range (algebraMap C L):=by
   rintro ⟨c,hc⟩
@@ -2574,17 +2574,17 @@ theorem inter_poleDiv_single_horiz_eq_finrank(S:SmoothProjSurface C K){f:K}
    change IsLocalRing.residue C₀.1 ⟨f,hf_in⟩-algebraMap C L c=0
    rw[hc,sub_self]
   have hne:f-algebraMap C K c≠0:=fun h0=>hf_nc ⟨c,(sub_eq_zero.mp h0).symm⟩
-  have hpos:0<S.ordVal C₀ (f-algebraMap C K c):=(dvrOrd_pos_iff C₀.1 hne).mpr ⟨_,hsub_m⟩
+  have hpos:0<S.k7P C₀ (f-algebraMap C K c):=(k67 C₀.1 hne).mpr ⟨_,hsub_m⟩
   have:=hhoriz c;omega
  refine⟨hfbar_nc, ?_⟩
  obtain⟨j₀,p₀_raw,hp₀_raw,hp₀_bot_raw,hp₀_nmax_raw,hC₀_O⟩:=C₀.2
- have hle_j₀:S.affineChart j₀≤C₀.1:=
-  hC₀_O.symm ▸ @le_locSubalgebra C K _ _ _ (S.affineChart j₀) p₀_raw hp₀_raw
- obtain⟨hp₀,hp₀_bot,hp₀_nmax,hC₀_loc₀⟩:=C₀.eq_locSubalgebra_of_le j₀ hle_j₀
+ have hle_j₀:S.k6K j₀≤C₀.1:=
+  hC₀_O.symm ▸ @k7z C K _ _ _ (S.k6K j₀) p₀_raw hp₀_raw
+ obtain⟨hp₀,hp₀_bot,hp₀_nmax,hC₀_loc₀⟩:=C₀.k7a j₀ hle_j₀
  set p₀:=(maximalIdeal C₀.1).comap (Subalgebra.inclusion hle_j₀).toRingHom
  have:p₀.IsPrime:=hp₀
- let R₀:=S.affineChart j₀ ⧸ p₀
- have:Algebra.FiniteType C (S.affineChart j₀):=S.affineChart_finiteType j₀
+ let R₀:=S.k6K j₀ ⧸ p₀
+ have:Algebra.FiniteType C (S.k6K j₀):=S.k6L j₀
  have:Algebra.FiniteType C R₀:=
   Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ C p₀) Ideal.Quotient.mk_surjective
  have hR₀_not_field:∃m:Ideal R₀,m.IsPrime∧m≠ ⊥ := by
@@ -2598,7 +2598,7 @@ theorem inter_poleDiv_single_horiz_eq_finrank(S:SmoothProjSurface C K){f:K}
    ←RingHom.ker_eq_comap_bot,Ideal.mk_ker] at h1
   exact h1
  have hR₀_dim1:∀q:Ideal R₀,q.IsPrime→ q≠ ⊥ → q.IsMaximal:=
-  SmoothProjSurface.PrimeDiv.quotient_dim1 S C₀ j₀ hle_j₀
+  k6J.gfg.k7V S C₀ j₀ hle_j₀
  let ι₀:R₀ →ₐ[C] L:=
   Ideal.Quotient.liftₐ p₀
    { (IsLocalRing.residue C₀.1).comp (Subalgebra.inclusion hle_j₀).toRingHom with
@@ -2618,7 +2618,7 @@ theorem inter_poleDiv_single_horiz_eq_finrank(S:SmoothProjSurface C K){f:K}
   refine⟨⟨fun s=>isUnit_iff_ne_zero.mpr ((map_ne_zero_iff ι₀ hι₀_inj).mpr (nonZeroDivisors.ne_zero s.2)),
    fun z=> ?_,fun h=>⟨1,by simp[hι₀_inj h]⟩⟩⟩
   obtain⟨y,rfl⟩:=Ideal.Quotient.mk_surjective z
-  have hy_loc:y.1∈locSubalgebra (S.affineChart j₀) p₀:=(SetLike.ext_iff.mp hC₀_loc₀ y.1).mp y.2
+  have hy_loc:y.1∈k7A (S.k6K j₀) p₀:=(SetLike.ext_iff.mp hC₀_loc₀ y.1).mp y.2
   obtain⟨a,s,hs,hy_eq⟩:=hy_loc
   have hs_R₀:Ideal.Quotient.mk p₀ s≠0:=mt Ideal.Quotient.eq_zero_iff_mem.mp hs
   refine⟨(Ideal.Quotient.mk p₀ a,⟨Ideal.Quotient.mk p₀ s,mem_nonZeroDivisors_of_ne_zero hs_R₀⟩), ?_⟩
@@ -2627,7 +2627,7 @@ theorem inter_poleDiv_single_horiz_eq_finrank(S:SmoothProjSurface C K){f:K}
   rw[←map_mul];congr 1;apply Subtype.ext
   have hs0:s.1≠0:=fun h0=>hs (by have:s=0:=Subtype.ext h0;rw[this];exact p₀.zero_mem)
   change y.1*s.1=a.1;rw[hy_eq,div_mul_cancel₀ _ hs0]
- obtain⟨ψ₀,hfin₀,hsep₀⟩:=SurfaceAtlas7000.exists_separating_transcendence_basis_1D (C:=C)
+ obtain⟨ψ₀,hfin₀,hsep₀⟩:=gfm.k7i (C:=C)
   (R:=R₀) hR₀_not_field hR₀_dim1
  let eR:FractionRing R₀ ≃ₐ[R₀] L:=IsLocalization.algEquiv (nonZeroDivisors R₀) (FractionRing R₀) L
  let eL:FractionRing R₀ ≃ₐ[C] L:=
@@ -2644,31 +2644,31 @@ theorem inter_poleDiv_single_horiz_eq_finrank(S:SmoothProjSurface C K){f:K}
  have:IsScalarTower C C[X] L:=IsScalarTower.of_algebraMap_eq fun c=>by
   change algebraMap C L c=algebraMap (RatFunc C) L (algebraMap C[X] (RatFunc C) (algebraMap C C[X] c))
   rw[←IsScalarTower.algebraMap_apply C C[X] (RatFunc C), ←IsScalarTower.algebraMap_apply C (RatFunc C) L]
- let:Algebra (CurveRR7000.InftyRing C) L:=
-  ((algebraMap (RatFunc C) L).comp (algebraMap (CurveRR7000.InftyRing C) (RatFunc C))).toAlgebra
- have:IsScalarTower (CurveRR7000.InftyRing C) (RatFunc C) L:=IsScalarTower.of_algebraMap_eq fun _=>rfl
- have:IsScalarTower C (CurveRR7000.InftyRing C) L:=IsScalarTower.of_algebraMap_eq fun c=>by
+ let:Algebra (ge2.k1y C) L:=
+  ((algebraMap (RatFunc C) L).comp (algebraMap (ge2.k1y C) (RatFunc C))).toAlgebra
+ have:IsScalarTower (ge2.k1y C) (RatFunc C) L:=IsScalarTower.of_algebraMap_eq fun _=>rfl
+ have:IsScalarTower C (ge2.k1y C) L:=IsScalarTower.of_algebraMap_eq fun c=>by
   change algebraMap C L c =
-   algebraMap (RatFunc C) L (algebraMap (CurveRR7000.InftyRing C) (RatFunc C)
-    (algebraMap C (CurveRR7000.InftyRing C) c))
-  rw[←IsScalarTower.algebraMap_apply C (CurveRR7000.InftyRing C) (RatFunc C),
+   algebraMap (RatFunc C) L (algebraMap (ge2.k1y C) (RatFunc C)
+    (algebraMap C (ge2.k1y C) c))
+  rw[←IsScalarTower.algebraMap_apply C (ge2.k1y C) (RatFunc C),
    ←IsScalarTower.algebraMap_apply C (RatFunc C) L]
- obtain⟨hfinL,hsepL⟩:=finite_and_separable_of_algEquiv eL ψ₀ hfin₀ hsep₀
+ obtain⟨hfinL,hsepL⟩:=lao eL ψ₀ hfin₀ hsep₀
  have:FiniteDimensional (RatFunc C) L:=hfinL
  have:Algebra.IsSeparable (RatFunc C) L:=hsepL
- obtain⟨hfin_fbar,hdeg_fbar⟩:=curve_poleDeg_eq_finrank (C:=C) (L:=L) hfbar_nc
+ obtain⟨hfin_fbar,hdeg_fbar⟩:=lgn (C:=C) (L:=L) hfbar_nc
  refine⟨hfin_fbar, ?_⟩
- rw[←hdeg_fbar, ←inter_poleDiv_single_eq_curve_poleDeg S C₀ hf0 hfC₀ hno,inter_single_one_right,Finsupp.sum]
+ rw[←hdeg_fbar, ←lay S C₀ hf0 hfC₀ hno,laD,Finsupp.sum]
  symm
- have hsub:(poleDiv S f).support⊆(S.principalDiv f).support:=by
+ have hsub:(lgV S f).support⊆(S.k3D f).support:=by
   intro D hD
   have hne:=Finsupp.mem_support_iff.mp hD
-  rw[poleDiv_apply] at hne
-  exact Finsupp.mem_support_iff.mpr (by rw[S.principalDiv_apply hf0];omega)
+  rw[lgZ] at hne
+  exact Finsupp.mem_support_iff.mpr (by rw[S.k3E hf0];omega)
  rw[←Finset.sum_subset hsub]
  · exact Finset.sum_congr rfl fun D _=>rfl
  · intro D _ hnot
    have h0:=Finsupp.notMem_support_iff.mp hnot
-   rw[poleDiv_apply] at h0;rw[h0,zero_mul]
+   rw[lgZ] at h0;rw[h0,zero_mul]
 end BasepointFreePencils
-end CurveFiberDeg7000
+end ge0

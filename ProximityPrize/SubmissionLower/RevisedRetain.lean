@@ -1,0 +1,6483 @@
+import ProximityPrize.SubmissionLower.QuinticScene
+import ProximityPrize.SubmissionLower.RevisedMoves
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 36000000
+set_option maxRecDepth 36000
+private theorem Kq{p:Prop}(h:p:=by decide+kernel):p:=h
+private theorem Dp{p:Prop}(h:p:=by decide):p:=h
+section
+namespace ahk.Certificate
+section
+set_option backward.isDefEq.respectTransparency false
+open Finset
+variable{ι:Type}{I:Finset ι}{weight t N:ι→ℚ}
+variable{S T₀ TE n:ℕ}
+def rqU.anE(J:rqU)(n S M T₀ TE d:ℕ)(C:nfu)
+  (R P «X» : ℕ → ℕ) : Bool :=
+ J.toRows.check T₀ TE fun i=>
+  C.check S (J.w i) (J.a i) (J.T i) &&
+  rqX n S M d (J.z (i+1)) (J.a i) (J.T i) (J.u i) (J.c i) (J.D i) (J.aXv i) R P «X»
+theorem rqU.nX9{J:rqU}{M:ℕ}{L:aeP (rat S M)}
+  {F : aeH} {C : nfu} {R P «X» : ℕ → ℕ}
+  {cut x y z b Q:ℚ}{mode:ℕ}
+  (H : F.kC6 cut mode L I weight t N x y z b Q) (hX : hJ7 L n S «X»)
+  (hR:Roots n S F.dim R P)(hC:C.Valid F S cut)
+  (h : J.anE n S M T₀ TE F.dim C R P «X» = true) :
+  J.toRows.dcu S T₀ TE I weight t:=by
+ apply Rows.ready hR.scale h
+ intro j _ hj
+ rw[Bool.and_eq_true] at hj
+ have hr:=nfu.check.sound hR.scale hC hj.1
+ intro K hK hp hm
+ have hv:azm L F.dim (mean K weight t) (rat S (J.a j)) (rat S (J.T j)):=by
+  intro i hi hiR
+  obtain⟨_,U,_,_,h⟩:=H.axa K hK hp i hi hiR
+  have p:=h.1
+  have ad3:=h.agu hr (fun k hk=>H.nonneg k (hK hk)) hm (fun k hk=>H.agx k (hK hk))
+  refine⟨U.r₁,U.r₂/U.r₁,p.pos,p.unit,div_nonneg p.nonneg p.pos.le,p.rank,?_⟩
+  apply ad3.trans_eq
+  have ht:=p.pos
+  field_simp
+ exact(rqX.sound hR hX F.good hr.scale hv hj.2).le
+end
+section
+open Finset
+def rqY(C:nfu)(S T₀ s W z T k:ℕ):Bool:=
+ let v:=z-T₀
+ decide (T₀≤z∧v<s∧0<T∧T^2+k*v≤k*s∧C.second*S^3≤T^2*W*C.d)
+variable{n S T₀ s W z T k:ℕ}{C:nfu}{F:aeH}
+theorem rqY.sound(hS:0<S){cut:ℚ}(HC:C.Valid F S cut)
+  (h:rqY C S T₀ s W z T k=true):
+  T₀≤z∧rqT (rat S s) (rat S (z-T₀)) (rat S T) (rat S k) ∧
+  F.E*F.V≤rat S T^2*rat S W:=by
+ simp only[rqY,decide_eq_true_eq] at h
+ obtain⟨hz,hv,hT,hb,hs⟩:=h
+ have hS':0<(S:ℚ):=by exact_mod_cast hS
+ have hd:0<(C.d:ℚ):=by exact_mod_cast HC.den
+ refine⟨hz,⟨hG6 _ _,nid hS hv,hKp hS hT,hG6 _ _,?_⟩,
+  HC.volume.trans ?_⟩
+ · have hh:=Nat.cast_le (α:=ℚ) |>.mpr hb
+   simp only[Nat.cast_add,Nat.cast_mul,Nat.cast_pow] at hh
+   unfold rat
+   field_simp
+   linarith only[hh]
+ · have hh:=Nat.cast_le (α:=ℚ) |>.mpr hs
+   push_cast at hh
+   unfold rat
+   field_simp
+   linarith only[hh]
+def nXP.anE(J:nXP)(n S M T₀ TE s:ℕ)(C:nfu)
+  (R P «X» U V : ℕ → ℕ) : Bool :=
+ J.toRows.check T₀ TE fun i=>
+  rqY C S T₀ s (J.w i) (J.z (i+1)) (J.T i) (J.k i) &&
+  rqV n S M T₀ s (J.z (i+1)-T₀) (J.T i) (J.k i) (J.aXv i) R P «X» U V
+theorem nXP.nX9{ι:Type*}{I:Finset ι}{weight t:ι→ℚ}
+  {J : nXP} {M TE : ℕ} {L : aeP (rat S M)} {R P «X» U V : ℕ → ℕ}
+  (H:kBq L (rat S T₀) (rat S s) (F.E*F.V) I weight t)
+  (hX : hJ7 L n S «X») (hR : Quad n S R P U V) {cut : ℚ} (hC : C.Valid F S cut)
+  (h : J.anE n S M T₀ TE s C R P «X» U V = true) :
+  J.toRows.dcu S T₀ TE I weight t:=by
+ apply Rows.ready hR.roots.scale h
+ intro j _ hj
+ rw[Bool.and_eq_true] at hj
+ obtain⟨hz,hF,hT⟩:=rqY.sound hR.roots.scale hC hj.1
+ intro K hK hp hm
+ have hT':=hT.trans (mul_le_mul_of_nonneg_left hm (sq_nonneg _))
+ have Hc:=rqW H.gap (fun i hi=>H.nonneg i (hK hi)) hp hT'
+  (H.axa K hK hp)
+ have hb:=rqV.sound hR hX hF Hc hj.2
+ rw[rat_sub hz,add_sub_cancel] at hb
+ exact hb.le
+end
+end ahk.Certificate
+namespace ahk.Certificate.a9e.a9c
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ahk.Geo
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{C M:ℕ}{E:ℚ}{L:aeP (value M)}{i:Bin}
+variable{ayn:Finset (Ideal R)}{row:Ideal R→Dual.Entry}{b:Ideal R→Bool}
+variable{alZ:Interval.gio E}{J:Rows}{a:Lot}
+def Lot.pgv(a:Lot)(J:Rows):Bool:=
+ hJ8 (J.last+1) fun j=>decide (J.w j*(a.stop-J.z j)≤a.denom)
+theorem Lot.cost(ok:a.pgv J=true)(j:ℕ)(hj:j≤J.last):
+  value (J.w j)*max 0 (value a.stop-value (J.z j))≤budget a.denom:=by
+ have check:=hJ9.mp ok j (Nat.lt_succ_of_le hj)
+ have hx:J.w j*(a.stop-J.z j)≤a.denom:=of_decide_eq_true check
+ unfold value
+ rcases le_total a.stop (J.z j) with h|h
+ · rw[max_eq_left (sub_nonpos.mpr ((hKl (by decide:0<100000000)).mpr h)),mul_zero]
+   unfold budget
+   positivity
+ rw[max_eq_right (sub_nonneg.mpr ((hKl (by decide:0<100000000)).mpr h))]
+ rw[←rat_sub h]
+ have hr:=(Nat.cast_le (α:=ℚ)).mpr hx
+ rw[Nat.cast_mul] at hr
+ unfold rat budget
+ linarith only[hr]
+open ahk.Certificate.Data
+structure qs9 where
+ jet:rqU
+ front:rqU
+ side:nXP
+ gxn:ℕ→ℕ
+namespace qs9
+def cap(p:qs9)(i:Bin):ℕ→ℕ:=
+ if i.lo=0 then unbounded 1024 100000000 else p.gxn
+def hE4(p:qs9)(i:Bin)(M:ℕ):=
+ if i.lo=0 then decide (M≤100000000) else
+ j3Q 1024 100000000 215000 i.gap (i.stop-215000) 170000 i.lo 200 hKg hKr p.gxn
+def pick(p:qs9):ℕ→Rows
+ | 0=>p.jet.toRows
+ | 1=>p.front.toRows
+ | _=>p.side.toRows
+def test(p:qs9)(alZ:Interval.gio E)(i:Bin)(M anp:ℕ):Bool:=
+ match anp with
+ | 0=>p.jet.anE 1024 100000000 M 215000 i.stop 3 alZ.gl rq1 rq0 (p.cap i)
+ | 1=>p.front.anE 1024 100000000 M 215000 i.stop 4 alZ.hl hKg nXZ (p.cap i)
+ | _=>p.side.anE 1024 100000000 M 215000 i.stop i.gap alZ.gl
+   hKg nXZ (p.cap i) nXW nXX
+def threshold(k:ℕ)(first:Bool):ℕ:=
+ match k with
+ | 0=>if first then 4500 else 4830
+ | 1=>if first then 3700 else 4500
+ | 2=>3700
+ | 3=>if first then 3700 else 4500
+ | _=>2000
+def rqZ(k:ℕ)(i:Bin):ℕ→Bool
+ | 0=>decide (i.lo≤threshold k true)
+ | 1=>decide (i.lo≤threshold k false)
+ | _=>true
+def valid(p:qs9)(alZ:Interval.gio E)(i:Bin)(M k:ℕ):Bool:=
+ p.hE4 i M &&
+ (if rqZ k i 0 then p.test alZ i M 0 else true) &&
+ (if rqZ k i 1 then p.test alZ i M 1 else true) &&
+ p.test alZ i M 2 &&
+ (ajC k i).fE9.all fun a=>if rqZ k i a.anp then a.pgv (p.pick a.anp) else true
+def rqI(k M:ℕ)(alZ:Interval.gio E)(i:Bin):Prop:=
+ ∃p:qs9,p.valid alZ i M k=true
+def qs8(k M:ℕ)(alZ:Interval.gio E)(l:List Bin):Prop:=
+ ∀i∈l,rqI k M alZ i
+theorem cons{k M:ℕ}{alZ:Interval.gio E}{l:List Bin}
+  (h:rqI k M alZ i)(hs:qs8 k M alZ l):qs8 k M alZ (i::l):=by
+ intro a ha
+ rcases List.mem_cons.mp ha with rfl|h'
+ · exact h
+ exact hs a h'
+theorem empty{k M:ℕ}{alZ:Interval.gio E}:qs8 k M alZ []:=by
+ intro a ha
+ simp at ha
+variable{p:qs9}{j:Bin}{l:List Bin}{cost:ℕ→ℕ→ Prop}{G:ℕ}
+theorem pay(sv:baH N G C E L)(loc:nXC N C L cost l i j)
+  (hc:p.hE4 i M=true):hJ7 L 1024 100000000 (p.cap i):=by
+ have hq:hJ6 L (value 215000) (value i.gap) (value (i.stop-215000))
+   (value 170000) (rat 200 i.lo):=
+  fun a ha hr hz=>n4O.row loc.lower sv.left sv.right a ha hr hz
+ obtain⟨hs,hδ,ht,hu⟩:=hFO loc.valid
+ unfold hE4 at hc
+ unfold cap
+ split
+ next hlo=>
+  rw[ite_eq_left hlo] at hc
+  have ha:M≤100000000:=of_decide_eq_true hc
+  apply hJ7.free (by decide) (by decide)
+  exact(Dual.val_le.mpr ha).trans (by norm_num[Dual.val,Dual.unit,rat])
+ next hlo=>
+  rw[ite_eq_right hlo] at hc
+  have hδ':0< i.stop-215000:=by
+   by_contra! h
+   rw[show i.stop-215000=0 by omega] at hδ
+   norm_num[value,rat] at hδ
+  have hs':0< i.gap:=by
+   by_contra! h
+   rw[show i.gap=0 by omega] at hs
+   norm_num[value,rat] at hs
+  exact j3Q.pay hKh hKs hs' hδ'
+   (Dual.val_le.mp (ht.trans hu)) (by decide) (by decide) (Nat.pos_of_ne_zero hlo) hc hq le_rfl
+theorem ready(src:nXB alZ N C L i ayn row)
+  (hd:i.check=true)(hx:hJ7 L 1024 100000000 (p.cap i))(anp:ℕ)
+  (ok:p.test alZ i M anp=true):
+  (p.pick anp).dcu 100000000 215000 i.stop ayn (fun P=>coord anp (row P)) (fun P=>(row P).t):=by
+ have he:alZ.g.E*alZ.g.V=E*Dual.V:=by rw[alZ.gc.agl,alZ.gc.volume]
+ have hb:=src.B
+ have hj:=src.J
+ rw[←he] at hb hj
+ have hg:alZ.g.dim=3:=alZ.gc.size
+ have hh:alZ.h.dim=4:=alZ.hc.size
+ match anp with
+ | 0=>
+  have roots:Roots 1024 100000000 alZ.g.dim rq1 rq0:=by rw[hg];exact rq2
+  refine rqU.nX9 (J:=p.jet) src.jet hx roots alZ.gv
+   ?_
+  rw[hg];exact ok
+ | 1=>
+  have roots:Roots 1024 100000000 alZ.h.dim hKg nXZ:=by rw[hh];exact hKh
+  refine rqU.nX9 (J:=p.front) src.plane hx roots alZ.hv
+   ?_
+  rw[hh];exact ok
+ | 2=>exact nXP.nX9 (J:=p.side) hb hx nXU alZ.gv ok
+ | _+3=>exact nXP.nX9 (J:=p.side) hj hx nXU alZ.gv ok
+theorem dHd{k:ℕ}(good:rqI k M alZ i)
+  (sv:baH N G C E L)(loc:nXC N C L cost l i j)
+  (src:nXB alZ N C L i ayn row)(reg:Register N C E i ayn b row)
+  (a:Lot)(ha:a∈(ajC k i).fE9)(hs:rqZ k i a.anp=true):nh2 ayn row a:=by
+ obtain⟨p,check⟩:=good
+ simp only[valid,Bool.and_eq_true] at check
+ obtain⟨⟨⟨⟨hc,hg⟩,hh⟩,hb⟩,ht⟩:=check
+ have dGE (s:ℕ) (h:rqZ k i s=true):p.test alZ i M s=true:=by
+  match s with
+  | 0=>rwa[if_pos h] at hg
+  | 1=>rwa[if_pos h] at hh
+  | _+2=>exact hb
+ have amB:a.pgv (p.pick a.anp)=true:=by
+  have hz:=List.all_eq_true.mp ht a ha
+  rwa[if_pos hs] at hz
+ refine⟨(p.pick a.anp).last,(fun j=>value ((p.pick a.anp).w j)),
+  (fun j=>value ((p.pick a.anp).z j)),value 215000,value i.stop,
+  ready (p:=p) src loc.valid (pay (p:=p) sv loc hc) _ (dGE _ hs),?_,Lot.cost amB⟩
+ refine⟨?_,reg.time,reg.stop⟩
+ match a.anp with
+ | 0=>exact src.jet.nonneg
+ | 1=>exact src.plane.nonneg
+ | 2=>exact src.B.nonneg
+ | _+3=>exact src.J.nonneg
+end qs9
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace ahk.Certificate.a9e.a9c.QuinticData20
+open ahk.Certificate.Data
+private def anp (bits are aqR i : Nat) :=
+  Nat.mod (Nat.shiftRight aqR (Nat.mul i bits)) are
+private def root (x : Nat) : Nat :=
+  let k := cond (Nat.blt x 70368744177664) 0 (cond (Nat.blt x 1125899906842624) 2
+    (cond (Nat.blt x 18014398509481984) 4 6))
+  let y := Nat.shiftLeft (anp 23 8388608 0xffbff7fe7f6ffafcdff1f3afdbd73fa785bf2ea9fe1c6efbb6d1f66903eac7b7d178bf9abfbf25133e293cfc1083f79cd3ee30b7da4e67b0748f58941ea0753d1f71f9fbcdf37125e5d4cfc98d6f8ee02f15463e198ebc110ef7ddd9ef32dbdd536fb8810f6cb3fed0c6bd9040fafdd4f5b625eae0f1d4aa8ba7251f49e79e8b04bd0469b9e57e738427e67a4fcbd7ef9575172671de43ed7c75e378c7c0714746e1fdbdc2d91f836c0f0248cdfb6cfbe484f7a4476efed8dd69e5b9ab6b710486dd613db16cbb5020f67ab6ecaa24d8bd4fb04bd35e386eb7af0d65d3bab884f54aa9ea485bd3f657a6b70f4b011691247d18867a1d793413ade7d896cf132b9ce95f3756ee69b25cc965f97ebeb2d5436559d2ca11bd92dea723319641478c784f98dc0f318edc62caefc4efc188922f0e877e17d0bc251bf8351ab03fd5e02aa1bfaa977dfeaaf94ddded37fbcf9e7789862ee776dd7771ba3f45731e02e37855c1640b77a3f6d8e9ed84ec5aafafb4aa5b67e93eccf8ad9437eb1cf13622cd2c173fd7d168aee7db5c583ab5be556591fabf417566a3aa9d5354da52a8f31f5061769db5dd354a6a5e43b4a3c7e915d4d1c7baa2c6a343f9ae84c83d033229f99793d974677f30ce96689c5bcb3713566ad9bccf108990c8d306bb65d77ecb427195aa93299e024fc8a498a0292349122a78a41c66c7c7058ea9131b854e336b0c5f8af8b06731433ee24af8c41e17874ad30caf8a158bec2363783741304f3be05f71c03fe07f7fbefcfb71f5e67be39b37b6b00f4c0c1e54dd3c2218773282ec3cb5d41ea39f72b72d254e36719c247ab7b6ab6e45bada35fdafb41b55ddd6986f8d09d4d9c4a8b2e964648ef4c68e0587eb1b0550a5f54bcbbf519726d42d9b6559ccbeb0b9cd5b9be2ab55453e79aa4bae5432f22799154d901897ca1128c17a438b646a77289a31d0bbb3207f033efdf679da34eb26a9c48c636423667b11cc542e1752e52bd15a5195949617e10f8761deeea3298b04e62385a827 (Nat.shiftRight x (Nat.add 38 (Nat.mul 2 k)))) k
+  let y := Nat.shiftRight (Nat.add y (Nat.div x y)) 1
+  let y := Nat.shiftRight (Nat.add y (Nat.div x y)) 1
+  let y := Nat.shiftRight (Nat.add y (Nat.div x y)) 1
+  Nat.sub y (Nat.div (Nat.mul y y) (Nat.add x 1))
+private def atQuad (s v k l r : Nat) : Nat :=
+  let u := Nat.sub (nXW r) (nXW l)
+  let w := Nat.sub (nXX r) (nXX l)
+  let d := Nat.mul (Nat.sub r l) 10000000000000000
+  let a := Nat.mul 100000000 u
+  let b := Nat.add (Nat.mul k w) (Nat.mul (Nat.mul 4 s) (Nat.sub a w))
+  root (Nat.add (Nat.mul v v) (Nat.div (Nat.mul k (Nat.add (Nat.mul (Nat.mul 2 v) a) b)) d))
+private def encode (s v k pos data : Nat) : Nat :=
+  let label := anp 34 17179869184 0xffffff000fffffb13ffffffc07fffffc0001fff2400001fc500000000400007fc7000007f18000007c400001ff180ffffffd0003fffe4000004f5004fffff00004fff904ffffff87ffffffe007ffffec3ffffffe00003ffdc004ffffb013fffff4000013f600004ffe0003ffffa0000fffe00013fffa00000ffd800004ff7000003fd47fffffff000000fd0000000f30000001cc01fffffc0000000c80001fff8001ffffec1ffffffe0007fffe800007ff70000007d00007fff9000001fd407fffffd000007fd80000007200007ffdc007ffffa7fffffffc1ffffffd0007fffe400007ff60001fffe0000001f3000001fd000001ff5 (Nat.mod pos 64)
+  let n := Nat.land label 15
+  let slots := Nat.shiftRight label 4
+  let off := Nat.shiftRight pos 6
+  let pivot := Nat.add 4 (Nat.mul 13 n)
+  Nat.rec (motive := fun _ => Nat) n (fun j b =>
+    let x := Nat.add off j
+    let kind := anp 2 4 slots j
+    let r := cond (Nat.blt (Nat.add j 1) n) (anp 10 1024 data x) 1024
+    let l := cond (Nat.beq j 0) 0 (anp 10 1024 data (Nat.sub x 1))
+    let q := cond (Nat.beq kind 3) (atQuad s v k l r) 0
+    Nat.add (Nat.add b (Nat.shiftLeft (Nat.add r (Nat.shiftLeft kind 11)) (Nat.add 4 (Nat.mul 13 j))))
+      (Nat.shiftLeft q (Nat.add pivot (Nat.mul 35 j)))) n
+def rows (n : Nat) (w z : Nat → Nat) (s den offsets data : Nat) : nXP :=
+  let v := fun i => Nat.sub (z (Nat.add i 1)) 215000
+  let T := fun i => cond (Nat.ble i n) (Nat.add (root (Nat.div (Nat.sub den 1) (w i))) 1) 0
+  let k := fun i =>
+    let d := Nat.sub s (v i)
+    Nat.div (Nat.add (Nat.mul (T i) (T i)) (Nat.sub d 1)) d
+  ⟨⟨n,w,z⟩,T,k,fun i => cond (Nat.ble i n) (encode s (v i) (k i) (anp 17 131072 offsets i) data) 0⟩
+def tRC (last select params corrections i : Nat) : Nat :=
+  cond (Nat.blt i 1024)
+   (let h := anp 237 0x200000000000000000000000000000000000000000000000000000000000 params (anp 6 64 select (Nat.shiftRight i 4))
+    let w := Nat.land h 31
+    let b := Nat.add 4 (Nat.land (Nat.shiftRight h 19) 3)
+    let o := Nat.land (Nat.shiftRight h 5) 16383
+    let h := Nat.shiftRight h 21
+    let u := Nat.shiftLeft 1 b
+    let j := Nat.mod i u
+    let r := Nat.mod (Nat.shiftRight corrections (Nat.add o (Nat.mul w j))) (Nat.shiftLeft 1 w)
+    let bnG := Nat.shiftLeft (Nat.div
+      (Nat.sub (Nat.shiftLeft 1 (Nat.mul 6 b)) (Nat.pow j 6)) (Nat.sub u j)) 35
+    let d := Nat.add (Nat.mul (anp 36 68719476736 h 5) j) (Nat.shiftLeft (anp 36 68719476736 h 4) b)
+    let d := Nat.add (Nat.mul d j) (Nat.shiftLeft (anp 36 68719476736 h 3) (Nat.mul 2 b))
+    let d := Nat.add (Nat.mul d j) (Nat.shiftLeft (anp 36 68719476736 h 2) (Nat.mul 3 b))
+    let d := Nat.add (Nat.mul d j) (Nat.shiftLeft (anp 36 68719476736 h 1) (Nat.mul 4 b))
+    let d := Nat.add (Nat.mul d j) (Nat.shiftLeft (Nat.add (anp 36 68719476736 h 0) r) (Nat.mul 5 b))
+    Nat.shiftRight (Nat.sub d bnG) (Nat.mul 5 b))
+   (cond (Nat.beq i 1024) last 0)
+end ahk.Certificate.a9e.a9c.QuinticData20
+end
+section
+section
+namespace rqJ
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqJ
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rcW : qs9 :=
+  ⟨⟨⟨75,entry 37 0x8c5b5ee423d4af45629b33c23b8ac3a19e3d758d70d78528afc533492c41bcdfc8b538114d40fcb0bdf9e731c6ac4e52e71ce26c3031bdf333b504d79854179b1cb9508b36e586d0d7172a483914f13715e24d88ffa32f164301a36901f55a5f078ed33e9a506ecac91d63437b4b2d18b129bc78bb5e7897059193afbc2a78664a61449d243709b6111eac4a826254623ca223fc1137baaa3084b83ec0840068cd9c1eeccb76b0ef44f25b873d3fe8d03820cec481b397c57c0d3786b6f866c03004431f70e49c1850a7ac90bd75668805d83392982e29d2b3a16caeb00e0b416098f058f16b0382bef4eac415b4976190ab98e076854cc9ce9829e956cee14b79bb680a3df5ee2851064066c2810fa67e13d0a86d809cd03bfa04d924248826607473012fcfb6d4096565c2584a6688c7c24d2eefa0123a43bfa0905ffd098477a904bc23645499011868bc8308ade1201844c71eacc22112c73a10e0281e6,(rqJ.a1o 77 16 9 5 24 18 0 0x5fb424089c8130a5e299f0a0a410bf680dfa2080105fb4079f2c80105fb401a3ec0200 0x148c62462fda51c8c5e5fe6e72d8d98585953561233fcdccc2c2648466160cc2c0000fffe)⟩,(fun j : ℕ => entry 25 0x31dc44f8f4efdc7ce70e3fab1320714f90868ac86a37644894722e06991be18c905fde49677b254f8592f5a5c9a1c464e45b327be9f942d32ca3d8b65323e72a2db99564c0cad951e58021b2c9cd5969c4dcb751865ce0532f0bef97d3dacc10dee61be87317b0a000000 (entry 6 0x86186186186186186186186186186186186186186186186186186186186186186181f79d71b69961759551349140f38d30b289207185103081 j)),(rqJ.a1o 76 16 10 5 26 20 15 0xc156e967e85003243400001430a2ce28ff4e1048a6eefb718d89739300aba6c8cb37304528900846642c75134702400 0x2dbc6f1a8592802a6a2f4c632db813cf034800000d3a2dc0ccd9b3b671aed99b8b000000592ed443b372528507500b1298f85ba77c351f955e33704e66c05056574bc3b277c46ec44947dcbd5068c1d16641530000249232d417461ec99a98a36557f59147cb2158170001b1d5165ccfb17aad15f688fe5a9bc680d00050a2c0),(rqJ.a1o 76 16 10 5 28 22 17 0x20fdab2cfc985edb747c00000413b829bf2cad59c0683ef070bb830a434170051f9974b2fcb04a8c2c00b8a62d28c56f18b2c00 0x40d34ed0ef6056b9f969bb62a1034e382b04a7000004afa81a9b42fec4e4c5761f25f1e7000000f82a4e39749c85b5fa25adfb85f03b3190359a11dd284fab6ad5685f542df79c99882a3c39fd790af79f15ef842ea28b7131d04b90000074d1ce042dd3d76a183d8e68c07fd6d055e3d526012504b00006219f3d75c739709e91ce779e85bf75b47146b03800012899ae7),(rqJ.a1o 76 16 10 5 28 20 15 0x3c3a062f5d3d24027a0fa5372c6164f6ef12a0278afb60a52b62ee3d9025fb065653aa6114c340d70ce9924a240c03400 0x4b8bc02001116532d680c39dc952c349012562f9250ffd419e65fa6a11516bf2c36d05ef10ee40eba0000016b4147d4b0d45d02578c362000000be1a708ac9f285d04f71e59f550fb28b571e42a2e875752880c50000160d921c3b55737288a29b1a1b9b183557049c11302a0000010859470a63a496b055d4306f895c1e5bf0936),(rqJ.a1o 76 16 10 5 26 19 14 0x1e93f9857da6be1b20cbb694fc57ffed11841193b9769360ed63540109d31fb48a7abca2805bf57a310e0c502800 0x7490001d382cd35b582f2623955ad9537a9d877cf325bb6a93952f26200e04482074c0000030c0575e5e5047b90d429800000a85306c060b480afc5d0f06889ac21dbe08fc484870a80000c2b1b0bf46973701f883dfb6c122768dd10c000204a2e14577673be355def56b59df),(fun j : ℕ => (rqJ.a1o 76 16 9 4 15 10 5 0xe8dfa8b70ac6157721e007e1b462a80069284652808b238a4a00 0x64088640886008836527898d296744c2e3a10000a0e1c34c521cc520c4100c4100cc4753615c70244b234cf480cb7ca852924f59809) j + (entry 15 0x30020000 (entry 1 0xfffffffffffffffffff j) <<< 14))⟩,
+⟨⟨103,(rqJ.a1o 104 32 12 6 37 29 28 0x5433960fe27aa09b0c7eaca8375f8899e08a9216800811c463603fa608fec92421b32001fff801d62d65064a50a1699000 0xbe03297c708e45ed23b497b00a4060b26ac94810d3958cf3c0e9440a3480c6d6805c00000000007dbe7a2222fdcca7489dacaf61ad326ee02dcdb508000000000b161e16134a69fc1374524a0fa5b0a3cb1d0d50a74baf5814891d93e2b58c337d91b62b4ee3086ff47dbe7a234476e4d225a1c9c133725e646a2c9c0b2543add5f6b203a4dd5db03009af6a6b08571482a5aac1afdfd4befd5a89ef21dc8caf6048d62b754d82fb7cf44c8162916abd8fa4d32e148e5e68d0c9a61c06afcbc00000000d8eea079f1ac2213d74750dda15d53223ba9982996e1a1794b46b80311181629852402e5a860bb9d7c6d84bbce4018bed16b36f5e9e96f458d51975ba863b733fbbefe40db7bbc84e9959f8006654fdd40b14864c297199e1e6082e8f2250ab908a4d4814f72c00000000b4c00345b0042f5b43d1c0e2f49552121fd95b6a68d8e2b682737f4c297f2b6208d832264d3f218721a0ebc79659f9334f03e7ff83b64e41b1e4e0339bcf79426742c49b4e62a1720c1e9852e0),(rqJ.a1o 105 64 7 4 23 17 0 0x2fda1990ecba05fb40347d8080 0xbb84000000000000000000000000000000000000000000000fffffffffffffffe)⟩,(fun j : ℕ => entry 26 0x20581208168aa605f61d8192642069d0481bc1de0743eb81e5d7a07ead2820f91a0891b982394b60938a08263050000000 (entry 4 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeedcba987654321 j)),(rqJ.a1o 104 16 11 5 26 21 15 0x5377ecd57e0ea4b09df679bb55d2e6720ec0d7d98306de1316a82b01d4a5204b8ef04c187c04c2921776889fc459400da24174fb352e7942802978f0d270bf0fc5000 0x26dd3b9329d95f0a835e561eaf35547000004c629f30c90dd4f4cb93b3ed93c56fe64c5e2ca113a704060000099222824c60d614e1e40000ead3e9efe6a7e1c7dc09d619d097cc15c91dc82fc9c0ce40d618521936b8ac6ec2db1195e75453032c18106100008d2355245211facd607bd3586483935126345e02f00011c8e2965ea91ccb71d8714a7a0e5d4e51b41c00029295813959980a2e89df96c1553d4981281400017184ec),(rqJ.a1o 104 16 11 5 27 22 16 0x53280669ed152b602420506d7b5e66f5118e0576a6f7ffbe4749e8b60135132db8e5e50f13548042c9856e760d6261874005e4c0e3bc89f1e8c220000056e71ef407548800 0x2b578863c43f2322a7f6262f6c0cce69c000004a00cd2e30bd99cfac55fd73663cf0d8e84a02159f44c2807cb000004a3485c09400eb837b8000001ff67fed77dd37dba1e2a1eb87f31438707bdb4ddf06fbab8f5fd6ff54fcb72f2395ec6d5a62646efb54e19f46280c60000490920aa1600a61ceade8da9c77a9b8575f23a91c107400009e28b5fd45977694aa0a9e79137c56274692c015805f00006d1d345d00042724e741390a3bd56589068eff2a8285b53a9498eaea2953e16150c055800000),(rqJ.a1o 104 16 11 4 28 19 12 0xd6cf9895ee78b62c603e545fbd77788052f400012cfe5cb255e7ae06255b8256d6cad9490201dacc059cc5dc51a0ae3805fd5fcdcdd63c0001ff9855f0b687800 0x98c06867705a9483000028849c8560bee5b4fadd2e2eb8000e419b283aa856868ee62054435e875f064de8135f258b280c08b580005b0a90cc000143822cf55a1d88e67ea667d8756a83cf312000024543416c856bad23adf53a9c660c6725fc3a00001a2009f22f66f0e68c5b7bf16ea6e33c57606d7023580003886d13a406d76fc4bfa32754d67bbc02d4e5e1132ba8),(rqJ.a1o 104 16 11 5 26 18 10 0x1897b943fc26e224006de0938f717fb8ee400086bf3bac04e7aa09be4f6ce5bae710883019fa3b70694a4990f46ba48d1a31792400008a23b21e5ca8000 0x550467947264400063cf308b67574efc6fbd00061ba66c091e12bdc6408d8d9c35389e6d98cbb167d24ee358c39e80006b310e0002132d4d7193afc3cac0a067519302e000085472664bb21e5108e445d09c709a03e00030a0baa175ccee19bd5e62aee0c43e769226aa000018722f7d451d594b6c047d408cfb9b2fa7d4b2e7bc5fc436),(fun j : ℕ => entry 12 0xfb2f32ec2e42dd2d52ce2c62bf2b72b02a92a129a29228b28327c27426d26525e25724f24824023b23122a22321b21420c2052fe2f62ef2e72e02d92d12ca2c32bb2b42ad2a529e29728f28828127a27226b26425d25624e24724023923222b22321c21520e2072002f92f22eb2e42dd2d62cf2c82c12ba2b42ad2a629f29829228b28427d27727026a26425e25925324d24824223c23723122c2272 j + (entry 17 0xc009e004b00220000 (entry 2 0xfffffffffffffffffaaaaaaaaaaaaaaaaaa55555555555555555 j) <<< 12))⟩,
+(QuinticData20.rows 74 (entry 39 0x1527093c598be264d5598fb4009a0d18b36688822a952f429c4dfd31d4d88fdb271ce10af6f422820359143b03e408679b078740300f0e950a8cfc1c4600f2f836dee4d0906a94fa0060cf32ddbf21931dd7668310de06de05f93593210ba572912616b882e3942ce3f6bd4058b491e810af4f76c2615a84bd4142ad05aeae054a6199fe0a7624f8c614b06be9b828793a5940500e48b4809e520517a139233c6dc26b6c1e0984c96f7b380978a07d0212bde0bf002517288ef049694bf8c09150a541611cbe1b5642339269b2045b8f73e808a06cd17e11145f7d6021d190bde042f8363a6084a144b42106b1340f420858f2a30406cff50e07e73315480f845c737c1e79f7bfc03be081785075ad42e8a0e757495e41c6ecfb4d837ed9ba4e06e0ac22c60d892413341aa567ebb03477cbcd3067566ac460cb930a13c18b49a60e830032401205d6193eda0b5c24417c15d7949d482a965d3ce05316a55dc09e6a9cb2c12b5b9de2022bcc5c54) (entry 23 0xa214333534464089cc4543182ad22fc6165eccc4bc1ab97537d2e77205c8e8cb85db16f3c92db7b85b0fbcb56011694152cf8505990ecb26271634612c38e85841f6b024395f890abd93457828eaea5695c8b6ab798056934cacc6e558ce62b01df55d3e4ab481555d0c2aa22b55147ca9c94552d322a2a8a54253aa7eac14f161a9cad65365d2a66bf14c187a96b2252a66aa4ed21485b728db94515774a1ef8142603281c2c4fd8a49ef1e13c64f275cc44e59d49bf4413669b269d5c4c7b509777d12bf20251e8c491dfc90bd291e7cb23102e4441d88347d8) 5668776 2212352757604669885147908 0x13b289c844dc2264212e0096044a412464921088f844742234091704898043c021601061080123e051de40e11c6f0236c11b008d504690233c119808c9045d8e2e0116a08b20457822b0115208a6045182280113a088f1c4602224110a0081003e801e400ea00710036801a810bc30561427861203086203f001d800dc0066002f0016020a4104c0823040e06060002a0812040700030201410070402020000 0xe57c26f3ae6bba2ae9a627033e5eb067c99e3599e299625387a819342c930c37f63f7e63b7c6377a62c8fde18a23f77a498923b75a418723773a398623771a31842302ddc28b611002302ddbb03a2607608ff22c2ddb302a2206604fe2282c0336acdeffb128580d7f4f4fd3048a1582c033675f889d997d227655f088d917c223635ec88d897a21f615e487d817921f61cbaf6aee7d7f1794dcf82f4871502b0335d5dc86d757721b5c5d886d6d752175a5d085d6574217585cc84d5d72213575c884d597221356c8eebac2727c9714c0f22e0831482a02f535bc82d496f20b529bd6f20b519b96e20b509b56d20b4f9b16d2074e9ad6c2074e9ad6c2074d9a96b2074c5a880d36e29a5ea5a92a3b4b4200500a40bd2ee09a1e95a4ec20029d26de999683ac7f0a348b766559ceb1fc28d1a635987e0a344985641f743981631f741979621f73f971611f33e96d601f33c57c7bce95d1eb395747acdd5b1e738b365556ce21e426cd65256478cc5561df2e55076cb64a54c76c954fc894dc8d4c1cf1f52471c6a3751470),
+fun _ => 0⟩
+theorem qtf : qs9.rqI 1 12176043 Interval.h5I j1N :=
+  ⟨rcW,by decide +kernel⟩
+def rcX : qs9 :=
+  ⟨⟨⟨82,entry 37 0x5eb1c9a5e619e8a9c16d0805032f551e522af23f5b7e700f90f0b4966dca565c03115e60f81631a69f08a20b231dc4a8370f3c227c8ac47100cc36b487816732d838d107ba71a94b01e20c91ecbf105f63c29922d5cca328159fb00088a548c80c44f1e28d9225f0dde8912399a68708efda0ea04624cfd70226bd306810e5a7de5884c22ab2c41366ca2e200b0a8140fbfe1fc607be48fcb03ceddf92a1df8f0a0f0ebf798d8074231c418392c7ea2e1c27316cf0dddbabd986d4b97b9835dabecd81a8ac08ad0d1574f1706736f6dd032e63fe3a191af60180c6293605061c66972830407480c17d0f0ff50bc1d521985ce14ae982dddb00f216a728b350b309a0ee85873a9c8c2bb47935015991c34a0aacbdc408546d35f0029bd0b1d214a317cc50a347c643850c07656027f0f77ce13c20940509c65e42084d6231650264adfe0a12f35ed6009612877484a48f9c5024c63fc8c1234ee1980903d114b8476cd5c48235f431ca1184e05c708ad75f8f044c6fa7402212a5c3a10e0281e6,(rqJ.a1o 84 16 10 5 24 18 0 0x9d97c294217ed036dee139307939127cf5a4082fda06cd36400417ed01e7cb20020bf680347d80400 0xe9662fda05fb400000000000000000000000000000000000000000002ee1000000000000008c5e1a51a462f08c5e00000330a19850991e330a0ff324c8f1654666141cb5a7f992316efffe)⟩,(fun j : ℕ => entry 25 0x63b889f1e5ab18f79c3c7e316e404a5f20be0590ab6cc87beb645110723215791dd15c914c0649d7ab2584a9930ebfc9ad94e4e9e4f27e7fd944068ca466965364f72a4b4f957211cadf3e6582b9b2caea196a3bbcb7812e5cf23f2f11f597d564cc10e7661b8e7317b0a000000 (entry 6 0x228a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a28a181f79d71b69961759551349140f38d30b289207185103081 j)),(rqJ.a1o 83 16 11 5 26 20 11 0x11cb47958e0003511ad9b59009b40000b4d6efd06d84d086f93a5e58dec2696582909a95dcde8d80a180da4c6136a251e86000 0x1a94f78c20400016acb5e5945e2241e35d5ebc07f6557df02f1de3c0f0721bf4a31e86e8ebcd68c554800000001281d9df9b1dc5b8effedbab4728155b02aa15eb182c5d8c02fd84489b661e9062fe80000374c11e140d7f4e858aa6c372440410220000b45c9b4449d390e6e98a2c76573420a3138140001c1c90bc38db4eb2f3bf59f13e71d7bc39ab28ee6f34c8275000c3c),(rqJ.a1o 83 32 11 5 28 21 17 0x3fe9fd67254cdcd7aac80000045d375c729ea2a7800e16c1bff8ad6aae7800 0x1fd4bde8015272d699ea3ca36fa1f090ee04a6462aa8c290fea565f95122b1f8c82544d2e000000157138f0370b010a7f52a000099fb479f4543725b8f3d8476e29b9d8bfc16b1d9c04e9437b2c33386aa5bb630d99cbaab6dd44975998d0c8510a1e358fca3274f0db5b6f5872acb01374e2d1a21b88e8a66600dd25d0e0dc4cc44cbc000007e552eaeae15d90c6999c7b498e9aad17199ff192deceb33f4f026a9c6747e9ce011854a96744c06eb0ab70fc2158a1a641ac811b000000a00d3bf1b),(rqJ.a1o 83 32 11 5 28 20 14 0x26b5a3fa2b37a92884800001d22ba8f0f50a88016539901094419488000 0x19c80da20592012c00000198057b0b28121d19cd21a9291a2f82343acea835e43162284a19cb7a1475e32c4099a21390000000bcf71722221f582c4743614c3f5b6481885049657eb45efb16575f6b58a70a0275490794fd7cb147f6968174e82cf98375a8362c8292e810177ea9f7b87b7795c7a1393d472c1d1e0012d10a61048a0122000000f403d2086b0e91160f1eb2284432933d61487153915e7b68ee72ac7b6c82e988d98ced8ed58e458ae484557a423d52),(rqJ.a1o 83 32 10 5 26 19 12 0x98992ded6399053fe00005d26d306b9f49a04d95593d0e01263400 0x1500162011f0074000002a8124049e0ef42a806eb10de26f0558d1001606285841d0547efdcad9617b3acf9dc000003ac01cee4aae0380c513a2514b174c568995ce057de6e1f1c9120667bfa2332a79db10a2de61bd8fb0bb2c7acb2f30cf4834874d447b5711d68f7bf6d680258ccd040c120040008600001683043662fa24619710c0a9066f3cee347402b26e1e74ebc34ed47afbed3f99f9df8f391ad09),(fun j : ℕ => entry 21 0x4f048277e413be2e9d71f4e7cf67207b3813e9b89f4d88fa6a67f3433099a184c94c662a673083397b1a4b9cda5ae6f2c83795c1bcaa4de5326f2893793d1d49c8ee4d4792623d92d9f494cc6496692433791d9cc8d0f24587f2243190e19c854da41a712053a8fe9e47d8f63dc7f1e6318ef19475cd239e6b1c7368df9bc6e0e2360731a93a8d19dc670f232a7918f3d8c41ec604fa2f67d1743e8b71fc59cfe2c27f15a3f8aa18453882290411412089d9044d48225e41129208919044748222e4111120885904414821fe410f92087a1043b8821d0410e32 j + (entry 20 0x40800bb800bc800bd800be800bf000c000000 (entry 3 0x1ffdb6db6b6db6db6db6db649246db6db492492492492492449249249249249 j) <<< 21))⟩,
+⟨⟨98,entry 39 0x180ee27a76d73f35d5b81dfc2b0c652c418295ee46225f89607426f0b458c6393b2f9159ba024ee265063832044d263fb307ceb08e9c0e4b15fb861a5b2abf6c30e5a343605b31908260aadb0a778141641a26825eb428ca847ceba44a0885e24586103a22b4241ef7714fc03b37fe15907176e886c0d9c8dcfa81a2b2876183262aed4a06125f27140bb8dcaae016a86f18f82bd86a6af054ef414dc0a4b15c58c13fa52b5a826cedb72704b72f278e092cca244411dd5bb55022cf134c8043de8a9ae08469bada81027e30f881f8e94eed03dac6a724078983f8180ebecd7c481cdc585e403883a8f6c06eb694c980d8fb475981a96c5bc203426d158e06654143000c8da9ef0818a61353b0306a0cab005f1fd063c0baf53e0c016f8f00ae02d2d3df86058de268a80aedc3e968158273f0402a585573c053622c6e80a43bb02101438ce3e2027d8f09a804e896939409ad2dece0131465e8f025a0c57ae04a38f72ac0926f1d098120f41db7023a48e18c0465b8abd408ae828c6811249f692021db46fea042e00fb5c0841d9f6c81050a757d0203da531a03fb8aaa3407df5281f00f9037a1f01ec5b1dfe03cd9ff254078591b8c00ee0bb8ec01d6cd41520399bc1e30070cfd8c700dd02b5ed01b12a1ba203514fbd100681e63aa00cc4d324a,(rqJ.a1o 100 16 9 5 24 18 0 0x5bcc28255897205fb4222a1881205fb41c2ed881205fb416339881205fb410385881205fb40a3d1881208c5d01a3ec2400 0xfa3e80000002c595d2cabd0c015954dbea585fde7149b1ad264857f9bd98594c90ccc2d1985c0000)⟩,(fun j : ℕ => entry 26 0x816048205fce181a7a8207406081f887e0883de8249678000000 (entry 3 0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff58d1 j)),(rqJ.a1o 99 16 11 5 26 20 16 0x469aeaad3092577fa9551599ea5040893595f35bc91a2733010fd54887864f111a9802a4d274b66811aa59b007614256bab78fe94441e3ba3f86f0752228800 0x1ef90fbf0da315fddd9995e266d1690d69f3d96440128a6315ec6ff70bbd00812000001ab516e48c57f527a6ebc3cf473cbcedd7996dda052acc6a16d4155000026024414a2352afd9df301a7dfb92181e96835190283cc07800002ec5c26a96275ab60f45e419eebf44d61877470838000154aa3176a6f1ec3fcfb395c36676dd0f208220002b2d5ac0002b733af413d7c5fb07f53cee8fed4be000032b86b1e3a03fd08ed6f5da16c0002),(rqJ.a1o 99 16 11 5 27 21 17 0x22bb9ead6c228030e8d951d2d0139003a7771f71b910a507b900c52b2d326341c9c395802de57ef1f4b4baa187c00822bb127bd46d10c2613de0c6258ee719a29800 0x7a563f7443430026e889a47cd4b95c8cfb8f33858629241223003a366dc2da100fa8000000cfe4591018016502f2e0ef7665b0c58b637652d396e502060405878294000012788cda81435317d577420117d81c7a60452cb351c8180f440f3000017216ecd4b6aabb1e98fbbf73e17bfa96a6b34201f80820000b12d66ab46d7a1981a42a1b9407e663d4782c515605a0000701dd46d0000c8a2bdd902c9c359ced324f19d0bd210a90001abc1862bf0cc67091b66eba0d14d680000),(rqJ.a1o 99 16 11 5 28 20 16 0x1c3a4be6a59a5c20036d208c2bc7b1d44b90043124a98ba4fd324b00053d29cbcb7da328526006b5305acb50694051c008db38fd8b1b8c9e591084c994210abfca368800 0x7ec8005293430000085872664bb21e5118f451dca5691843a0001884a28e68c469371c0dca78d74a08a0a80000c2a1b0bf465726fdf6835f86b522688c30ec000143c2691064a11a02cebbad09959c4ce4742b0000101707499b4bcc75e14388d10edcca6af07d434b8ecfc1ccd000007fe8f93b15c9f07dbd8c512ee6b5f3fa1b123e755be0fc),(rqJ.a1o 99 16 10 5 27 19 14 0x1c88680bab4cbe001893df44f9e49e8f88039282f21e3d5a81ea0087d169a3a5d55c4440149a55a27035d38868033350f88d6ac19928869c7327e191e5664400 0x3c48007874500021c9a3651295dc17a93a7a6c4000634f3291736f8f7d2fbb58280c00021025405d7991a2a9a2895d813d120001112d50789ec1d9e4ddbf855794430000186c867656b922533a04ca04ab8d8531819133a65c52d3c19eb51ab8cb7d8d858dda400000ee119659ae4972191b10),(fun j : ℕ => entry 21 0x4f1c8278e413c7209e3904f1c8278c413c6209e3134f04d67726b3b2359d59ace90d673a6b395359c71b4e1cda7006d378369b89bcda8de6c66f35c379aa1bcd34de68c6f33f3799c1bccc0de6526f3223798d9bcc50de6186f3053897f1c4bdce65e0752e93a9709dcb68f25a67b2cc3e9629fcaf8c656e672b0359549bca84e6534772933d9461fca14c64fc65277349381b49a4e24c47325b3b92a1e4934fa48c7f23f3191c1948c4ce454692243590e9b4858de41e71208399009d47e8ee3e8771ed3c8f31e477cf63b27b1d23e8e59f4710fa37c7f1b73f8d81fc6a8fe3466119d208cb1046408231241183208be1045bc822c841158208a690450c822704112d2 j + (entry 20 0x40800bc800bd800be800bf000c000000 (entry 3 0x1b6db6d6db6db6db6db6db6db6db6db6db6492491b6db6db492492492492492491249249249 j) <<< 21))⟩,
+(QuinticData20.rows 84 (entry 38 0x24059d836d531e2c65c0f8636421c343250a8b8bcb9ef2632b0bb982849e4e7c03e260b2bafe4927ff57d3234eebefa489802af6220f09d46347f7be46571ede88768c77b6e336f1d0b272d0070d665a791b6bf870086ab52df551a51ca148c67e2d07e819a1f15e886535ab44318fb0aa28462aaf05c2185c6b79f060401837417c579fd705df2d937f16f0481d8c5aa58ebdf1663f43e0c5880a510815ddf40328567519ac0155e13100454813486e14e3e8623c52a364782146f14248450da3b03913fda74be44f1457bda138dc136644d5e7b6c21322a508084bbb294ab12bc05b54c4a293a27e12599c859c48a79ecd911fb287068473030769119d43c74c45bdbb9281142861c68445a0981810eb5ce98843043cd27109792fef041bb890cb1046f736843fe5704dd0fae976c983d9a087fb0f20f7ce483b775a7830e9cff042839794e4aa0e21b8cc1c379c53ed70dae500f2435dd4de470d420a0ffc34397fd120cdc4277b031f1a04b40c21fa1c642f3217ed20b54cf58f02b98e57180a5f41f3282792fb9930940cd96742269e8abb) ((rqJ.a1o 86 16 11 5 24 17 0 0x10b558548a17ed06ac022835066152f97de3d302fda14e4a280982317484c06512a00000068fb0a800 0xf9c18a77b06baa83bd0817ed000000bf6800000000000000002ee1000000000000000000000000000000005fb4bf685958cc35cb73fcf8c613246979595300001984661132333087f953232ca700028b2b8b2ae86005954b7d4a17f738a4b2a6cc909fe6ecc2c4c909985866160000e946cf1a5c775413aeaa1d159ce5af47158d372d99ad764d0bfe63e382fb38965af4a6e124a77b200000)) 5776996 2212352757604669885147908 0x65d5328798f2cc59a620f30a797f40be1e5e4f2ec79733cb7165a8d2ca59602cad2054d429489404c9e1a4e0d268693034961a4a0d2486920348e1a460d216910734819a3fcd1f668f734799a3bcd1d668e734719a37cd1b668d734699a33cd19668c734619a2fcd17668b734599a2bcd15668a734519a27cd13458952c4816230d110687b4839221a510c2705b402b16144b09858472c21160f8d074683634199e0ace04c5822340b18044b01648080401880001 0xf13c7eedb8f2baeb15af283cde89a7277d1e61a1f4f9467bd5e46aa66c970cbd8e2597f678765bdae1594f738264bdce0e9d64893f7b7f64092f7f7da618e247e0dee9663491f877aa558c2402ff8b78a518b418900bfe3ddb0ba460e6250423c2ef9374c2a908358840c8e0b80df97706188df9b6f6148df9b6e6108df9f6d60c8cf9f6c60c8cfa36b6088cfa36a6048bfa7696048bfa7686008bfab675fc8afab68bf68480d7f4f4fd3048a1582c033ebd917d227ecd8d7c227ecd897c227edd857b223edd817a223eed7d7a223eed797921fefd797921fefd757821fefd717821ff0d6d7721bf0d697621bf1d657521bf1d617521bf1d5d74217f2d5973217f2d5973217f3d5573217f3d5172213f3d4d71213f4d497020ff4d457020ff4d416f20ff5d416f20ff5d3d6e20bf5d396e20bf6d356d20bf6d326a5b081fdb4b9a56b207f7d2e695ac81fdf4a5ac81fdf495a881fe34ab82687a56a4a8ed2d0801402902ff8d22de999e85a4ec20029fe747b766579d683b0800a7f9d16db98d673ac7f0a3fad0e615947e0a3fad065f5907efef40979631f7fbcfa5c5887dff33c969601f3fccee5a5807cff3395787bff7375747bff7365707aff73456ffecd6ca94d5b3887a09bfecca5056479fff2e55878fff2db0a4b74155378a81dc4909409fff2891d521db2590d4f364740931e52872c723a5207108f145086f),
+(QuinticData20.tRC 32984554217 0x5555555144d34924924514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0x200703b189fd29c899e03d30aa11fcb7e1756062cfa9bfe731f137e3fc26ffffef85effffd96c2ffff05e98ffd39ed0901dea5f55f1e8973329ee047ffffd9d37ffff57af7fffc8b737feacbd31811a974c2f7ef2cab54f3013ffff58f13fffe3b89400004c47bfd69c8f1416df5581fab32662d46f815ffffea095ffff689d6000386629feaeb498e0e0a7a8fbc8dd2ae6a34c06fffffcc4affffc109b0002e3b36ff5048b83085d0cd21dcbe9e67718e037ffffff6a7fffdff588001f32f57fa30b3fa84e316b5ae9d75a2308bf0140000091cbfffed0c4c0014027abfce312a142d1b188af24a9c991c5980e0000094b5ffff3b7e2000cb9a7dfe4f9ac4619cb0d6bf7a2e3e27e29c07000008002ffff7755f00083175eff121d5b30eaab24f1af529e9e713603800006e767fff9a32a80056c8457f7ae71d18850ba198cfd8a07a488f01c0000696c3fffad3984003c1713bfb3de291c4b6869aee37e7637c43f812000070cf1fffb4f28e002c8c345fd310dece2add0486af3bd5320e1ac0b000003626ffffc864300038787aff9cb63550b740bc6d6eca944628ce0280000320b7fffd535d800250e1a7fc84a14386231aa77b177bc2f946301400002d5fbfffdd2d040019824ebfe011602434d1f488558d35477a2e80e00002fec9fffe059020012dbab1fed1f9aca1c936e7f690f330e9d1540900003e4ecfffddffaf000f98c70ff44878190f992738f398e32ad28920680007120b7ffcf49af800fca24c7f80c9a3f88a59bb7f94938422e4390440019e1cb3ff7d0fd5c0199c86bbf94c2658c4f522dafc5acd157c2108320005edbc5ffe2d0d0e00590199dfe92d9bba15fb357121896bc90405c1508f8061b6e6297d50f1c808f3f0efeff218b10bf7757efffbfd9f400017 0xec20ec97d65fead00e58dc12d80650a258b556ec20d8aee2916d44e88765c4d436993853322a6db28f4e3a2ed3504ecb8441a37b3b0838344f201ee7025d36a6b01c96f2d2f412601a9c10537ec02ed055a5a4abd7541b1e4fef42cac76106cbd6156e82313e37f5057f4c8c9f8f42f1f35c4ce44c47a1e6684b0dabb185d841cb3f0c0d631a575980ea6d3f4680ca62cdd841d91b717aa97655557aabcbaa9776566799a701a9119e9a96015540ae55b569172ce5208000042321d0a636119d2b4a52928c5ed520e518821084432a14c7c27493d4352ed6d91a69a4d2724925b2d91b6e48d24892094a492db6124a49224900000024a4db69b7246924924924924d269b6919551555155565055506ebe656eaaaba949249268944904a45225349c6e46da4914912522926db6d14d24924d229120029249b8db7249234924892926d36d34d209271a49244924929248929a49145244924924125129249192db6492471b69b924b6dd6cb649246912412534dcb6db1a35677666553201111122234545666777777766765443323322333455667877521a5af8420d5a4e51040008422219095b5cf842118ca307b98b4a0e5290621044329d2c7463183922ffe9aaabefaa6be81f9969abee90696909b68a4526e49244914924d048a9986556789abbbaa887666789aa8015571b65644e3d049665d7e081f75a59340f3d259a79e580196e8e8f816d5c514e535e6d7d8d989fa0998d7e6d5d514a4d596d8496956d002305e975c76d6c95e95214a047a4b15345e96b276e80285686081a78b6c75e95144704214434e15e972481c8135e900059e4c59c7e10cb159dee7c967254000dd67aed6740260ca0112d009831734192898d8610e0100983a6d1e04f6f36804c1c8946281e0bb000000804c1fbda13201306)⟩
+theorem qtg : qs9.rqI 1 12176043 Interval.h5I j1O :=
+  ⟨rcX,by decide +kernel⟩
+def rcY : qs9 :=
+  ⟨⟨⟨88,entry 37 0x1014a54f62790f40f6fb928ccdcd59b7432d96bafd5d27655b0b94cb278b50576525b94e7a8890ecaa1f403d8823b1e3a7de968d8584bbfc61dc3b8162cabeba03148c2638149b0b5ce12490a08ee02285eecc5105dea5a847c7b83edc3b516e3901c541eca58d8e62994c67fc370aa31efdc40f17b7d7f500b4b249994563c5a870293d9dc3013c293a87097bfe26f448f3fc932231fbfbf010ef21bb0082cbe43ac4049e39c41f9ba7c440f8b6f9b887a59812083c33ed4c01da17144f0e96510f6872ed77e04389af85521be2d674f0dbda466e86c5ac4eec3569df5ec1a55e5e200cfcbb9ae8667e22654329000da018f2c66ac0c4fe1c7c8613b881b430001a2e017b3311020bb41d9da85c7c672dc2daf779ec1692112460b27053548582e63e402b955da6e158b3ea0b0aa69dd08054426697c29aa9a144149b4aaa00a3143ee5050abe9b5827e9312b213bf58f7109c5994b384d6073598264adfe0a12f35ed6009612877484a48f9c5024c63fc8c1234ee1980903d114b8476cd5c48235f431ca1184e05c708ad75f8f044c6fa7402212a5c3a10e0281e6,(rqJ.a1o 90 16 10 5 24 18 0 0x12b7a9a9a228481324039dc8145309920123d24a4082fda06cd36400417ed01e7cb20020bf680347d80400 0x38df0c3f9fa02d057a6ac7d01535629ab00005fb44c901cb609920264800000264826481cb613240bf6872d842fe264815888bf68ac442648085fc1cb605fb413240396c099201324000001cb60e5b056221cb608f8e2b110fffe)⟩,(fun j : ℕ => entry 25 0xc77113e3bfed31e95118f955dc7f018e40ac1b20ebb590c0aec885c1e45595f23425991ec00c91b6a64a06a72598fb931751c9b11364eb3eb27ef9f9442a3ca46bbe5364f72a4b4f957211cadf3e6582b9b2caea196a3bbcb7812e5cf23f2f11f597d564cc10e7661b8e7317b0a000000 (entry 6 0x238e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38a181f79d71b69961759551349140f38d30b289207185103081 j)),(rqJ.a1o 89 16 11 5 26 19 16 0x3fedb9ce577d2880bb93d1c95832dfa93209a735c816fcd7b94900034eb90498e452a94580139da06ccdee28ca18005fec663ea2532a6000 0x2bd495a23c00003e251b2e48dd268c63ade4abd429bfd800004c5523291c4413d723c57cabce59c00a321981675ecb67a529fd0b8a5f26ff968ea0f1f71bde81e3800000167218c10e70868eca9a1a6eb71245635a98d1e7458cda3a366ec8dd7b8e9b52b4a36648f71d41e0002c2c59b405b486e438de056dd583d09611c120001c1b8ffb9f69561887ca40b6bc05c16ba6abc96079856b2e1000b9b),(rqJ.a1o 89 32 11 5 28 21 16 0x717f851b89cfab28295bd401aee22b375540005eac325d8ad845a8000 0x1767d6889e92a229d61dacae8f05175723cb74e8978530d4160d2000000fa520ea9b5a5584e7d0673fc31ad1fada7796df3d76c5e5b0705d3749e679b7135c5767d44139b28ef358c5c6ea25d87fc3cdfcaec4b498f6e9dfb51fca0bf5f47d717f09c0d2c0decda74dca8a274139a984780894ec2d1410d344832a4407b4a00000008f401ce7024aae2275d1bcf21474b0d78c48272e32434c3361f373b6819d8bd4928395c995d792cf8ccc83fc787b6a6e59f6472f323e1b3d15dc1bef203222bd23b3233021511e381a0014bf0e9607a500003245),(rqJ.a1o 89 16 11 5 28 20 16 0x32e52bb6c2108cd000006ed4cb4ad57a8bc0839c57d92ab575c09a90102177988a4814c679a011bd7e7aa9d2971c60e01cbd9b8e094487227000 0x559e1d9ae2662cfc3f6114a13248828000011f4ee1cac09cf9c6423c80000dc04932b56caaf401825ab9d8535e21e3cb81223db3563ebb815eb3dc63a7929491a201ef1f2f4d2356420000080991b837449c691c290f409ab1abe7398ef5d46f4de1e9c19f6b4e7c3be6b4e06233b1a235da00006cbdf3b4f724e0b40000120c01e43574ea6747cd8c09248c47704f61998eb7360865807b0000012c28819b4bab47c98f6817a7cdbbb4665),(rqJ.a1o 89 16 11 5 26 18 14 0x1997cc0b079a1180000d155acf302e8b50f92a2286a41d8922900000a955266d4f279500f7e4d7c911ef992300657ad76a1c19d26000 0x25917b1fb966479fe5cc23eaf1fc5000029bb41f8996ca8b4f23c4800005efc3e8425739526cb7245fc0308a97e08b5f6536d551fcb32f14cfc2e6eb0e70f6317d52e1c551b80000de1cbd1475053d7a1c14caa3bb2457fe7257e73acf2396a30ba5aeaa3ff1a99c6a287b2b1c00007a159147e9d04600020a0c8b080d3f2bc4ebf06f4f614842340c2150c901d00006513e2784065d87db9fcc2c146),(fun j : ℕ => entry 22 0x1392204e4081390204e3c8138f204e388138e204e348138d204e348138c24cdfcd337134cd8cd1355354d2cd334034ccd0d3329354c78d5312354c1cd72fc35cbc0d92e535cb58d92c6374adcdf2a8384a64e52893a49e8ed26b3c4970f524c3fc914c123d30c8d4c722e324898cb21f33c85cd120f344820d12003447e4d11f13447a4d11e2344768d11d334472cd71c436c6f0e11b53946b4e91a73f4680cf19a36464ce118d39c618ed1803c45e4f31733dc5b0f91663ec580fb15a3f454cff14d3fc51cff1413044ec811352044bc8112920448c8111d20445c8111120442c811052043fc810f92043d0810ee2043a0810e32 j + (entry 19 0x82002e4005d800bd0017c003000000 (entry 3 0x6db6db6dadb6db6db6db6db6db6c924924924924924692492492492249249249249 j) <<< 22))⟩,
+⟨⟨89,(rqJ.a1o 90 32 11 6 35 27 23 0x809d5f1f93660ed029daadc2911fe16cef36c00f51dd3a3b25c32afd886cc000 0xb107237c914029b966d31c0f6f9b88bdd5c48e1a344d3ce451a243a06104a641fec34db487730ad4120f0423b26922d075e82f7e81922c7fbb059a186c2013ed7c0a2040bb6703c0cf0d26e40286c957f8079b4eb1c019dbd15780562ed35e01177931640366aa7e4009f0b4eb0019d7746c00326ac08800000000071cae2c9784b8cbac78f0cc37cf0b4693a06154c400000000b23280684e321d78b0865c891130c7f8342defa866ec014b1125b135bb771cadb3010def2392947cd627c1a5ac0f35d72da6d6acf3dd21d49bc4890b77067eedf00bfd867681a6814c33158bba1c9c7d38e57128e2c7860b5743d33e922ae5c1037f804efcb000000009d3c0605f10f81d21c61402bfcce3db4c450f0b0651f0179b49e8e2c90a207aab4cc3bc605c3d544aae21e02ec2b48f30a29f65c4ef5c729f0f3c1e78e89d94735c5d090ace0578e2c85),(rqJ.a1o 91 64 7 5 23 18 0 0x26afcbdc4a5280bf68068fb0080 0x3b0c4d7e8b1650b33fa83ac8e969f10869ed95e6445448cbc0209b87b8534199254836fd892a41254800001d858ec2c58909d858939bac484cea6bb0b0fffffffffffffffe)⟩,(fun j : ℕ => entry 26 0x816048205d1ac8188bc606743681b15f20716c181da01a07b94c8202a46085bd6822b47208fe618253e9c000000 (entry 4 0xddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddcba987654321 j)),(rqJ.a1o 90 16 10 5 26 21 16 0xd0751aa0aedd4f82ef9c7d0aaef9d994eb00d9527c17c7cf060c7c023d48cdaf4490f02d4006791fee4d98171ca28013d475ad3849ba62800 0x39dbcfe237cf9e84f559adce10b5643820e6451010000095b27098f4f8e30000029c9aae21a229b5f9e395b22ecdb185f92b79756d92c27bdd8b3cad8c49e837a43b0bad09d384f67f4982ce1520540000801fe4a14a50628f585adb3ce1ab4e4b65d05982f0000f47da4e57663bef38caee69e1f3594dd1ac1d0002223d56381877aa12829df665443a4921201400015168db),(rqJ.a1o 90 16 11 5 27 22 13 0x69f6daa95ba3ab2c0000a0654bf55bcaab608d798b74730d8a11aa40f865ecedd84b72e61d00b8977b139051d81844000054fa3eec67e28800 0xb2f188d884f7734eba5825a30e5aba0ebd60bd0421e000000000710109076e2033ab8489c2b9f222704e582fffab2b44a2049f31eac98f14c47099a63c67764000004c3435ea096a0b15d0aa228d604bd173457c0b1000041082a98757997cbd0cbcc87b719be7ab57a3631a206e00008f24f5724146f089c94a92686372a5ab4112861390540000691b54140000a4a9a4c45ba96d12161816cf0146d1920abfd99b1b6b091435216ca85c7e0000),(rqJ.a1o 90 16 11 5 28 19 12 0x37160d6c5e2b83c260000030636b8eb75292e05e5599456d3bbe8a480f4ed1122ce4ac994682935f26357fd5cd2c780003e2beac0f7b07800 0x24847000a12f25d3fc7ab23a65725d5fa7f12df5d8d20581253143c000016e54b4d442ed1602c6c8d601c493b4699535589e0c00001435210e654dbc862589ca597fd5779ce010c0002851311567ce8dc476ee4768b81e65f858c360000161cc911ff5e2f7a5653eaf34fe39af57d04bfccd93800037b6d112452d8eaca03b36382f6f7ed44b80fe8db3e74),(rqJ.a1o 90 16 10 5 26 18 14 0x62bf9803e5702a476143933b25dc03f246a00956416ae56c30111005b737226e0432c964039da9b834762ea4a0000043c759198ca4000 0x6418000e346591aba2672a682730a9099de6bc553c7c2d370a00002a6ea52217dfad43c6a1fafc15291854cf6d331100021028456787a3b7bfb89d6a448f824000286c7c6a4c319d90688409b28e681803a0003090ac956cc6ea97cc5de67ed2e0e5980d4d180000197f329c4a6260cd75d7897c9bb6ac81bbd5c9b0d609e0db),(fun j : ℕ => entry 22 0x4e80813a0204e7c8139e204e748139c204e6cb538d3d4dfcf33703ccd88f53563dcd34f73453d4cdcf73283dcc68f930b3fcc10c12fd304bd8c32ee314b9cc52e031cb64c92d232cb2ccd2c333caf0d12b5344ab8d12a7344a80d1299344a48d128a344a0cd127c3449d4d126e34499cd326035c964db25237492ce12443948f4e72363ac8bcff22834c884e321a3c484cfd20d314818cf1ff3547e0db1f13847a8e51e43a4774ed1d63c473cf31c83d4708f71bb3e46d0fb1ae3ec69cfd1a03f4668ff1933fc634ff186304600811792045cc8116c20459c8116120456c811562045408114b204514811402044e8811352044c08112b2 j + (entry 19 0x82002e4005d800bd0017c003000000 (entry 3 0x36db6d6db6db6db249249249249249249249246db492492492492492249249249249 j) <<< 22))⟩,
+(QuinticData20.rows 86 ((rqJ.a1o 87 32 11 6 36 30 25 0x1a233d986d37004a78052df35861218bb26b8d3c0aea096f619228c877382c10f000 0x3a726fc7564b9273ff58b8d9a081a21562d68a071e84d8251859ee98204eecf10510fe2d5d92c34a6e0c860b31226be0276856e1e089acf9b741dc3b20a5069ce3fdd415550419604600e62640de55edda029fdde460074a1587a0110516ddc02cc764c400585ffb000000000006e0faf4f4b8921b5e1481d7be70000000107c4512a7f30aa4dd914486c418a222012183810df7d0e7bdc47c2334350474d3e79bd6e0fa5e3e6728b386dd6f9778fbc45c7ef17a10bdf98af01bf64c32191715d65fc6d93b31aff71c4a2a1b0000a6986b2c9b83ec62085c0ac588557e0f6777ac3143eb90cd6fd1043cb81e189e48c88f4c607328b6be8768ef6e0e5951d812119250000000002a6f6c06618efc44262b12085c030d2f037b4d93fd15abda7f98cce7342cc1d0ccdd8e11bb70fe9cce33051c7c7ae2bce07f541b6c5d292bf95995a584a2fc662ab140821702a)) ((rqJ.a1o 88 32 10 5 23 18 0 0x980bb038504e802fda2b48150280a39f0347d85000 0xe0cb1abf3db1bb195ed10f982631c54e105b09018a000000172309ef521f486014d0ff1a61b15a4c0d0c3dd9df4246d92a39595ff1af170645000070e7911cf1b2b6a539e2f485b956d43654cd73c577c42d84c038d3d995baf9e385a6b5baf331b7b07c02ddc8ab3d1289d9a5fe2235eaa0be7279e3ae7e0355d0c5bc1561a5eff7e9354b40300000)) 5855717 2212352757604669885147908 0x1895cc3326118302797f5cbeae5e8f2ea59702cb61a5a4f2ca696134af1e54522985946409f1c4d51250912434901a470d230691434881a430d210690434801a3f0d1f068f434781a3b0d1d068e434701a370d1b068d434681a330d19068c434601a2f0d17068b434581a2b0d15068a434501a270d130689434481a230d110688434401a1f0d0f0686d583222170e0aaa04f402516114b080583b2c1b9a0ccd05e682c3c149e08d003c581a3409a803cd01458060001820001 0x3a8e4f9767c9ae8da9eaba66afade67afe5fafe5da1ec793ab59e267b4e3aa866c97ed78965c96ee385657bae0d93253bce059224fbedf990eff7fc529a85d905310a32c9217030037c1dee9763891f0f79a558c2402ff1777c369362d062402ff1f75c2e91839894148f0bbc9dcf09a3e0d6214440cc6238590b80df2f6f6188ef336e6148df376d6108df3b6c6108df3f6b60c8cf436a6088cf47696088cf4b686048bf4b676008bf4f666008bf53655fc8bf57645f88af5b635f88af5f625f48af63615f089f67605ec89f67605ec89f6b5f5ec89f6f5e5e888f735d5e488f775c5e488f7b5b5e087f7b5a5dc87f7f595dc87f83585d886f87575d486f87565d085f8b555d085f8f555d085f93545cc85f93535c885f97525c884f9b515c484f9f505c084f9f4f5c084fa34e5bc83fa74e5bc83fa74d5b883fab4c5b482faf4b5b482faf4a5b082fb3495ac81fb7495ac81fb7485a881fbb49b7e687a96b3b8811402902fefd1edd995e75a4ec20029fc345b6e645a0ec20029fc743989673ac7f0a3f2d0a615987f0a3f3d025f5907efd33e975631fbf5cf65c5887dfdb3b969611f7f7ce5601f3f7cdd5e1eff8cd95e1eff9cd15cfeb3256ffacce5256c7a09bfbcc24f56479ff32c55878ff72b9295537877097fec99521dbffc8e4253c75c7a3d52c73c61471c7115046e),
+(QuinticData20.tRC 23385724008 0x5965555144d34924924514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0x3ff68139cc00eadb35bff400c953ff8c830fc03f132506b5e3c612287045ffff21cd1ffffa4abdfffa26d61ffcde65f2027639d0f58b50fefd3f810ffe4679350042639daffd9e1660ffd2a231b018740e69aaffcbfde9b0137ffffde8c7ffff6bc57fffbf8777ff08456680e1f7b6ad4add09814d4013ffff6c56bfffe74fbbfffc4728bfe2acc63411de1d956956b7254460015ffffebabdffff818f200010a92dff16046220ac2466e340dcf68de2d006fffffcabeffffce46300017180cff87f8b95064db4ded9a97913bf150037fffffb5a7fffe82b080011bc117fc13af4283a1720dac9e817faa8a001400000476bffff2a97c000c0b64bfdea892d421159b56e303560df44c00a00000605dffff793320007e7da1fee07a22e12b41f057067eb034e230070000051a8ffffa4c8500052ed38ff62a15b10a8693b3f79514a55d108028000047fc7fffbcc048003789a77fa84d8b785e93b7aab713e24a687c01400004450bfffc9ca2c0026bb2bbfcdfe5f8c352216c7d86797975c3800e000049805fffcef9fe001cd9039fe28ee08e1df376d86a70645b7a180090000025e0ffffdb52b00024a63affbf02a7907f8803a74bc977e628b8028000020837fffe4206800180fee7fdb916ea8440ff9eaa1c6c3be945a00c00001da13fffe94ec4001094bfbfeb22972c2477044aceafda8ed22a00e00001f855fffeb56c6000c44e25ff3acc20613a5a851262934633913807000028dc0fffe9cfcb000a27390ff85acc410aadc5403270d4406c88805800049b007ffe045bb800a47bfe7fad0b82885e473b2a8dec8d08543603c0010daebbffaaba4f4010ad8c83fba1c25c435c0c5a543d3b73dba1002e0003dc43dffecfee8e0039f5fb9ff121ac0a0ed70154e1089cd6fc05c1305d701a9eef2d18815128f06f30f58a6a05b0b2b57212fffd63b4000017 0x463cecc435fb89e9d463cdfcaaf0e277f33e2860f0118f294e8cdeae81b14489a15bcf02e637d256d8c79438a60d7703f183334377231e524ec96b64b0de31e4e8db005c7f7f705c4b413f444e5c69767e82827d73685b504744464f5b6974735b1d240383fdb879fe0f4461f3043fdb8820c907b6218be457a08c6d8ff6e1a2fe25f4c2df4027be00b44000001093873201fedc73b9974bac55ec5cd80724f07fb78897e0cae423c187fb79ad29aa6455aaf96455640aa129ce2f6a8e620820088432190a5b5d08ca739ca5183dac520c41884218c853a54d742528b9432dcb6c6da6924894db6db6db48a49268924020929a4dc8d04924d249124920a6db71c8e49646db6da4db6da6dc6db6dbabfaa95056965555005aaaaaaaaaaa59aaaa655516aa6bbffba9aaa9aa5abfe94db6db4d124000829b49372472471b6db6d24924db48a4db6ebfaa56aaa595aa5555510010446555bffaaa5405aaaafaa59569555556ffa429c8db4d120924949b6dc92471b4db69a24920949cb6eb5937acbbba97543110012234578999aabbbbbaaa987655443333345679abcbb972159555569555555438c1b0440db6924926e36db4892926d0136b64925bb6dadb6492efe913632835694a56d7ca74a4e306ad4a52db0949a01f1addba519db462d5e46a36f1e8d192e518ceda3064ea355c1823002d8f62654d68d6f65ab3025d4c35b13d98b735a9bd6eae951a74c697b2d3971aaf58acb5ecca6a8f505ec800755fdd453169d1d542a2ba8c200123af90ea29c4c0683928a71300f1bb81a6efc3f31bca71309946c633b8b45389845961c8139020000005389866f87d14e260)⟩
+theorem qtk : qs9.rqI 1 12176043 Interval.h5I j1S :=
+  ⟨rcY,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqK
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqK
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rcZ : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨102,entry 37 0x7880fa283aca186a4411b899d7b3759073f71b235afdad15e8e123609b7cf071a45db5fd331fb61bf1fce84b95dc46b1d2923f31b127d37972c761d50adb2bbd6051b26fcd6268f9d0c212420f22b08ab565994420771e761f810ac028f1019198c7373b86f23767591e21aa1690320cd1c8fe9862dfd1ab02fb9568c2167e7139a0ad961bf1453d404a0c28ad16b8413c12d1c2899a11d6044abb05c7a2460d657511b89592a08a361ad40436a0dece20e6df74110112b66a87d9b122903d671e70e1e082ac820eb20b8f30731b7b55838602c4761b9f59e5e0d8a2762406a3a81cfc341c0213019922863f0c8d69d248629f12d98307183c5817cd957040bb306a6285c07eaf382d426434616438a8f30af46eeff8564420d682a77cfdec14e95d7720a4ca58d48512e539e828004117613b6d536109b7cdbe604ca9750d025ce0b48012a580db00932de1968489e97c9823d65a99c11b04252608c9ae99a045db57880227db339611083fd9a08697dcd58427c0209820d885944103ab739a0805298f183f6c310dc1f59b1d7a0f7fafca007a9c3fd683ca163fc41dfc356cc0ed4c55a0075628bc083a12dfbb81cbbe3d260e37f8d9d0709633c1037b952f301b953bbbc0da79c4cb06c2a55918350a8c3101a05005c40cc4be10e,(rqK.a1o 104 16 10 5 24 17 0 0xc0854d46632f10bf684156910310cc2a342dd74210bf6828aa290210bf681cb3a90210b2a511564d4110e5b00347d84400 0xd660008ea3a6af1d2c8eae72dc7f9e8c609922155d0aae00000cc21984264633083fca4c8c594e661072d2264919860cc3000052f1a5e2991f8c5c7f9972d6661359504c8d3fca33072644000089924992272d94c90afda5cb630bf99920d6226fda3a519e5b0cc90532420000)⟩,(fun j : ℕ => entry 26 0x2058120816f422060c618196ee606ab1181be9aa0749c281fa1ce0887248249754000000 (entry 4 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa987654321 j)),(rqK.a1o 103 32 11 5 26 20 14 0x3ffe8cde2e969680906579e95e1346e94402bad12a5e815d8c7a6000010b2befdfae89800 0x8dccb2c26cfba6a79362934000039751a1ae8b2828ef8b3dcaf394bfff2f88eb827abb0aa293a509983f5dc9bc5ff3533673971097ff12c68000091ea65ff99e5e230917b655b1095eda14d2549aad08613ca8ce5cb39faa67d9be3adb7ff90c7e240445785b300e9e55385766dcb86143f22c73a2e5e4492b8d8b129416c817080f2000000900bb0410100c35c4a321cf5959d12f3e664b64d25379498b05a561b6ac21757af2ad681554ea9c7d5169e9dc812fff245f44522282580f3761c1c2333d85bdd4a134912d11c16e2b0943a9303bc10000065f999362cacdf),(rqK.a1o 103 32 11 5 27 22 14 0x2012633729d393dc1df39b7432f92d3227200c932decb6b7fb28414000005db20ecdf4dca000 0xa23c4e1e57c80bb46cfd7acb800003bd20d4dc23422d2d33b5ea57e5630a1ee078cbb3716413e98114bd69877beebb3d8c9527d933bcd44f7504ee180000a124552452c5944f0d78c1aef70adb1e12f87f536629328d06c59de9a3e8b58ce6d617cd287a08e4d9150911b8e1988b68151784c6e0162c756f44ad93ec332fc27ce1d8114550c8b066702240000003302f4088011051cbf2bdb3e90c95f1c8649c747dc60bb9689d67014658f26405f6268b60b9a5efbc5d3155b5d25981957a1455be553dbb51fb9502034e4c44c81f4ac394913e3f64d32f9f266c119bcf0ceda0000043823869d7c95df),(rqK.a1o 103 16 11 5 28 19 14 0x62677302f6eb5189400389427e5778274c98e000026220b956dfc8370161559b45b6cbce29680e36c8a4acfafbb148c0000668b9616d5cd1241ad6e04aaac1c9589000 0x8017df7531302e00010647c6e51352012096c85f0aa67598a3eab28ca1015050bd60000147526be36d244ab503f5989607e6517674b4e0910b0000142f1dcd04c9927921f8da1f739366eccd0f80001c462b52e6ea44aeb0dcbb0aa4db4066c0330411000000639d63572f8496671a615cb4fe1328e11459d2a04c093360ccc3802c88e711c301a5b00adc00000485066533806170de8624ed72aeb242b40571588e00d),(rqK.a1o 103 16 11 5 26 18 12 0x16775c0bfae6c6249018f7bdb3dca9cc3c20000889dbb9b9e083202318c22398b0b242a02ab969cb7448404220d65aa6034e41688120000a610325e2c89000 0x50246957a785020024a2369169e0cb86a3b7d1994d8abc0c1cb18130c99000011a2225a322741064ef25bee67f473017d13602c0e0003102743627f99abb3ac9465803b11000317365c86aed1e9f3e8c5839cbe63512f13000070c6e7dac9bab0b19cb98dce83e77eff7f0e840e8df79cc4039a010de045b4100d032d80760000004466282ccfbba555d9ade581405630b2ee3c0e61),(fun j : ℕ => entry 21 0x4df8826fc4137d209be904df0826f84137b209bd904de8826f441379209bc904de0826f041377209bb104dd8966e86b36c349b29a4d78ce6ae67350339a4994d08ca6766533430994194c80ca630653113398519cc0cce5f8692f5349771a4b9cd65c06b2d9369691bcb2cde588712bd3995b1d4abcee550792a13d94d1f4a4cfe518612853193f1949dcd24e06b269369319c4970e64aa7724e3d9239fc900c2474652333391619c894ce43c672183390899c828ce408671fd338fb1a47bcde3d2751e23f8efa8c771463aaab1ce508e419c704da376711b43a8d71dc69cf23427b19a3e8ca1f4634fe30e7f181308bd1045d0822dc41168208b1904574822b041152208a6904508822704112d2 j + (entry 46 0x400000002002dc000000800b80000002002e6002f5078cb9800bdf1dcaea002f8876eba800bea1d52e8000000800bf00000000030000000000000 (entry 4 0xaaaaaaaaaaaaaaaaa99999999999999999999999999999999988888888888777777777777776543222222222222111111111111 j) <<< 21))⟩,
+(QuinticData20.rows 81 (entry 38 0xa6badd6b1d4971140f93d95b55028cf26194602caddcdbfca3bbff25c25c477dc509171e3191230e523e34875d519fb20b52b8e907f9a8c8c51ea77ffb9c76e2a6bcf1cd7ef2b707010665a21b3c14c3fc69fbaa00f19cbbe9b3864872e3e018805faa4460caa6bc617e6da9e645e73833c91754ab705c5c38a9f1616c94eacd05a1825bf316444cdd8458102eba715c539335c552ec173d14d7578358519f6d9d513f344c5744e0ec93ae134db7fedc4c639467d12e53040704aca41dce1280fd22684941b80231220db25e447c8f3e0e11c48c2abc465f06e8e116bd6e97c450125aef1114548aac43a4f5d8210befdaf7c42563be3b106ceb5168411433c96101dee4cac3fde281910fd1daf78c3eb370a4a0f64dc54103c7d990180edc582ae03a6e4a7420e5cf83b943881b66930de5d913c836b48a9500d7633cdb03503ddc040d0d59b840336d200990caab0c46431ee0de5e0c212955742f2f1ce2b0b7af703842cb974efe0ac2ab197028fc4fe5e09c77c93bc249cf2fb508c755b79c21bbe59b7) (entry 23 0x14a42e67c5a4cb0ed9902273174c061ca64c215f9812e52ff5f05f8c2cbe58f17b3312f42409e0d5cbb5b517537d2e77205c8e8cb85db16f3c92db7b85b0fbcb5bfc56ac022d40175a5054b440f567c282ce0635990ecb2c22564c4e2c68c25871d0b024395ec9a2ba95a5722daade6015b0c9ab49a6566372ac6731580efaae9f255a40aaae86155115aa8a3e54e4a2a969915213baa2a8a54253aa7eac14f161a9cad65365d2a66bf14b591293b485216dca36e51455dd287be050980ca070b13f62927bc784f193c9d73113967526fd104d3ab898f6a12eefa257e4049dd6490bd291b7f12250c64322bc0347d8) 5925411 2212352757604669885147908 0xc82a6398318c18a60c33660cf2fc597b3cbc1e5d4f2e4796f3cb516598d2c2595c2cab965414290713f4498b44b4d252692534909a474d232691534889a434d21268ff4c7b223b8e1ca88da586b1a348d19c68ca34631a308d17c68ba345b1a2c8d15c68aa34531a288d13c68992c4a1623cb114588634411a1f8d0e4606944309c16940a8804f2c2516114b080583c341c1a0d0d060682d3c1328084b03a681a3c0a96034e01408030c0084000a 0x389dc988e0994e2d9ae3ea967098e6b8d66f9ce26a466096e8381653a1dfd92e8b7e647a3df190e977963ba5dea9663892ea37662c90eab74a458a243addce8f6248febf71a398823fb2dbe8c619032382eed36dc0e8a615012342eedf6bc068881d834008c0b7b9da6ffb1286815824fcff30c8c1602d033bcd958022fbed917f22fbfd8d7e22bc0d897e22bc1d857d22bc3d817c227c4d7d7c227c5d797b227c6d757a227c7d717a223c8d76f39edfb5e8f92202c033cbd6ef19e5f95e0f821c2bf3759bbe775dcf721c2bf3f57bb6767dd763d8860afd1d5aec9d1f55d4f6218540ac0cf53525cc85f57515c885f5b515c885f5f505c484f634f5c084f674e5c084f6b4d5bc83f6f4c5b883f734b5b883f774b5b883f7b4a5b482f7f495b082f83485b082f87475ac82f8b465a881f8f469956a207e4d16645a481f974499169207e6d0e635a080f9b4259c80f9f4259c80fa34159c80fa742b6261791673b0b3200500a40bfab40b5a5f789653a87f0a3eccfa5e785643a47e0a3edcf65c58ce91f828fbf3b96d621f428fc339965601f7f1ce2585807cfcb369595e1f3f4cd2545747bfd7335707bfdb3156c7afdf2f5687afe32d56079fe32c563f9cb64d55cdf1e026fef29925551e3fcc99531dffdc8d51ffb22909501d7ffc7eb48fd4d360740931852472c5a366f54634c7108f074fb00),
+(QuinticData20.tRC 19772202193 0x5544d34924924514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffeaa0426001df3ff9ffe6b8d55ffe79be0600c0919eb2609bdd104e81cffffd9a2cffffeaed4fffeefe3cfff6cb2ff00772191792983fe2c26a057fffcbfac7fffea8b47ffea16337ff4441c48094112e0c8c572c9e52703bfceda186c07e6307d3f973ef8a3fff6eb72c0c924103e3b58b8e5c6d84dffffbabddffff49955fffd819c1ff393c39e07f3849ff16835f93a31c0afffff67a2ffffc6441000016efeff9e110c104be7249186e558c79176037ffffe5427fffea2588000754887fce3c51e82c1c0736c0e251dc78b3013fffffcc5bffff5cf9c00065cfdbfe62bd24419380eb0def720c52c5580a0000014d5ffffa728e000486989ff25d28aa0e442b59eea4ad936628c0500000265effffc875900030b26aff8afd5490803cbcbb6d93cd79312e03800001f357fffdb22b800205bbe7fc037552847befbc6b28bdcd9588f01400001c453fffe4f6740015dd6dbfdc92bea42811c2fbd6e6faecc44380a00001b629fffea3b6a000f56b55febdaa9da1664709a2a207a660a1ec0700001d2c4fffec681f000b77110ff42a66890c8eda9a54527f76ef0d604800025f5e7ffeb12d180098a3d97f8b13b258719250749be7619e485702c00001724bfffedef5c000d38b13fef4576a41e584cc0cc1e239fd22980a000018e95fffef87c20009ca2f1ff62023da104e652025137da0dd1340700002086afffee4a0f00081b268ff9e10c3b08d68add12020311a08860580003ad507ffe6a830800835f597fbda0f2484dc926be8b6f09e5c43503c000d77293ffbbe011400d52c753fc81e27cc2c2ec73a43229231220f82e000315afdfff0d0ec6002e4e29dff41da46e0c2a8946e0d85f9ce80581304aa2a9f0f28fc42790ed30153ef7a51fe5b09141b494fffdea30c00016 0x44667b8446414400007cc446568358651192b8c77b26b91195ffd1187fe0201e16b40e32c34f0163c79d56243f7b065d8cbc3cfdfbe37e4b1362c28932c65dfbac1f595b082590c6411477025d564df78acef18c9e3923a825912439a823956712b68357a1db014c60258bd1d56e2dabaa9523649910d1acea09643c73272228d58b17c4e282703fbe45d66879fb0838e05da000000008803b9e17194604c94e64412c8bd33e09b1d6765de5136b6724cc1bb5e2603529ebf90f9d9eae03b30a7973904b223ce74efc2ac2f56e5caefde5b9e2a55a504b21279b0a5cf841ed5a4e51882000443218e9531cf8c65294a307b98a49cc51884110c643212b635f07b12309b9234912080402926d36dc8d249b68a28820929b69b6d915555504115569456a55659555a55aa8555114410115555555596aa5695556a49555550005555bfffaa555554405aba429244a29224004924a49b6db9246da4db6d24926d24924926aaeaa955565a5aaa401659554555595aaaa55154555aaa9955950005556ae642e5b648d104924929b6dc9238dc9246db49349249b8e4919257888766543210111122345666677877888877654434332222234578aaaa85113276bde927b12618820084443214d7ca96c675ad6738b52506ad0520800000443a9b1ae35bcd5a06aaaaaaffaa5aab852db2372496db24923925da0231ef731284254c73e318c1ee629294a98e8c1801ae244984e17a950ad83883267d3a7424c272c152750bdcc59d39c80246c4dea3dd710c4d55a674a69c15a3136f6f76154568b70ddf6387626a9127a2646ea2589bb78710cd898005e4cd7643121757701822ec9c000eaeed8bb42b9e94cffa42b9e8c11602a3a60c9e8842b9e94309b52a0590ae7a23b2840fa030000010ae7af906450ae7a)⟩
+theorem qtl : qs9.rqI 1 12176043 Interval.h5I j1T :=
+  ⟨rcZ,by decide +kernel⟩
+def rc0 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 79 (entry 37 0xfe6d24c21cde5da30eddbaa7dfe6c9f99d6d55bc399272aa0acd62cd365d0dc1c91def60e145892f973a19ae4cbc10423b702a7dfdf85283d14c5ba81da3bdc610e652847246ff401ad93675a275d9a82e17720d1540a85667519b2c93300f7831192eab2b14c6f7084ca624429648308a2a01f17faefc58cbd9451dae5daf52eb92dc605d65969dd96ea4b2d26897658613e3452bafa67211598cb1028aad95503e547b9812329c7e3b7614aa4342f4a38e7e7245011cb3a427371fc4d1336e213a4966f2e7dc49a48c2982470a4cbf920881f6b48ecd4f7f446af0b54e22fd8aed01152aaec1c893b649a443f4102be21a6d661110aa9c1cdc8414890d0416d131a1201da61e78fc51f13487bf01df2e3ce57a3561dee1eacd0eb6f816b473c7e628238f40ca391c05e56b20dcab468786ca195562357d64d701a5829f340cfa54069c64d8cb0763104b559217d842d148b74de5c2458349cac029ff3b48813d0d9e500947d9cdb446e1411c421e7365d6) (entry 23 0x5290b99f16932f390646850c692698a27330e532610afcc0d9927faf82fc6165f2c78bd998979b442f06ae5dada8ba9be973b902e47465c5eb2b85db16ffbfade7925b9f4ab6dee16cfe5ad87de5adfe2b56011694152d103d59f0a0b3818d6643b2cb089593138b202bd634612c50d55871d0b024395ec9a2ba95a56f300ad2699598dcab19cc5603beaba7c956902aaba18554456aa28f953928aa5a645484eea8aa294fd5829cad65335f8a5ac8949da4290b6e51b728a2aee943df0284c065038589fb1493de3c278c9e4e59d49b34d9336c125ddf44a9ccc923bf91cfde2280a04352960347d8) 5980873 2212352757604669885147908 0x30ea98560c0b65f992f8c17964ba3a5b9c2d259663cb11a578d2b259542ca72051d427c89344c981a4b0d250692434901a470d230691434881a430d1fe90fb347b9a3ccd1de68eb34739a38cd1be68db346b9a331618688bb385922298c144689e344d1a258d124688e34451a218d104687e343d1a1d8d0d89863442d9c151409c80492c22160fcb074583634191a0b8d05678283c1120074b032681340079a028b00a5802040094000a 0xd9b525d75d9e57c22f696108fdd18bde18d24b7ba598f24c30e3386e0a9d65095e3b82a799425790df991e4b7c64093e4f7a63c92e5378a518d24796dda9363091e5f74a458a2402fe6772a3d894148f0bf9adc306a360b61d0423c2fe736ec128b8298640c8e0b80de836a6108de8b6960c8de8f6860c8de97676088ce9b666048cea3656008bea7646008beaf635fc8beb3625f88bebb615f88bebb62be2808017e4f0fc3008a15c2d033b2d797c22bb4d757b227b5d717a227b7d6d7a227b8d6979223bad6578223bbd6178223bdd5d7721fbed597621fbfd557621fc0d5aec9d5f65d8f721c540ac0cf0f54baa737d1743d4860afc6d4ae89c5733d0850afc9d46e79c1f25c8f42142bf2f4fb966e7c1713ccb9210520a80bf3f4c5bc84f434b5b883f474a5b883f4b495b483f53485b082f57475b082f5b475b082f5f465ac82f63455a881f6b445a881f6f435a481f73425a080f7743b6663799683b0800a40bf7f41b5e61791673b0800a7e1d02d6981663ac7f0a3e3cfa5e594ea1fc28f973c971641f828f9f3b96d631fbe9ce6595847dfaf3795d601f7eccd65657c7cfbb345787cfbf325747bfc73056c7bfcb2e56bf3cb559fd32e939591e426fdf2a92d571e7f8c9d551e3fac9a4654c77097fcc85501d7fec7a3f53875fff198e94a1cf1251471c12fc),
+(QuinticData20.tRC 18073229328 0x5955144d34924514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x3ffd6b75ec0039db8c3ffcf2cd5bffd0e71440174da8d6197ac894889039ffffb5e2dffffd75cdfffdf27adffee38fe200e68b6b70beb245e84340affff9b78affffd6bb6fffd5ad2effe957979011e6b76384f10231c9fe077ffff84dd7fffee89f7fff5e0947ff74259a80a303fcbc1def5e434f702401161207bfce6c42e4034cc2ee3fe03cbca4062d65cb6097cf53fa69849ffffbd165ffff51a8dfffd3dfa5ff49fbcba077a9eb0efdfe3e7fa2fc0afffff6cc2ffffc9414ffffe593affa6efebd0470c81677ae7c19d516e027ffffe6787fffeb76b80005699a7fd2ff29b8291bc109bb0ee51c68ab01bfffffbfc3ffff6ba6400053285bfe8c0332c1768a8145c27de37545180a000001275ffffaf4220003d3ac9ff3c5f5160d3157b22d4cdb6a1e26c05000001c64ffffcef3b00029d164ff976ce590762b627d636a4a73712602800001c4e7fffdf06e8001c15837fc726af5841e44bbbadce17aaf88b014000018503fffe81dcc00131463bfe07fa73c24ae72c5d4ba8a18ec4180a000018005fffecc7b2000d70231fee1f296e146f5a1069276af8321dc07000019b6efffeeb433000a124b8ff583e90d0b6ccb9213e6d3659b0ce048000217b37ffed8ab1800864f1d7f988f56286700e82a99269e3cb85302c00001489bffff00d84000ba43bbff135b85c1b7a2d454ae9caf7ea2780a0000160a9ffff1777a00089fbc5ff74665e60ebd9ed9a49148549d1240700001ca0affff06493000724760ffa983ab507f9b2cc51ce0c4cf688204800033dc07ffe9a8ac80073c9947fc56b5108460e05a78a440bc0143303c000bde8b3ffc3f2bfc00bbe82b3fceb4311c27b1e8fe42cf7799d20f82a0002b81adfff29d8de0028d15e5ff58505e20ae978bca0c1bcd34405813041c81fe8f427dc3090d10d7776f8a2c5a6b0818b9132fffe2984e00016 0x420e65b420c139000078842095be555d0822a0c73925650825cb508287a0201e16b41033434f01539f4cd522bc74fe454c3b3af8f1cf5e0a92a1bf8326a61d7aaa1d079a975455678abbbaa87655567899711ce44ba6734f70dafa346c0ba67285288e9121c1c8c84279e0ba67371b8ffc747d2135e74fcf5380847ab0f3b92e99c791f0e7e80b450000030652e99dc23620d3c181a2e99eac4c0a5af8c1ed5a4c52082008443214e9531cf846318c20f7356a41ca4108220884429d0a639ef731022ffea9541056abffe95a9000006abff86db6da4d24410094937249259246db6db7237248db69b4daabaaa555556aa56aa95aaaaabeaaaaa816a551500155556beaaaa9a5abaabfe8a696951555555aeaaea555505555555516a950511551556aaa555450001455559a955510055569aaaa5550005556a9a504a49124800120024924929248a49224900024924a4dc6c824677776543321111112233456678787888766554322111111112345677776401b255b5a927b12620821084442a14c74254b5f19c5ef5a4a0e628e518821088643258f956f8bcd806aabfeaeaaa5aaa8776d636e5b76db591c925b601accba87789aceeefedca98788aceea018ca04176c952546995b27502349931a0b964a922146a593d891590040ab7d8769c7ab796e1f83a2798eb6c4b68eb3d2f5fb7dd71cada54821e47d23cadb46ee3b4ad80052439483a0f14548e37229088000ca9280a43acf65257e53acf64aa2dc2537d8b1f453acf651cb6e48d2f4eb3d91f76580dc59000000eb3d9db7afceb3d9)⟩
+theorem qtm : qs9.rqI 1 12176043 Interval.h5I j1U :=
+  ⟨rc0,by decide +kernel⟩
+def rc1 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 100 (entry 37 0x18b7de038283610647734fcb2687d6f1b52542a6cb4bf6c4c6b6bdfc23855fd2fd0c452dc987fe01ef043e7ad8da31e8b230cccefc4432d074f5927ed3941f6aa91c0af9291cdbd7dbd166bc29da5534d75233b99ebb307b0cb83eb84a63e717374310e9cb871818ddb104bf18b865c5eb8f96662ef49af3e17473e8544b8a85e3045b8ebede12d664a07c1683668214b2a379a165898e91652bf18612995cc04f878acffdd86855d28bcca2a3fe581f94f5757310a657018f45283da74828ef695d6144f168080a138c25944ffed993427b1da80193b2b96ac09c68bc69a4da011a402686f9b05131f7dcc4097e0226c24ada5a14424e63ad059231841a5c8f8db71e046bb1232222daddab9912df50e78887722b7443c10cbc121a41e84110b4464bac84b730bd441e7b204320baaee3a104124e250812a96c6240277da371fdd916680fd40ce5347dcd51c0a3e7e7bc431ed90fc4f0f3abac000785159ad23b6b362ae1d592d30d8e7f7bc110729b973f038a1c9a651bfce22a70dd56625b06d6a49dce3618495e71abf73aa10d3a3864f468ac384c833c67c470199cf42a48c8a60c09062486758430295086d176199cda0b5c537fd85796be12e2a42f9202143ebdd7b899adba84447ef45d34213e7f75b) (entry 23 0x29485cce0c79949ee31e8f662c07cc3e6d1849953036649fd088be8fa17c0dd2f5f8c5e84813c6cc177c812ed6d45d694cba49e1738252e4e1c5c57dcb827016f3c92dc5645b689ab68cd96c90fad81085adfe2b57b696a6e1ad3cac5a572ab469f9684b3acf85059ce72b35889659fa2ca2dd59238cb202bd637cc2c5e81589ad4b0f14d6159e2c1a2558121cafdfdd5f3702bd5c9578964ae8a115c02b2b5e285677f4ac673157bcf2ad5705588b2aacd0955115aa911454fffaa9bb9952ee7aa4cb8547742a8aa2950cb9aa085c53ee8aa798b94e20029a1d252ff48a575d949da429191a51edd8a352f94594828906250dc68a13019414ec2807aa4fcaf89f0d393d090275cc44e30d09b5031336c12606f84afc8093d62122551236ee88493e08347d8) 6034815 2212352757604669885147908 0x96d54b2c257612ab094d849eda46811fbe8d9e4667a303d169e8a0b4486a1f2d0d16854b4205a0a4101a87ece3e489e758f116774b3b059d32ce716724b38859bf2cdd166d4b36059ab2cd316684b326d18e2cc496610b2fe597a2cba965c0b2d659662cb096570b2ae59522ca6964fda26a992c44921c46d12229904487f963e8b1ea58f02c7596398b1c258dc2c6b96348b19a58c82c61962f8b160d0a5584e2224d11167084503f201e100e6586e2c3496190b0be585a2c2b1a148d09c68475021160f4b05ed02a2c0e3405cb024580d2c028a0004 0xccf36597475bf515d75c5f35f9f17e23366bee83811824008d0b80ddb301a258640c8f0bf82df372c1e8e625052402fe177663786dd58ce237362f88dce9062890e2b7162490e2f6fa318823f8cdba8b61c8fe376da298623b8edae896148ee3f6aa21842342ee4369a1d834048d0bb92d9efda15824008c0b793d9afca1204604ff2302de5364bea82809803fc8c1602d03397d8a805fc8be67619fd7e22f9ad827f5f88be6f609fd7e22f9cd7e7e5f48ae7b5e9f57c22b9fd7a7d5f08ae835d9f17c22ba1d727b5ec89e8f5b9e97a227a4d6e7a5e889e975a9e579223a7d66785e488ea3599e179223a8d6726bbe787e5784dcf82f4881542c033acd5e765dc87eb7569d57721faed56745d887ebf559d17621fb0d52735d487ecb539cd7521fb3d4e735d487ed3529c97421bb5d46705cc86edf519c57321bb8d42705cc86ee74f9bd72217bad3e6f5c885eef4e9b971217bcd3f1cb966e7c1714c4f32e48514c2b033bed36e49b5ef5c0f22102a02fc1d32e39b1ee5bcf22102af0f4bb8a6b5bcf22102af174ab826a7b56e3c4830abc7d22de9a1eb5b4f020c2a02fc9d1edd99dea5b12c3bcb6208510a80bf33459956b20bcdd12645a882f3b449916a207cfd0e635a481f434398d69207d1d0a635a481f4b4198968207d3d06625a081f534098167203d5d026059c80f5b3f98167203d7cfe6059c80f633e97d66203d9cf65e5947ff673eb569b97de3599273acb3200500a40bf6f3db525e789653a87f13c2802fddcf2d2971e0590ea1fc28f7f3ab465b77d633a47e0a3e0ce6d0969623a07e0a3e2ce259584e71f428f9337961611f428f973695d601f428f9f349555f1f3e8cce545787cfa73294d5d1f3ebcc6525747cfb3309455c1efedcba5056c7bfbf2d5687afc32c5647afc72b5647afcb2c935593887a09ff4ca64a55c79fd727921551e3f7c9af3af2477355445cdd29c7712425027f9c8e4454876fef21ade7e909c95411436ca61d84909409ff71c8f54d1d3fec663b52c73fff158dd481cb11a9a326e9443487008f0a8ad3f1b822),
+(QuinticData20.tRC 16923000797 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffebe0c1a001c335f1ffe833db1ffe90c3ee00b6131d2fb9cf60283fc1cffffdbb40ffffec998fffeff900fff756343007089b557d67d54881f4057fffcf0c17fffebc917ffeb610e7ff4f538b808bc4a55be34bfeb84ec03bffffc433bffff77373fffb11bf3ffbbd809c04f893bb5ecf746822720120003cea91fff414a5a000e34eb5ffefc990e0150c6a72f534fa63035c1affffffddafffffec90ffffe4f7afffa88d8d00b37907b79ec98c9e1ac01800caa4de7fe959353800a1dca47ffbb813580622460bbc985e7cc0c4093ffffffdb3fffffd5b3ffffd930bffe9f2c9c033d37cbde19c6281061805fffffeaa1fffff3239ffffa5325ffd550e3e0393e08b2ed6568d212fc04fffff6d20ffffcbd92ffffc4eecfface87b3043bbf5c972ca84f7f166037ffffe76a7fffec69f80004224e7fd6328a882710a3b0b71dd8b108ab013fffffbe23ffff7484c00046ba1bfea7bea54162dd42e5a41556ac45180a00000125dffffb477a00035b771ff4b86d7e0c76f284ac64520e6226c05000001b7affffd286b000253406ff9fc998b06f599a9f5c8b05b231260280000191a7fffe1e0f800192c427fcbd1abf83dee1d55aa995921588b014000016eebfffea1584001132083fe324b38c2263ea3d53424a946c4180a0000159edfffee8626000c25469fefa6be46131ca005e87f0257221dc0700001771effff041b500091fd54ff66d434d0aa8c2a1d39e04080b0ce0480001e59b7ffef3ab680079d8647fa1ad7d785fdc79af9749fb9d385302c000012c8bffff17c54000a917f3ff28586ec1989fcff4a193cb70a2780a0000142a9ffff2c42e0007d54a9ff80da2da0daeb4a0e43934133912407000019fa2ffff1d25900067cd82ffb145a390764625371aae44ac88820480002f2ad7ffebb1258006934427fcab39c5840d38cde8979b86e543303c000ac9683ffc96dbc400aabe993fd32c523424a89c5c429736d3ea0f82a000278611fff3d6e12002516a41ff67905360a102c0e20b2694d240581303bc3cc66f53d327910bdeeacf0f94f22d5d076e59a30fffe548ec00016 0x40665644064132000075840655325339019290070b24750195a610187f5e201df5abce32bf4f014776fc5461396eee251b99f873e7b72dba119fbc7b1685dcd9681b07998765556789aaaaa877655689998245d270d1727b93c520391728fa45ba2e563d3d39a9a2e00008b803c437cb93db437cb853aa0000023c237cba391f54e58df2e2e850c0cc3509cdf2e3745cdf2e14285a5555556550165529c91b6924512494da4937236d34924912492492936dc8d06bfa65500155659aaa956aaea566aaa4a59565555055556551596aaa95555514055015551555155655555556aa56a9555aaaa55540569affffeaaaa5556aaaaa556915555555550440000010000015006afaa9555556aa945155aaa6555aaa994db6db6d120924925249369269a69b4924492494936dc6d124567776643210011011223455566778888876554332211001123345778886401a9f29ce2f6ad0620821084432990b6be32a56b6ad6b4941cc5a4c418400004443216e852b6ac5601595559aa65556540dc6d14937249236db49b71939ccb986678abdeffedba98778acdda018b9dbc6cb93a3448d42e6af20c48b05e365c9d12042997387efd7003aa77c4b1ab5677891ee77df68b277b2b19d5b7adfb61c9ad49de1f769b971e099defad875e9dc004b3d92c360e92d2cce67a587c000b25a4695356e2d0aa55356e2c9a9c621d03ca1ace356e2d02ab742298cd5b8b1c958c0c82f000000d5b8bc766e0d5b8a)⟩
+theorem qtn : qs9.rqI 1 12176043 Interval.h5I j1V :=
+  ⟨rc1,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+end
+section
+section
+namespace ahk.Certificate.a9e.a9c
+set_option backward.isDefEq.respectTransparency false
+open ahk.Geo ahk.aeH Finset
+/-- The candidate cut positions and the two rates at each cut. -/
+structure rcP extends Rows where
+ a:ℕ→ℕ
+ T:ℕ→ℕ
+namespace rcP
+def checked(r:rcP)(i:Bin)(C:nfu):Bool:=
+ r.toRows.check 215000 i.stop fun j=>C.check 100000000 (r.w j) (r.a j) (r.T j)
+def aAS (last W «Z» A T : ℕ) : rcP :=
+ ⟨⟨last, entry 54 W, fun j => if j = 0 then 215000 else entry 23 «Z» (j-1)⟩,
+  entry 26 A,entry 26 T⟩
+end rcP
+structure rcN where
+ pRY:qs9
+ jet:rcP
+ front:rcP
+namespace rcN
+def get(d:rcN)(s:ℕ):=if s=0 then d.jet else d.front
+def rr7(k:ℕ)(i:Bin)(s:ℕ):=
+ !(qs9.rqZ k i s) && (ajC k i).fE9.any fun a=>a.anp == s
+def ok{E:ℚ}(d:rcN)(k M:ℕ)(i:Bin)(D:Interval.gio E):=
+ d.pRY.hE4 i M &&
+ (if rr7 k i 0 then d.jet.checked i D.gl else true) &&
+ (if rr7 k i 1 then d.front.checked i D.hl else true) &&
+ (ajC k i).fE9.all fun a=>if qs9.rqZ k i a.anp then true else a.pgv (d.get a.anp).toRows
+variable{E:ℚ}{D:Interval.gio E}{k M:ℕ}{i:Bin}
+theorem push{y:Bin→ rcN}{l:List Bin}(head:(y i).ok k M i D=true)
+  (tail:∀a∈l,(y a).ok k M a D=true):∀a∈i::l,(y a).ok k M a D=true:=by
+ intro a ha
+ rcases List.mem_cons.mp ha with rfl|ha
+ · exact head
+ exact tail a ha
+end rcN
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqL
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqL
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rdb : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 101 (entry 37 0x3c447f2aed2dcc3023977152f536b2f2a0dce96fc5917eaa785ec3684f1227910a5705a633d1c6d7fee888544964e421ce04ce204cda4f74fc9f68eee7b8c5c67e3c73a681a1d97a7b608e88fc5676719b8c81237af08f8d9b4db14930d648c5f4a6925c0628339ce415399929eb408cabef20c06478a575031caf1e7698adc630a0c3b853e306104fde513018be02417d86322fcbd2a310665dcc09b532e83255441710f1a5c0b708d2ce45a0ed679d2ca999fd81625d4eb98afbd068365728afb2c2b3ae34dc95716d8af0aa30da464546ddacbb29e2f77a314c8267b00a4fb98f8a51dd77e55289fc6ec69429001d889ee78c6e64e4c621c42696b97fe1305a74df895ecd311849d898f3e246195f05120edf54c88f6b8a4364731f87a52358066d1118bfe02908b63603ae45352b6d7225d304c31110519fa48793a88064354013b0216fe2844909b45defc83f7e13fe418c48b54208f0c18510118009c07ee6dff803ea6320421eef09a0c8f46b8ce8078b8e79ee3ba2991be1d7694a7d0e8eff2468731dd9c5a38e5d60251c204aaa58de7c272f46e0227a283666953151a9dc5d778d074529046614d28e23202d2d8a184565f490bca0e8f785adb9457e2b705979214a27f1bd09bfd4c8b048d6b69be217822d0d) (entry 23 0x14a42e685c08ccfb09949ee320b24634934c4f84187cda30b55860e1f8c0d992805392fe8445f8c2cbe8fa17c0dd2f5f8c5e84813c6cc177c812ed6d45d694cba49e1738252e5f335c9c38b8f415715f72e1ad75c1380b7e2a56f3c92dd67b5b8ac8b6d1356d19b2d921f5b0210b57b696a6e1ad3cac5a572ab469f9684b3acf85059ce72b3588966285acb3f45945bab2471964057ac6f98589ad4b0acf1604872be6e0578964ae8a115c02b2b6f3f56bc50ad344559dfd2b2ae3563398ac22d557bcf2ae68755aae0ab1165559a12aa22b552228a9fff5537732a4cb8545514a821714f31729c4005343a4a5fe914aebb293b48523234a3dbb146a5f28b2905120c4a1b8d1414ec27e57c4f42409d731137b1d268fb04c0df09570492477f239fbc44d83c8347d8) 6083532 2212352757604669885147908 0x122aa90d8482c23f611eb08e5b46ec2346518368b1b452ca2761123287e2432e2137106b8811e3fb09f650f71c79513b261d42ce796728b38a59c02cdd966d8b36259ac2cd396688b33a59982cc996615a300597b2cbb165c4b2d859672cb116574b2b059532ca716524b288593f2c99244a1323e891738872241511f260f42c77963a8b1ca58e02c6d96358b1a258cc2c6396308b17a58b82c59962b8b152589d304a2222d1106707c503aa81bd00d458652c301616cb0ac58512c269a124d080883a401a960c4d05270242c0ea8051101aa0082c02000000 0xd1b0e53b215672b57f3759b3a96d6720f455bb485c086d326b5c887d46705d488d5d7922b5c5f35e5f88cde376d817f23379dd362a01802337bdcf64a09812377cdc767a158323b7ddc768a1a0660d012342edfb6fdae896148e0bb7fdb68b61d0423c2fe036cc0a8a619032382ee0b6ac0288821854088e0bb83da6ffa1e07611023148e1642e03785d9a846088de1765a118223786d96846088de1f64a0d8123387d8e826008ce2363a098023389d8a816008ce2761a017f22f8ad827f5f88be2f609fd7e22f8bd7e7e5f48ae335e9f57d22b8dd767c5f08ae375d9f17c22b8ed772abce7c7f57c4ecfc3008a15c2d03391d6e7a5ec8ae4b5a9e57a22794d66785e489e57599e17922797d62785e489e63579dd7822399d5e775e088e6f569d5772239cd56755dc88e7b559d5772239fd52745d887e83539cd7521fa2d4a725d487e8f529c97521fa4d4ae99c9f45d1333d4bb218540ac0ce9f51ba2717cd743d4860ac0ceab50b9e707c9733d4860afacd3ae59b9723d0850afafd36e49b5f05c4f32142becb4cb8a6c7bd703c8840abb4d2ee19adee5bcf22e0841482a02fb8d22695b884ee7489a56e20fbad1e685b483ef34699d6c20fbdd1a675b083efb459996c20fbfd16665b083f07449956b20bc2d0e645a882f0f439916a20bc4d0a635a481f1b4298d69207c7d06625a481f234098568207c9d02615a081f2b3f98167203cbd02d7985e55a0ed2d0811402902fcdcfed6981e459cec20029f433db525e789663ac800a7d2cf2d3975653a87f0a3d4cee5c590ea1fc28f5b3a96d643a87f0a3d8ce2595887e0a3dacde595887ef733695d611fbdecd6565807df83339555f1f7e2cca545787cf8f3194d5e1f3e5cc15d1f3e7cb95c1efe8cbec6945d6570e41ec27faf2d93d5a1e827fb72a931581e7f0ca1571e7f2c9ebe9255637c7809bf5c8e4554c77fdf229115237077097fac7ab4901c753cda1d425ff71a8f14c36074093ffc523652072c3a3050c70c1e294f86e),
+(QuinticData20.tRC 16153032492 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffec3c16e001bb38d9ffe89fd91ffe9753e600b315496f0261012c3d41cffffdc8aaffffec7e8ffff04812fff77dac5006ea894777ae164381e0057fffcfda87fffec5657ffebbc237ff527ca380896704abb5a046af4e203bffffc5db3ffff786cbfffb2919bffbd0f94404e2e4925d635c7e5a6d011ffffffb01fffffc7e5ffffc51c9fff86a4be0148a4edee9da136f436403000027bccffffb40ab000015368fffaa27d300aee4e8174438d88219e0a7fffffffe7fffff73b7ffff52237ffd7afd7805c9ed71b9c7b87a50ce00bffbcc974c007e035a3ffafc4e6bfffe9106c03239799dcb30924505e845fffffe8c1fffff3be5ffffa18b9ffd733be60377f45dae2499ee952ec02fffff726cffffccdc6ffffb02d6ffb0e30a5041816a076d5c6199b15e037ffffe7047fffed3448000348417fd85443d825b1841fb47aa41ea8a7013fffffc1f3ffff7a0c40003e73f3feba3672c155acaa6d8fbcc27244f80a000000c19ffffb8ed600030a39dff559f5b60bfa207aabc8bdd7b625c050000018a8ffffd53c5000221854ffa55c65106ac9644b57f203c8111e028000018197fffe3a5080017395c7fceeeb4c83b47cddea8743d954887014000015063fffeb8a64000fec48bfe4e8bae420dbbf1cd2468e7eac3d80e000014279fffefad02000b46fe1ff0ac7012123a2cab280e52a54a1bc07000015cb4ffff151c900087c724ff709653f0a25b316d36d4a465f0c60380001c4e77fff05b478007176727fa7c906785b15d2f2960af293d84f02c0000120a3ffff2622c0009d9893ff36695c4183e239b498d9f5f3a26806000012aedffff3aeda00074c49dff89349660cf97ad163fe3b1acd11c070000184b8ffff2c4bb00060c436ffb67a61f07007983119359418687e0480002be977ffed132280062120a7fce3fdc883d53a07188f231efa433034000a0e033ffcd1f964009f313fbfd62d4e8422a00ba1c2718510fa0f82a00024d999fff4a978a0022945fdff71d1792097e95c9e0a823645405813037b6f270f5f7e1f8f0b10fd73af9c326e5f06fc05958fffe7187a00016 0x3f3e4bb3f3c12c00007363f3d4d151b8fcf28446ea23c8fcf58c0fce7f5e2019f4a3ce22bf0e014776fc54613a70f22d1b99f7f3e5b72dba319fbc7f1a8ddcf9a89b07aa9865567899abbaa987667789aa83face82400826b0a8a53825e37a2098ba408ca0978e08c038237248dc08dc6000002f389d848dc656a52a5611b8c6e442f421a9511b8cad4846e3a00280104e4b236d120924949b924b2db2472369269249a4e36e59221aaa955556aaaaeffeaaaa556aaaaaa9a5516965565695aa66aaaa95555aaa590550500041555545555555556a455564595696a5515555416aa5a65555a556661abe96a96aa55055595455596a9455444936d249b49a6d269a4db91b6d249249124824a4926db69229369228924920925229b91c6db4924512480092936e46d052edfeb1100000029c965db5dbedad8d248824a4e5bb7fa022df29ca2f6ad0628c4310c643212a63e129d2b5ad2928c1cc524e520841108642a14d84eb5a45407e3ffc3e72db1b6dc9246e39246e5b6029bba9765679abddddca9866779bcb902ece38cec9618229accb8f7fffde32b2581e824b35f3bb0036e4cb6ee2a8e4c7f9cb6f5d28164ca6ae3c773ed0726bbaa1931f96e59b6a1e5932c5c9b239300045b9518310d11518c06123074000aa32208b31cf10f892b31cf10902181f857896b7731cf10f12323dad88c73c41aa5880ba9c000000c73c4b9e2b8c73c3)⟩
+theorem qto : qs9.rqI 1 12176043 Interval.h5I j1W :=
+  ⟨rdb,by decide +kernel⟩
+def rdc : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 99 (entry 37 0xa52f61d91404bf4c569b4f0e2894c44e8979a591ce9ad229fa94059d3d76fe79c9680783da478a96bb622e904041910b8af682853b2abfe418a894dd9fd8932fc0f94c2809a7a074b9d73bc2110719d46badaf8e5943b48270904d35037361522a9b171f83dcd6b7f34b66a602895334b4750b99a1d87a4c4cf0f4f216669d67ab832dba14371935473098c7edb7dd8631c668403122d1ebb185c9f0488bfad43a4c5f0bc52752f1e4857a975c370168b951215325be398d9e2d90efc669698d41a24b34faf78458ef627882c1cef15395e1ce3cf8adaec30d4562a471e52abfecbd9953602374ca8658bfdc52efaeb5b28db112fe14216d95409eb689c424e22b9f122679d3c9b92f3684e30967bc4c3c4ab040b3e2512582a81266c970ec92272ba5c488df5a7724051d5a711e216aec08e109785c468a041c72306bd2e11164a956148a32f84ec44a1f61d321dbd8fa690b4e600e483ead5986411ceff8f2024f813f0fdf0daf087d67236403defd17651e98646060f1d931c4c778066dda3b0e568a71d304830e0e6daf517072217643c386e696531b9a2df970d81eaeaf469cf057a833d31cc901924851460c356cebe85e0d59ffe2cf1fdaa11556eda9c09ff6745f04a24af51a21a270fac) (entry 23 0x5290b99e3bd331c946527b8c8b5498e36431826c627c20c3e6d185aac30932a60e1f8c13b3981b32500a725fd088bf18597d1f42f81ba5ebf18bcf57978d982ef9025dcfd6bb5b51762deaeb4a65d471eba49e1740b0ae704a5cbe66b9387171e82ae2bee5c1380b7e2a56f3c92dd67b5b8ac8b6d1356d19b2d921f5b0210b5bfc56af6d2d4dc35a7958b4ae5568d3f2d096759f0a0b35889659fa2c91c658df30b135a96159e2c090e57efeeaf9b815eae4abc4b2576736ae8a115c8b6ab805656de7ead78a15a688ab3bfa5655c6ac673157bcf2ad570556684aa4451537732a4cb8545514a821714f31729c4005343a4a5fe914aebb293b48523234a3dbb145948286e345053b09f95f13bf792718684d1f6097932928bdb2406464560f48347d8) 6141469 2212352757604669885147908 0x47aaa3b611cb08dd8466da316117b08adb43d321c610d30861842cc2126d0736829b40cda026cfe4a7d5f3d721df8ced44751c39ce1c870e1386f1c36ce1b070d538694b340599b2cc6b4620b306597e2cbc965d0b2de596a2cb296580b2b659562ca896530b28e59422c9e964c962528920448c1c43d120a98f84879963b8b1d258e42c6f96368b1aa58d02c6596318b18258bc2c5b962c8b148d09958482221d10fe70785039201b4b0d058632c2f16164b0a8585034261a120d080703b2c1b160c8d056a0262c1096069402a580c4403960003 0xba2f34fefe5170c5370d8cd4d1e31b55b1e55f21915591f724aea8191dd05691e390ae1f44e0a00bcc563ccd64cd965ce968cde5959882cf65e5a483cfe605ac84d0a635b084d12645b485d1e675bcf32142bd2ae09a9713d0860b371db74db8e6d7c5733d8870b372db350b9a707cd753dc881542c03374da7565e489dd368d62775e88add767d66795ec8addb67d6e7a5f08bddb66d727b5f08bddf65d7a7d5f88bde364d7e7e5f88bde364d86806008cde763d8a816008cdeb62a05802337bd86806008cdef61a01802337bd872ebde808057f4f4fe3088b15c2d0337dd7a7e5f88bdfb5e9f97e22f7fd767c5f48bdff5c9ed7c22b80d727b5f08ae075b9e97b22b82d6a7a5ec8ae0b599e57a22783d66795e889e13589e17922784d5e775e489e17579dd7922786d5a765e088e1f559d57722387d52745dc88e23549d17722388d52eb9d1f65d8f721c550b00ce3353baa737d5763dc870b38fd46e89c5f35d0f52182be4b50b9e705d0f52182be5b4fb9a6f7c9733d4860af99d3ae59b9f15c8f42142b0339cd32e39b5f05c5313ccb9214530ac0ce834a9ad70217a2d266a5bc84e8f499a96f213a5d22695b884e9b479a16e213a8d1e685b884ea74699d6d20fabd1a675b483eb3459996c20faed12655b083ebf449956c20fb1d0e645ac82ecb4298d6a20bb4d0a635a882ed742b669f98de75a92b3b8b5208510a80bee341b6262799693b4811402902fbbd02d7985e55a4ed20429ef73fb5a60791683b4810a7c0cf6d497d673b0800a7c3cf25e598eb20029f1b3b9756520029f233a96d641ffcbce25a58c7ff3737965631ffd0cda585887ef4b34959611fbd5cce555807df5f3257c7df673157c7df6f2f5747cf7730b1e52574e51f027f872e9415c1efe4cae4d5687bfa3285607afaf28929573807909befc924755478fcb22911531dff6c7a40540db1d825feb1a8f14d1d7fdc56ab8ddbf524d61cc24fff0e8c1441c707a76294f8ce1b822),
+(QuinticData20.tRC 15447047066 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffec9176a001b3bc85ffe905125ffe9d6efa00b04b64ee5a3158a43e01cffffdd2b4ffffecc7cffff08c50fff7a296f006ce80ff726e2f62e1e6057fffd0ae47fffec9d37ffec15307ff556d0580873279db8bc0fd3b4e503bffffc6713ffff7b9dbfffb3d643ffbe3263c04ceadce5c1591f0da6e811ffffff905fffffcd9dffffc5de1fff88b5020143521c2df70efd2836c04fffc3c429000951da4fff909eb6fffca54f700aa849ad6f12b1fd419c0d7ffffff587fffff91a7ffff55267ffd8b5b6805a5f560b7317a1f00cd00c0019e581bffa1b81240085b2d6bff90bf6dc03183620db6a147a585e045fffffe7b5fffff42cdffff9e735ffd8ed44a035e41bfed81a05e0d2e004fffff7550ffffce352ffff9d040ffb485d0303f751ac56861c8e65158037ffffe6c57fffedeb580002818f7fda46b378246f35f9b20f95ef78a001bfffffb9b3ffff8102c00036c843fecb1519414993d2d57d157414c4e0060000004c5ffffbd7060002bf331ff5ed8e920b87b7f5ab3a1ac3c225005000001400ffffd82d50001f341effaa750530669b13d753bae32c5118028000014cf7fffe59ec80015696c7fd1c7fe0838da7e6da67cc42ef88401400001342bfffece4ec000ebf8fbfe686ae3c1f749141d15fb843243e00a000012c5dffff0bf72000a79b51ff19c53da116ac367a7a6fa10221c0070000146f4ffff246070007e60d2ff798a9bd09ada2d0f3409843850c80380001a71e7fff1650480069b9fe7fad657e9856b564d494e639eed85002c000010b83ffff3501c00092e423ff435845c170df720c90d80c16a2600a0000116ddffff481320006ce531ff90e367a0c535286a3c81a84a9118070000166c8ffff3b09b0005a3b3effbb4566706a4d753f17dbc241c87c048000290037ffee563c8005b7f957fd1846e683a1d901a8875bd56c4320340009620fbffd086dc400948844bfd8f2413c20c21abe424ee3b9a20f02a000226205fff56bcda0020439c9ff7b46d6e08f8db3ea09eb2697c05811033f96c52f6a448b630a52d2726fa2e47dd30692d09ccfffe8c48e00016 0x3e3241d3e3012800007173e314785060f8c279c6ce2338f8c5744f8b7f5e301df6abd0333f2f013f66cc13e0b86cee1cfb593670e1af1d99d11eba790e75bc98e71a069986655556789999876554567898719555155455a9ec956ad0a63a2949569384919aad0654000186aad21faab47bfc445ca206111728aef4681a32cd1172824f3f5ba22e564571577eb8ea22e4000088b89455466aa56555554e5b6c6da44900029b72492492491b6924d249249b4db6d96d24924d120924a4926db8e471b69b4db4924926d2452492fff01f0007f837be9555555000555655505555515595abe45555656a95565155aaaa966555a5aaa400050545a5505055554015544100150044151004555556bafa9555515505555449b6da4910092492524936e36db6db4924924492936db6d10e5b6c6d1000001293925b6c96d9246d249128a6dcbb6d5922df194a2f6ad2728c6318c6531d2b63a129ce94a4e5183dac520c418820004643214d7ca7393d416babaaaabaa96aa80db6d249b72492369249c91849bba9766789bcdcdcba9766789bdd90268d34be889e75f8e8bf4e3bef8d2ea2279c761a30df7a0032e26ab2b29de25775ae685b4792259bab2ba306c26f0af276895d86717f631c689698bcaee8940083d6822e194082b3b48236001482fd822e76e8e7e212e76e8867401d67a48c98c2e76e8e0f2539895cb9dba18db800ae14000000b9dbaad6740b9db9)⟩
+theorem qtp : qs9.rqI 1 12176043 Interval.h5I j1X :=
+  ⟨rdc,by decide +kernel⟩
+def rdd : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 160 ((rqL.a1o 161 32 13 6 39 32 23 0x458d17da54023800000035780d328290461b00c6d605df4b41b4a1c9c208ea23e5985300000000ca8fa5e0d1436f890e1b82d6ea20452befe04b7124106706c0a9a36c2bbb2c581ddbdf2eb36000 0xf54b91ceecad426f88b9610b6a09941412807c0d21f600000000003bd94d7017dbfbac05ffbd5c015095ac204b136f9f0dec9cc0225180a6aa5cfdc8600e02e299ca0ddf54024b8e1802eab00926417e435029b4df15c757406dd58efcd31ed522393f8c74a6d4f494a0d5fe0cf59adf370ae375bf14e2749fb8ad0fa48fd7ba20db483a4ae3e3c7aa5c8e774f88ee3e1d5639a967415fe75479967234f681b0e052c2092f12da15e031066c9400000001e7b90b76151c025232e8684f88e27148b297910ac1cf3aef748dd5c006bd6d00a8f43597c5d28955ee7d1c697294c8693e1c609add5830d24f88f521686521bcfa61140c3680d4119207e156e03e5d330147a0d000000000085d8015a50a03ef9a307c22350ccbfbe13075981a6e9651fdc9d3264339d2dda44b369c0dc40830904b89cd657ab13964e1b557328ac0827b10292d417fa42f16fb6877cbc9d8d458e0d36c55f26fc21686459aa1204a1f1736a9a3977b19cbd0b9c33afc1fe7efca36fe9d25629dda465e5e1f2dade947b45edc2bc4dc70a49cb942debb0feecaac7d739aa11d98a822b97a528dd69fae3a5964cff487aebc3728b8b255a95212fdb0500000001f93d013cd7ce957c9ed9706829d86b08a59aa12042f0979a5bd8230c1a1439b3d52f401f9069aa7439784df0392de908a2966d4af219f111e99f349124b65820117ed75d9d5de424325752f0978236636143327a481dfb0c000000002f495420758109ec78e249d3c874b6081540e323a444b098dc56d83e2ee1ccff881784bdc)) ((rqL.a1o 162 16 11 5 24 18 0 0xa393028630a4101a34fca7400bf68654d9a8400222e17ab928100088b85622ca0400222e1365d281000a4104371a28300445c0c96a880c00dac0228bc282002b4b067264a040135e4068fb08000 0xc7380000aae60b8920bf680a4100a410000001b5806d60148203b924cd1425990631f0f61824be455730f618cd14a4107b0c5208290400001b5836b052086d6088b8a410bf68dac0f61800000dac1b58290436b0445c52085fb46d607b0c88b89664a4106d6036b00000f618dac0bf68a41088b86d60520836b01b580000290452087b0ca410cd14f618000a1244247e36b848f25b2c6d667fa091daa414b64ec8889666644432220000000b1245247f36b948f35b2d6d677fa191dba415b64fc889dac3ecfd767f0000)) 6213066 2212352757604669885147908 0xd7d56bcab5b65acb0d5d86aac3516da7b0d319690db446da130d0186771336899838ca9c648e31e718bc2c3ea60cf2fc9177d2ba8b5ca5ae02d6d96b58b5a25acc2d6396b08b57a5ab82d5996ab8b5525aa42d4f96a68b52a5a902d4596a18b5025a7c2d3b969c8b4da5a682d3196978b4b25a542d2796928b48a5a402d1d968d8b4625a2c2d1396888b43a5a182d0996838b4125a042cff967e8b3ea59f02cf596798b3c259dc2ceb96748b39a59c82ce1966f8b37259b42cd7966a8b34a59a02ccd96658b322598530be225cd12d6716450aea855d02a4594d2ca41650cb27c59392c9a9a4c4d25a69282c9196478b23259142c87204210202a0f938782239d11ba98cf686516314b18058bb2c5b162c4b15858a72c5116274b13058932c4716224b108587f2c3d161d4b0d1405e9c2b0a138508e18400c1d120d0905e202b00138008c003e001b000b8004c0020080d04028a0004 0xd16bfb29291aae44def24ff0151f048b5491db1554f185507bc72415587bc8a475687dcb961ccd64d9f64cd56520768d8f3859c82da762cee5e5a483daf60cfa605a883db35fd06635b084db75ed12665b885dbf5cd22695c0850af70d6f4b9b1723d4860af72d6b4eb966f5d0f621c2cdcf58d4ae89c9f55d8f82202cdd757d5aed9d9f85e4fa2fc891582c03377d52755e089de3549d57822778d4e745dc88de7529cd762237ad4a735d888def519c9762237bd42715d487df3509c57521f7dd3e705d087dfb4e9bd7421f7ed3a6f5d087dff4d9b97321b80d326d5c886e074c9b57221b82d2e6c5c886e0f4a9ad7121784d2a6b5c485e1b499a97021788d22695bc85e2b489a56f2138cd1e695bc84e3b469a16e21390d1a685b884e47459996d21393d16665b484e57449996d21397d0e655b083e67439956c20f9bd0a645ac83e734198d6b20f9ed06635ac83e83409896a20ba2d02625a882e933f9856920ba5cfa605a482e9f3e9816920ba9cf65f5a081eab3d97d68207accf25e59c81ebb3b97566203b0cee5d59880ec73a97166203b3cea5c59880ed33996d65203b6ce25a5907fee338969641ffb9cde5a5907feef37969641ffbccda5958c7fefb36965631ffbfcd6585887ff073495d621fbc2cd2575887ef1333959611fbc5cce565847ef1f32955601fbc8cca555807ef2b319515f1f7cbcc65457c7df333094d5f1f7cecc25357c7df3f2f9495e1f7d0cba515747cf4b2e9455d1f3d3cb6505747cf532d9415d1f3d5cb24f5707cf5b2c93d5c1f3d8cae4e56c7bf672b9395b1efdacaec2939d556d1e38c7b1302702bdccaac1935d3568e31ec27f7b29b024c749593887a09fe0ca2bf92d593887a09fe2c9e4a560e11e827f9326925573807909be6c964855c7909be8c924755879fa723919551e3ebc864455078fb32090d531e3eec7e4254877fbf1e909521dff1c75511dff2c71501dbf3c6d501dbf4c6a3e53c76fd71a8f94f1dbf6c663d53875fdf188ed4d1d7f8c623b53475fe3178e94c1d024fe7168e54b1d024feb158e54b35c74093fbc56397054b35c74093fbc52aa8ddc0528d61cc24ff313aa6366fd4935873093fcc4aa88d5be520d51cc24027fdc4adfaa2356f948434d52847211c24027fdc423351c72ff70f8c9461cbfdc3e3251872ffb0f8c9461cbfec3a3251872ffb0e8c5451c7fec363151471ffb0d8c5451c7fec363151471fff0c8bd441c7ffc322f51071fff0b8b9431c3ffc2e2e50c70fff0b8b9431c3ffc2a2d50870fff0a8b5421c3ffc262d50870fff098b5421c30ab5aa08b5b7509083449e1c04508c09c269f8b1b6504d01bc4408808c229e8adb5504d01bc22c1e9d8a9b4500cf1bc22c1a9c8a53f3386e08b06a72294fcce1b822c16284f8ce1b822c12274f8ce1b822c0e264f46e08b028953c1b7028953c1b7018913b1b70088d3b1b6ff8893a1b2fe885391b2fd881391b2fc4e06bbf1381aefda4e206ad383246b086fb879361a821),
+(QuinticData20.tRC 14791046762 0x6585d75965544d34914104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffece118e001acc4edffe963461ffea327ca00adaf8b6dbdea53bc3b81cffffdda78ffffed430ffff0c9d8fff7c527f006b447b36d8d736741d2057fffd17507fffece2d7ffec67e57ff582d538085225a6b64d8fb8a4db03bffffc7a73ffff7cfebfffb51c13ffbf41ef404bbc5085adf6e07c269811ffffffdc9fffffc3a5ffffc754dfff8a9f76013e5741ed5c4ab9a8348030001fa816fffa6d1c50005c1b70fff9d4c2100a6c95fb6a3f8ebe018c0c7fffff4037ffffaa087fffb96917ff6dceae80b9edd44b46f49d824c400bff9fdd5e401128a1dbfef3faec400429f26403198b68da0774009859846000000179fffffeed5fffff3c29fff6a17a201a330366cea20d5202c802fffff7564ffffcfca4ffff8b262ffb7e3b8b03d8e3c3763c0ece6d154027ffffe6ed7fffee91580001c8d97fdc1452d82344129dafd0176928a2013fffffc0fbffff856e40002fbc0bfedab5e3413e5a863d6bbddfc444d00a0000006adffffc042e00027a5edff6765ed20b1d96242ab57b8c4e2480500000158affffd9f610001c8e32ffaf2f3e1062ba36434fcf658eb1140280000140e7fffe726280013ba6a7fd46d5978369a1318a4a8802ee882014000011b13fffee2944000da56e3fe807a1f41e2742455088fab5fc3d00a0000113d9ffff1ca9a0009b8895ff27bb34a10aa385a6746cfbb0e1b80700001305effff3314b0007587eaff81e3fdd093e1f6d1316fdbd510c403800018b687fff25dfe8006276917fb2a2be4852a4129093d5a404684e02c00000ed33ffff4488c00088c223ff4f6e75c15f327c1c8962aa6e22500a0000103d1ffff5479e000657ed1ff9812c620bb8c3a7a395ac2269118050000151c4ffff47d790005425eeffbfc1859064f8f06116997136487c048000263ca7ffef86db8005552667fd4942888371ff7a78801b12a54320340008c0723ffd3b9124008a85a5bfdb8b13ec1f049774422e9424da0f02a000200e4dfff622c06001e166d9ff842745e087c1da26095e228f805811030756e78f7465364b09a0157d2fa92f5c9b06306c73cfffea56f000016 0x3d323893d3012200006fa3d314254f18f4c26f86b222a4f4c55e4f4c771c201dd4a38e22bb0e013756abd3a0376ce614eb393670dfaf1d99d15f3a790e75ac78e71b0699875445678899aa9876555578887200388209fa82060b55a6478209be9f88204720920008206df81f7e0ff602638a30ac18e28c05b58312a48d8e292b84fb7f31c50414c0000251031c52389ec713eef81bfaa5440056abffe6a69000006aaff955a555400055569abaa9556559a59aa4aaeaa95556aa9955405aaa65aaaaabe9aaaae955166aabbffeaaaaaaafabefeaafbea5554156566aafeaaaa9566aaab9556955415545555aa555556aa69540549555555556a55990155555555515aea56db4936db6924524936db6db6924926890012494939258d12e5b6c8d120000929392dd6edb6b646d248924a4dcbb5b19125d08c1ed5a4e520c4208864298e9531af846318c6307b58a49ca4104000844329d2c746528b920bfeaaafafba6aba81aa55abfeaa66bf839bba87677789aabbaa98766678abb80266c71b6685d71d866b30d36db4c2b9a071b71f9aed349802f1ff9f68392dff6ed8f60d95709ff90e83ad6d1b52bda364b801b8605665c5a78026aafabb8000079c6792b173c79a7a87932001379ec792b5220d831f2b52207d5b21b6a4c831582b5220d1ba435a4d8ad488172cf00a24b000000ad488a1ab94ad488)⟩
+theorem qtq : qs9.rqI 1 12176043 Interval.h5I j1Y :=
+  ⟨rdd,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqM
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqM
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rde : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 106 (entry 37 0x4a40b7e47d99371b31ea5e5e625147a7072ed204e73ce78f0b6f9b8670a0c462936292d3e399efa8745cc79df955261f34daf5301481015979bca7d48b989cd7d45b296907f2ccdf7ccf9606f18bb8ad5088c285540ccb6029f265de894a4edd214a29a1b67c50105540127bac7b4a93b746de789c8dd86184db2f4b132690943f713245edea49807c3bd64b78503c425775dbbb9299c6314093c2bb4e6495d7feb4246dbad359216cd4d348fb96a690475fec8592370ea1039198e42eac8bce181ac456c3ce6022798d292111ee6e778880b70a124391682bf218f5194c10ab585e48847b36fde41cf49d1c20b1329cc903d9b86b4811096ea6401b9bcb01fd82beb10fd19e202c7dbbedc783e76cc4591f08790c20f6b187e247a922b5863ce70720d1e43183558f09a2f0e0778b1beec3b64e25121d82b6b338ea9ca59a47494214b239ee1d9b31cc9a57108e4e64cd9871c1e2e9a3889609a01c196de070df757889c6f11c629037356608e1b48aa23b8d7c419fe46aa8b7c4434bb3518b1a12ba1870ce4bf223466076579a32777c96318f7207dc0c59f9f85c61c8b479a306381f5317f2a4ec68bda6764305de0d32c62e799b27d16c973c6f8b2d3eb25857beae0f02b4445a8e1556b6c548a62ef42b450f2076d827200ed5012c7efbaa08f5fb93b8440deec601fbaf4150) ((rqM.a1o 108 16 10 5 23 19 0 0x469f8cfacd53d40767d640e9a84a0222e2e8a11025011171522288128088b897fa4409407b0c3d090282a000000347d85400 0xcbd60e1ad0baf80769c00000048705678147c44fdb2e3b72593465eacc889b64ea41391d87f9d6d625b2748ec36b12476123b0000322164429663c884000036b06d60a410966488b87b0c6d605fb45208445c36b029041b580dac0000d59f8e8ace734503919c9c042cdbdba6bcaf351865a25a8cac4a622e02ef42162444a450e4aae6200000)) 6303086 2212352757604669885147908 0x22b5514b089d8446da1f6d0eb0856d426c20f6d04ca81d840761fe88fcc47d223dce1e870f138771c3a951cb78e0c86dab360e1ab2cd316684b33859972cc916634b31059832cbf165e4b2e8596f2cb516594b2c0595b2cab16544b29859472ca1164f4b27059332c97164a4b248591f2c8d16454b220590b2c8316404b1f858f72c79163b4b1d058e32c6f16364b1a858cf2c6516314b18058bb2c5b162c4b15858a72c5116274b1226088443fa21dce0e0a0695031a0178b0b258542c2796128b08a5841341e9a0e4d062702c2c1396090f042781c2c0c1a04cb01c58092c03020009 0xaa69443aaa466b67b11f19ac87e9281a6dc4cee09ea0e685353286e08ef750af7889411cefe8a14535474097115475dd6b1454b5ed67175507ad7f57c6d561ef61d5b1e5607cd8b55c86465647cd9354c964a5707dd9752ca64e5787ed9f51cb6515807fda350cc65558cea20029dab4fcd6cc961653b0810ab6bd3739b425c789673b4820ab6dd333eb56617996a3bc830a80bdbf4ad1e695c085dc3499ad7121b71d226a5c486dcb489a97121b73d1e695c085dd3469a16f21774d1a685bc85dd74599d6f21776d12665b884ddf449996e21378d0e655b484de7429956d2137ad0a645b083def419916c20f7bd02635ac83df34098d6b20f7ecfe615a883e033f9856a20f82cfa615a883e173d9816920b87cf6605a482e273c97d6820b8bcf25f5a082e373b9796820b8fcea5d59c81e4b3a9756720794ce65c59881e5b399716620798ce25b59881e6b37969652039ccde5a59480e7b3696564203a0cda5959080e8b3596564203a4cd25758c7fe9b3495d631ffa8cce565887feab33959621ffaccca555847eebb32955611fbb0cc6555847eecb30951601fbb4cc2545807eed72f94d5f1f7b7cbe5357c7dee72e9495f1f7bbcba5257c7def32d9455e1f7becb6515787df032c9415d1f7c2cb2505747df0f2b93d5d1f3c5caa4e5707cf1b2a9395c1f3c8ca64d56c7cf27299355b1f3caca6c1935d456ce42b87c1342702bcdca2bf931d3568e31ec27f4327afa4b749593887b09fd3c9abd929593887b09fd6c9649560e11e827f6324921573847a09fdbc8e4755c7a09fddc8a4655879f8320915551e7e2c7e4355078f931e909531e3e6c764254c78fa31c905521dfeac6d511dfebc69501dfedc65501dfeec6ab18f95036c76097f1c5e3c53876fcf158e94d1d7f6c494bfdf1052bf8c463552473fef0e51c72ff30c8c5461cbfec262d50c71fff058a5401bf004f46ebf2204e4ca1b021),
+(QuinticData20.tRC 14173931504 0x6585d75965555134914104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffed2c052001a6349dffe9bbf91ffea8850200ab3ccbed2ae6b0c03e81cffffde3c2ffffed6caffff10732fff7e587b0069bab9b68f6bb1561ea057fffd23db7fffed07b7ffecb6ac7ff5ac1f0808332bd1b403f40924e703bffffc80b3ffff8005bfffb636f3ffc04140404aa062859bbaad74a6f811fffff7e55ffffddf25fffe97c55ffe5755aa028f021a2cb6a71a9936c050001b4776fffccc9ad0001f3d20fffad152500acba17f650d39e3019e0c7ffffff427fffffbc37ffff75117ffdc4b58805aea4a3b22df70a00ce00bffffff93bfffffe903ffffc4373ffeee54d402fa42e6d8e86cdc10668060081a2669fee7a7ab200c2012b1ffc4cb7ea019bc119ac5b80c0982f022fffff7964ffffd0cb0ffff7a920ffbb0bb1903bc5ceef5f65861d1160037ffffe7f57fffef075800011c907fddc53db8222ba0f0adb2447238a401bfffffb84bffff8bc8400028f5bbfee961964133d468f55b6964c4c4e00a0000001e5ffffc404a000238175ff6f6ee320aba0c99aa3893aabe250050000011ecffffdc6e300019ff6cffb3a1c4305f16b92f4c1e127b3118028000011817fffe8dac800121d687fd6eb4dc8347d0c65a2ef41602884014000010b9bfffef4b5c000c997f3fe972aa3c1cee3e15cfbe9035a43e00a000010921ffff2aa32000902015ff34ea57a0ff5471626ec21309a1c007000011b94ffff410450006d182eff89ca10108d53e53f2efbdce110c803800016e807fff350bd8005b84f07fb799e3c84ecfbefa92d4545ac85002c00000e6fbffff4fc240007f4a9bff5ae451c14e8c2a4c8257a905a2600a00000f0ddffff6077e0005e6c55ff9ee553a0b27155ba36608389d11807000013a12ffff548e50004e5194ffc404eb305ff1d6bb1568d226687c04800023a8d7fff0a7218004f6f767fd77ddf88344d29518793f38f1432034000825e93ffd6c70040080f63b3fde0495cc1d5f7786420fff939a0f02a0001dd8c5fff6d0f52001c02c09ff8c9e6f208061888e08d894bf80581102d19470ef7e1317ff08f5434c8faf32a8f105d302a7efffebd78800016 0x3c422ff3c4011e00006de3c413d54de0f0f265c697221cf0f548cf0f7f5e3019f4a3ce333f0e01374eabb360376ae614db18b4eddba71589b11eba790e6d9c38269a057765433445667788765433345677502aa55a65aaaaaaa919914e1998ca8314cc199000034199333400366199000199018a8102aeae7fa3ebab67be800001091abab6e8ad7fb5575737a25e71be0965757212975d5b09b8db6924492494936dc71c91b69269249124929b9249194924d249149104928a49b7248e469a4d2492492492492491959555559a954554005569555aa955699665566a5555551155555695555595a45555554000055554155559400055555455a655541455555559595410005555546aaa99555555555559aa65950016aaa42938da49100124a4924926e36db4db4db7236da49b8db6da2eeb6d8d220000025372db6edbed646db69248949cb6db591a16e739ab520e5188410884429909531af846329460f7316a4a0c410420004432192b6c211839206aa5696aaa55555409b49249a6e492369249b91837888755556789aaaa98765556799970263b6da6379a65b7a3a2dcb4d32ba88de69865d8eac308c02c5dd94a58891dd679765a97b691dd86e57a1aa1a928e982237759a5994d561897763fa368b7740071b971271537719b9c712e001171db702850f0c93362850f074a9419838079fdf2850f4c32e831ec64a143d15916c09707000000a143d9674aca143c)⟩
+theorem qtr : qs9.rqI 1 12176043 Interval.h5I j1Z :=
+  ⟨rde,by decide +kernel⟩
+def rc9 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 89 (entry 37 0x2938059d8ab66a450c14646500871dfa3039a4d6567a254624380a892e57e0e7595ed5809bca95a6b14851d8e91f92799b9793137c38a2409970d8d224b8998f152531fbe249251c7cfa4906557eaa4726404542310c1f3b914908e424885ba130e433e40a84212a96b80905c951864812aece20402932d771fdf2bed48fd5379f147dd97fd923e85f587c1f103c6ab8f6f10e1b47ab29eeb63cf796a2f1e4b899ab0f0defde3077b32bb8c3b7c90f241d9055b6e8eb0ccf19c74ccaf9603a0a9f7dd1cd802c480e55a12df471fc2feb038a6ba4c81c283372c8dfec641a86f4d9824a37537b86a1b7fe57398daae817506cb0ebcb0360646f631ada879070d593284706a2ae71ce34c70775c1a3cc0df60d0b379e0067c2338e033962fe7919a60e9588cae9bb2446457e58ca31a08e7de188c1437c8c24aa0c2c601fecba82f8ffc8a81789529ce8ba5f6f3445c3f18f5c2da9a4446169b087560b3130399858ab46bb02be8a81c215bedfc608aab7ac3ec53cb68f522924b288e143541b4189d7d0a6004cc2ee76e25224f1bc11fb9df5a88a6b689b441ba5c9921ede0f6c0) ((rqM.a1o 91 16 10 5 23 19 0 0x2e8885c5bc29e204214ac6bc03a3011171432e68118088b890803408c0767d39d4b28260d6310347d84c00 0x1d3622948c1a9000979000000283c902984a1f0e7d62bb3874d88ff4bb43dad3225b65a90791e1fe96d696cb48f0dad247848f0003fcd0005322664479668c889b64ea41391d87f9d6d625b2748ec36b12476123b00000001648ed523afb6b0991d674a696e24be5f89df4f7c32d78f77ea871c63e74caf5910b80000)) 6432432 2212352757604669885147908 0x103aa80db402c1ff60fe327ddd3e8c9e8b8f1c4775c3a721cfb0e544716238111ba70da386b9c350e1a184ccd4644e310897e4cb8a45b0b2ce59622cae96560b2a6594e2ca496510b27e593a2c9a964c0b25659262c9096470b22e59122c8696420b20658fe2c7c963d0b1de58ea2c7296380b1b658d62c6896330b18e58c22c5e962e0b16658a5684d2c24511108880383ca81cd00da80682c3196178b0b258542c281a130d090683f441d160d4b06268293812160754032681500068a0028 0xb62295f4d912e613d27e40a914305ea85da44c6107ec049067b12607dd8d498f2300921a04108408d4f4cb85361bb56d2ae7855391bf59d1eeea1e1a6a93c33c710935ed0b0953360d070d53878d8740c45511e763cff1654c7ad973ec6e425587bd9b3dc82465647cda33cc964b5707ddab3bcaa4f57c7edb33acc255588800a76dce736969663b0810ab6fcdecf96d663b0810ab71cdace969e0598ec2042adcf35b365977d653b0810a80bdd734b325877964498eb2cc801402902f79cca5658c80df331959632037fcc2555887fe0730955621ff84cbe545847fe1f2f951611ff89cba535847fe332e94d601fb8fcb6525807ee472c9455f1fb94cb25157c7ee5b2b9415e1fb99cae505787ee6f2a93d5e1f79ecaa4f5787de83299395d1f7a2ca64e5747de97289355c1f7a7c9e4c5707dea7279315c1f7abc9a4b56c7cebb2692d5b1f3b0c964a5687cecb259295a1f3b4c924a5687cedb24925591efb8c8e495647beeb23925591efbcc8a475607befb2291d581efc0c864655c7af0b21919571ebc4c824655c7af1720919571ebc7c7e455587af271f915561ebcbc7a4455479f331e911551e7cdc7ab69120873155464df2a87912c2602bd1c76b5909cb550df1e44b0980af531cad241729533787809bd7c6eb3905ca54cde1e026f6b1a901c9548dd1e026f73198fd513707709bdfc623e5447709be1c5e3d5407709be3c5a3c53c77f9b158ed4f1dbe8c523a53876fab128e14d1dbebc463753075fb71052c75fbf0f52c75fc30e52874fc70fa9e356fd4a35c74097f4c363352474fdb0b8c5471cff8c25461cbfac22a08b94535072093fcc162b50c71ff7048a9423447008fffbfd3e1befc8893c1bafaa46206b13a32c6d08af6a365586da74d8fd320971ac4208408),
+(QuinticData20.tRC 13569719355 0x6996185d75965544d34914103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x3ffdae4b7c003401b03ffd41e433ffd5b268c0151ddcb5935e9a7a876039ffffbd775ffffdb60dfffe27f5dfff00805a00d090462c8f0f7ef439c0affffa5c56ffffdaba6fffd9fd78ffeba60190102c090b638cf52309b2077ffff935a7ffff00297fff6ec657ff8261c980932a537b13bd225a4d1023ffffefcdbffffbd73bfffd39a4bffcbb2dfc050b9ba3d850a5bc6a66809fff90e4a6000f97169fff61a6c1fff915f120151f80bec13b56a5430418ffffffe98ffffff788ffffef074fffba28b100b20085d5ff01a920180017fffffa0a7ffffcbfc7fffcd74d7ff7f3e7e80c2bf394af3d9052c4bc014004b394cbff799d9b4003bf0783ffe66c56c033d12f5576c89a2b855845fffffff65ffffff8c1fffff7b81fff79ddc601af37f1eb9bda99382a802ffffffb36fffffd2beffffed36cffef87eb101d06d4215b1ef586694c027ffffe7517fffefc10800006a9d7fdf6caf78211c89deab9e5095f89e013fffffb803ffff90c1c0002235e3fef7c2e84129a288854b5ee9a044b00a00000027dffffc6f1e0001f6145ff7753d9a0a596dd229bdcf5f6e23805000001072ffffde8ad000177252ffb802f3b05b8cc451487c550bb114018000011687fffea3ae8001081da7fd9610898326dd5f5a13cf8af188201400000f553ffff07f94000b8ad83fead9f29c1bbc9f94cef72e49443d00a00000f2b5ffff3a9ea00084867dff41ff64a0f44419ee692b9f1561b807000010226ffff4fc2b000648e0aff91a58cf086e6b78d2c9015bf70c4038000154e77fff43e09800548a177fbc8d9c484b0c6cbc91d614a7b84e02c00000cacbffff5e994000758bebff6657d4413e2a82347b60e142a2500a00000e5d9ffff6b446000575dbdffa5b7eca0a978df6e336e3b419118050000122e4ffff6154f00048708effc84a64505afbd16b143b1b9b087c04800020fba7fff1ccfc800497cd57fda6a61d83182ac3587272312443203400078959bffd9dd7e400774fb83fe081c8d41bbe372641f1a0f07a0f02a0001b9c6dfff7811a60019e9ce5ff95255960790f5ffa0853c7d1405811029b3f550f87db57e90848a14f0fb545ebef0575b60d4fffed5c4000016 0x3b5e27b3b5c11900006c53b5d38b4cbced725d067f21a0ed75354ed76eda2019b39b4c22b6ed0133469b931fb668e60ccaf8b4edd9a3057990de39790a658c18261b079a9765556799bbbba9765667889983afeaaaaaaaa6abb85cc0475ccc6eefac285cc00005a5cb4e32c52d15cc9135cb7fc65a56950000415554530cbb1a94c323e48000006a594c31a7b27e6b2986114c28f574ee4a98614940a618effea56a96a5555956a46ebeaa995595aaabaa655a995555555455405515955556aa55555550155505545544559555555aaaa940555005155550fff0ffeffe60080016aa9aaaeaa99565aaaaaaa95aa96aa9aabaaa695569a995555a55551556faa429b71b48924824824a24924924129249124800929249248852db6c91a2494524db925badbb6b646d12492494dcbb6d581216d735ab4a0c41000000022210c84a98d73df07bdce6b16941ca420821000222190a6be107b5006aaaaaaaabaaaaf82fe95aafffaaaaf8178887655567899aaa987655557899701a0a6a9a06d7598720969b6fbadaa581c65761b827b2c800291b98962a7e9b96015a53d5e611b97d22b95a6f9c65c8cdfa6e57b531344fd6c6e6159765b6e40069ab69251433699091682b001068cb68254780ba0bb2547806bdf617976c70cd5254780b47ad2e29b8951e013f17c08ba4000000951e08b1ec8951e0)⟩
+theorem qth : qs9.rqI 1 12176043 Interval.h5I j1P :=
+  ⟨rc9,by decide +kernel⟩
+def rda : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 67 (entry 36 0xc6dda603e8f234a0d37743e9af46939c379b60b069fbe596f08cbd552c439b0514cb367c4dc36612b4c1ba72244a8592133490011ee5478a27e734622e92f444c97d099437d1b16a423d09cfc41089d2dd3fdf357493ec03e1e53e34810213dab2ce483d2431f243c9f80e153c1d0aeb23b9cc1c783b1e97a6f3aa27f2e03a286b70839b04fed038c5d18a737e2a7b4437067bc77361c0984b35386be5834c965586345c2a48033f0afa6d3386eac13331ed13a232b85907b3253786fd31f026053318e58a44312e0770c30cf29d293071b77382fbaf45452f09802b92e5d209ce2db59e9782d12c61b42c746602f2bda4fd282b44578a22ab2537b92a241c24429998c08f29127f956288ed4fd6280e6c20d2716e6dac262b0c7f2254a0eb8b240b5981722821946020c3498b31e076b59b) (entry 23 0x5290b9961db3174c0610afcbf185979b442ea6fa5c8e8cb79e496c3ef2d58045a5054b3e1416643b2c989c58d184b0e3a1604872bd9345752b4ade6015b0c9ab49a6566372ac6731580efaae9f255a40aaae86155115aa8a3e54b4c8a8aa294fd5829cad65335f8a60c3d4b591295335527690a48d6d485b728f38151b728a30e9d455dd2893cd50f7c0a1301940e1627ec524f78f09e32793ae62272cea4dfa209b34d934eae266d824c7b509837392eefa257e404a3d1892fb61217a5236fe24501408347d8) 6663449 2212352757604669885147908 0x2b0a95754ab2a55182a6a95064a730531828ee943b09fd84eec26f6133b097444a1c244e11b84893c422420710fe887cc43d221df10ea8872c438221b710d73465c6309117470b14453a628cd13e689b344b9a248b11a58882c41961f8b0f4687634391a198c0ba88553827281210086583e2c1c960d0b060682c34141a094f044781c400b9604cd01b9008c402e0002f 0x17a669c4748b27d9e42e43f874d3864d18616f3404705741ce65d3cb44ce2613d346cda653db49cd66a3e34bcce703ef4ecca783fc59d4730a01c140c5ad4f2ea29c94205cd5b2da55d14345e07759caea176d7544cb31801ed7329aba4c7997f468b818c1fd8326b65321b762c96e04d46ed8f24ba13a1c365c92ef4f871d9b23bdd421cf68c8aff51c75da721c214c1df6bc831054479db31fc61551ef6ec7d591f36ec7f17ac23f725543807a1302702b73c7ab7915cf560e31f028dfb1c911ce55ce21ec27e231bad243735563847b09f91c66b2905cb554e01e82702b9dc59531e7a1c59531e7a5c55531e7a9c51521e7adc523c54879ec3138ed511e3b4c4a3a54078edf118e9501e3bbc463a54078efb1053c77f070f53877f130f53877f1b10aa63870d4e44cdb1dc4a0980af330ea9e367054d36876097d1c36a68d54c36876097d6c2e3452cd91d825f6b0a8c94a1d425f7f088c5491d7e2c1e3052074f9b068bd481d3e9c122d51873fb30351873fbb0151072fc70051072fcefe50bf4bf542fdafe89d411c424fe6fb8913f1c3fbbe13e1c3fdbe24c648e1147febd9dd528c3bc9f83def4a86487b18f),
+(QuinticData20.tRC 12921559860 0x6585d75965555134924514103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffedb4c620019a3c85ffea5dd11ffeb256b600a6c2406c008709543581cffffdf252ffffee13affff17308fff820d250066ea6b15fa64a82e1a2057fffd38747fffed98e7ffed43977ff5f7b12807fa81a7af5ef02684c303bffffc9503ffff8475bfffb84803ffc2141fc04898fd4576b10b0d25d811fffff8351ffffdeb4dfffea2441ffe637a02027d1e56ab8f6b66312dc050000431e6ffff424970000b42f4fffca351d00a590a4d5bd8edb141580b80000001e7fffff9ef7ffff7cbc7ffddd010805735306ad976d4c70ab00bfffffd623ffffe5c3bfffe74dcbffc0fa4ac05f675f556705a223253809ffffff47dfffff6ea1ffff66465ffe2882a603381fc8eb068cca7529402ffffffe2afffffccfaffffeb0dcfff05a28501c243d8d568215c32946017ffffe6da7ffff07767ffff9d6a7fe133dfd820034933a95fb9b2d89b013fffffbb43ffff95f740001a7373ff074ff1c11efccd4d3a0577ee44980a000000155ffffca7820001aa75dff7fe8e9e09f3eaf6e938d7313a22c050000010f4ffffe0ba10001489acffbccbefd057cfb9d9448bc798910602800000f9a7fffec0a08000ea9947fdc145b48303e04659f65178df87b01400000dcebffff1d8bc000a5751bfec661d241a767d72ce1e25a7f43980a00000de59ffff4bc2e00077651dff507cd860e866daa2631372c461ac0500000eee4ffff5f0a10005aea5cff9a63aad07ff9cd9529ea9c40b0be038000135097fff552088004c939a7fc21743e846f8f50990bf75e1784f02400000c0ebffff6c3140006a9dbbff732d57412c5f899473bc6701a2580a00000cc8dffff799ea0004f3555ffad63d1209fb346e630312185911407000010968ffff6fbc100041bf4effcd1ae390558feea712eedaae887a0480001ded37fff31cb280042b39b7fddb8c1782e72ff7e86af09ae64310340006d6cebffdd63994006c4c4b3fe354ff4c19f2644fc1d00132320e82a000190d45fff84a84e0017845e5ff9ed9656070f6e95a07c0622d005411025d05164f930f651f0782eed70fbc3a2fcd050d406eafffef198a00015 0x3a8a2003a8811500006ad3a893454ba8ea225486672124ea25228ea26e9a2019b2934c22b6cd012b367b529eb566ddfcaad7f3ead596f549505db87302556bd76519057775433455789999875433345677502fe55aabafa6aaa92365688d8d417a3708d9522b446c4f01800046e4611bfe441aa5aaaa6aabaaaa008000000001e0009aa554010005555550015554015555549aa595545015401455a5555559555554559550010101055aaa941440054000006aeaa551555669556aa96aaa9565515515a9565159556a5555695955555569549aa9a5056aaaaeaabfaabea9aaabfeee1695556a95555aaaaaaa5500555556a509c92368900000025249b6dc92db1b49124920829372c8d048ceeddb98643210111234679abceefeeeddcba97653311100124579bcddcb706aaabaaaaaaaaaa84e46d149b6e46db6924936d02788875444577999998876555678997015c92585c61551665c865a2aaa8961758554517763a28740259917cdf8731915713a4c13e58591719f887e358de257fdcb645584b1174854a645e489a23644005f9c5f22122f5f82835f27000e5fb85e4399e2a2be50e67661ce02ac779991910e676a3a3853b5f21ccec90a7e07e970000021cceff11348733b)⟩
+theorem qti : qs9.rqI 1 12176043 Interval.h5I j1Q :=
+  ⟨rda,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rc2
+def read(b p i:Nat):Nat:=
+ (p >>> (i*b))%(1 <<< b)
+def a1o(n block ob rb pb sb tb header data i:Nat):Nat:=
+ if i<n then
+  let h:=read (ob+rb+pb+sb+tb) header (i/block)
+  let r:=read rb (h >>> ob) 0
+  let j:=i%block
+  let y:=(data >>> ((h%(1 <<< ob))+j*r))%(1 <<< r)
+  let v:=read pb (h >>> (ob+rb)) 0
+  if sb=0 then v+y else
+   let s:=read sb (h >>> (ob+rb+pb)) 0
+   let t:=read tb (h >>> (ob+rb+pb+sb)) 0
+   let aaK:=y+(if v%2=0 then v/2 else 0) +
+    (if s%2=0 then s/2*j else 0) +
+    (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+   let ajE:=(if v%2=1 then v/2 else 0) +
+    (if s%2=1 then s/2*j else 0) +
+    (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+   aaK-ajE
+ else 0
+def rows(n block ob rb pb sb tb header data:Nat):List Nat:=
+ (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rc2
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def pTI:rcN:=
+ ⟨rdb,⟨⟨104,((rc2.a1o 105 32 12 6 36 26 27 0x666272f20454412078f7bfef7ae3657787e47d90053f9c7104e788486746094e160009f6dcc722348755d31a816000 0x2f6279cd49cc6d0109fda5fbe064f152fb533d75ca237215637c8cb34fc110dd052c8000000003e6389c2ac3347adc5e286ac7d52adf5885f9646535ff7c68ddb4b063a1f2806cf91620075ebc80000000024acf630cb988442ec1f5e88eb518a1871868e3e6389e49ebc6fd960e866831dbcf2d6dc8d0f2ec439d7df200850c054a9898269c45d032764fdf7f9a323bc2c94c6e08a8d2c2d4eb854642adf1f31c4d24d8350e469f22f4219ac23f7184a3e3077d3dea5513e3be53000000002ed8480551f1b06e89db0771fb906b323b04756940085fa8293b75a4d8353f6d582c488b4c499f940ffb1f12cdbfc7635c912231cdcd020cdf3bacc9822afc074520b2c64ffa074639897aea06dd65ce4d83519d982da537cf5e2c70d2a3e179908191980000001068511eda4a3623483d39be09d94822e8e3b5b9d8ef5b3c8d9827ade5129cc87e223227a520dc63a36dbb6db956e72de15eb62485cc964d130a2ced6cfee2c65e8b660b8)),fun j=>if j=0 then 215000 else ((rc2.a1o 105 16 10 5 24 18 0 0x1fdc53a54c4fb41d9f48053928b8111702f12c934f08d468e99a31e00222e0539e440001117018b822000088b803d0910000 0x81e2dea9731a51c37aa4a384a38000000519131911d2cd0c8895b272904d23b07f9d36b116c9c91d836b1123b048ec000000000027120000000000000000000000000000000000000000007fa123b69055b27c889b587b3f7f9b0000247491d1b5748e8b645b573fcb)) (j-1)⟩,((rc2.a1o 105 16 10 5 26 15 0 0x18ee227022000018ee227022000018ee2270220eaeb90b7f74510ec439604040ce0ed4f99b60c2840fb079da37e1000 0xcd8b581724b44eae858171d5d0757400001b2e1c7055a4ee88c91f8d7d5f35799b12b246da489200b92a197a1a75d945410d3288610c00020f97a6da9887765543321100)),((rc2.a1o 105 16 11 5 26 20 14 0x8f8d5bf6d11c448650000020a3e58896309bd0697d8d61600f0a87ae000016bfde5ce76291c00aa49ea3685ced2414005d497b26ac5eea6080086c968d6d2ff924000 0x4cc9aea348134ce1b80000b64cc8fad0c2928c578000001bc50651bd1330297085d628dd745f112c324b8d079216de462747d68765c00026204e769b4b2a62306c0b1764ad7f58e22efb5c36be519e83b310000037271952c8abb29efcbc9e326663acd8d466285085295fa4a765b9b240613a800006dafd5e3decaab865f3a1b07000c2d687cc952a62b00b2faf1a4b93f7d16043da1570002f358a7c8386987949489765e452c16070004173b))⟩,⟨⟨142,((rc2.a1o 143 32 12 6 36 28 26 0x2b7b7ac84a4d40adfd8d2b02a668f98350e59e980154f9c9be020f8a60de1ea9a64006d9b68fcfa21079defe3a983400000000dcef3005d9ea82b9a000 0xb18dbb2db8fe33642d75d2d0f6c610c3e71350196941642026e748361c89ebb2bee42a4e231ed3e781b6bdd5a514a2bebb30e9c2ee20093939fda04612867c0000000007809051d212eb792699227c425e291044a27180000000024647a827765af15b150609342ccc3669387d2707ead5e37ec6dccead8e884a1ac673cf1e57809050de24c2e88d7a2ffe816586ab0f396d6fc455b699faa252742d7c8a4d7bedaa54ac56aa5b92029f5135da1a122365ea1a2089d2605de02414a8131dc55c1c99366c11c79634b0dd73e410055d000000004272f0661ea83d5ccb1b433c8a6265639970352b83685ce45d9bc98ce8131dfa4a6529a2f452ac781a0bf002cf27ec7ad27d47760dbcedadc6db6896fad5ce73b3655a1c13c936c223609b41dae04c7626d7b824aca232f93e91b25c90cd48303fc3600000000499a0449030b742e1546af21417a2eea973dcce54d77dc5d7f576d7b577d07d88bc49c995500a55fcfaf8f1eb79020bd1306bfcadbbf6d66bbb307b456a0a9157199af0885e5206d7b8e58ad73d1bb14e3745f0ca6b4911e1532851c7250cb6fa01b64db02cd4e402219e000000004a79b03fc3a021b5920e741a4581d561f1e548a6c25f35b5de10c988e51f99e988a2fb73ac2a219f2ea9a937e2bfa6cdc678c7f78e95ff7282b6f7e3e3893447d62b5ba)),fun j=>if j=0 then 215000 else ((rc2.a1o 143 16 9 5 24 17 0 0x4697254f159df088b8424ca903e135e47060467c0222e0c090e4080445c13cc5c810088b81f0d39020111702d0372040222e037d8e40804d79022ca4a000 0x3a0a000047623b0d62476164e6b11f3a8ec2826b273112d6239feff40c0ccdae2d967fa1482b222014f000048e923a36ae91d16c8b6ae7f96000a1244247e36b848f25b2c6d667fa091daa414b64ec888dac2ecfc767e0000)) (j-1)⟩,((rc2.a1o 143 256 0 5 26 0 0 0x40b02413 0x112109abe2267862ee1021b27cb25ea60db6b1f31545ea69ae4553e82e40e6409ad722dcc653d5088228f1361644e24c602a04815eaf6f99d66bb8)),((rc2.a1o 143 16 11 5 26 19 15 0xb05fb41bd285e8e86003503550c58ad00c7520529f03aa5dea2dc8c101086f788e2390f25b600bcadfa1e5e40d452c008f2cd84e93bcfe4a300716bf2f6c5333249a005cab37aef36dfa41200000cfa6f20bd629000 0x5c12b67ede01e251cf3dade885915c143641181f051200000b6829755c0e3ba1bdf8c1a58e921e0ea6e595583bac8fb10900f900001b41a2ceefcb1671236803ac85b2ec8000038465d10dcb13da67a97473c669e08d2b46d19b962b476fca77551a7330a0532c48258c5482c0000f07a23c55a48b4f09be6b5931cd520c917c18000252455268dab87e6ef6d2e724682007a0f00058b4d446bd6654ba34a9fec948164560b00038768c5aa7d5e9e8d6b8926a43210a00092860c5022d944a74ce5fd8884e1e156680d15dd84690cd57a23df84855000010b2c8473b1400))⟩⟩
+theorem rc5:pTI.ok 1 12176043 j1W Interval.h5I=true :=Kq
+def pW1:rcN:=
+ ⟨rdc,⟨⟨128,((rc2.a1o 129 32 12 5 37 29 27 0x220a066da40dc09bfeb44a722e582b0c818867e7800000005bba3fb05f96fd345d640092b7cc2d30d9e10a98b01c70b00041a440c4770483759958596000 0x968bf878bb58d7dcd3ecacc0cc0415508cd1a2001b95a8400000000266070e0e0d11343578c2b4a7e1ed29d7f54844d25ec00bfb5c1e5ca719d1427c716a968bf8ad4df95c52d7ef5ec61a163face923405af62855779b2fee714b367ce4046c11c5217a3378633b56b3e8ed4cba0df317ad370f6aefdf624b45fc477ab216f1fafa138ab040a634b47cc0def4e002a46d4400cdef4174b69d00000000245e8ec2ff03f02c58f6522fb29619242a390fd8c24afd18aa6e05ca5431a439a8176d92fd1d68063b20a8a79c0b9502811cc6eee5713354d5b19edb8f4db1bcde79bc36d46f7c342a66bc65987c5caf5642c8c2ed16b9bca87e77b8bce5664f033782e3b1acc3f0000000019c41d03234767494a3625efec5d734bcc3862b2a89796f98a789877b5fd557c2ed155ce53a7cd82c19de071a38e71fa5fec31a95efa35baf1708f0f195382f00d6d2ecd563fe7e9715e146077d8e7b4dcecb233c2ed168e67d3a6d1355fb43ccc51114b31c0f90d000000218f31c7190ee3ef5f79a1b4c4085556e9d553d2a323c96c0e67d9391861eb7837ecdbff1d7eb2c502ad68fe612c08b3242166ae8704223bc6d9cea26c1dddc926d799f5a)),fun j=>if j=0 then 215000 else ((rc2.a1o 129 16 10 5 24 17 0 0x5290b9030088b84a4f71030088b841c3f1030088b83938713a20f6182a44514510c8851b74a9440088b814e791000088b80c5c11000088b803d0910000 0x27110000000000000000000004e2400000000000000000000000000001b581b58148209664445c1ec30dac05fb42904111706d6029040dac036b00000ff36ed60ad92f23ac6d60a475891d600001fe69fe697eceff349f80dfb3b7d37fe68)) (j-1)⟩,((rc2.a1o 129 16 10 5 26 16 0 0x18ee22702600000c771138130000063b889c098000031dc44e04c000018ee2270260a823c9e364a0b03e62e5ed5040581f707373c10596111c39fe06a2c00 0x85d000028b351667a19a2cccb7fb5d0a0218a7274c35f14496533b61e0708589770f5e0342588918e414a198138000cc33098d97cb6e6b4597b0d700029ca69f4534d01f3c8da6976b40727)),((rc2.a1o 129 16 11 5 26 19 15 0xed6e6806f038d33a1f54955b876101b2f0415590dfea65500000f5d3dcd6d78845000018337626903493309e427540e6be6c092100576a30ae97b85e419001ca9d7d6bf7dbc60d00000a37c6e853a06800 0x4822248ac8ee2db33683f86819ed4834ad013d012400002171fc52075779e7c6bd5cd11bdaa017ce58135a19306400009925e57c0001a8b5b8f4c45ccb12cd37cae97f3cb96eaa79978480a765fa479725910000a46d14a820000067c630c8d129a55a998fb96f8f9e29983d4e3c4397dc27931a276291b338f48ccfa356dcfe4751b99afcd8e4c57b9438f5471fb09828000a0000025f11c788e3d95ea6d1e2dfccae89623c1d07000a2b6562d8cbaa2bb6c0bba4a838ae6262ef0001e23113933696314e71ec48d60000549d5199510ea12d846dab675a79c94dd2e9c5))⟩,⟨⟨126,((rc2.a1o 127 32 12 6 35 27 23 0x2124bb19749341679dd37fd4572903cbcb669980e0b153f11c183bdaad4c8c1b000000072e2f505ab4e8d69b000 0xde56a3d6ca4a616d9b8036990cb671cffc5554c55f61646c7f6e363bc24001d32d9afe552b803921b2555861eb2015f347b1b909d65617a14df0a142c9f8ee111d768520e634bffc0c4680fc60acf6c54309bc0545c08b5c6f7207bbc598306cd2adad05e9338d1052dbf042043e75c9303767706c02b6a81fb01fe8af76014dab5c600a39e13d0000000008ccf75d7ade2f3b205cc8390fc0ef1d50112958000000004d2c40718a4c43a53f1df055cb60a693eff649473e6a656509de4e70a8ccf8067ebc7eb1681eb0640a2cfc2ab76e81d2e4cf567abe754edced8fb4059be8485ff7d7908d200f1affc60da8f40ce333dd872a9354e485031c3e11c5e960d638b0425d00000000053d40489c50c10ad165d7922ead13138d140ccc25130d961f3f372a96382e8b2924d72a07708ad0880b7a860c00082c5bde7c89098c82b7fc4444abc9348b0d34ba0c1908c1da372a941189345623f99bc31df7283fed3e04879de041ec98023b5a8000000005d1de03413780f14478362a1b0a9c1ce1e8964852e8f88d7c0fd21f9d965376204c8de249db594e4551f5a9fd01bd6ca6beb38999e73a10d7019f9263a702fb9475b358d17c48299518afa7198c49a20)),fun j=>if j=0 then 215000 else ((rc2.a1o 127 16 10 5 24 18 0 0x861121f3689f0826bc8e399c504411170626b52022088b828aa290110445c100f548088222e05e4ca4044111701e0f520220ad2d0459494400 0x3227b3fa874b4d4317df2a704a447f50d4315381fd42a702a70000dac2644414d70000123a247436ae48e85b2280e57f9691d0a40ab644c87edab80002891e891de6d6448ecad939b586ff3891d6d208ad92f910c9664b2218c8860000)) (j-1)⟩,((rc2.a1o 127 128 0 5 26 0 0 0x40b02413 0x97c432288a2b11c22247dc4aee819c303b520863c12ba8295b05a820c49c1a86838f3079b2102fc22528488b098e21415c2a1e85c090c7a9fae83f9b67fb390)),((rc2.a1o 127 16 11 5 26 20 16 0xd369a2a6561233e25500000152b45e13c76942008d33fdf1894fa496dc018ece637661bcc252d004b334cbba62fb2148c00ed4c430ecb891c49a003052dff7bebce990480fc4959fbf327a589000 0x11fa8a04770596c117eb3ac8df85aad447e98a4f8119140cc6000002630212591fa700031f93eae6aaaf1ea71d681fa97fca369e6b325cf0b644f54d0940a84b23416fc0000050118ebc5e3b8d5063ab7f4f66185d03000010c87a7a59e70c2745cd6ed9f1f3588d919c1a0002726d6b391877960a805d463538378881001000018188e64f42a9362adcf21ad34b974580b00044869c6bb9e7f9f5e0bf976c432008000b2d6c520cdbb33835423e8e93bc23e7a834c1bb15520b0b47a000008a243bfbd317a53b794834))⟩⟩
+theorem rc6:pW1.ok 1 12176043 j1X Interval.h5I=true :=Kq
+def pVE:rcN:=
+ ⟨rdd,⟨⟨142,((rc2.a1o 143 32 12 5 36 30 28 0x4a704457250e9b509487a611dce01512bfc32cd2d9107cc64a53b28000000006193343147d754367170004c6e40413ecd020506185eb970003fa2f05cda5f43321e49b97000 0x39b3d2d0a08e7680aa39c2000000007997964ade97269d3f32f7367a5fcab1a102c32668984b5b8bc748d40de9214068734c76e6cf4b86493ae0a10074e89fd64d42a9b47e0904693811836b80000000036c84c06a8a28871e587c5f990e8464bb2f2f873481e50113d283db34aef7d556493af8b885a999f2753c90e12dca90144dccbc3755274b8f3f41b5ba8a260b3550cb56de795a01530f8d2f8fe6fd0423b7a1dd83c09ec9275bbf0095afd1391a1b639cd19ee08838b04da37a809ef6d2fd6362f07dd5ba26eb57273d055621ab5637bc7598e4075f4d177675cef871a7a007e181788c9a4ac9d1b24eaf88790c3d0f44901ed94631cb323c59fc21b6fd49000000025044034b4736172bf2749b62bdcc52902df0095a5d6db972a38b1821f99c19691b3a8c1189ec000000010a40865c83022f0b9bc1a567c36c8a2b25f7fef61ec737131d6dc0396e143100525ffa42beb6277f6e1309b366328f3cae4f39f51f3509446bf21cda752db6d493696586b6dce6044907d0af8917ba08bb050572de000000032a403c11513d8be4b0504f0d77224e04402ba482014d1b43628aa14604498e6bc59abff9b1e8c361032cc4a0959dd93b81a447c4c27036c09d04ceb4fe87633428bef5e57a568302254)),fun j=>if j=0 then 215000 else ((rc2.a1o 143 16 9 5 24 17 0 0x4697254f159d1088b8424ca902211170738252044222e0c4d6a40885b25128d5ba20088b81d73110001117029cf22000222e0317044000445c01e8488000 0x3a0a000047623b0d62476164e6b11f3a8ec2826b273112d6239fe71f2445da7e116c9acd1671efad93111725b2616c9800002d922d92222d96c90e3da)) (j-1)⟩,((rc2.a1o 143 64 11 5 26 16 7 0xc7711381f000000063b889d26816a5a2f4633d86800 0x557e3608d5ac767065dd6c87afa6010a858ae2b5d786f8f953d43ed7f7bbc03de6ecf74a7911bb9d5ee65307f6f9c51687b6dbc90ec2f937dd1f57fcc7eb3f27f4ef6df8efaddc75da767eb0f36cca78cba6168e535e22420c3e48c21d0ef062023809980002c22e121a1568ca471e3dea489914fc4968d6cb0cbaec)),((rc2.a1o 143 16 11 5 26 19 13 0x3d5f4c59551c40a7600757c464b674c74195011d2ed81ddccbf25c90310b528f85366d94fc000109f9652eaf29ac01a1ac04ba10303948805eeacf8eb0b04049900002a5bbb6c00d9a3002ecb0987067da26000 0x126481f6771a39264983b19f349a4b3c151814b00002081ff1265617b02dc8ed0e7ad1fb128a06143b31bc06d0000ac2a261656530ef9666c8b6d26a3c755a68c6283100012c95ab75b287cb36dd8316a82125e8ea1c41e0002526d6e396e857178755e076990000047e2d1ae0342ef88ec950d965a2bc23457206ebecd932241cb7456dd286a398de19795a2559052dc710dc1000154362f9df03803ad92a039920480a00024566961ac356847622b6b590a8d91556809dd4166000278a271608c2f562000593a87d79e6bd62a605692d8843baad10c779e455c))⟩,⟨⟨111,((rc2.a1o 112 32 12 6 36 30 30 0x85ea061ad6f474a884e65ea6829001e341e262c70cf0aa4df5ff9e680000000007b763fe178e7ae4a74b800084bfa0a244bc05517114f97000 0x809b5d852c2bfb4b06bea3f8000000000cbf91fc251056df432cdf5962c7cf51809b5d899a1eee4bad548832b8a5aaf8baca558cb2b6f2de9f8f0cf5809b5d861dda02302a2e93c01162430000000006044eb048278e5231c3048e195fa9512a3a09b3143c88aa3b76aa91139877afcdf14a7ffaa3898162c9e3f4e51dda015468458201b0a2f087f1c27e27704b60c5351163cbedf8124ed5dd386a2a94b11ec9023b8564c773fcb211b4fbb01f607b5139a7cac7768090f602ff4e74d8f46ab01d25145f8ca6cac50c28ff8340e7d79f848c6e3f111e208000000001e8dbf21f87bbe185d64010b62254abb3a6269b7c2b3f35de124fbd98154794dac14da196c8e5963c691b8215bf36324c933d9fae30c56a51ebaaa4d04772330e7c7e9bfd6b80fcab99814ddec05fcfa2c784edc9b54a16f1aa28c1ec1361d371811e2980000000dbea0d72dc4520b901d2b334472943acd91f93411134a2c70f8c571bb0446f0ecb4ccfb0d77a8e2b8754d1c7da9be7bf2dc752510ec49e4fd953a8730b64273cd15163b8)),fun j=>if j=0 then 215000 else ((rc2.a1o 112 32 11 5 24 18 13 0x20f152b60a4f8c144bc79295f4be22900000b93b11758a48000001117007a1220000 0xb152a02bbb646ce2c5f9645a798454a76c8c5f93cc1db2279827980003ed794f1868041e6309748465034c82d5925399c6c9462cde9f9226bada17950980d3ecb9b518ce346b133c98a45d167b8e0698b8db3ce922fc5de71a3a854a000007db5dc84b19ddb06a26973844f9b90958351089f2c1a8583500000308318418918930830f28f48c49539561061b49b7947a15a19189276a7a9caad7adc20c2affbb81fb1101d06137207)) (j-1)⟩,((rc2.a1o 112 32 10 5 27 16 0 0x81604800f80000205812003e00000816048117023a4e0f97553800 0xeaa4c0148573556a340f5eb3bc0ac65a72672c923e1f37d59cba687578153912483eacd0e29c87d514e429c000024f18209c035e513253a98a3716e0148f36785acfaef7)),((rc2.a1o 112 32 11 5 26 20 0 0x8553d4f598725b822d5de33b06aa4604b953bb202528780c83cf5014ea7800 0xd341a88c4ed66bd567ba6b9f3ac7d1a8ecc6775fbc7372a9f487cd17e503232c0000f273ee0b47cdf4fba43ba5ada903e97a016630024b43f32d5619bc500000106451e87c2a95734b353d03043a2a48ad04c3a64e60a4f33a4ec594d26f6b74a87653a121ab8ce6da5a5fa067f6b30f27270000419e3032f3c4b3a762be77986d8f9a2a4fe8b9b9ecdd1cc4bccbb80db21e9a89699ee979517c8b2218108d76ccb6c6e161ed8574b74c88741a4f36a152b7e23aa522f2592388217cd20bf4f00000a01f65a3083e6f0d651b6db74fede7d7299eab117db27a52d2209e77afe142b84594000087d2e5690c97ccb963832f20de6a550d4a5b14d769324ff7))⟩⟩
+theorem rc7:pVE.ok 1 12176043 j1Y Interval.h5I=true :=Kq
+def pXM:rcN:=
+ ⟨rde,⟨⟨136,((rc2.a1o 137 32 12 6 36 28 25 0x21610145aa2d60ba6cd75ee07e81ef5b88243b380000000c13193023bd98cd4758802b1914756f1303ad81b3ccb9a00000000ced19b05added639a000 0x2828b9a497678caf1d4f805d7d36fa2473ca8f81e861e79f833c4e4ac1520970c582800000000786a3c4a7423268bc9e10c31b438b0a4eb9a012edaa40000000049585f086bb0888d2f250753cf22559c22d3997453a4964a81646c954d1f47fb786a3aec389c23652972dd41ae877ab63ffd5a06af52ea6625f7da602bc0883845fc59b02eec51b769a5648aaca7994ebb0e9232d59d0f0d478ce911721ecf0c94732ad4d782aef0eb7d02cc580073baa7594e74a7c742a2276d05040dab280f7079429a2e5a3a20195397c3ea05dde4cc02cb7742ba2eb948c68f44bbc64400000000fd313890302f78c686c8e8722457562907834b1faddf4f2f57235ccc3a6b42ca5e24bfcf49a7f59d222e2e2cad3c6bc00d216b2319c25859c14bdc7f0f5667920389120d720d2cf403505800000035b66145d1c4f2208fbf602cacf475695d23f472b7969640788df63c5e5b4ec05cb7851ab10c32b20d06bbe11e9705384bed01523f011656a76d58b61686a8e48dbb60e63e302c2a2a0827fd316e5b043bc1e608b5c4810ad5e01474a4000000004c270088ad3057ae2c2930b5108e50060e51121453e0aeaaad376230511929952ab1ad88bb2e72e9272134f2597e87b2b084c0c1780635f9d09a08ff85b562c2)),fun j=>if j=0 then 215000 else ((rc2.a1o 137 16 10 5 24 17 0 0xc3cd4b85fd42f088b843e6d102f088b83b5b5102f091d53247193e00ad2d257efa44f088b81e848100f088b815f90100f088b80d6d8100f091d50459493c00 0xec54e8e99b464da300003b15762ab13fec54000a248891f9b5c48f2b659b59bfd091db482ad93e444dac3d9fbfcd8000c8864b325910c64430000091d491d46d5f48ea2d925b57cff3391d452076d9259107000a248891f9b5c48f2b659b59bfd091db482ad93e444dac3d9fbfcd8000)) (j-1)⟩,((rc2.a1o 137 16 10 5 26 16 11 0x18ee22702e000000018ee22702e000000018ee22702e000000018ee22702e00015c17940c5541e0125365398bc942d3000132df9d8e050910001417ba2934308f0c41c217a7d6643c00 0xb3a0d7410ae129f90910f828d740c658a570948883a062b851d030e820000c013b5c91ed00072dc04ebc1bb9bbb7bef79dc76ee0000155aab00015556c6f5b8cfaee7a75f7fde9dfaf06e3ac70756f2272b0fe340e00019a46380)),((rc2.a1o 137 16 11 5 26 20 14 0x23929d5315469ed0457d296dda598a26e0028bd00415ea7f085d5000010e95e281ff69430c28ca86e66f4d1493100000c923ea2707672300cdcb8466d2314449a00b9cb552f00dc9441200000c68372db6669000 0x15612f424838a9e5c86f8d7b8c019cc36f000003ddb84e3472f3940c301c3aafb3dd12c4462089000036c6b67bb679707997c0f33baaedc966827f87903d00015cb133ab99d2c362a714e716190a86102a76849a06b58d2d22c337b9897c6135d000005e47ae66c2145d53f88c2731b629ac31d09c53074dd992146442a7059300012000001621109ec85185c0942d3d888a50000b125475d1d8c66719a4929419dde3ce792d6f63db56131e8d409baaf3f13c4e0b0003064775eaad6e9e7d4b6906841200900092962901721b8d7d5c5ce0a695757b6c540f123cf3d8a4c74d25cf865ff0ce500000489b24057))⟩,⟨⟨145,((rc2.a1o 146 32 12 6 35 32 25 0x1980318f9193c2d3ea1d40c721d80458f86b37634839e7a600908b4c0c380a5890939be21a6400d0cbe01c4e7f91a09829f460d00000000061ff6a44f00f6fc9a000 0x358d3b4351416abe95397c15796dd5ed8c534d6b320c7a5ef300000000004e1e4581ba3c6a223f948b3211d391799da4240525201386c2e596b27be0ef664c260e92ad9e3c537ac69da0b3e31ea009f804ab17664fe02f92ceb04978e6c034c76e0000000006611490524fd4428f0b74107f19ac5e633681f3ce4cc9c99eec2f1749e8db5b7093e31e97913e6fda4b03c18140a3e555445b4b9767848e849dd3ce0cb598a8059d691f02627b7624d689ba5757465483b0968a4ba74d272d1cf8c7a77568bca5177cdf3c14b64aa1e0017921f02a91cb030373800000000f5ef8152ce30c6f2e0576725210b090b6296f3ae616d22cbec568bc099042bf70e73f9f2e6f88736fda4048279701e3a6f04f99e0e47276a9b09a5a2a64f937a8a14989f2d7ce6b97ef55a2f375a9a87641d4543995d2a53801796c50ab68f030e1900000000f5de055fe80cb48f16702d2214b42f29643d3a804bd9125a9aa869191d76f25e83c83c8f403699034ea0bddda61f6da8da8da8a4b1a536129e4985939c6784ee787201c45a9a875644d91153b3f36538e8a518691e19e98530b760d353fc1d96f103495d803562a000000002fb4103085d01b4d570c16b504b26f01ae3f149174752f2d484ed32df48b3ec95d6e7e673cc11e141d68a9015277d4a0b279663205ad4dec7262b52c717fd8751591354)),fun j=>if j=0 then 215000 else ((rc2.a1o 146 16 9 5 24 17 0 0x14726050f8445c249f0081f088b840b28103e0ff3471045a7c0222e0c090e4080445c13cc5c810088b81f0d39020111702d0372040222e037d8e40804d79022ca4a000 0xc73800005b2c91e0dad123c123c0000535f67cdabd9102d91520491ccff21b552d8c000a1244247e36b848f25b2c6d667fa091daa414b64ec888dac2ecfc767e0000)) (j-1)⟩,((rc2.a1o 146 256 0 5 26 0 0 0x40b02414 0xd7f0578f0a19e0ebad135bd17fcc1c9db213eb25dfa2a8092f21933c28386373d04741a56464654ae754f8845429358ca25d6b2620c166ad06b4e06feef748fe7930e7dd1d8272c8713c8bb4b9055a94f6a999799e388a2d98a77a7ac1b6b0bc6b55d5be9f4c7e12d1232)),((rc2.a1o 146 16 11 5 26 19 14 0x6a25ba4fb06b779d6455fb3d87e705416994db7a2c60db404ea4be33812d51a32406a9858f325830b39d80ca2efd7e8a2dd8531011f5d662d8d6af0d480220b650bbfcc41126c037165ad399d2bf24900000eaec766ed809000 0x55466594d657f864f813e71d9b76a8d40f1596469945e9028d000015b49fc2ca64fdc92ede58a4c04d6ee492e354fd182859e0ad00004788b6a02300cb559a7cff9ba0f681f66400000359f300d9fe9128ce9e8e4f20a4e9cfdcc60207828fb70000050240d0375831a9e7822067875226788e215f7fc9e0658268c073ecc2e99e9f3590dc1a81c000242555fb398000a669a76b4c21a615502b3dddff033856c1fdf82e8566f5d4ef0da3cddde7cfa591b4680d0004c9eb94237e2b2a92c31c8b4409404e0a00030687dde63b3793bd03aaf049a1e6207275bcd8c004fe74f1ce28a5c51fc000012dcf95923798a))⟩⟩
+theorem rc8:pXM.ok 1 12176043 j1Z Interval.h5I=true :=Kq
+def pXL:rcN:=
+ ⟨rc9,⟨⟨42,((rc2.a1o 43 32 10 6 35 25 25 0x9d926fdf51741c43a82f693e11289ac1227400 0x2efad91db8d6935341a7c0e41a4dfd825a4f9bcad6e30ce379b093113d3f1a0e23f8441d9ddea07d29e6dc000000006793071399cb0ee242ad214df12817ebd910b47213d5863d91c5f12e4411797148169579c00000000c4a9ba12f327012434218e5441e2a00e6f4679305e3f84bb56568a665334627a9e1e4244a01543df98f85ebfe5ac83ae66ba9a2b32f4effec2e8d31522531b3b6b072eb5d9ee26e4cf260d9)),fun j=>if j=0 then 215000 else (entry 23 0x14a42e68a064cfa6a19c18f331c9465b070ca4f71927c0320b24638d90c609b189f0830f9b4616ab0c1c3f1816502fc6165ebf18bbe409738252de7925abdb4b35889626b52bc4b25677f4aacd095154529a1d2523234a241893f2be273a964cdb0495f9012366823393244d83c878d990be6e213880422ca483d091) (j-1)⟩,((rc2.a1o 43 64 0 5 25 0 0 0x31dc44f6 0xbd840847c83666012eb3860f3c1d8ea48b817283214b60f332d580e5eea4021cd20718516b61703b368d7fe2c876a19e9ec9313bd54970b48dc84b8737028)),(entry 26 0x950d63280e7d8aaaba62d20b98bac8b83036954c6bc87331cd98d2027a35db364dcb53638777cce6e9313af634cf0ae8b3df076cfea2db41556150e019a459a2451e907d499fa712e377b4d6fc513d18eb51120754b4f6f548c57958f02757e373d67a7155be4abd78db9360da2918f202e66fa2e5a4371f6a6a6b1adb3fc6c180a1b1b4a96cc2081b45a91)⟩,⟨⟨131,((rc2.a1o 132 32 12 6 36 27 27 0x386ba798121e208f862e98732738eb33bd6e1fa400eb5529f236a709abbb3929b6e00000001b6ef4105f43b7221c3600000000eeddd104488583f1b000 0xea0a913a47cedfff50a1160c800000000a323d1d8c7cc91d0dd882c50ceba853084a7ad400a8cc50000000002d880fa10111bd63c036e78ba44480a078e76f54745bb4d10375cdf25d6d5c821e0a5a323d1c969c13b3314b644c69bdc1fedc6af061c74117b7a37d2b9f5f87c25eca546b5d5a210979936154ef7bf62cd4b0d7a18eb7c85edb7d5e25191e8f35464a2467a8db47056ca86121140310ce20000000089d5a84660c31341b642ffd55067d39a8f85f4626ae37660a27e0edd16223cff5154649e6c2b562db88537bd2efe285bc1e91fd8f1e62931a4fcfab8a49ab594eb2af69e854f529e0ee9bc89b70d1efc1bb58012a32503ab0a8169abecf88c7a8f18027d8875b1fb56d05689660f9f760bf1b65d034335acc5a45a0b7215ab25d35cb3a3a60027706492a8e6a58a0c7149532795a39882814a6610e24c438640529a84921338783000000012f795026aa72e3b12eed502b98165ef34c7c58bfb9363653ab0a8158c780f11832a523366e24758a4d91985992b0f06a69de975030f09a73f93f5e14afedeefff60a74a7cbbc549adff5bf8c4d0177f8ec4d044b476712d92667095c12da056da730eb6c4a392dc30d1edc2490f3d2fc0d54a880000000d9bb3e36e1752a5f79adbe109a463c069)),fun j=>if j=0 then 215000 else ((rc2.a1o 132 16 10 5 24 17 0 0x5140c9462088b848b549022088b84029c9022088b8379e49022088b82f12c9022088b82687490220b64a1a1133451088b812c4b10110f618021b114400 0xa7f8445c1117000009f845b26b3459c7beb64c445c96c985b2600000b648b64888b65b2438f6a22d93efedac0668a2fda16378a4104b32222e0f6186d600dac036b0000036b036b029041b580)) (j-1)⟩,((rc2.a1o 132 256 0 5 26 0 0 0x40b02415 0xf99c1ca8a18c220efc808cbfc50cda2d9dc196a58e02e47a8504279623d829339cca43c4575502e45f9870b8cdf386c30b38b3c9da7a0f7aac810c54321a22de892162295e7f502ae2ab0e96a62ebf9f465068b51eb9bdd16e95687c7da47b59a8e3975b1bfb781c60b4ef2d19baa2f5)),((rc2.a1o 132 16 11 5 26 20 15 0x25dbbd04cf4a774050cec365ebcc67e3f280e3b576b175bfda9f5801dba7b41c520b2ce9000001283767300127b900ee6867e35d03712d70000054477c2bfea266c020c9bf8fe8e33e092419b74b9aef9f1ba89000 0x6f5eb65800038dcdbc229949f08f130041aab28f938d243b83d801ba00000d7064d1c70b186f7f8f49000035c8c2c20f84f22b17d7ccf1756443c733850aec758ca000d1d2786a5159bfa40a71bd05b000004a2afd0c74a3903f28140064a06ec225edd79cbcd781a2ed7d65c9516e9592ea8d22000043d4ea024fe36cbf5dd4047e4e6587a6836c438408220000b45d1b423cfc2433800001777b5c63b10d36cc346e2c8c65df6022265cdc14336b4b4a785cefbb11e7d4dc4ab375b854640e351190600c0004088a295289844a3812468cc077f0000003bf84b1c9525ae863ea71b017da2cde46f98d31a54a4))⟩⟩
+theorem rc3:pXL.ok 1 12176043 j1P Interval.h5I=true :=Kq
+def pZI:rcN:=
+ ⟨rda,rcP.aAS 18 0x228b414e700000879c79b8400002148f6ec2000007e3d2b67400001b33f13940000056c78c9000000117438596000003761a481000000b1dbc0e400000278ab120000000934b9a8c00000234e9a9480000088b90d37000002161cc48400000837adc4a00000209eab93c00000817e5f140000020217614c000007f910328 0x14a42e694474d1c981a214333b2f86527b8c2d56173b902b79804fd8a496b869217a523400845014087c4490c8af216184426354840741 0x18ee22763b889d8ee22763b889d8ee227645cd8d97a72467fb099acc79171ac041d72b49784bbbde90c107bb73adf2b3d77d271e9f683417e1a0cdfa4b56 0xebb0a73b7a20cf01b203da538d09984b4a59f154b92dc5d123a19f7ae16e2569dc88e027490891d9e0d377e0e01e33bf079455a9e6ed187a30bfdea9727,⟨⟨55,((rc2.a1o 56 32 10 6 32 31 0 0x35471c725a60933b43f014f6a1183b47f9107c00 0xb72423a7bec0b35954ce23dbc68e2ef111e83436707c3f40c4186c91c80263c96e0000000000f35c81019a31b841a43ebc315c12d1590020ae48aecf95a87145ea5246aaeda02ad5af5598f383220e59b300282bc8445c9bf8b4e293f6cfc76e48474fac9159414814aa5e75afff9cc4431c09b064f1d26a937464b05362c9b09967951b514f2fb2a3926e1ca48483aae0888603446ed086ac57be95eb22b77be733a74f0243c5716846e1f8f820f49b7000000000ab90a7c3c029460e08dc7b2c06c7d8785a5b553b353fcb0bc5fef742f2c370de08d9266ef110d648ac9e)),fun j=>if j=0 then 215000 else ((rc2.a1o 56 16 10 5 24 19 0 0x3021535198cb980bf684156910260462e8c090e52502b11008885fd000 0xd660008ea3a6af1d2c8eae00028595c2cab90c0059549ed8585fda7148b2a6b23ecdf4fbd690dc1eb0a64793980000c8fa0b83a89b84872d803e3501588804c9000000072d81a5182d7584c9006baa88ac50a9df8c8fa0)) (j-1)⟩,((rc2.a1o 56 64 0 5 26 0 0 0x40b02416 0x94b7858a48252bb4d94cf58f6720496ea044cedc355c5fd1b52ec9dc08078d244ea7e77c6a17f8c6ffff6a1)),(entry 26 0x21c6a748e6da425593649c0c89289b9f0a8929b2b9fdc0b43a6e2e720c4bf2cab311ad0cc986ed33a0904d35f89360832cdcc7d83855938e5cda53aba4c4effc513d3d220f9d3733fa6a0d034b0b41f98fd0c6d3844383d915426846216591dd1c148804b126215a4a8cbad2e36764c8b22539f25050620014c958c56b18616bbbb65efbee18e82f368c92cdb98b307310091d928f578cf509eaa9b57be336df463c97db2b1df92ed97ee4021fdee6080127aa02a2b3)⟩⟩
+theorem rc4:pZI.ok 1 12176043 j1Q Interval.h5I=true :=Kq
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqO
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqO
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rdo : qs9 :=
+  ⟨⟨⟨84,entry 36 0xaab5a43c09da3bab8d926db961788b4d4cb58031dd47f78ae53b4071ffcaab36c04bc0db66a250ebb61c2cb47e5d545e559594853aa6559266ff952284945e4f01407c64c15dcd94495fbdf2e46d9640f7447e0ac5b403841a6f3c72eb9683918a95f4361899c7333425947830b290c872e613525e2c45c42cd2a59365082895afd0826f644c912576cb1752413b67b422c9fc68d2196fdad12078748ba1f6c6651a1e71179da1d8502c811ca6cffd61bd54eb251b0f702ff1ab0917d01a544301719fa6a7f719a2ef1ac194db941618fab297018a9c5e0d185adef3c180deaa3d17c2d6b41177991c8c17320b59916ec33a5716a7fba6a1665550861624321c915e485d2615a643adc15695fbef152dce9b314f38555514ba797711482a0fb2144bf246f14166425413e1edc1213ae86a0e137c26a1a134ac5f2f131a5d12e12eae4ca012bc56281128eaa8051261db66b1235e2ac4120aba5d111e05cbcc11b6c4449118deba0b1165cdadd113e657771117ae35710f1a34a310cba4e41,(rqO.a1o 86 16 10 5 24 18 0 0x9f16929460d8ed4215f94520bf6815147c8090396c065a5e510417ed01e7cb20020bf680347d80400 0xc15c2fda08f8e17ed02fda00000000286628661e4c94330c9fe793246b2a86616b96c9fe6f18bc9920d2f194bc60000e5b04c90132400000132413240e5b099205fb4396c217f13240ac445fb434a31cb60fffe)⟩,(fun j : ℕ => entry 25 0x63b889f1df7d78f44eec7c6f863f5bcf203feb9068f8c858fd643ebf72287ff918d01c8eb026487c1b24d01392b10bc97d0764d0c4327182793d515ca0f0c6519c6b29603b94f91fcaa1116562c932ba84f961d29cb331665abcbb2df063974133cbc51b65f4ce330387798653dcc5720663dd0b32808b998947cce924e686d3334cb02000000 (entry 6 0x2aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa9a279a59238a181f79d71b69961759551349140f38d30b289207185103081 j)),(rqO.a1o 85 32 11 5 26 19 15 0x1dd22d68d5569c009cfe96aa64e586a99a0082ec061eba7bc06800 0x3b1678d5553e44eb091da69cb995d75846e29059be8ab86741e5a4fbdc252173354bf86929ad19a421a72600000f779bb15b414dc5c998918a0dbcd135ea18b781aca814f00052a00000074382f630c7602b1c8854b97efb414d2ab66db49fc3df7690989da38e46613f171b300260583d740820415af43f558b8d320a764eb3255d8d0748d4c9c65ad2e194f485a2a505c79e37ed942b384e32150dd458e2248c8443a14404f00bc00001503a849845a9e0),(rqO.a1o 85 16 11 5 28 21 16 0x32ebea5c749210a00000169b7f433600ea3c05409f4883b2eb43f41607d99a93ad5de431fa86001ccd946930988474b1a0046ec76b59149a846800 0xa24dd040969a0000d80e2db755da833d5947ccfa0c0fb6b1d879fc988b01e73af759fb53e0bb2002b000006f5add80d4715200004e7186d7a2b5a8c79f0f8af4715e56c43f352e7527fa2efe468071542d0ab618ba9cf3edf680afe4f8815667fce4afd42d0a4168e1078b80005d00000077d1167f82d0a568d67f82793eefb5aec4986948207d84100014cb0b4bb37681b8c1d8dedc73d76d392ab31cc7df1cbba3e60f74001669),(rqO.a1o 85 16 11 5 28 20 15 0x1fbd15d765892e68362366932b5f5d0e93b082fbae955550a044e5a17e1193c8a82962626680bacc85724c76bed30702373b29148ecb8a27000 0x2b93efeeb0002d98466620b5700b40000000b8d0b75c66ce2d9851c7f664622c1ab55d39513888ecb6612a8700b7424d4b0fbc00002084692a651e56451ed687260736520a9da569af42510c19000002c780a2b61ba7dc4915a569f7553f237768001d00b991f42eb1a52b5476d37410a00001b1232db50e7719cabd2d45ddad48b4076f43348170a7400e00002141770af3436972a75622f29da2a2faaf50d4),(rqO.a1o 85 16 11 5 26 19 12 0xfc485fda17098c000095de2d9b32e8b50f8fabb7d45a3f035400003143694039aa458141d4d8f4609028a180f0ac37ea02e4d06000 0xbb7d2f20000000afe0add080d054d6345ddf0631dd5a12fd97331033a942e4a27a069ecf4000000256c5fb49f22cd8a941ba00f002020028a2131520ac03d4000f2c66918a537e800000681c3148116d479af3aa7959ae71b6a3217a6d7b02a4d9f8bcb0c60cb50dc0001039241025f5f797eabb2aaf921863a71ca09900900006f13c2573a250d6787cf8f49cba3a3ae),(fun j : ℕ => (rqO.a1o 85 16 9 4 15 9 5 0x3a38ba278010ac1c916007e20b62c420ac5aa909003290fe29004aa2d34800 0x8c048051a2f34495e63787d92a7acc1c66b004520cc520c4120c4100cc68c4a003e6482a8c6dceaf0eee4e2c8cfa68688ec099602a9f414677641d82b3a05) j + (entry 15 0x30020000 (entry 1 0x1fffffffffffffffffffff j) <<< 14))⟩,
+⟨⟨105,entry 36 0xca6ea93c8b0eedaa559d239c27c8d540f4f480688c54975a71dc8f6c8f4b66b64c57ad7d5e0698d5f5820676af52ec85e9e4e4d225d04a2ab7274467276b1443152af20400663dc33d3bdc9c63aad07a183852b68b43626d678234243b66f324676e563089b74f92eeaada012d667853f2bfa9245a2aa4c4a8329631b7bf2833dbff727157cb8c26069ec9a25060852124129fb04232b67774224f7afcf217e0b66920b65d1e51ff7c5a221f41a99d31e937b4111decb8d521d4ceb7361cb3a5ede1c2083d561b93289da1b0b3edae1a887795e1a0a89b2519913166d191c2fc2a18ab4a413183e4a67e17d4fd6ef176f33f1d170cc1a8916ad7d27316513fa3b15f7e4c1415a14a607154d5073d14fbd8d8114acc7306146000c5114156c65b13ccf24d613867c09b1341f463112ff4748312be61b99127f31b821241a63441205aefe811cb3cb94119240cbf115aad56911247526610ef8babd10bbe4f061089758de105832a60102811da40ff9094520fcb0f72d0f9e1b5b50f72245c40f47223360f1d0cf990ef3dd1db0ecb8b6060ea410cf70e7d66c230e5786d590e326ae890e0e0d18f0dea67c050dc77570d0da530f2c0d839541d0d629d8aa0d42452860d2287a2e0d0360ac30ce4cc1f00cc6c5fc70ca94a6a90c8c558c6,(rqO.a1o 107 32 6 4 24 17 0 0xc0304b07d15c17ed06643b2082fda06cd364105fb401a3ec040 0x1c20000c8320961903e89615e320708fffffffe)⟩,(fun j : ℕ => entry 26 0x2058120816316e05da70818a21206769981b12b60712c281d835a07aeeb81ff3fe084b1382264a208e73c824d54609836582745ea0a1f8e829b68e0abbb782c27320b57e082e97d4000000 (entry 5 0x2d6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad5a4e5183dcd62d4941cc520c41 j)),(rqO.a1o 106 16 11 4 26 20 16 0x4112cbf3ea615ea1f180a52dac475af7b48f6e02636b051f0869936aa00b8d4c78f98b1ac30f003f7a236bd55e66164c01784f9e16ec3072a120092a73aa79416b14800 0x11cadd41d455714e0a5a3961722000033a23963704d2f6135470c89b2f7119c327a9372041e43c281b700000ce06141b883fc39ba42736e97ec4d5d06b4f3fb936048a08e00003846ec7fd3876397c385982e77064c4ed37d22210104000006318738d3cad42114748beff5b1aa93c84a4470240000d0689e94b607a16b7aae7084da24a8b8164170001f1f92962d4f4bc6df65eb510611dc720e00054aaca),(rqO.a1o 106 16 11 5 27 21 16 0xf3e99e7b5a62f4c6853047937746eb73c80e84301c5969446c540be473500cf5629bfd1f77ba6a8004a9601a1de1ea9661c000005d465e9cdf6288b001ed54456f4651005800 0x4527b558ce6db37b7ee84527167800000c8b45243566663780ab899d8557779d63c64ccb355d1fe20e8c034f000006401797356b3f85c9f8f4a683969e224734567a3f689a9122811f00001bb1b68fdb3d1b56e1471e78c8c005b2aaa83c992a046c091000033c68079f4e286ba7cb50b22a328b16dd4e930a17a0640000802124e800008b9fcb8f08a1d5bcc39462259140d4b7b4e7acf9dbfe809b8a4be130fa4e00004ed0de9edadb374923437d50a644638340000e881a79),(rqO.a1o 106 16 11 4 28 19 12 0xe8507085e653753c2044b4a2297532b652e4158552be5c0e04352f06eb623916a7bc3949424bdd08a58f0a6e59a00007d4915beb719e2c2ace438054e1d215800 0x148a0014a2875120ab6b1883a000208caa946cc6ea97cc5de67ed348c8509c00020331e8d24c98e776158a6106f52669cc20e400020462a9286c636aaafbc6af8a11ac50049c2c0000161947e1b850cd41fe4789511d5e2a7f55e90e72b62644ed83bb847505dfe99f14e324dc18000229278fd3692aeb5f2584360000161d4922015e4f8256540af75123d2fd),(rqO.a1o 106 16 10 5 26 18 10 0x33efc927d8987c5e81d985863cbc708464118c7131d4a1b022a0aae6284e1166991106ab4b5d6b8f794964000a0c2b3240408121b8c7f4d88e9da2400 0x1640112fb62cd4d250b010009182d435a6d7b807d6c4b58280c0003112845627f97a8ada48957863d120000122f547da4c8e0e9e0bf7f5d958340001870907e5cbd24b4aacd2e34befa24ec31dc51ca7db6aea0d988f66efc52e2349e1426000040b67ffbbdcdfa236b1904000010789a896542e856dbf5ca7cd9),(fun j : ℕ => (rqO.a1o 106 32 10 3 15 8 2 0x3bb89a4880eca759580389ba263029e3f21800 0x907e5c3a18921c4540cc121c4500cc121c4540cc921d4542cc8628d45565d824a2cc34e3c00420c41461c824a2cc35e7e0a2586c99f5de5093404934d281d6647a77e672195869b6da) j + (entry 15 0x30020000 (entry 1 0x3ffffffffffffffffffffffffff j) <<< 14))⟩,
+(QuinticData20.rows 63 (entry 38 0x849d0073cd601e61f50464d998194ea13943f534a31f09a4bf519a57f2dbda9a094af4eb48992a110cb224a1c4e46ef26f050be58981025517243e6ad9908c2052f8721e5d51f0c8357215741fd6458a407b97581811e032e05d474b49af861cc68c1b8c718ae561a1c0191e7346e8beaf0e1b46da34586bb45ff7c1a959d036c69014d5da199c0191f0652aeda8418f981ffb062a92f465185d05f534604679a9217c8040cac5e009a1dc1739f648c85bd591db016b262e4c458c36bde215b4f944a454f984d0614ccbdeb0c517f0604c13f7244e504e4a913411332048f904b5433127127b88c99848952124a11d21e63f84607858b911346a711843a655754105b4befc43f5841f6f0f590c96dc3aad600b30e0c58eb083530b44700c7708cd682dd772d620a626710d024ea87fd1) (entry 23 0x5290b99f16933236a6527b8c811398d24d3144e6622a18c394c985aac30857e60ab48c0d9927faf82fc6165f2c78bd998979b442f06ae5dada8ba9be974786ae77205cbe66b91d19717acae176c5bfefeb79e496dbdc2d9fcb5b0fbcb5bfc56ac022d40175a5054b440f567c282ce0635990ecb26271634612c38e858121caf64d15d4ad2b798056934cac6731574f92aba1855147ca969915154529fab05335f8a4ed2146dca284c064f78f09bf441306e724bed846205c8347d8) 5931584 2362329034759297385168772 0x20a51030880843f401f610f8047b043d021e410f00877043b021c828e0006e0036001a448cb0c61102d0716208ae0455822a0114a08a2044f822701120308d04450221c11080881043f021ec10f0087504390219680b8405414268612040880040001e000e0006a08320417820b010541028081200080003a0819000b02048001c00070c01800001 0xeffba6e3af6c7aab05ac27fa069b9c68c9be519fe499de419ce399ae3599e2597e2f20a962065d0f25431e1ea165494e169f64c93e0e9d64893e069b6410a24830dff14a698f420910bf7dc4a988558e420910bc0ddef48c429684dcf63148418c82405a0bc0dddd8a23f766248fdd58923f746208edcd8723b7261c8edc586237706148ddc706a320a61542404c4234590b80ddb5832336c6088cdad8222f6a6048bda58022f686008bd9d7f22b675fc8ad997e22b655f489d9732bea818017d4ecfb2fc891582c03364be6807fd7c3ec890b00cd8af89fdfe5ecfa2202cd82f59f1793e0870af5e9ed7821c2bd72795dc86d6a775d485d62755d085d5a735cc85d5171213525c083d416f20f4e5b882d316cd2d6cd32695ac81d22665a480d11661ff42981641fb3d5847cce6575787bcd25256879cbec493556378770972590d4f1d31a51c71),
+fun _ => 0⟩
+theorem qts : qs9.rqI 2 12559854 Interval.h5T j2s :=
+  ⟨rdo,by decide +kernel⟩
+def rdp : qs9 :=
+  ⟨⟨⟨107,(rqO.a1o 108 32 12 5 36 32 26 0x27521ffaa87f5b5e83f4011f3988063a632b227bcf82f799005a69f8079c831e2dcefa514d180038700c090ab60c43187be858000 0x66aa1312fe09b1427c82c042b614cd02662d1b414dd10940000000025bbcaf0de201ee3fd82250f810838335509866c38c3f51624eca28fdc328541a473084ad034067de87000000000a21279086fcfb444163ba1bacb0ac9f66fb34582223588d2ad150e7d4557b2b59a6c38c40de3a05da95cebd423c18be5980108967d50ba7a4d1714aa139ddda9a45b2ea2bd45ca54e5c8e7d8c1ca96d127462dfa9fe7d53590db0e30f08653c096a3e9d38b0a647e9f8a0e783c010d381000000004268f068e9ac3f5e0e1c37ec0ac360a3bbf5a936f508607f22dce11d08653b5661e7d3a98a602e47776c6d2ac3493033db31f1384c2c1e3f8c1f8cf9f4deb9ddf589933c9426bedf3f98a193442194f02585e9536e6c21e0e1b0d1713034c46000000028be00a50700f65580d60460f9bca1588151e9b292a50893828f747aa35585ebf69d5987ba2108d5b909e9d69af06a6be39e3cbdd1cd79990e11b94d2316bbf172da9ab21919c6d769d0f585ea0),(rqO.a1o 109 64 7 5 23 17 0 0xb6e26643b28c0bf68068fb0080 0x8578d41922baed54f0a63550f9276bd32d8952948732328d10c0841d3fed1ee5ceea8731137671aa2ccc9062052ee1165fcaa78619336f5521cc88603fed1dd513b5e66482ee1154f0996c44301dd50cc90553c22180cc904430110c0000fffffffffffffffe)⟩,(fun j : ℕ => entry 25 0xc77113e3bde7b1e7b778f83d7c7e4fa640404320ac5b909c49c87132e44a20b22dd3d91b4bbc8fd6be4903d3250e2192cd2cc989a4e4d6597273f0593e633ca16e9651d5cb297a239504b0caa6286564fbf2bb71d96232dcb3566e5ac9b32df4179741abcbc4a565f43a7303113986028cc53e3e63c777327863998685cce86c6686cb334cb02000000 (entry 6 0xaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaebaa9a279a59238a181f79d71b69961759551349140f38d30b289207185103081 j)),(rqO.a1o 108 32 11 5 26 19 13 0x63aaf4cbd31256820cb07e65da7ee08b80353b5c7b95180c9c70055ec1b66ba40d07000 0xa0fc1458a000007e0e38bf930c25a43d8d667502221d29701a83e75fb2b7659e96f059e888845efa349b19548aaf43bb20ce8fc673e9a80001b148cc075fccace9821029e404aa7a376110288438413aa0be90bec8b9249fc27d395b74bf5f39d9463642dc8c7c0a08a84f2133821df4f7681b9264e16a74fc912b3994bb124806c2129c2de05d807c000000d02c81fa0fcc6a7288ce719d4e960a98ea66a5d2794934a13580ce3d09a5a88da6f2a2da79e8f39d5e51b8919ee06bbd67a4620c1e19100001a84e12542db8f869a758),(rqO.a1o 108 32 11 5 28 21 14 0x26666e714fa813d0120cbbca6d6e9672a51017fb66331bc24d7649000000c72dd9136d5e8000 0xfdd83003d40000161a8500dad8742055247f29acee19c1a7a37f7eebfa394ae494c9ae7571eddfc38b24e4a3f8fdde125f722ed67c33d20672600000b597ab20ca38e26bbd11aae2de184ff1fe557b651e255774a1de9979cd9f77783f7630d996b868e5f36fa4adea21204600b10380276004f58069c00000004e01f3016ce0b64c4c651ce14a33536ee51d4f5a0d5bca886b968325adfaa685e87c79dc48680596aa54f0b114c93d298dbecad0bb55bb980b9a4b5ecae6ca35894c18fe09c86a5eeac3caf86aff2ada0a8b2a13f97628b417cf96c9f5a57463d306218f100001b7e3ae3590b760791f5acfc),(rqO.a1o 108 32 11 5 28 20 13 0x1cd325c5ed134720304d721aaba7bc6211017aef110141c3e5d1441f77b00368ec443c8800 0x2b846f82b5b21dcfbb62562df71528b88992ea84bf2e0000181011240b80071403ca019100550000008001bf03a806247583e7171029140c180d1c11c1af23be27302a3a2cbf2ea12fc330062f482d6b2a4c25ca1fbf1808842947d0267e3463caafcd8be2da237414bbe95e06ee97f6d87b12054aca7d4d25e18412b94d579a28eb62d4f0810c00002641254f9b3f51a5cab14633fb7d31eaa1085f25810bef4359a0bfe018f0000004ca0a2007298252c10ce0b63090006fcc51e438ae256e97cbcea928cd252bb2fb3db0f4f219859a48d8619eaeeed668b29ba0f78c4b07),(rqO.a1o 108 16 11 5 26 18 12 0x701faeddcfc84f00008a9facb48aa7c0000095fa2a5e26c7b10423abb2a7ce1fa4a80dc08117a55ae2a818066fa4f5a2ff89658d0a43c75ca02ccfc6800 0x56b6dd6a0cc23c0cbb494a77d99847ae7530c2a1600000000228480b965f36ec7d5d0ffa367471e89c50041c5090abcdc8490800000162b32db79bf844ae9cd5546ac575920acc1418238c3a7854e45be8000871f44c00030b0d8bb8959b61e3fb77f27074dff53b7501a431c2caf0cc600002b514e0868247996825d826c79bd68494e05e5cea8a981e0003cd73dd6e535060a392761182c8f347cba20c7320c800004b086e9107cedf2a9e52098143cd1e20f98),(fun j : ℕ => entry 21 0x19ca184e44c271c7f3873f9c01fcde4c26e46136c309b2184d74c26aa6134e319a318ccfcc666e6333032994194c84ca63267312339851a4c0cd25f66b2f4359769b4b9cda5ba6f2d5379671c4b18e6580732b73a9579dcaa0ee540792993d9489f4a24fe5047f27a309399849acc24c66125c3092a184930c248a6123d3191b1948b8ce44c6921f3590b9b4840e2410732013a8fc9dc7c4f63d47d1e2328ed9b474cea3987d1c4318de9a46d4de35c751a73c8d09f4668c23266518d348c31ac600de2f271173398b69d4598ee2c07915a3c8a99ec534f628e7d1413e89d9fc4d0fe25c7f1283f8911844708222c4111020885104410821fc410f8208799043b4821ce410e22086e104358821a2410cb2086290430082174410b52 j + (entry 20 0x800ba800bb800bc800bd800be800bf000c000000 (entry 3 0xdb7ff6db6db6db6db6db6db6db6db6b6db6db6db6db6d9246db6d2492492492492449249249249249 j) <<< 21))⟩,
+⟨⟨101,entry 36 0xa0c45c50c90a84cb7c837b769077881b981a6f38ef16767442e526605f5d88f5a576f0b355055c15c504acc9624c0fcd9ef484137b3244cf8a3dd41ae16e563ed26465d3c33b8bd239cabfa54379145ba8358202f1f3398708af31d0a7b5a302746e622e995c5262da3159da2bc5ebd612a7c231d82945357b4281f90730274c6e98b2602aa320250907a38241be20ad233a4f5dc22637bdeb2196a784f20d323bf220185181e1f659f97f1eba892931e169470a1d79519b21ce259c891c514e2b41bc5d74151b3fa423f1abe69eb31a41e322519c9cf4b01955f26df18e614b6f187a021b218118a08317ac7f1b4174ab6df716ec09924169051ed516376cf5e15e139d01158d99962153c6f34114ed9f45414a10ff601456a8e76140e5314e13c7f8bd31383854c01340e546213000636d12c0d69f1128345e55124744477120cc2cd111d3b33b0119c0807f1165b45181130abd2810fce2d9a10ca4e40b1098e364f1068981f3103962bd6100b39fb90fde14fe30fb1eb4c30f86b4ca10f5c69b450f33029b70f0a785f20ee2c42a50ebbdf6f60e95c3e470e706b8020e4bd07620e27ed3480e04bc60a0de238d4a0dc05d9cd0d9f25f560d5e8f2a40d2051bfa0ce44d7c80caa6444e,(rqO.a1o 103 16 10 5 24 17 0 0xc0b54e05f82e10bf684215f90210bf68361f793d20bf682a28f90120bf681e32790120bf68123bf90120f2720347d84800 0x1a0c0014d534f9e9a681000109a400000000000000177080000000000000000000000000000000000002c33151987c9929330ccff3d4c91d65516616dcb657f9be31796946d18bd2317c0000)⟩,(fun j : ℕ => entry 26 0x816048205b17c817f5d206496d81a559606e15e81cb55e07794f81f152208114082174e608a931823d4aa098d1b82894320abcfe82d53bc000000 (entry 5 0x2318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c6318c63183dcd62d4941cc520c41 j)),(rqO.a1o 102 16 11 5 26 20 15 0x7b2fa3973466bbc9b4c1733b6596b3898b8f88000018692dfd38008b3018069937f289557313808274456ba656ce167002ff9f213db4e1d4a24103319c7ff1ff26a9000 0x9f10ad6a093e00004f642e3039a8e1d753a8df2e35f6d303d42d44f8c481820400000fe476c21746d2700002d36b9e02e310f8a6262b1fa73fb5b7a443a3c1b17fc420559c638bcda4d3c76b48619068d980c6d25573c925211a04700006619d3c43f4df62ecb59410e5cbad24044f44c0280000d46c9fe4ce18a76d2b1a898a1b34d8c0170180001f209338f6b6b7c5c3ba3431ed51c742ecc3a5eb77c8f691a117387740000332b5705c7ad1e3dac),(rqO.a1o 102 16 11 5 27 21 16 0xe6d7a8e7ea33222675b051e777bb6b494fdc84b000006f494c255c0c93900e8d61025cf261ba6ac006015dd61db0eeb0620000005d9e2e6c39ba6140000068a96f1d7ee4a000 0x26a206a67049a700009a640be7dab9e53a919a382925079ba5d6f40bb268a117903eb000007ad1cb440b885a380000bdf7348efe19b3b159847cbd338f2f7fb562e41f75ddfc78b6d2019e7ce168e3fa38123012da9404361c98b363fb13904a809700003586cc7f54dc870a86b5bb2da3a8b96e04eb30d17a06600007f20f4e123e59c7c58e59288ba7c36734ed3611f20cd01b0000a923aef2efd9fddc4ab8af39999a9783fd46e3695856f426042c53b16331000003c12177ed1b39caef2e3),(rqO.a1o 102 16 11 5 28 19 12 0x6d67de1af45bc009280fb51a615d7fb7d2608270a8154b8a28807b206315c4996bdce7ca50102ed82e2cb285e14782be605c757882b62c9800051596aa0f5bc9800 0x5027b65b94c3000028889e8761bfa6153b054238bd021791640130000000400964da00ac01fc05380ca01c503b407200c301095b4a90c80001839234f85addc8f682a727f87166848f412000028553496f86ac0d3fb4f73b0c7a0f67e6043a00001a200a0a3367910290dc1c0370a70b3e000142c878b008a09d355ea8d41f5f69e4857fa325d6a0e319436b802a52b8e1958e71580000),(rqO.a1o 102 16 11 5 26 18 10 0x18779f2bf0e64a1c206ce0270f4627b8eec00085033b059207ac09ae4814e33dfd10902fb9db5366ee9249b0f2eb22ecf64201248000a726b142b789000 0x84a170603800430e2f8757370e9b6dba0009838c66191ba2b7a632adcd9bf738226ca8c9f164b249c3514396000075371100010f28486b8dabc1c9c1a5704f1242c00018647a6b4eb39f11691c5ddea27099c3c000289cbaa175ccee39dd766eb8e80001c53d0298e8f74051b8195117873e2d159db72bf21c17734b08a092db304374000000),(fun j : ℕ => entry 21 0x2774553b83a9d89d4ea8ea7467339b399ca1cce34ea70c7537f3a9bb9d4dc0ea6d2753623b9ad1dcd4cee698793453c99f1e4cd8f665e7b3283e9909fcc70fa6267f30b30982184bf4c25f0612ef30974184b80c25b2612d230965984b10c257a632b63295799caa0d25426b299369491bca2ce25087327d3a93b1dc9bcf24d07b2613e92d18c94cce4986d2453991f1dc8dcfa4626122a339119ac870de42a7320e3b9039ec800fe3f4611f3328f619c794d63be6d1d8378e89c4728e6388751bd3a8db1dc6c0f2352791a33d8ce1ec654fa31e7d1883f8c11fc5ecfe2ea7f16f308b490458c822ba41158208a91045348228e411422089e1044dc822624112c2089110445c8221a411032 j + (entry 20 0x40800bb800bc800bd800be800bf000c000000 (entry 3 0x3edb6db6db6db6db6db6b6db6db6db6db6db6db249236db6da492492492492492249249249249 j) <<< 21))⟩,
+(QuinticData20.rows 74 (entry 38 0x25baa08a5d57b63770d906cc5e79a374adbb1b8c80b555f72da6923404a7f565cd4285eefcce89b7d2a096257b1bd4cc90be2bb0a23631ca9fc8762d8c1b20c96b92f07f2a67a731edacc739077e2e46e81d233a8a6871652cb0c1bf85f16586e680405c1b3e1768086b92285111a8d420a8c68e0a5d7f19e52b96046650d2b6b194531f3dc63e04613218627b69c8605c5819217cd7d4fec5e1683e95173f717bb05beb8005c16b7de65fc59d97c9b21636555b6c57ded2b4315ba714e6c55f9ffd2515417e03cc54160770614cad493005245ad4a714593bbb745088ef78913ec6235a04ede9686a1383fd61944d45843e5131fc89c044afe129ec1262f7280c4827a8ad111b42bc1204586367661111e4c5604314250d4107ad5e56c40cca00340feddf3bc03eab757300f6a061eb83cacfc2470eb37f9e9c390ba927c0dd8df3a0c3513804d20cbcbdae5c305d5d2e20b81e923ec2aebf66b309d819bb34235c55289) (entry 23 0xa521734726067063ccb0ed991a1431d47462e980c454318729930b558610afcc1569181b324ff5f05f8c2cbe58f17b3312f36885e0d5cbb5b5175f73aea6fa5d1e1ab9dc8172f99ae47465c5eb2b85db16ffbfade7925b6f70b67f2d6c3ef2d6ff15ab008b5005d694152d103d59f0a0b3818d6643b2cb089593138b202bd634612c50d55871d0b083ed604872bf12157b268af051d5d4ad2b798056934cac6731574f92aba1855147ca969915154529fab05395aca66bf14b591293b4851b728a1ef8140e16278c9e4dfa2098f6a12bf20245f2445c0a88347d8) 6062641 2362329034759297385168772 0x17c5cbc9e5cd02de696c3cb41a58542bc795b3cac1e554f2a47944689f964e8b268812d509222465622a691134869a424d20a6901347e9a3e4d1ea68f1347224380d1b868d8346a1a340d19868c834621a300d17868b8345a1a2c0d15868a834521a280d1386898344a1a240d11868824c3ca21c4e0d4a064402f96168b0aa58502c261a120d08868413c1c220ccb05e6821680e160590026780d4003920003 0xf0f9af03bd6ebc3ebec56c0a10dbc6e91a927bc9e69a4f2b966809af2f92aad9d44c980cbcde2999f3b89663cfe1d97f4785657d2e0994f4f83d4318a7a1a64d4e430cd2505d0c00df577fa699124fd6df69863c92f5f7ba5d8e2442ff6379a558c41c910bfdaddf0da4e1062d062402ff6f75c2e9183d8a4189016c2f037dcdc58823fdddc18723bdedbd8623bdedb985237dfdb585237dfdb184237e0dad83237e1da983233e1da582233e2da181233e2da6ffa1a056053e3f8c222c570b40cf93666008bf93655fc8bf97645fc8bf97635f88af9b625f48af9b615f089f9f605f089f9f5f5ec89fa35e5e888fa35d5e888fa75c5e488fa75b5e087fab5b5e087fab5a5e087faf595dc87faf585d886fb3575d486fb3565d486fb7555d086fb7545cc85fbb545cc85fbb535cc85fbf53ba6717c9723cc840a80bfc352ba2707c5713cc840abf0d42e69b9703c8840abf1d3a6d5bcf120c2afcb4c9a96d20829fcf4b9a96d20bf4d26685ac81fd3479996a207f5d16645a480fdb4359c80fdf4259c80fdf405947ffe33e593f8cfed5979e1590e91f828fe73b969611f7face15f1f3fbcdecda4e567695e480e42b47b1302702bfccc6515687aff72e935571e026fff2754fffc9243540750971d8f14b35c7309315aa634510d21c023),
+(QuinticData20.tRC 31788892309 0x5555555144d34924924514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0x1ff7524936000bfdf1600a8a22e1fe4df48fe05d3d6ec7d5670f2f63ac26ffffef8daffffd9034fffefc028ffd4c116f01d913a45e90762d0a9c6047ffffd98b7ffff56807fffc41507feb6b79681169d1c0f381f1bd74df013ffff5857bfffe36cb3ffff3c99bfd81101fc16746927f881d48ef465815ffffe9c29ffff6882a000301345febbeb75e0dbc27f6bb7943d9462fc06fffffca46ffffc1e4900029eff8ff57ae8750827e337dd4482f829166037fffffe4a7fffe0c9f8001ce4187fa728a5284c0b2eeae5ba8d3d88ab0140000085cbfffedb8340012b712bfd07a70242bc28c93f04f89b6545180a000008cc5ffff43b86000bf7d35fe63fe3e618f8278cb6b14e38fe25c0700000760effff7e3990007babc2ff1d901ff0e2ba5901a839fbc2311e028000069467fff9f1238005211f37f81689ca8805010d8cc91cd71388301c000063933fffb171640038e54a3fb7a29804489ab803620452a1543b80e00006add9fffb8c94e002a37801fd54fa022293479a6ae972f272219c09000003672ffffcaba5000359052ffa1b136b0b00752936a142bb308c602800002e857fffd78b98002320e67fcb1849885e407248af58e9e9545f01400002aae3fffdf046c001830783fe1ae69f432a94459d49ecd8e722c80e00002d755fffe1fa420011e2ed9fee1484ca1b63076fe8aa1ecb251440900003b2a4fffdfbbc7000ecbb78ff4e0eb050eefed2e33705f7dfe88e0580006b3d07ffd1cc40800efa82f7f87456678845f2c2d93a9414ab43704400188e973ff83c579c0184c40c3f9a3d62bc4bd054ed456b4c979a1082e00059fb99ffe450786005470525fea58ab4214fe94be21777e5dd005c1508821d5fce77d29fdb1b09df048f0c30f8970ff58a6cefffc3255800017 0xd194e71e158a11b389355d867172c592379772d194d6833a6e6b445367b678e7751c52039c8879fe507ce2426a4fb30af98d81113465371146f1be5ffbc430888b1b11dd7e45b0c9471924d5215ea370dc4d11846defca41de0cb81f468ca6c2e996a50aa4324fb0c98ff52d99266ed51654b30318a603407e6a816d5149a329b2f296280abe895736badf705d29ec2741a329ba42e18aa98655568aabcbaaa876566899980155405baa964556413254b56917b12728c2008c853256c74274b6339c5ef6ad22f6a90729484294c642daf8ceb5a45a62dcb636d144904029a49249348949244924820929249b6d04db9246d144104a49391b69b7236dc924924924b6492d9239a9155a59545456500595a5465555a5415555141155506abfea95aa5554565544dc6db68a2480092524524934e46d24db4924924d36924921abe5646baa9506eaa4550640145baa44926db4910482526da4db91b9636da4882000092526db6d1537facb1a04920929c92effedad96d8da45249a6e5bb7fa117bdeedba7531000000123579bccdddeefeddca9765322100011467acffffc700694599b9a5556946fe9aa966a5455143248db4db92db646d249b6d83799876567888aaaa9988766668aaa802535ac522e73e55c73deffb79ac60f7c6b9ef2a0196886887b68584e4b505a68778692999993877868594d474a55687e8f8f68004276737e70dce36726f46287f1ca77d9bcb3c2fcc7e8fe3ebf93e6db373461abea815282cdec5f61ea2cd8005522f55078100a8551d476154234000d154a5d543cdaaa97d8b8f36aa9603072683165c11f8f36aaa4d37f4b5adc79b5548239501c80900000079b5578c7271e6d54)⟩
+theorem qtt : qs9.rqI 2 12559854 Interval.h5T j2t :=
+  ⟨rdp,by decide +kernel⟩
+def rdq : qs9 :=
+  ⟨⟨⟨107,(rqO.a1o 108 32 12 6 35 32 25 0x5fc390ed50e277526826835de8ec04be4eb0cb4433631d600223148014c5edf268e3e9746ca800b255404bf8bf08602363a95000 0xe9d10b0c7f7d54903b6561e5139fa0e50169e841000000000beca67b229e01d9422102ef7692845aae9c8abbe9d10b056395a1e9e7ae31085a0f741e2e179046aaa5800000000280d2e0a740490cdc31e0b58856087ea0d65c1e1ff3a56f26a324f96d45b5c1cb6a57406395a2ea52df115b74440718bfcdea5f3bb75d3c8a3f277654ba81fd1fd8ffb15ec4eba734b6a3fd8f524cab6fc163d063761a13f75fcc72b4415e79836ca25339ad7a4cb89c5e9767e23af61aee5fb1bcfc0c625d834090107903e20c2242c07452c7d5036ef0504edc56954b468c655e797bca47d4e510397917ccd7a18ca2dc0000000694093187328743c0628a5b884978df8eb2e8a2869a66e8d36ae4d97f1b2af3cc16040f08c7e70d56c4b177b82b3a596c6fa30fdebe25c3c2a4c2e29cd490a87553aadc1322e05a7ae16ad6040d8003264000000508607982877230604b4459e32ec651dd39124864adce464aabb9105146d92081e4),(rqO.a1o 109 16 10 5 24 18 0 0x55e590730fd18823e386107da0440cc2a22bbb541205fb40bbbe880901fe6837fd751040bf6812863200205fb40347d80400 0xa9729ce844a59d6b8c4224e741d6b89ce8273a00000e1e8e1e8a96eb2a600000cc21984264633083fca4c8c594e661072d27f948c569918a5dab29c9f833fce17ed47f9c1fe7000003fcc3fcc2fd91fe613efcbf646fa53fcc23e2d3efcfffc)⟩,(rqO.a1o 108 32 10 5 26 15 0 0x18ee227036000018ee2270360e68795d18f416094139a741e2c00 0xb1700000b07160e21152c1d3724422b4d32583963406e47794e84558f5d9a64a56bb072bb79c932d733e534cf65b995a3c58df5782562554c8536b520e50b15fa7a82b6c3a60e7505080007a1e45b0f32605b0d49e644497d4e2d962ad49c7bcb811116414be9f74e3137c8),(rqO.a1o 108 16 11 5 26 19 16 0x5b25fd84d604c9fa34406626fe80bdb484cd8800000fee562f73d88b3004e96748b32b27e294811a4930a1a20897a26000000cbcad449640c18000006437ebb74486000 0x28a60e0e033b00396000005e58a298b2e9a0a5aafa4b6e8514a65cdd87aa3f76f556ecee912126569ea471e0da00005b8b14cb50000fbd3fc48fd182de8ae944f13256aa3a42d48b21f3fece0e4f839b3e06fe200003f5b286a438de056d9573cc94114110001c1c10333689c3c51534c3b686f359e2e01acab3d33608cd882242000000000448466ca66cce79d68bd99ce7464440c700038c696920b2bcb7dc5e57e6d3be63a83d9c7ad9b75b9bb4ba889517a758b2fe00003e3b7),(rqO.a1o 108 32 11 5 28 22 16 0x90a17d221390a9b820b0cbcd176f29fb4a460445b199afe11a5aa2878004f866a7f917f4c67800 0x348dbe81df5ad690cd560e326af0156f527bf33a7a55235429f000005284e4140a31ab323ef61834a0e9f1075010266c00000003690324408e03118101d1ba2bc3e3d8cd52882a539e865996b40353f204073030c8024f4a1cfd418e5918b1b1c6502403a2f90c3f105528583952c2f4a32318118b23101a8095430461401447000000096303095075bc0d8f515a611fa272b8633953d490cc5ab2d721118bc0ba75f492f5180a1d7065a62405563234c3bc445d53e96c3ae8a3952fa2b11e09e39b034457e508822b80001b1a67c92982f4f709f00e2385cccda30154aebe95974b4336712c3c5639a61b3bd24f944107a96d69de29d15b),(rqO.a1o 108 32 11 5 28 20 13 0x415e75a6c56747400001ea92293ef35a70833a89ce6d307b2193380a8b5c6fe8e9634a7000 0xdc94efb0767f5985db5b6cb2a5b7147783000027ac663a7b921c6c139903342ad699a1d411fa6733427fe61cdc5fa57babacefa53d3c9982512809db48b11404b316000005861958963ee98a32e58c5339ae482679205ee72b2d3ec5b1ab9743bf049e636039fde75f49f041a67ed0dc1bfcb8dfb35cf8a3df3139e46c3baa874350df713a773f14f8d9fc39fe1d11e9dbcae26bfb2847e0000063f697fed44ff2b0035a40fbc0238501d1ff7663c0cfef301282da1d20d865641f53ab36e5192cdc5554b4f2828f465a0dc41740150000019817b0cac5662064b343a8925558dda3378e22336178046),(rqO.a1o 108 16 11 5 26 18 11 0x3da8cb42410a14437bf4c6d4dab442e30000b18926bdb468b505571ec94953094d500001a2968b1029225c194ae9490d10012c602876568a01f6106000 0xf720e740d349bb249eb57de358922ea600005529a78bf71846a4142700001616c7098b486be5cb40686500db1a378cb20000043e241e72fed1ef052b22ad426164b5875ce62f5fc8138c321e285f195fc45000093a8e766cc1a672564bc46693b713c33e22eedb4f988fef1962a5669a6d12434e880000659a64f34b3931d29eef526fdaae960fe762ddde308529b8c71854aafdf366f784882c5580000e2f10fc2a22b12e07e01c00002b09614022333d48b6067ac97a7ae22f),(fun j : ℕ => entry 21 0x9ba104dc0be6ce7d3593d9a51eccecf265a7931e3c9879ecc10f65f27d2ee3e9719f4b60fe5987f2c13095b18caacc654065295339451a49f8d64e66f2683892e9cc948ee48c7923b3e9181f4884ce43469212369059bc810e23f8751f53b8f69ec798fe3be611d7328e81a4720d63826f1ba398d91dc6b0f634a7d19f3e8cc1f4648fa3167d1853e8bf9f45e0c22e46716c368b31cc57cf62b261153538a6aa451cde2827313b3b89a1e44b8f62567b1283e8929f4488fa23e7f11c3f88c9fc458fe2267f1103f8869844288220e41104208809043f8821f6410f82087a9043c8821de410ec20874904398821c6410e12086f10436c821b0410d52086910433c82198410ca2086390431082182410be2085e1042e48216c410b32 j + (entry 46 0x400000002002d8000000800b70000002002e0000000800b90000002002ea002fa8790bb800bf01de2ec000000800bf00000000030000000000000 (entry 4 0xaa9999999999999988888888888888777777777666666666666666555554322222222222222221111111111111111111111111111111 j) <<< 21))⟩,
+⟨⟨70,entry 36 0x8d1adc9b4649cb226d4e2d71bf23fec7a61f3610ebefb2ed7b0b192be8c5bb329525b7572705ab53724f70c65222419828f1fead58481de09c6781cf3c1c2f1c1521a8c1b437d7021a7dba8e11986d872918a14e58a17cb5841817036d84e16483763415ef00aab15988956a1544b166914f35ac3814a4691bf1457c1c32140d4b92c13c4eecfa137e95104133a2925f12f79707312b6cbbc61277b54db123a42b2511fe63c1711c40923c118b244661153a74f1111d8510710e8b100010b51f2c11082c43301051953af102187e9b0ff2925d90fc4ab26b0f97c940c0f6be40cc0f40f34bf0f16ef1a30eedcfe9a0ec58e7db0e9e23e700e77897fb0e51b8e730e2cabfef0e085ce740de4c5fbc0dc1e1d100d9fab3160d7e1d1a80d5d32baf0d3ce76ff0d1d36c300cfe1c67f0cdf943b10cc19a3f30ca42a9bf0c874175f,(rqO.a1o 72 16 9 5 23 19 0 0xb2035ee78e23305fb4127690a4102fda0d9a6c80102fda079f2c80102fda01a3ec0200 0xa4a142f7dac98a0b935930d64c0001493d8f8e23e388f8e17ed02fda0000017ed0bf6847c717ed05fb417ed05fb417ed05fb423e38fffe)⟩,(fun j : ℕ => entry 26 0x20581208165ee605e5ed818d08606825681b422a071ebe81db3ca07bb26820256a08578e822970a08f3f682508ae09905f8277a4e0a2cc7829ebee0ac92f82c5d8e0b659782ecf30000000 (entry 5 0x5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad6b5ad5a4e5183dcd62d4941cc520c41 j)),(rqO.a1o 71 16 10 5 26 19 16 0x7880de5f1083f7ee8372ffd054de007f188f6755bec52d3005e37d0937663fb2890049573c2b9468972400 0xb1a0fa963de75107728aea6c524a5f840934f8a32680000024fd891af3b05866e23b28d234f7e166e845190e49a2d46a870a57dc21a7bf3dcd62144798c6ffdb22a93c84a4468240000d0691eb4c207a12b4a9e6a8359c490b3154150002120d325ed3f49c7e0e72c116639f07a110004ca2c3),(rqO.a1o 71 16 10 5 27 21 11 0xefcc1663d0001a88ada418da55a0250b01f7ef1b83131c0000baa2bd3cfce512c0f3aa3347a417a92c00 0x2da0c355aca57a06679bba1abb6f15caaec9000020551044c312a21998b2d5e0faaa9cae1176ac6f9f12979d93d13e956e1455f61fa8fce2858000004ec875a84b58b2aa368b46dd4e930a1770640000802144ed00068c0d4bfc68f3e5f3bbb6de3a634d0ebebc6ba83c161e35fb6e3bd7c0f7ee000051111aa5db5b434ae3637d50063c6203600010087a89),(rqO.a1o 71 16 10 5 28 19 12 0x3f0515d31d064770000ad3a569c2a1929424f5d1f258ecf062da00007d8995bd8e48f2c2b0e457754db58e2c00 0x67e4f174159ba8427a56b400019f91af89b0f01d572651f64d6f800002d6916472830faacdfa427666dc8bc9de90564fd6be205244c82e8000121887c1b650ad420047e965209eaa92528d05eea13e12dd0dfa73f294da5e929ac73c9e0800021ca75cd2cb29385ea5743400001a1e09520b5fefb65cd4bb0b5223baf2),(rqO.a1o 71 16 10 5 26 19 10 0xec781e43ab447400023ec76fcd69528835953075ae13cf25900014150663eea10243754826988b6982400 0x66e4ac9db20fc679e1bc6c00019b91b62aef912c553a183f44508000024b2522dc6c0b63aad8bd221ea8822b1ed2d73016d8aa5e9603600010708e7e5c3ca4947aad1a28b6f6d3e7e4d706c431af5c98827f95648e4765280e068000003fe37e54bb4ff6cc66178380002084a29069c4e9572c15ca74d2),(fun j : ℕ => entry 22 0x1388204e188937b314d74c334030cc88cf31333cc14d12f634cb9ccf2d134caecd72a538ca68e528f3a4a14eb27a3b49acf125d3dc938fb2403f48c8fd22b3f4890fd21d3f4854ff20e30c81cc720032c7e4cf1f234c7acd91e4374774e11d639c740eb1c93bc708c31bb33c6d0d91ad384698e71a03ac664ef1923cc630f51853dc5f8f91783ec5c4fd16b3f4594ff15f3fc564ff153304538811482045088113d2044dc811322044b0811272044848111c20445c8111120443081107204408810fd2 j + (entry 19 0x82002e4005d800bd0017c003000000 (entry 3 0x1b5b6db6db6db6db6db6d92492491a492492492492249249249249 j) <<< 22))⟩,
+(QuinticData20.rows 63 (entry 37 0xcb28b275f4394b206a9aa7552838b8123ee405458ac361a6ebe356f92114f91228877794354143418d61f9c139a30f5333fdfe76fcda3283a32f2f101c176cba84daa5eac5a6a71454c233dabc7ab19472df170c548e0a9a6173be2d6302527f6f17c9f8f658bc18768545cf71a5f32df4240eb96b7e37f40b3b96fd5858df941e32bf3f97cd15816df7c8aa265ac705425ebb35299ee38949496a568a0a2f85e92050a26d98727e695dcc93bf1195cc9c5f371464d670ac7325f0ddcbb129adb491c92068b39047a87b582232d29b09114608089887c28075a42b51d6f620c995dc9101eba1ab87ed7b2d9a3e658c8ad1eb3cb6a28f1c65028c7537e958838e1ffe621ba0aae048d3ecd2e7065c6314ea3056e8d1c16bf0c9bb8a9f57260c4e1af3a6c2324cc549) (entry 23 0x5290b99f16932f390646850c692698a27330e532610afcc0d9927faf82fc6165f2c78bd99897a1204f06ae5dada8ba9be973b902e47465c2ed8b7fdfd6f3c92dcfa55b6f70b67f2d6c3ef2d6ff15ab008b5005d694152cf85059c0c6b321d965844ac989c59015eb1a3096286aac38e85841f6b024395ec9a2ba95a56f300ad269958ce62ae9f2557430aa28f952d322a2a8a53f560a72b594cd7e296b225216dca2aee94260327bc784e59d499b6092bf20245f2445c0a88347d8) 6161943 2362329034759297385168772 0x26ea9356098b64b4d25479273c9116474b23269163c891a438d21679014c7e163d901dea0e6446dac35cd1a668cf34659a31cd18668bf345d9a2dcd16668a568509a274d132689534489a234d112688534409a1f4d0e4b06944309c16940a8804f2c2516114b080583c341c1a0d0d062782e3c142008cb03e6818500a1a03cb01458063401820001 0xe639367f9cad5a5277a5e55a126fa8e319beab88663ace16a065896ebf80a6d92253b1df19024fb2de18eecf7663091ed77462c91edb72627b7dcb08a3e0d6250523c2f037badbe8c61c8fef36da29862382eefb6ba21844048d0bbc0da6ffa1e0660d012342ef0b67bf684811813fc8c1602d033c5d918022fc6d8d7f22fc7d897e22fc8d857e22fc9d817d22bcad7d7c22bcbd797c22bccd757b227cdd717a227ced6d7a227cfd7329bca7a7ed7a4e0f92f8881542c033d1d6578223d2d617721fd3d5d7721fd4d597621fd5d557521bd6d517521bd7d4d7421bd8d4973217d9d4973217dad4573217dbd46e79c1f25c8f4214530ac0cf7350b9a6f7c5713cc840abded3ae49b5703c8840abe0d326c5bcf120c2af8b4a9a56d20c2af8f489a16c20be5d1e675ac82f9b459956a207e8d0e635a481fa74159c80faf3f5987ffb33d5947ffb73c593efce963fc33b96d631f828fcb3795d601f7f4ccd5d1eff6cca52570e31ec27fe32d5647afeb2a929561e3fcc964654c77ffb1e53875c5d481cb0e5046f),
+(QuinticData20.tRC 22577437712 0x6185d75955134924924514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0xffda04e73003ab6cd6ffd003254ffe320c3f00fc4c941a773427989fc117fffc87347fffe92af7ffe89b587ff37997c809d8e743d32a6c7674ee043fff517e440013bfb8bfffc026e3ffdd5a24c02ad5cace96c3bce0870835ffffff385fffff9e55ffff9a619fff0e471e01761615749fb5314c38002ffefabe5d001e9b9f6ffec752ecfffd033fb00cfada5da4361ea0819e117fffffea37fffff75c7ffff78d97ffc3abe6806faa094d1af37e940ce00bffff6c39bfffe7403bfffb919e3fe39c848411981092e7dae7499c5d015ffffeba71ffff81fde0000addddff1e964360a8f309ff352957e962b806fffffc814ffffcf6d700013fd18ff8cd19c7062b0971f94dbc526314c027fffffa0c7fffe8f0c800100ac87fc3f4b5e838af7624c71e0d3cd89e0140000039cbffff33e4c000b1604bfe0307f3c2033879c61aaf8cd2c4b00a000005441ffff8037e000758391feee455f6122915492fc398e0c623805000004c2affffa96e10004d7fe6ff6a72da90a325f765747b6e86d10c0280000431a7fffc06d68003415b37facc900b85b6c2ff2b4d72549a87e014000040883fffccbdc4002469c83fd09c035c3340e89fd764d0b4e43900e0000452a1fffd1b9fa001b298e1fe420c9a21cd516a0e9ff6d8162188090000022c0ffffdd8b70002284a2ffc28162307aa49161488c9991e8bc02800001d407fffe5e8380016ab427fdd8ae9684162ddb4a0514194345a01400001bba3fffea9ad4000fa2503fec461f8c22fe92dfce0b8b01322a00e00001d5c9fffec8f8e000b918d9ff45a24d612d599c725e36a4139138070000263f6fffeb1c0100099350cff8c708dd0a39ac14d254cca190888058000458b87ffe20f988009b2f2d7fb1a908f85a28ca808d4a15e9043603c000fe70dbffaf8bad400fbc4f2bfbe05f43c3353071ac3a6212c221002e0003a449dffee122660036af4c5ff1f799720e27703ea0fc1ba83405c1305825691ef021017e91181fc064f621f72d30a9d53cc2fffd898ec00017 0x463cecc435fb89e9d463cdfcaaf0e277f33e2860f0118f294e8cdeae81b14489a15bcf02e637d256d8c79438a60d7703f183334377231e524ec96b64b0de31e4e8db005c7f7f705c4b413f444e5c69767e82827d73685b504744464f5b6974735b1d55512ed55521aaa1492d5542840002aab407a0194f2aa8e50aaa7bc6227146cbc89c4000002df0991489c454302923113886b262dec19d491388a86044e10cfe1ae54ad27172d27208000044429d2b6be33a56d6b56b3949ed5a4e620c4218c853a96d7c6538bd652dc9236da49248929a69b72591b4d24492400092924936d0516550000041aaffffa5500015559994955169aae956a5aaa56eaeaabaaaabf9005000000001010555005110554556a41505555405555aaebfe96a655555565516aeaa5569aaeaaefe9abefffbeefeff56a55550456aabfabaae9400155aeea909c6db4910010092524936e391c6db4922492482936e48d1257999987643211011112356789abccccccba98765433211112245679aaaa9620554556555995ae9015555554554556429a49249269b8db492492490776b6372dbbffb5b64b6efe823a328398a52d8e84a94a4e307314a531d19c9c0210ebd79f0dc315ecdd439b5efe3c77ebcd86e592e5ede1d1b9721802b0e8a43c91858e8993ad8582b8999ba283b24676520a4d3ee51c2b744c815da8a53ec01d14649f93ddd10006eda9ba4e151b5bb3099374b600113775adc2767146251e09d9c50e40a118efaa3b9d5c9d9c517d84030cab84ece285451a0127450000004ece2a4c35793b38a)⟩
+theorem qtv : qs9.rqI 2 12559854 Interval.h5T j2v :=
+  ⟨rdq,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqP
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqP
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rdr : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 64 (entry 37 0x18a42f4ad47aec34af831219dcb8155a56b9ea9710f1f10462044ab2a0b8804364f55fb9f7a76f65713439ba8101d1c3c6e6500da104ea106a148530433a45c54d19286c04a0c43950e145fb723dd42eb770a4996d07559a8b25c4917857321d6552b1e3e3cf95530d16c8a8c231a48537aff8b2294cdffd2946f4cd15ca1ca6859650119ef6427a128acf939dca9bd09b5a15a244ce1b5cbe260d3f43292d5d154c8952fd78d849dc54a7c249231efc921bff9b408f7e14ad247116e9e522dff0799911ea7dc108682023fe421268ed92077224f40ff502f9a07d867f26c3dbb68cdd1e5e0c3640ef13995fc75aae1f9239ed5ccab1c8629e098e0c8140e86d20d4e5835065f75319c8f9cd28c8c5ade00608520af82de726b1d15e1f7e180a3a1bbf544b4390dc622352b651) (entry 23 0x29485ccf8b49961db32044e62e980c394c9842bf3025ca5f8c2cbe58f17b3312f42409e0d5cbb5b517537d2e77205c8e8cb85db16f3c92db7b85b0fbcb560116a00bad282a5a207ab3e14167031acc876596112b2627164057ac68c258a1aab0e3a16107dac090e57e242af64d15e0a3aba95a5722daade6015a4d32b19cc55d3e4aae8615451f2a5a64545514a7eac14e56b299afc52d644a4ed21485b728db9450f7c0a070b13de3c275cc44d9a6c9837392a733242f4a4560f48347d8) 6254028 2362329034759297385168772 0x529528ec94560a1b04f5c27479363497a84b0f25279263c9096474d23059132c87164210202a0f9387822389a1bc68da346b1a348d19c68ca34631a308d17c68ba345b1a2c8d15c68aa34531a288d13c689a344b1a248d10a907b4c39221a8e0c8805f2c2d16154b0a0584b2c239a10cd07e683c3c1a1c0bcb05668283c119606ce02e680f38018c0001 0x376d898023b746337e64f8de1b82a799525b92df592e537a64093e5f77a518d420920c39bdbd89e736e6239edad86e7b6ca298623fa0da58423ba1d9e8560c8de8f65a0d81233a4d8e826008ce9b62a017f22c2dea7609fd7e3f48b0b7abd7a7d7f97c3f08a0b7aed72f29edfc5ecfb2242cec75bca2f19e9fb5e9393e8bf224560b00ced7575e088edf565dc88ee3555dc88ee7545d887eef535d487ef3535d487efb525d487eff515d086f07505cc86f0b4f5c885f0f4e5c885f174d5c485f1b4c5c084f1f4c5c084f274b5c084f2b4a5bc84f2f495b883f37485b883f3b475b483f3f465b083f4347b76677a96c4b0ef2d8821442a02fd2d1adc999ea5b0ef2082a02fd5d12da991e75a8ee2082af5f4298de65a4ed20429f6b409856820429f733f98167203decf65e59880f833b971641ffe2ce65a58c7ef9338965621fbe6cd9611fbe8cd1601f7eacc95e1f3ebcc55efb732b2253574e51f027fc32e9415b1eff2cad591ebf5c9d56fdf26921551e3f9c8eb99115237077097fcc714e1d7fec6a3c70d4c3607409313aa2346f14642cd327c7111423027094fc6e),
+(QuinticData20.tRC 19094511048 0x5d65555144d24514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x7ffaa810980077cffe7ff9ae3557ff9e6f8180302467ac6fc2383b118073ffff668b3ffffabb53fffbbf8f3ffdb2cbfc01dc8645e362ea006889815ffff2feb1ffffaa2d1fffa858cdffd110712025044b8318fc9b6554140f000c2577affdc912bf0025046a6ffdaaf4a901557f8c18b4067fa69d20e7fffffe237fffff1697fffedc857ffcd087a805bc30bec547b7a3b0e800bffb41d9f400ac30a83ff8e7d70bffe759a040325a5cc62741815d06b845ffffba4e9ffff4aa8dfffd3640dff3f60b2607d68938f0c8ea7baa30c0afffff6502ffffc711cffffefb9cffa19592904a95ec6781fcb269516e037ffffe52f7fffea8978000605397fd03b2a182b37657fbe7a5e82a8af013fffffc7c3ffff6247c0005a2e0bfe74c592c18a3c795ddcb5654a45380a000000fddffffab27e00041c6f5ff30004a60de6dc5aae1400d6b627c050000020a2ffffcbad10002cc6b0ff90c084f07ca4f07569425d07712e02800001c347fffdd4658001dfb357fc37fea584590aaabb082e531d88f01400001a2abfffe68f3c00145b1c3fde7728bc26c2387355f5aa056c4380a000019705fffeb90a6000e52af5fecf6d38a159be69029b34d73961ec0700001b852fffed9125000abb328ff4d5c66f0c171b367422c443630d6048000239ef7ffec5a7e8008f0a587f91d7fd486d14345f9aab2cec585702c000015fa3fffef01e4000c65c93ff03fdedc1d1bb29e4b92e4af6a2980a000017d89ffff078be00092f911ff6b560860f9f097824d847707d1340700001e7a6fffef623700079ad64ffa3e6fcf087475add1ea32f66e886058000374137ffe8357d8007b47bc7fc19ef1084a4bec578ae4caec643503c000ca2a23ffc0125ac00c80b9abfcb830aec2a1e489e42fbb1eb420f82e0002e4c69fff1c1052002b737d9ff4d77fce0b94effde0cdb0ea5c058130460574c2f3646ff130de86dd22f8293a997089a13b22fffe0b33600016 0x44667b8446414400007cc446568358651192b8c77b26b91195ffd1187fe0201e16b40e32c34f0163c79d56243f7b065d8cbc3cfdfbe37e4b1362c28932c65dfbac1f166da888c363a97fada8855c51ec42a91de5555a8882f270fb25b072c79b06daf4e44b6a20fce183c00004b4e156a219734ae8f8f6a23fb100041858848206162561632901573061640a9800000c2c97693b8c85bbc8c2c8239230b1021b083ded5a0c41880000422194e84b1d08ca5294a307356a41cc4188411086429d2b6be117b5222936da49120000029249b6e491b6924880002002524936d0abfaaa95019abafffffaaaa6aaaa9aa91555555551455455555a596a5a9596a49501550000055aafff9540400005aa54551555555455555aafa555000015555455555556aa9554555000000400000550000015000169abfffaaa54400116aaa429c6d24892080092524db9246d34db69a44924949c92db19146777766443211111112335667889989999886654333210011134567888875223677c5eb27b54828c42108653256d7c675be319c62f6a4a2e6290620820004643a590a5f3ac5180afabaaaaaaa59aa80e48da4db6e49236db6dcb181adce6ad284254b6b9f08c1ed5a9284256d7bd601ada2c67ed56a84ca16b57b1254d9b2a2bd6ab53a44cadac09325a80224b8dccba26a2b8d40a4346092d45ae368ae85f4c1282efd5d734f5c69ed15a0442898571b7d7ecfc97180057c7d5e3e1115d5ef179abc92000dabeacaf3e9999386823e9994b5252279dd0bd6c03e99952f0fe4d8454fa665217d5c0ea8a000000fa665e99f90fa665)⟩
+theorem qtw : qs9.rqI 2 12559854 Interval.h5T j2w :=
+  ⟨rdr,by decide +kernel⟩
+def rds : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 90 (entry 37 0x640652878df3bd67b84c7d847fde56e0a266fa66c31d8f11d68c56fe852f3bd123f1cc04fe1e446fcec8eb033c7f27225a4335377cbbf049b2c60b43cd242db906666efab0631ef88eee185bcaffc0be39fee145ce6791032d64db04e96711cb168b189fcf3857cb281b22b6b606071579e6e1b8a9fb1ae4654186d575299c09e11949716b7dca30a3ccde50b23b88327f1c86b913c41f739c9c836508e4d771608a26584418912fb7a86a8965e3c3044a7407a4124de45a91924223b07090aff122c47009e7ef22dae223f911a565cac863c08022427d018d420ef7e36f1050f7e11481572cee240160da8e1fc1991828fbcbc73e87cca75db03dd9fc8db1ea8932508f32aa13287886a1ffa3bbcbc62f1d9c3dd5f8ead9fe1bc746d724b039b91a38f1c9eca76a0e3106f8e07099445b237d71b4931bb1bd8dd8da0701a0c6b4e317a034d3304771a02dc2680ccf99b26864f9ec2e231c1249b518855a3f40c165ad9d05f5a2477c2f0574e9c1731311848b70eadc845a52490b62c0000da61572e0a900a7653972451b35631827704bcc1130f88440891fbe3708454c748f4205b707e7) (entry 23 0xa52173442866646d4c990098ea3a3144e661ca64c215f981b324ff5f05f8c2cbe58f17b3312f42409e0d5cbb5b517537d2e77205c8e8cb85db16f3c92dcfa55b6f70b67f2d6c3ef2d6ff15ab008b5005d694152d103d59f0a0b3818d6643b2cb089593138b202bd634612c50d55871d0b083ed604872bf12157b268aea5695bcc02b49a6563398ac077d574f92ad205557430aa88ad5451f2a725154b4c8a909dd515452a129d53f560a78b0d4e56b29b2e95335f8a60c3d4b591295335527690a48d6d485b728db94515774a1ef8142603281c2c4fd8a49ef1e13c64f275cc44e59d49bf4413669b269d5c4cdb049837392d70d254e6649dd64917c911e7cb23102e4441d88347d8) 6331338 2362329034759297385168772 0x1c554e0b66fd837ac1b96cdbb06c5c35911a834d29e688f33c699b3cca2863cb314598440be1c5cd12d0b16434b01a570d2b0695434a81a530d290694434a01a4f0d270693434981a4b0d250692434901a470d230691434881a41561f888f344739838cd1be68db346b16344b19858c72c61162f4b17058b43457962a8b14a58a02c4d96258b122588c2c4396208b0fa58725834a2184e0b4a054402796128b08a58402c1d960dcd066682f34161e0954040581c340c9e050b020680c0004000005 0xd93319496320b475c7545e7589d97a22b6560f7edeb69a1d8523f82dd77062891e137162891e1f6e62788db187e2b6a6188fe33676138cda286611022382ee3b65a118223790d8e826048ce4761a017f2302ee4f5fbd67e5f8fd22c2de575ebd27d7f97d3f48b0b796d72f29edfd5f0fc228570b40ce67585e889e6b575e489e6b565e088e6f555e088e73555e088e7b545dc88e83535d887e8b525d487e93515d487e9b505d087e9f4f5cc86ea74e5cc86eaf4d5c886eb74c5c485ebf4c5c485ec34b5c485ecb4a5c085ed3495bc84edb485bc84edf475b884ee7465b483eef455b483ef346b76677ad6d3c0831482a02fbfd16dc999ea5b0f020c2af0b43b6a647a16b3bc820abc5d06d8989e65a52a3b4811402902fc9cf968207cbcf567207cccf567207cecf25e59880f3f3b97565203d1cea5c59480f4b3a97165203d3ce65b5907ff5738969631ffd6cde5958c7ff5f365887ef6736961621fbdacd6575847ef6f34959611fbddcd2565807df7b33955601f7dfcca5457c7df833194d5e1f3e1cc6535787cf8b309495e1f3e3cbe515747cf972e9415c1f3e5cbec6945d7570e41ec4c09c0af9f2eb16507595c3907b09fe9cb2c39395a3887a09febcae4d568e21e827fb72992d581e827fbf28929571e7f0c9a4855879fcb2591d551e3f3c8e4655078fd322911531dff6c81521dff7c7d511dbf8c75501dbf9c714ffe71d8fd4f36875097fbc6a3c53475ff31752c74ff713527fec4e3652072fff0e51471c322f50c70c222b5006fc1299899b04f0cc1b422),
+(QuinticData20.tRC 17446544164 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffeb5baf6001cedc61ffe7966adffe8738a200ba6d46b0366c70f43e41cffffdaf16ffffebae6fffef93d6fff71c7f1007345b5b814a4391c1e8057fffcdbc57fffeb5db7ffead6977ff4abcbc808f35bb1c022d9ca24e603bffffc26ebffff744fbfffaf04a3ffba12cd405181fe5dfc4a74aba6f012000533541fff6759aa0005afd05fff2766f6015d1b54efcd457cfc34818fffffffc0fffffe724ffffe4262fffa51da100ba3652f7db5c17021a2018002f3eb17ff54c169800f1a07c7ff2e2c5d806619e46be7a828720c008c00000023bfffffcb7bffffd840bffe936d8403566d11df094d85c05f805fffffe5f9fffff3639ffffa17a1ffd3e56da03aff853ef4c6fb2f52ec04fffff6aa6ffffca080ffffc18faffaa27c71045d6ac15765c68cdb15e037ffffe5697fffec01480004311f7fd4d30c782849e625b8d4958e38a7013fffffbe63ffff702840004858f3fe9c8ee3416e09878db123937944f80a000000a9dffffb382e00036fc81ff45bc0ee0cdbb3712cc6d3647e25c05000001caeffffd1269000262af6ff9cbd377072de9b675f69be95511e02800001a437fffe0f5880019d7957fca302f583fe3007aabeaff00d8870140000174fbfffe9807c0011a8063fe24113bc2379911cd3da9fe5243f80a0000167adfffedfe8a000c7a709fef279d5a13b675b6a8c209ec9a1cc070000182cafffefce51000960164ff623e98b0afe312473ba76a80b0ce0380001f49f7ffeebfe88007d37d57f9ee5a4c862d86aef98006a27a85302c000013933ffff10974000add0b3ff220965c1a54cd884a682791c22780a0000147f5ffff26f7600080c4fdff7d2a1120e1aeb8a245a1df2e11240700001ad58ffff168230006ab338ffaf01d21079e90a851b7d809308820480003080f7ffeb1ffa8006c1fec7fc92ecf2842ceb05089c301f9e43303c000b15483ffc7ec5ec00af783cbfd1e8fe9425c4f777c2ab20f9a20f82a000289a91fff3814fa00261cca5ff634d25a0a5db76f20b7bdbf340581303d67a14af4f1990810c3254ceaf9200ea0307a61570afffe48d5a00016 0x420e65b420c139000078842095be555d0822a0c73925650825cb508287a0201e16b41033434f01539f4cd522bc74fe454c3b3af8f1cf5e0a92a1bf8326a61d7aaa1d079a975455678abbbaa876555678997124d6a224d5988d660924d03306a24d4875ac4da24d00024cfffc3d279e76cf49e7c2a3efd1f704f49e74ac38bc1e9393e4af7b3d2679e93800007a4e417e951555abe96aaaa829b92369120000025248a49248924a4480002092924db6d0aaa9654116aaaaaa9aaaa55555a9566955415400001515695155555455555554a9556a96a5a95baaaaa955555506aaa46aaaa501005556aaaaa9555045666a555aae9a9aa55555aea95956a9555410055aa5541401555555555540000555a95449c91b6d12490000536db6e36db6db6db4894926db924b1a337ffeb222402494a4bb6fffffedad91b4924926e5dffda11ae34ad27072d2620c420884329d2b73e34b5ef7bdab49c5ee6250620801084443a58f956d7b49811a555555a95555540db8da49b72d9236d249b91839ccb986678abdeffedca87778abdca014bdebe70bd42344914af6cf61458b0deb65ea1221449d7b981017803c689ca330ba6898d1fd7b2038ee89b7f2fdbf93e5f7acf2e8a262e7a1c675218a2710deb76a24004cbed32360e13132d36aa647e000ba66569936e54d11f5a36e54c9ed9c22bd98a61be36e54d09c3a43fa18db9531d5e340cdab000000db953ccde90db953)⟩
+theorem qtx : qs9.rqI 2 12559854 Interval.h5T j2x :=
+  ⟨rds,by decide +kernel⟩
+def rdt : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 120 ((rqP.a1o 121 32 12 6 36 29 22 0x12b660d3cd24f0497ce8bca2248787643f6e65b017b8fe469d13032012c00e30780000004c562738fa0650639e000 0xed581d6cd8013839c854a7c612c3f8244059331ab82a629d9501362282f45141e1ca8b7f1a0d7b060164bb00f912cef25dc1128301360f901433f0e05df1ef0c88de09c0b1869f1809b3e6a64085ac1ee5070c72be305c87882e048e5a7ce035da72a00235f3bcb0116db9ed0000000006d4027a727a88d3ea2241e64211ec9783ce40406e9d200000002289283f8b6c44665e3ac3922c8c639f2eaf54a68fcd214106d4025b3c0d3d909124c5dd4163a8bfb30e119a84eacdeb71e75c150be89da6148add1b7f0596bc6647fddb5f96d64da804b29ce7215f0420891c0015d760000000427f50d85e01bcc2c2eaf1645e4a341c84e3358e029780523db422239db244cc629cea1327ba13e118c4c4faa5cf6bb6fc8ed8266b77149c9628a7e55ea9b4b2d4c42171d3a6df033f8f02e808c29ce6c00000018534e8d629d76194fc29ced546c16e966341935f5f7df19777d736d03200dd3279897d2d65fa18a3bd48fb8015e6759218a47f9b82bebfeafbb638d031e5a791d4459ddf85b4734ef09cc5b95ac1a2dd7c37ab5c9b91cd2561a373bd937cb95d533e9a844ba8508af3d9efbe8a3f14f2640000000)) ((rqP.a1o 122 32 10 5 23 18 0 0xa80c25dc815280222e28ee850280222e206305028077138347d85000 0xbe1e08adb852f582c268166e80bb3104a100000003ea807d500bbf80faa01c20028960350c0418204df805a6e066e40735a07fd008c46098bc0a5320b1a80be1e0000180a9e3153ae1fd792a74430cb3372223d79143d004a26f507de56d4d5d2bc6382b69d9a70309768787cde783356898c58fe348daeb8b7a2894598711084dc77a1c66f5c55c10c48c532cee200000)) 6410697 2362329034759297385168772 0xa115504c27e6d3e309e984eb126f71361e9a0d4c65a5a452b9e94cd49e6a4b352316904b4785a372d19168b1044aa21d390a2282933fa91f82cf9967b8b3d259e42cef96768b3aa59d02ce596718b38259bc2cdb966c8b35a59a82cd196678b33259942cc796628b30a59802cbd965d8b2e2596c2cb396588b2ba59582ca996538b29259442c9f964e8b26a59302c9596498b242591c2c8b96448b21a59082c81963f8b1f258f42c77963a8b1ca58e02c6d96358b1a258cc2c6396308b17a58b82c59962b8b152589c484926225110088783838a81ad00ca80602c2d96158b0a2584c2c2396108b07c683358162809cb044581e340c20050001e200c0404000005 0x330c5d55c9e4b5747fcf16ad2d73dcf6dd4d7822777da75b9ed7d22f7cd8d82dfb606008ce035e9f97e22f82d72f39f1fe5f4fd22c2de1b575eb87d597922789d55792278ad51782278bd4e745dc88e33529cd762238ed42715d487e3f4f9c17421f90d3a6f5cc86e4b4d9b9732182be4f4c9b5723d4860af95d2ee29b1713d0850af98d2ae19adee5c0f32142be6f48b7e697b56f3c8840ac0ce7b47b7a687b16e4bcf22e08414c2b033a2d16665b484e8f449996d213a5d12665b484e9b439956c20fa8d0a645ac83ea7429916b20fabd06635ac83eb34198d6b20faed02625a882ebf409896a20bb1cfe615a482ecb3e9816920bb4cfa605a482ed73d97d68207b7cf65f5a081ee33c97967207b9cee5d59880eef3b97566203bccea5c59880efb3a97166203bfce65b59480f033996d65203c2ce25a5907ff0f38969641ffc4cde5a5907ff1736965631ffc7cda5958c7ff2335961621ffc9cd6585887ef2b3495d621fbcccd2565847ef3733959611fbcecce565847ef3f32955601fbd0cca555807ef47319515f1f7d3cc65457c7df533094d5f1f7d5cbe525787df5b2f9495e1f7d7cba515747cf632e9455d1f3d9cb6505747cf6b2d9415d1f3dbcb24f5707cf732c93d5c1f3ddcae4e56c7bf7b2b9395b1efdfcaa4d5687bf832a9355a1efe1ca64c5687bf8b299315a1efe3ca24b5647af8f2892d591ebe4c9e4a5607af9727929581ebe6c9e4a5607af9f26925571e7e7c9a4955c79fa325921571e7e9c964855c79fab2491d561e7eac924755879faf23919551e7ecc8e4655479fb722919551e3edc8a4555078fbb21911541e3eec8ab9915cc55118378a81e04a0980afc321ae24472d53378780980afc720ade4372d533747709bf2c7eb6909ca548dd1dc26fcf1ead641544dc1dc25fd31d9055137077097f5c723f54076097f6c6e3e53c76097f7c6a3d53875fdf198f54e1d7f8c623b53475fe7178e94c1d3fac5a3a53074feb158e54b1d3fbc523852874fef1352874ff314aaa377014a3587311c24027fdc4a35520d51cc24ff7108cd471cbfec3a3251872fff0c51071fff0c8bd441c423c262d50870c1e2a5006f08b034f46ec06254f06dbfe95889ac4e4ca1b021),
+(QuinticData20.tRC 16321501070 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffebe0c1a001c335f1ffe833db1ffe90c3ee00b6131d2f2a66beec3e01cffffdbb40ffffec998fffeff900fff756343007089b5578ec903ea1e6057fffcf0c17fffebc917ffeb610e7ff4f538b808bc4a55bbf71d6694e503bffffc433bffff77373fffb11bf3ffbbd809c04f893bb5db0a325aa6e8120003cea91fff414a5a000e34eb5ffefc990e0150c6a72ec3e704f43401affffffddafffffec90ffffe4f7afffa88d8d00b37907b757153c0019e017fffffea07fffffa427ffff4aba7ffd695b4805f0da5aba5c3ea550ce00bffbdb797c00967be0bff9cc3e0bffebd5e3c033422fadcfd0a2ab85e845fffffebddfffff3041ffff9d425ffd6a77c6038719c62e48b0bae12e404fffff6eb4ffffcc122ffffa31f6ffaff8ef104293bbb96e6ceb10115a037ffffe4e97fffed2ee80002f38c7fd7f0751826483086b4f9e75458a5013fffffb9abffff79e2c0003c3afbfeb7880bc15abeb9d593688dccc4e80a000000869ffffb924e0002fa231ff547935a0c252ddbebe37ec06e25405000001a4cffffd4ed900021a49effa4dfe8f06c32c5f758b1f8df311a028000016137fffe3f6580016f9c67fcebbab583c039434a8c8b28d5885014000014a6bfffeba02c000fcc233fe4d4e44c213c79ff526ad315ac3e80a000013fb9fffefbe86000b348a1ff0a5abca126b967fe81d6630361c407000015a46ffff1606b000871078ff707e42b0a3eb77bb37345f1130ca0380001c44b7fff0670e80070f4c87fa7d154785bde4567962e47dc285102c0000118a3ffff27ce40009ce2abff36967bc187003c3499c29d1fa2680a0000129e5ffff3b9ca000744af5ff895e5a60d122bbea403f318d511c07000018242ffff2d427000605f5affb69de37070c9ac87195714c0087e0480002bcec7ffed233b80061b22a7fce5e9d283db1ba4388fcf6fcf433034000a04893ffcd5184c009e92423fd64dad4422cc5136c2740a483a0f82a00024b199fff4b5752002270d15ff724db5a0988f5d2a0a8b9dcb805813037797b2ef602f078f0b04d1fcaf9c9e9b7306fee8528fffe7341400016 0x40665644064132000075840655325339019290070b24750195a610187f5e201df5abce32bf4f014776fc5461396eee251b99f873e7b72dba119fbc7b1685dcd9681b07998765556789aaaaa877655689998245d270d1727b93c520391728fa45ba2e563d3d39a9a2e00008b803c40802153d83ee054f64b1d2c1e12b6c54f6093e00000a9ed46b980684ffa0a9ec1f322a7a595515556565565549c8db69124900029a49b6db6da4524492000092524924d19695554555556a5aa956551a696656a4aaa6aaaaa6aaaaffa5aaa956aaaaaaa84054000155405656a5540454144155906ffaa555005a5555556aaaa955a5555619a555556aa9556a5005555456956a946baaaaaa9aaaeaeaaaeb9550055aaaa9725b246da4db69249b6936db6d249b69124800929b72d8d952edb5b1a24924129b96ddb6dbed646db48924949cbb6d5822e139ce2f6ad2728c63108853212b6be33a52b5ad27393dcc5a4e518821084432a14d84a949c140aaa569556955155472491b6dc92db247236dc91839bba9767789abccddba9776789bcc902abdf8cab9207a196bc77f3fffcdf2ae481e7e3af4efaac036249b66e0a86497f1ca6edd080e4aa5ee0c6739cf722bae9f929f86e19969de492ac4c8f209280045b9116310d11516bf6022c72000aa2e1c8a3197d8f77f53197d88f8191f627c961043197d8f017f3d6930c65f61a87f80b9cb000000c65f6b91428c65f6)⟩
+theorem qty : qs9.rqI 2 12559854 Interval.h5T j2y :=
+  ⟨rdt,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rdh
+def read(b p i:Nat):Nat:=
+ (p >>> (i*b))%(1 <<< b)
+def a1o(n block ob rb pb sb tb header data i:Nat):Nat:=
+ if i<n then
+  let h:=read (ob+rb+pb+sb+tb) header (i/block)
+  let r:=read rb (h >>> ob) 0
+  let j:=i%block
+  let y:=(data >>> ((h%(1 <<< ob))+j*r))%(1 <<< r)
+  let v:=read pb (h >>> (ob+rb)) 0
+  if sb=0 then v+y else
+   let s:=read sb (h >>> (ob+rb+pb)) 0
+   let t:=read tb (h >>> (ob+rb+pb+sb)) 0
+   let aaK:=y+(if v%2=0 then v/2 else 0) +
+    (if s%2=0 then s/2*j else 0) +
+    (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+   let ajE:=(if v%2=1 then v/2 else 0) +
+    (if s%2=1 then s/2*j else 0) +
+    (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+   aaK-ajE
+ else 0
+def rows(n block ob rb pb sb tb header data:Nat):List Nat:=
+ (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rdh
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def pZJ:rcN:=
+ ⟨rdo,rcP.aAS 0 0 0 0 0,rcP.aAS 0 0 0 0 0⟩
+theorem rdi:pZJ.ok 2 12559854 j2s Interval.h5T=true :=Kq
+def pTJ:rcN:=
+ ⟨rdp,rcP.aAS 0 0 0 0 0,rcP.aAS 0 0 0 0 0⟩
+theorem rdj:pTJ.ok 2 12559854 j2t Interval.h5T=true :=Kq
+def p1S:rcN:=
+ ⟨rdq,rcP.aAS 0 0 0 0 0,rcP.aAS 0 0 0 0 0⟩
+theorem rdk:p1S.ok 2 12559854 j2v Interval.h5T=true :=Kq
+def pVF:rcN:=
+ ⟨rdr,⟨⟨65,((rdh.a1o 66 32 11 5 36 27 27 0xc8cabc6bef70097af4f546e4a40afdbebd0bec800b88fa469db5e1fe1a98a0c800 0xe25799ac0000000022ba62222c05ac09afd94e207e9cc55f003d16ffb0b7ea8ade21a3cdccc745fd62c32a325570130e4baca6d283fd2affd45042d6228423dfe5081d609a4022ba5ac0000000004687af821e3f0f0867eb3c1999e2e84304bfb09dbb5dc1539959829c872dc498bde08b6ece11178c09de28ba807c35073968115d30752f1be9d8be749f11283146750d642f82dd098056bec00000001651802a47802db32a2728be1d85bb9484940d7a42a87e39e52f1cdb15c9a5cc67d107cf4e88bcfa46e7d164d0b3f31d7429c1e10cafbc923fec7713fe8e83dc213b7739594281aa5e380)),fun j=>if j=0 then 215000 else ((rdh.a1o 66 16 10 5 24 19 0 0x5288e92f4052f14f963c528820b2d1b419d4900330a83d2c950000bf680407410000 0x3e8000000148c62462fda51c8c5e6bdd6d28cfd690e8e17707acf5bf0a64b5d65e4e64d37000008c5e5fe6e72d8d98585953532423fcdccc2c2648466160cc2c00002317518ba6945e3174b2a600000cc21984264633083fca4c8c594e661072d27f948c569918a5dab29c)) (j-1)⟩,((rdh.a1o 66 16 10 5 26 16 0 0x18ee22702300000c771138118000063b889d244243272ea26c21a132079c02b23400 0x332495d597b8827ee7c3ebba075987766554433211093bb96547861e25c0d9041e0bb000062c62c4a131625adbdd271)),((rdh.a1o 66 16 10 5 26 20 16 0x8c68ab4b90abd4e82236cf96fa5384874b408fcbf33e1254010e4c8d1e9942d44980068868b4f660e003000 0x273a0740568281b3516b1778c04949fb000012aea74051f3e066844c5e77a0c5a17c99c1dd00e42288a01a13a50180e0000009780dcac8b7f4226db06ba12bdbd994cea4e7443633908a26554f43bfdb63aa5095e1cc6c0e00058acc734d5aa48e0006bda51a626f834a82e98675a1af16241e34d))⟩,⟨⟨70,((rdh.a1o 71 32 11 6 35 30 0 0xef83dbf791f60951b8af828c5e37640d804cf69c82fdf1445cd800 0x11a8a2366994b2d23523e0e51a03140bb6303ef674e9c445dd34b000000000e91fe39aa6a6e37973a4fa2c4c3cf16a2dc1c9ab164a21d0046f09e801546d9000000000003c57c601dc1a8e04b8862a08b048830da693bd138260b61a2dd5a72195c90529a95ad732599fdb3b995b05455cc29753be39d9623cbfff70d72f787f8c71f48e5b7f669d435d21ac431cfebb59dc98ca86c496d9c907fee91fe397943ad7ef90033d9c5736a9f3e0e42e2ad667e845c9c2a108e0a7b613035a2178c7a8193b5581477af00790720000000045d7881d98f707c7b9c1a9433850be610e36fb925fb5c8619c9b0f376a7a510540588ed0ad03ff75e3312f430219687061911388ffe38c1564a1d6b7)),fun j=>if j=0 then 215000 else ((rdh.a1o 71 32 10 5 24 18 13 0x160364a4f714220da327ef46ac0f51000000bf680407410000 0x499027a685bce3d341e9a0000a2034fa9657430afa6e582830cae6600002d4929e05cd9b18769e3e54b7eb73f56bca21b49035ec82bad238e006c2cec36c38881a94d5e6b3fb70debd0e5d6dec75f4404)) (j-1)⟩,((rdh.a1o 71 128 0 5 26 0 0 0x40b02413 0x764270c89a5a1cd344cb68bf8d9cb5b42f3698f71580e2fc5c6913ae5375f08ec2d5e8f33d3177a890fd6443b907f8b0ef481bef433)),(entry 26 0x7d4c28220c5fc9247a426edb80a49be82b43034b8fbe0310c880ceccfc3638d08e286a93af1520f4aa8a3f4ff7102d0454210ac50d98f244b52b517f75e474097d21f6ee49b58ad2ba1214c1631534fdfa4e646453e144d50a1b9144ba5651ba7f54915ed52cf8dd4d62ef53e109551a1ea54ef14155d36655f9ced59f7df57015815e0fcb5805cc1621b9b5907465661bb75a05e016a10825b01b1d6dfa5b5bfad2171d99a5cf156975ae935de553d7979985ed6dd97d3af35fc606180f2ee60b2df184a1cd619d7998847d16285e558be53a636c31d8f9d87647c87594434365a441d98db7c)⟩⟩
+theorem rdl:pVF.ok 2 12559854 j2w Interval.h5T=true :=Kq
+def p4j:rcN:=
+ ⟨rds,⟨⟨84,((rdh.a1o 85 32 11 5 35 29 27 0x12823f2bc5645417bd0de17bba00d059f40bda6211411029e87180014047821678cf1e0ec792ec000 0xaf448069469f3ca6469c107dce2c60f035ed0000000027785b84b96fca4ded8893e9b540abd12035c088fc50cdd840990ed37d35ac63ab8ef4e75d364b1a6e9343cb2a1b45f07f1feaf44800672f635e8a31bbbf7c136f3297d99a07cff599de7c2d801db11ece2c03adf360000000047f43e0f17ea91df96ab2f8c35442693b65552ece672f65077038b183eefa98d288df90992878c7242e830fa2d73e17685e656e4826f5949af60f9a7ec6bca945df89ef66af88f294f672f640a270677484674f174831954a1b70bf0c21c40325eb0000000237bf09599b14f68024a3a037fa3a4e976f681c0e842c6da2703cbe61add44de7e8780be9cea2ed0aa5f1d83ff7e6a6fee7fbfcc919ef514ee2b723d6af57caf158bf3729a27058)),fun j=>if j=0 then 215000 else ((rdh.a1o 85 16 10 5 24 18 0 0xa095629460bf684454310230ac4417b268a2904c900650cc520017ed01ffb820000bf680407410000 0x246088f8e17ed02fda0000000002648264814e61d28c5fb42b111324085fc396c17ed09920396c132404c900000ac442648085fc1cb605fb413240396c099201324000001cb60e5b056221cb608f8e2b110)) (j-1)⟩,((rdh.a1o 85 16 9 5 26 16 0 0xc7711381e00000c7711381e00000c7711381e0be3fc9dba922d096d1cc95b500d0a14bcf10261a00 0x5ed317a1c000033c6346aa8219b06f0fe8a3ccccf8a40570c747c5eb9419a29ebd98818adccf484401b30a343660da00001f85584da383a4d56c7023)),((rdh.a1o 85 16 11 5 26 20 16 0x667b54fb7c3a118059c5470759c6f7c6b90000083c99861031249c216e47bb3e74fea68960042d32c1bab5eee123400000d0736e144f26800 0xa19f000049547ec7a19f5b654634f7c6ddda6416a0d0515b91bb066e0c6000051c9eeb669d624dbb3358d800002a9553afe6ce26155b986ee99ceafa92d134b498ac2ffa8f32757df1acc5e6102d0215000000985106131752f1abc89d14396616630a8a865e4485e35d5f51729b3d5e1a9b065d9d0700f0004c9cb9f174aad4822302ce9c54d3c440000032d0a4de78c8cd62683e2b))⟩,⟨⟨93,((rdh.a1o 94 32 11 5 34 27 27 0xc55050906ff33ab6c3dc86fe4008959ad607c42a098599bcd3000231974df721297977c0e8c000 0x232cf23c23c421841cda7cfc0d21c71c000000002c28edd1440d73853ccd0bd12637c03168e184834e56994a03063b1c2493ad44d5c82965722fd196792be2405ca94496d9c88b989fcd1deef43248ffd5a4a4c9f029550fed727a666d63e8fe874d031d519ef65e5b3cd38a26615a6e94659e48269709d91bf2672c5c4e062da960b413f80cfcd500000000379e9053ff74324dcd1650d4c87e1002f11798f4ad5a4bdb3ad6af27e6970a75de76e084ef2024453019bc2bf292c4feab9c1fec10af1b267b5ac742f9ae4668a9e4fed9d874663fc1f67ea213da5c26a9b256d6f34ab4b6ca22f3ce91a1b710b842902f8af00000002263008fc271417632311b73589174b1f66637a3a7e42bb9b256bb9d203d49297cab913c376e6be74b1bb5e87b9e3cab9b6feba8d9fbc2006be293cc066e1ba61f5aab3b89b255f)),fun j=>if j=0 then 215000 else ((rdh.a1o 94 64 0 5 23 18 0 0x877032a3614d7ed0101d040 0x9efc185a03aa30892413a042c380625f0d89c1d8f4401608a1b12814277e453f4099ea117d81f7b837f8061f20a7e8117d81bfc029fa037f8037f80000009ef027bc0773413de0)) (j-1)⟩,((rdh.a1o 94 128 0 5 26 0 0 0x40b02414 0x3fc208d760db29128dd176911c445211f925fad2ad612fb14348c83967c3e4fd4393f48d814e1c35360558a465de88632ca6870c6db4e72f8f7855480bdf9b664)),((rdh.a1o 94 16 10 5 26 20 16 0x253be586c92897e1801296e431683ac4ad009dd48e659f73ea97100380a0e5cd85d1e0a6001534f1b0f01d40a51c000007d10f9ff5083800 0xb3e3354a0ead8bd85df7dabc3d4e21c72fbaaef6e2ebc62848cf5f00002cf846845cf88d1de6c235000000116f16b98df476848aa2bdf9886bf437c61d7d20588f9a11256b322fce70ca570e723d65746b46683500012493ab462eb4d7fa3e5344b1e3063cf71dc1f00028299883c5ab866468fa0e705633f89e1341500018198f49dbd2690000e546822328a6f2dcfbdaae96ad725c67769c688c6a764))⟩⟩
+theorem rdm:p4j.ok 2 12559854 j2x Interval.h5T=true :=Kq
+def pW2:rcN:=
+ ⟨rdt,⟨⟨119,((rdh.a1o 120 32 12 5 35 30 25 0x6af0d2fd57f1d5763d2413a7b0a10eaf1195a3f1659716802675e01df61e122989ff34b960019d4b02edb83037ef1bed56000 0xb30db2fa17666e460ffe3c50f549862dbfd43c78d7cf614bb316c437ce9c0bbdc98c0b84926000000000a9aad70a6cd3f45bd0a0127e72adcf3e0c9a55e08715c97e85c923a8082d4ec567db2fc26311469fab74d2452cc36cae966aee65ddaefb34d83c118f53b408112ca004ca27000000005b395210190711e05c7e2e6e6c14062b60530a37a65a171d77775b887eb40f966aec4a2710c5ab83d10b133b43b31a695b0d9ee1aa1bb809e8ffa08decffd77ee9ba931b48da57ae78af06485afb67e0a784db3966aeed787a16a58468d40490f41fc0e9dd0094f4c000000005630430fc17c1285a30e91d59032b8d4866a25528e63346027879ab13f6de6a8e95503f7b7c12186d6333292be987c6d6501fac1ae347c47e4d39bbcde27568d46524e6bc3d0b704ae53c5e13af92ccda6537e6151fbdd394e5869ab7077b7c00000037bac45d412975c92c2b375c3e1c933e704b11df1f588524624d606ce3c567eed500b6d3a9025559958f0b87979825866ab942138a4fce9a23dc12b8)),fun j=>if j=0 then 215000 else ((rdh.a1o 120 16 10 5 24 18 0 0x3f0ea78ef49d0826bc91603e5044222e068d3f20220e3dd2436d84400445c0eb9888000222e0539e440001117018b822000088b803d0910000 0x17fa2d41ea6c7f455362a6c000000a1244247e36b848f25b2c6d667fa091daa414b64ec888dac2ecfc767e0000e3df668aed9313f0588b938f7d6c9888b92d930b64c00005b255b25445bed929c7b9)) (j-1)⟩,((rdh.a1o 120 32 11 5 26 15 0 0x18ee22702300000c77113a48838cbe65a1703381e90f41bcfa7000 0x51c230d6134ed69a0e18199439289aeb09e6fb44cd03f6cdab649246db6da492449249000a6a655383f1ca661413fa43e0edd330caa82234672115c23d008800000ac0560204197108c6af24f0bc839510e04db15f96215b117d7a9a6)),((rdh.a1o 120 16 11 5 26 19 15 0x1d0709a8d5631644d9059b994f1da1a7989470308f882fe1484926ba0b75a83e565cd7ea8a90057ea185688e43e4210048e9853eb00ae24190000097deed5e49660d000009dae6fd28126800 0x45dcb112147058008dad43f1d40d9c7392f0e841791a1d940f1b68ad42a321f64b68d76a0000111577dfe6b50a5aad307413bf9da6e2d299902d5b01b986720ca00005049d2b50987aab1a09a6e13a90000049e896a4aac29880778faa596f38c6042ae6f1be6f30fb65add7e8e4d0b08a623c1c07000c2e6b437a9caaa89b856a4c30180700071e47f44e40c359255120000e45788ffb7dcf5d68cdab4d8c4f44f5263ea494f3392fd1e6b09582a3b498de96b3130b80002cfe97))⟩,⟨⟨111,((rdh.a1o 112 32 12 5 35 30 27 0xbdd981167f3ab86d7126a90e5300fb48bc2b7847f1c5bbd4c671b80000000150cce108f5f27feb86c00dadf703951c2c2c8f50e0db000 0x80aa96a836bc692f2a25007280290000000101cdea2f60bc456dfed780aa968a7a1779c75351cdbe0f7fe1e6957d66912eb6c6bef80aa96c8bc00ec5c2e6f8382a4f31e36efd0cfd83f034891f00000000225ac708d27ce1333d1220894b33022df9415f23253a9ce7667a6df79533a78bc0128cfdf9fcadb0464bc73efcc94ae3cd3e5765dbf9768e141b7ef729c4fe270ed7dde311bd59f31ac973b68b932152a4ae92c8bc00fb5cce090478ed4a355153325f50f9195b6170f674db07fd6970303bf60061b78000000001c878d05a62010b8500713522041cfb72a286fc8d359ec534478cf054ef07066f33c87a77e3c8f700cba5cf5a1bd89f9bd6949cab83bdfc9ea7272898bdca78a55f96bb46f3627ea6c5cce081757646edd120a1a88efe33fb30a67b6592d23c459afb36b37f2eed74d07067905e15127793a67f3405579e3abbd08d1988f57b70481175763fef897c7209b001c3dd2525fbc56c5c6009c99bb280f06e2d14ee1ae15e55a40000000e9a196379056e9e22cb98ed1b6babb23c)),fun j=>if j=0 then 215000 else ((rdh.a1o 112 16 10 5 24 18 0 0x20f152b60a4ffc1117084995207e088b839c1293b10445c189ad481882fda095d7651802351a2751207a20ff3501f69d4400 0xb152a02bbb646ce2c5f9645a798454a76c8c5f93cc1db22798279800000000009c4400000000000000000000138900000000000000000000000000dac0dac0a4106d60445c290417ed0dac07b0c3345148207b0c29040a41000005b2cdacdfe848eda4156c9f2226d61ecfdfe6c000091d24746d5d23a2d91ecfcf1efb6b07a348c886bd868b64e48ec1b58891d8247600003b3ebb3eac6efd9f4)) (j-1)⟩,((rdh.a1o 112 128 0 5 26 0 0 0x40b02415 0x46f0105840f3c80b26707575048db42b7e0194730e67b0815e447bf8292c0977934cc1106e2c43b27fa0f8ed56df2bf123694ecb98485f2dfd0cb77)),((rdh.a1o 112 16 11 5 26 19 15 0x32bf5f3a580a9867da01cf722a0dd0b2bc64e007230792e1363b683e00ca6e456e508c5a5340d181f08769d85a88a3000018345efe6d788920b202acbf74ba1849000 0x956a0000d5dae2d773910c647a4ad69561252a3acc58688d5124a341cab5599a19ca7d9dd51c15a357f759f36d19c06600009c26c59e8e170000b4d1c2f2cdc7d572da15dbce8e11d6ffd0b0c7e9bcc5af5d9fc88e1e5ce88ca367d630da620a5cce51b41c000262797300013011a93099bc9db8fe6e4a9258bff800002dc6e61756d26b651cbdcd6ba8000108ef09e346c123d851f170e0c4577418f2000054a7e55d0fd86654d24910a94411d2ad561a68d2fd9c00002f1b5f5ea83b764ea0ad5574318fe027610bbd512b4b6a7d92b555))⟩⟩
+theorem rdn:pW2.ok 2 12559854 j2y Interval.h5T=true :=Kq
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqQ
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqQ
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rdB : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 120 ((rqQ.a1o 121 32 12 6 36 29 24 0x475da1ec54d400000000d4c6b00716a5543871a00551ed1079a5b8bfd4c7254b9d05d079ff1714540f2b46d241d000 0x203f0e41c0291512706c5f43db933110225b704342bc32b10a25b70a002200f6aa706e666e38817ea4612f051faaa614114fbea6e03f34698f00e576941e033b81dcb40b905bc61028f75b41c08f5f227b01ee0bec24068418fcc01564fadf804373821000c768a418020c21073004096f264000000000cb2f0484122e0a33c6dbf28052471dd58b615301940e0d0c20864d6004301ac0167aed000495a000000001534ac03f7fd607e7c8b0d1c85813903351a1dbf11f7cee6261ff242e00bf33719701416444b4cdba11597a0bc673a2d77616cf8860adb19711585a9256d5ba02865cb2f03a5b8a32675b845e155033df60000000706e041ed893301544ad3ed5c21e61f3fbeec70685bbab559c55133a2a5fa15b8a32d06d71e941e48b2d7ad0719998fd3c0f6a72e685c9374d6159766f08dc5077f7b2c92dd6d69912d12dc5243b2398b1a7d4da0c8454ec64ccc2e35f86b71e630fd0a18f4dc30509960c09eb601ffb8f4000000000061c904006a005f818605f2b33e4f11e413b23991a949feddb74e6b519b84feafa7965eb18075750c99d3b05e285e1fe357f8bd4933820d465afeb4bbb56e4334f0d6955ce19290764731e)) ((rqQ.a1o 122 16 11 5 23 19 0 0xaca25af0b62700091d5605ab67b10123a95cf5a9c8c0445c4f31720230111711a97c808c0445c3e1a7202301c7b8c0df0a04c15a5a068fb09800 0x2343e6dc8553b6c2071c000002e0212d3470a1163ae46875ff36000048e923a36ae91d16c8b6ae7f9723a2902db22c87fb573b3cff96ff38000123891c36a92385b19b547f8a470a3fad8cc86b6a8ecdbfc4000a2d9c5b2e88c0b652e3e4cd1ab6509f8688bc71f25b28445e2d9416ca000000016346b4d1a7a74f168d27060d6308fcaa099e5e74ef767e07cbc417e776cacd4ecfb80000)) 6488031 2362329034759297385168772 0xa117502ca7d6d3db09e584e8ea70b132d698224b65a562d299e940f4986a4835221a8fcb4745a352d18168acb44a821e510b1c838e40a89fa58fa967c0b3d659e62cf096770b3ae59d22ce696720b38659be2cdc966d0b35e59aa2cd296680b33659962cc896630b30e59822cbe965e0b2e6596e2cb496590b2be595a2caa96540b29659462ca0964f0b26e59322c96964a0b246591e2c8c96450b21e590a2c8296400b1f658f62c78963b0b1ce58e22c6e96360b1a658ce2c6496310b17e58ba2c5a962c0b15658a62c4d1824511108880383c1c1c540d680662c3096170b0ae58522c2696120b0886840341ba20c5005858272c0ea6064001940080002000000 0xd9329b412d1b2f18713f1cf1354b235732d945612002adaf61d016ddbb5fd0eda995ea5b8f22142b03373d67535e089ddb579e17b22b78d52755e089df3505db7dd3975dff4d5d087e034c5cc87e0b4b5cc87e0f4a9b17221b84d266b5c486e1b489a97021787d1e695c085e27469a16f2178ad16675b8840af8cd12665b4f12102be3743b6a655b4f12102be3f41b62635acf020c2ae4b40b62637a16b3c0830ab96cfed6985e65a8ef208510a80be6f3d9816920b9dcf25f5a082e7b3c97d6820ba0cee5e5a082e8b3b97967207a4cea5d59c81e973997166207a7ce65c59881ea73896d65203aace25b59480eb33796965203aecde5a59480ebf3696564203b1cd65858c7fecf35961631ffb4cd25758c7fedb3495d631ffb8cce565887fee733959621ffbbcca555847eef332955611fbbecc6555847eeff31951601fbc1cc2545807ef0b2f94d5f1f7c4cbe5357c7df172e9455e1f7c6cba515787df232d9455e1f7c9cb6515787df2f2c9415d1f3cccb2505747cf372b93d5c1f3cecae4f5707cf432a9395c1f3d1caa4e5707cf4b299355b1f3d3ca64d56c7cf57289315a1efd6ca24c5687bf5f2792d591efd8c9e4b5647bf6726929591efdac9a4a5647bf6f25925581ebddc96495607af7b24921571ebdfc924855c7af832391d571ebe1c8e4755879f8b22919561e7e3c8a4655879f8f21915551e7e4c864555479f9721915551e7e6c824455078f9f20911541e3e8c7e4355078fa71f90d541e3e9c7a4254c78fab1e909531e3ebc764154877fb31d905521dfecc724054477fb71c901511dfeec6e3f54477fbb1b8fd511dfefc6e3f54477fc31baca3f71d50450db1d84909409fc71aac63e71d5036c76097f2c66b08f5c653cdb1d825fcf18abe3c538da1d825fd317aba3b534d91d425fd7168e94d36475097f6c563953075097f7c523852c74fe3148e14b1d3f9c4e3852c74fe7128d94a1d3fac463552473fef108d1481cffbc3e3452073ff30e51c72ff30d51872ff70ea96326ed4635072093fdc32305147108ffec2a2e51071fff088b1421c3ffc229f8b1b6508d11c023027058a5401bf03b3e9989db14f9043389b1b84408808bfe234ec6dbf6214e86cbe61d4dc6b),
+(QuinticData20.tRC 15557959351 0x6585d75965544d34914104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffec3c16e001bb38d9ffe89fd91ffe9753e600b315496e74809f583c81cffffdc8aaffffec7e8ffff04812fff77dac5006ea8947733f1334e1da057fffcfda87fffec5657ffebbc237ff527ca380896704ab92282e3a4df03bffffc5db3ffff786cbfffb2919bffbd0f94404e2e4925c479bbab26b811ffffffb01fffffc7e5ffffc51c9fff86a4be0148a4edee0fc0d52035803000027bccffffb40ab000015368fffaa27d300aee4e816fd48a7981980a7fffff2047ffffa8fe7fffb59ea7ff664dd080c313975b7311d9a44ca00bffb06e38400e2bb463ff233f2cc003264d8c033dbb7bdb661f87c85c845ffffffd2dffffff8d5fffff2f31fff6215ee01b5a956ad985680942e002fffff6f28ffffcde8cffff8e382ffb3e75f50405cefe76909aa93d158037ffffe7617fffed9128000222407fda0b26e824ebc3c3b25bffbbb8a4013fffffc6abffff7e1ec000341d83fec9c326c14daaf9457f38cec1c4e00a0000005ddffffbd2e60002a9aedff5e71c7e0ba980ad6b4920db16250050000014faffffd812f0001e84caffaa62651067adbd4f542206efd118028000014f97fffe5bce8001507507fd1d05d083963e514a6a7bd4838840140000136bbfffecff9c000e86d0bfe694ce4c1fb8236b5170f0fbc43e00a000012951ffff0e2d2000a55ee1ff1a964e6118b4dcca7ad82d13e1c0070000142b8ffff26acb0007cd60cff7a3202509bcdb5a5342e00f4f0c80380001a1ea7fff18cfa8006886027fade71b9857220b7c94f13d59385002c0000102bbffff381740009137c3ff449e9541726daedc91161589a2600a000011561ffff49c8a0006bba49ff91b534e0c5e5282e3c94ec4b5118070000166aeffff3c89b000594d02ffbbd23cd06a96462517e057c3287c04800028a0e7ffee83618005a8a327fd1ebbfb83a37578e887611322432034000948b23ffd1077840092f5f33fd950bdfc20c66196424e7d6e2a0f02a000220325fff588f32001feb4edff7c98b3a08f7faefe09e7c3c3c0581103365f2fcf6bed34030a359345cfa3ea65c7068ca6a0cfffe906a400016 0x3f3e4bb3f3c12c00007363f3d4d151b8fcf28446ea23c8fcf58c0fce7f5e2019f4a3ce22bf0e014776fc54613a70f22d1b99f7f3e5b72dba319fbc7f1a8ddcf9a89b07aa9865567899abbaa987667789aa83face82400826b0a8a53825e37a2098ba408ca0978e086e1f18fe51a727d8d469c9e2d489e22c8d469cf547ce0628d3835bc00001e5fa8d39d2aaa34d077e2e4b1b6db6922892936db6db6da6db69228920029b6dc6d96bafaa500556a59aae99aaaa956a9aa9fffba9555116a9a6555aaaaaffea9569541555556a995a5a6aaa6a55afaabfa95100100005555aaaaaa956405555555456a955955555005a55545555515445449aaa9500055599a56a9654005445aa952936d34890000012524939236d249244924924a4526d24902eddb58d120000029396edffffed646da24800029cbb5b581a5d08bdcd5a4e52084108443298e95b5f194e739ca51839ab4a0c5188200044329d2c7c67393d202aaaaaafffa56bf92e48d24db9249236db6dc918289a986555679bbbcbb986656689aa80227cf3ba785d71e8a7b32df9e77ced9e175b6e09efd759c03221ea92aa9be1e75da966daf77a1f99aa9b7afdc02e7ad26e87dd36617c61dc087e90ba6e687c0080d3802d183f81b1b28135001481fa802df2bce54eb2df2bc84f551d13ec8b08b2df2bcde72938e5bcb7caf1894c00ac22000000b7cafab7968b7cae)⟩
+theorem qtz : qs9.rqI 2 12559854 Interval.h5T j2z :=
+  ⟨rdB,by decide +kernel⟩
+def rdC : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 105 ((rqQ.a1o 106 32 12 6 36 29 25 0x29e8e6959a5a60afeaef09e3bbe9d5e52c351d6c00afd4e21c124c9878e99d5183c00000004aa6c488f4f19a7f9e000 0x26bb36d8666ed4037031e2e94b9509c76973ec3356e95e810dc3a16b0590b4abc818123e5b005cf2cd30000000000000002084a3ec88490a28c3564d67225d92e9486c874ba3cb0465644d435490769b1473d8d4a515a6447b1b2cf46e292bc60cc6e417ba1e3905f0000000111390b0fde9438afec9f66b97f3cbd2e13ae10ffa0512808d7895a666c245be05eb43376d84f659588d9231ffff18889f0af4000003440c266282d4415b5d1090e2d01ea520000000306b20ab79116cd682704973b1b0952d0275647694b6a26445ff840e7db40c24643b1204977b651daad5c9fff698eed786ff8890cd692d343826d1273eef167223e5bd18b51c89248d43140c2620000000052bd015298bc120fa532b153c9a98965831f75f9f29dd99feca86dfd7a15d84f2927ebe1d0a1fe065d91bd91d6702a062a6db0b1ac8add91bdf82e7328f7036d6f8db1b909926af1c2f68ba3ab71fe1ad5cbb6fd5bd3d7af75db5324769c034096eb96a2868e0a01558846b863bdbde7c0000000)) ((rqQ.a1o 107 16 10 5 23 19 0 0x57f08c2f88538c088b85c02b20460222e29773d023011171298be8118088b883aef408c0767d336c128260bad90347d84c00 0x195dc35aca283c00e9980000009f60b0903abd8bed2254ae657700005322664479668c889b64ea41391d87f9d6d625b2748ec36b12476123b0000000163b414ecffac6f9767e7060d63e3bce0b9a89f76a4f6c263d605196646df4f523ab80000)) 6582912 2362329034759297385168772 0x127aa91ed480fa3e611db28ddb465122aa912c487dc4310a153d089a834d4126a053500167ecb3ec59f12cf61679903bea1d738e722715137261b42cd7966a8b34a59a02ccd96658b322598c2cc396608b2fa59782cb9965b8b2d259642caf96568b2aa59502ca596518b282593c2c9b964c8b25a59282c9196478b23259142c8796428b20a59002c7d963d8b1e258ec2c7396388b1ba58d82c6996338b19258c42c5f962e8b16a58a7684e2c24d11148882383da81d140dc80692c321617cb0b458552c281612cb08e683a4819a80b8b0525825340f28064b02648099c03020009 0xcfa9b8e9d65c9112c86107ec397df6498c11a422bb13dbed451d70e8d94f1e761d5b205687dd9753c9e4d578e71fc29dab4ece56920f6dd333e9896c21370d2b4499d6f2142bdd3455c376d116f21777d0d6e21778d096e2177ad056d2137bd02635b084df73f9896b20f7fcfa615ac83e033d9816a20f82cf25f5a482e0f3b97d692082ae173a979683b8820ab87ce2cf96d663b0810ab88cdecf96de1598ec2042ae3336b3a5a781653ac800a790cd6cd965df590eb2cc801402902f96cce5758c80e6332959632039acca5658c80e7331955621ff9ecc6555887fe8330951611ffa2cc2545847fe932f94d601fba6cbe535807eea32e949601fbaacb65157c7eeb32d9455f1fbaecb2505787dec32c9415e1f7b2cae505787ded32b9415e1f7b6caa4f5747dedf2a93d5d1f7b9ca64e5707ceef299395c1f3bdca24d5707cefb289315b1f3c0c9e4c56c7cf0b279315b1f3c3c9a4b5687bf172692d5a1efc6c964a5647bf2325929591efc9c92495647bf2f24925591efccc8e485607bf3b23921581ebcfc8a4755c7af472291d571ebd2c864655c7af4f21919561ebd5c82455587af5b20915561ebd7c7e4455479f671f911551e7dac7a4355079f6f1e90d541e7dcc764255079f771d909541e7dec724154c78f7f1c905531e3e1c6e4054878f8b1b901521e3e3c6e4054878f931a8fd511dfe5c6a3f54477f9b198f9511dfe6c6ab29e63f72151454dc29c771282602be8c66b18f9c7540dc1dc4a0980afab18ac23d719503707709becc5eaf8f1c553cdb1d825fb716aba3b538da1d825fbf158ed4e36876097f0c5239534d91d425fc7138e14c1d425fcb128dd4b1d7f4c463752c74fd7108d54a1d3f6c3e3452474fdf0e8d1491d3f8c363352073fe30c8c9471cff9c2d471cffac32a38c5bb51d0d354a21cc4709009fef0a8bd4535072093fcc222e51071ff7068b1431c7fec11411c3fec122a504d11c023fff0189d3f1bf008953e3386e08afda52226b53b3306d10c22022f84e06cbda1b4d8c81ac21),
+(QuinticData20.tRC 14851099505 0x6996185d75955144d24514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0x3ffd922ed400367790bffd20a24bffd3addf4016096c9db9837300075039ffffba569ffffd98f9fffe118a1ffef452de00d9d01fedbfb02bb83940affffa15c8ffffd93a6fffd82a60ffeaada0b010e64f3b6d0771a249ae077ffff8ce27fffef73b7fff67ac87ff7c64c78099d5b9cb5f2ccdf24cf023ffffff20bfffff9b3bffff8bbc3fff116a040286a4385ad1f2790866809fff8788520012a3b49fff213d6dfff94a9ee01550935ad54407f043001afffffe6e4fffff51daffff6f312ffed464c5017ca99696938b2af2978027ffffff707fffffc4c7ffff83137ffdc1ec28063bf13db43ae06aa0bb00c0042742b3ff89b0e1c00344def3ffe5c18240351ebacd9e9f36cd055045ffffeea11ffff9d995fffef7575ff6f0f38207ca11776c8181c27e27806fffffcd12ffffdcc5900002b59cffb7f88390475328395fdede1c712c027fffff5597ffff10558000588817fdb530c0828328cebad90aa50888e014000000b53ffff8141c0004be2c3fecf4e65c166e66cc557435d3044300a000002d8dffffb3f4a0003751e5ff5ef3f860c700e1fe9fcf809461e807000002684ffffcf0bf000266794ffa95493506dee2453495d5184f0e4028000023247fffdccf48001aa9527fd067c4983ca23a40a11293c3486a0140000227b3fffe3f17400130a3c3fe534cabc2177bc96ce8b8290ac2f00e000025681fffe6cff2000e67dc5ff066c30212895fa2662bf4e70614807000001304ffffed3b9000126822ffddbe85504e3ac8552c9d273fe8a0018000010e17ffff1b238000c24bf7fece3c278295fbcf093caff02744e00c00000edd3ffff470ac000865223ff51b0b1415f5e74dc8908a50ba2500a000010049ffff574ce00063b14dff997bdf20bb79d90e392d96b0d11805000014d9cffff4abf700052ae0affc0adc67064d5f9f71684337a287c0480002590d7ffefd0d480053d2267fd53d50e836fce5c087f8ae52a4320340008989c3ffd481cfc00881414bfdc2224fc1ee5244bc22b8fe4ca0f02a0001f7c85fff64fa66001d8dca9ff863c3ea08712a53e094f43bc00581102f92be10f76f20aef09731c932faac2bf6d062213d7cfffeabc7800016 0x3e3241d3e3012800007173e314785060f8c279c6ce2338f8c5744f8b7f5e301df6abd0333f2f013f66cc13e0b86cee1cfb593670e1af1d99d11eba790e75bc98e71a069986655556789999876554567898719555155455a9ec956ad0a63a2949569384919aad0654000186aad21faab41655554010045010fff64a02b4a5d280a378e000005e7d280b7a1070d4a5014f6027f4d4626a501525ec940509c9636912000002924936e48db6da4892492514924934d1aaaa9a40015556aaaa95555501555555950055155aa9559555a959401566aaa46aa6965aaaa95500556556555555996449b6db49244820129349b6d26e49236db6924d36db6d36db6aaaaa9aaaaaa959a555a9940559aaa9aaaaa955595a6aabeaa954400006aa5405224924800804904a49b8e491b6924480000002524dc6d052edadb1b4924894db924924b6d9236da24924949b924b180001ffbe39517bf66aaaaaaaaea5aaa86fa95abfeea55bf81799976555679aaabb98765556789970224befaa47db65b7e4aaecb5d73bea91f6d969e96ccf29402e9f79ce78905f76d1895f58f6e9f78e678aa6c4b22b1a06417ddb05e95f5a99f7de5facaaf7dc0078c4782a173b78a5a67831001277e8772a8710d43cc2a87107b0f41ae9b880aee2a8710cde3534a970aa1c516c04409f4e000000aa1c59eb518aa1c4)⟩
+theorem qtA : qs9.rqI 2 12559854 Interval.h5T j2A :=
+  ⟨rdC,by decide +kernel⟩
+def rdD : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 91 (entry 37 0x917b02b7828ea96c238fb3c47d3a6a61ec06b2ff27165496388c0de0a886d751a501989c0126c5cd23192c985923891cab658447d1c43152363195621170938fc8898b8717c43d043dab2170c2644107e4ffed8822e65bba403b1e5ea1fb2635b48fa4fccc807b90dbfe03d0203fef1e20424de0ee0f0681075971e26a3a711ecc61d0be18ac8e6fddc07872d06b8403911faa381c5e608808e1a212324702a8170a37c2f14c71bb8c90d80dc847c3886da3284f83682ed80b1b1a93a3f8d7a0f708c6b385a9283506894a91a3a0fd4e8cf79166d8672681bca334913e9e197fdd9020cadccbe0c64deeff8c322886cb218f12e0ac0c673d27c862b09a7ac311462d741868993238c23ae3b606099e7158300bdf64617e5bcd8d8be2efee345e995d9d02f0e445581749ac4340b86ba1b8c5b49c1f482d312fd9c165fe1b9d0b1422b77857c6eba9a2b7874b3a1587bc3638aaa1ca0645486a9fd429e01272614bf4ef458a47bab9405181dab9a286499b2d1404f259009d64af1a44d5ce0e4c26096607812c8978458946f9a98048736cf4423620b8601128cfafb0844d3617c3f64ff37a1e3a54008) (entry 23 0x5290b99c18f31c6c8612654be8fa177c812e704a5c1380b68cd96af6d2d1a7e59ac44b2cfd1648e32c6f98589ad4b0acf1604872be6e0578964ae8a115c02b2b5e285677f4ac673157bcf2ad570556684aa88ad5488a2a7ffd54ddcca9773d5265c2a3ba1545514a865cd5042e29f74553cc5ca7545d4e20029b2e95343a4a5fe914aebb293b48525462a4646948401a8f6ec51cbaaa352f9461d3a8b2905142f2a2418943fa5a86e3450ba3aa1301941d77a829d8503182a01ea93f2be27c34e4f42409dfbc93ae62273a964e30d09bd8e936a0626b1de4d1f6099b609325aa2629264c0df09793292e14e257e404a73c893d62126121a48efe4850e88f07a919c99228e4c4382708347d8) 6716506 2362329034759297385168772 0x3fea9fd60fdb07ca03dec9ea88f35877e13b511d470e6c2726c38a69c134de9a6e4d36859af2cd516694b340599a40c9a862ce304897944b6985a0b2c6595e2cac96550b29e594a2ca296500b27659362c98964b0b24e59222c8e96441220c98fa307a963c0b1d658e62c7096370b1ae58d22c6696320b18658be2c5c962d0b15e58aa2c5296280b12690894c40221e0e0e070695031a0178b0b258542c2796128b08a58402c1e1a0e0d068682d50141608cb040781d3c0c16050d01e58092402080000 0xbfe5a3c68441a9d8f1d85cd122cc6107c08b11271a750d3adb4cc6ed5f48bcd40d6f45bea255107409761cff1354c7ad933dc66415587bd9f3cc82475687d0a36ccdf365a36ecd96720b6fcd56720b71cd16620b73ccd6520774cca5759081ddb319596420778cc25558c80deb2f951622037bcba535847fdf72d949611fc29dff2c945603a07f0a781caec39415f39c7e0a383caac2941d857ce71f828e2329b064f75d5e39c7e0a38dca2c0939d6574e62bc7d1382802f94c9a4c5707de5f2592d5b1f399c964b56c7ce73249295b1f39ec924a56c7ce83239255a1f3a3c8e495687ce9722921591efa8c8a485647beab2191d591efacc86475647bebb20919581efb1c82465607becf1f915571efb5c7e4555c7bedf1e911561ebb8c7eb7915ce55d1b384ab1e84c09c0aef31eada44735563807a09c0af031dad64373155464e01e84c09c0af131b905541e7c6c6a4155079f231a905541e7cac664054c79f2f19901531e7cdc623f54878f3f188fd521e3d0c623f54878f4b178f5511e3d3c5e3d54478f57168f5511e3d6c5a3d54478f63158f1501dfd9c563c54077f6b148ed4f1dfdcc523b53c77f77138e94f1dfdec4e3a53876f7f14ab23b7154f450db29c771282602be1c4eab8e9c4538da1d82502be4c4aaa8e1c2534da1d825f9b11aa638534da1d825fa3108ddc1530d91d425fab0f8d94b36075097ebc3a3552c75097edc363452874fbf0c8cd491d3f0c2e3252474fcb0a8c5481d3f3c263051c73fd3088bd461cff5c1e2e51873fdb0651472fdf0551072fe30451072fe7058b14434c72093fac0e2a50871ff3018a1411c3fdbf93fff6fc4fbfebfa254fc6fffefb4f46fffefa8853b1baf78793932c6d08af486d371b021bbe164cc6a),
+(QuinticData20.tRC 14171568590 0x6585d75965544d34d34914103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffece118e001acc4edffe963461ffea327ca00adaf8b6d2a38614c3e81cffffdda78ffffed430ffff0c9d8fff7c527f006b447b368efe3d3c1ea057fffd17507fffece2d7ffec67e57ff582d538085225a6b3fec7eee4e703bffffc7a73ffff7cfebfffb51c13ffbf41ef404bbc50859b80a22e26f811ffffffdc9fffffc3a5ffffc754dfff8a9f76013e5741ecc898c738378030001fa816fffa6d1c50005c1b70fff9d4c2100a6c95fb65a1ff2a81a40c7fffee2837fffd24687ffe53c427fde510c78196e8394b15db29f78be02bffc08b67c00b491a6bff50880f400263274403586debd87a8f9ef856845ffffffe2dffffffb49fffff766dfff73990e01c02b4aac21d417c82b002ffffffb6cfffffd062ffffed254ffeec036f01e2f0c595f3d05dfe950027ffffe7857fffeeeff80000993c7fddd963c82276d2f5ad994560f8a0013fffffbed3ffff8aa2400024f0c3feeac6db41360d87ed5a7cb613c4e00600000034dffffc460a0002155d9ff70872f60aca0b46ea301eea0e2500500000105effffdd29700018c622ffb4653b905f81c4814bd30b3b9118028000010af7fffe966c8001165c97fd76cb1d834a46d88a2c6d145288401400001003bfffefbd7c000c27e83fe9c66ae41cf8b25ccfa963d5cc3e00a00000f9c9ffff3173e0008b6925ff384ae7a0ff48be326e16504161c007000011352ffff4642900069c630ff8bff39308d1036a72ea831a2d0c8038000166697fff3a53480058dddc7fb91941c84e84c82292add476785002c00000e5cbffff53dc40007bad43ff5e7931414cf78aa4813994cda2600a00000ec55ffff648520005bc44dffa119eea0b1677df235e0090b911807000013202ffff5946d0004c1cb0ffc57202705f44e0d515321645a87c04800022b1b7fff1138f8004d360a7fd880118833dbaf9f877ec8cec4320340007eaa73ffd7f17fc007d54363fdee889fc1d119efcc2098ef3fa0f02a0001cfd4dfff7141de001b37565ff8fbd82607edfdc5608baa16900581102bc9f29ef81d8d8fd08b2b9b10fb187fac705b9c8650fffec6dac00016 0x3d323893d3012200006fa3d314254f18f4c26f86b222a4f4c55e4f4c771c201dd4a38e22bb0e013756abd3a0376ce614eb393670dfaf1d99d15f3a790e75ac78e71b0699875445678899aa9876555578887200388209fa82060b55a6478209be9f88204720920008206df81f021b0841ec520c41042000022194e8531ae7c2318c60f73169418a418841088632990a635cf72d0240bd9f8dd02f67d9d39b79ba1102f6c243a334205ec2ab400001811205ed7220817aefba00059555445a5554005540000155555afa555555555514553cc03f40ffffff82aaeaaaaa9a55aaaaaa556a695555aba456555555045559555aaa555969555554aaaa6aa6a5a5a6bfe95555551556aaa5115155105555544556554401015595542924924892490012524924d24924924912492494536dc6d032edad9234924d24e4bb6ffffffdac91a6d24936dcbb6d580a18f83dcc4a0c41882108422210c84ad8d73def83dee6b169418a410400000222190a639f07b1001a9559affe55555509b6924db6e48db69249b6d917998764456799aaaa9876666779aa70221aeb9e17195d97219abbf1c6fae685c61761c868b6d8402adcf90647851cf6496b57d6f65dcf832469ce8da427b93e1373d8e56d435397e73e2f9ee7873c006fb56f2816376f98996f2e00116fd76e2724a8c35922724a87143f18c558767112724a8bd80f30789c9c92a14f0b40929d0000009c92a9213289c92a)⟩
+theorem qtB : qs9.rqI 2 12559854 Interval.h5T j2B :=
+  ⟨rdD,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rqR
+def read (b p i : Nat) : Nat :=
+  (p >>> (i*b)) % (1 <<< b)
+def a1o (n block ob rb pb sb tb header data i : Nat) : Nat :=
+  if i<n then
+    let h := read (ob+rb+pb+sb+tb) header (i/block)
+    let r := read rb (h >>> ob) 0
+    let j := i%block
+    let y := (data >>> ((h % (1 <<< ob))+j*r)) % (1 <<< r)
+    let v := read pb (h >>> (ob+rb)) 0
+    if sb=0 then v+y else
+      let s := read sb (h >>> (ob+rb+pb)) 0
+      let t := read tb (h >>> (ob+rb+pb+sb)) 0
+      let aaK := y + (if v%2=0 then v/2 else 0) +
+        (if s%2=0 then s/2*j else 0) +
+        (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+      let ajE := (if v%2=1 then v/2 else 0) +
+        (if s%2=1 then s/2*j else 0) +
+        (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+      aaK-ajE
+  else 0
+def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
+  (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rqR
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rdE : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 90 (entry 36 0xe94c885e08ad28b7f86c5f0188f5d51ce72b54d5fe20f4f3bc8f264b7e927b64817a1c2645fd57a6944019030e4221c59e2413ba8902405bb77203f81b38b93ead616b33dde88b043d14f3d8b3c50701313b90cd13d3ad5dcedb3a1f73ece396d6875238bf92e213815cd699376ff400b36cde441b362f7d54b35e19f50c35949fd9535487b39934fd2dd1c34b2b416634690a8fc34202dd9833d81aa233390cdaa4334a43c44330479d3f32bf6ccdc327b19b6c32377da3d31b25f2b5312ffb3b730b03c91d30330ec692fb3d9c542f308a57e2eb0062362e323691b2df44bb942db705fdc2d7a62ce32d3e5fa702d02fa11f2cc82fa5a2c8dfe0532c5462dfe2c1b5bf0f2be2e6ff52bab01dd32b73aa67c2b3cde8702b069c2d82ad0e15802a9bac0d42a32ca63e29cbe82692966f6dc02903e895328a2afe7728433fe6127e58c1c9278988897272f2999026d664206267f2d59026297adc725d5429fc25827af0425311a6f124e1180e424926b0ce23f8ef94d23646794522d496b05224944538218042c0120c0413ed1fcd3ba191eb0930ac1d10549ea) ((rqR.a1o 92 16 11 5 23 19 0 0xbef6541309a908088b85265c20420135e5232349ecc05b253b414e82301c7b8bc994a04c1513d068fb09800 0x9985378734308fd0d4b70000003cb8115b1277623d9135c37c7ade59984e000a248891f9b5c48f2b659b59bfd091db482ad93e444dac3d9f9d9f8000e3dfb64c88b95b262d93000016c92d92445b5b2471ed88b69f7fb648cd11e3da000a2d9c5b2e88c0b652e3e4cd1ab6509f8688bc71f25b28445e2d9416ca00000000c3222cc8882599564434faa7e59924f2f1a657d5ca2ed92c5696da410513b7d7a4200000)) 6945090 2362329034759297385168772 0x21b550c32851b420da0e610630822c404e1feb0fcc47cdc3df61ebb0f34478623b911d670e838729c388e1bd84db286b8e34a899c44c8ac60da2fc59792cba165bcb2d459652cb01656cb2ac59512ca61651cb284593d2c9824499323a891538869c41111f498ed48741638cb1bc58d92c6a1633cb19458c52c60162ecb16c58b12c561629cb144589d2c482421930fa887444361c19540be8059402a1613cb09458452c20160ecb06e683334179a09ce044581d2c0c160435019a008d002e0002f 0xae1ad28836769422d43d8095f31c448d0df950eed17379dcffd27349ddba3fc59d432fa8515d532da9d1818f57caeae7991b1935dc9ed74cb5ec9add4d760c96e24dc6fd8b24ba13b1c364c8eef4fc72d9b22bda2350873da321bf62951875dab20c163052c77db31fc363753c78dbb1ec563e5507a09f70c7645564e31f028dcb1cad644560e31f028dd31bad243735573887b0a376c6ab390dcd55ce21ec28de319aca41731563847b1302702b7ac62b19e64072d55464e02ac7a1302702b7ec5a3f5507ae07168fd541eb85c563e54c7ae27158f9531eb8cc523d54c7ae43148f5531eb93c4e3c54879e5b138f1521e79ac4a3b54479e77128ed511e7a0c463a54479e8f118e9511e7a6c423954078ea7108e5501e3aac42a98e5c454115374a81e04b0980aec30faa23870d4f370780980aed70ea9e377094e36c7709bbac36a68d94d36c7709bbfc32a58d54d36c7709bc3c32a58d5c1534db1dc26f230ba92347014c368760980af330aa8e336fd4b444d9294761282602bd0c223152875f4b088c54a1d7d4c1e3052475f57078c1491d7d7c1a3052475f63068c1491d7dac162f52074f6f058bd481d3ddc162f52074f7b048b9471d3e0c122e51c74f87038b5471d3e2c0e2c51874f93038b1461cfe5c0a2c51873f9b028b1461cfe7c0a9b8adb85150b350a11cc4709009fa701a6a2b6e1453507309009faf01a6a2b6dd4535073093edc02998a9b6510d31c824fbeffa622850cd31c824fc2fe8a14334c72093f2bf62750872093f3bf22650471093f4bee2550071fdafa891401c7f7bea2450071fe2f988d3f1c3f9be2224f870fe6f78853e1c3fabd93d1bffbbd53c1bffcbd13c1bffcbd68e87d3c3386f08ffdbce1d4e86effaf186d391b7ffbc21a4e06dffef08c164404a716821bb6385d837bb2536bc84ba9cd2daea9f6086451e),
+(QuinticData20.tRC 13466002051 0x6996185d75965544d34924503cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x3ffda580a40034c693bffd377f23ffd510a0401567997d9043c361871039ffffbc785ffffdad95fffe20e65ffefcb0f600d375736c760eccf83740affffa47b6ffffda0f6fffd96d58ffeb583e10106657a362c1a364a99e077ffff90167ffff000b7fff6c6de7ff808280809540c50b0d43357c4c7023ffffefcabffffbbe4bfffd2f8abffcaeab54051e0434581bbd09ca6180a000368eedfff99935a0003e7a41fff5a2a4a0159742febf8dea6ac2dc18ffffffe84ffffff786ffffeea22fffb896b100b5d49475f15a966616c017fffffb557ffffc6e37fffcc8ff7ff7c578380c6f3b60aecc52d1a4b2013fffffe573ffffed813fffebe5bbffc270f4c06b6d2e9d6feaa87ca57009ffe26c932003773ccdffdcbc98a00006aa2e01c23efaab63b7ff4427c1f000000068ffffffb68fffffd6d8fffbe977b00e9a66395a38410aa13c017ffffe78f7fffefa527ffffc0647fdfc982282140ec01ab285e1ee896013fffffba53ffff917040001ca0bbfefbb0b8c12a58683547a0629b44700a000000065ffffc87fe0001c45f1ff79d81a60a5aa3e1a99fa286d221805000000f86ffffdfafd00015a9b2ffb99475105b695a83478baed630fc028000010047fffeb2538000f70237fda586568324036dea0c69870587601400000ed73ffff1206c000adfaebfeb7245041b94a1904ebdefd1743900600000e919ffff4324e0007d654dff47eb2060f25a243a677ac91d61a80500000f7baffff57ab70005f6812ff9569c9308586e0eb2bca2f0f10bc038000143a27fff4ce978005055fc7fbf0e05784a17244b918030ba784e02400000c933ffff64f2c0006fdb03ff6c451bc139a73bbc78f45dc7a2500a00000d789ffff72d72000531809ffa9571660a6ce899e325f3d64d11805000011434ffff6911b00044ed6affca9d2b905965311913cae54aa87c0480001f5e17fff27d7480045ef217fdc0c2348308b8c0086fd079d143203400072be53ffdbb699c00718927bfe1efe5f41b20a3cac1e542fc920f02a0001a42c1fff7eb5ea0018a6a75ff9a239ca07621ffa2081b9e6e0058110279f7a40f8dd8ef3907def6adcfb8faf2ef054953138fffee4aa000016 0x3c422ff3c4011e00006de3c413d54de0f0f265c697221cf0f548cf0f7f5e3019f4a3ce333f0e01374eabb360376ae614db18b4eddba71589b11eba790e6d9c38269a057765433445667788765433345677502aa55a65aaaaaaa919914e1998ca8314cc199000034199333400366199000199018a2aaaaaaaafabaa6baa95555415400450e1620003858b24e6f0353df8597e8ff9a9c2cb16a5be6c233c2cbf47f0b101a005441000001555aaba995455655555540000000000000000001415555a9155500155500010051145514455445555a9946aa6a554045665965a6aa56566a999a9105555010141556afa555555000555543fc0ff8003edb7fe1aaa9405555a9bfebbaa9a5995aaaaa94e4b2c8d22402494936db8e492d8db6912492924dc96db1827bdddba97644322111234689abcddeeeddcbaa87654321111134579bdeedb705a96555aaa5515552ea956aba9955ab837998765667789aaaa9877666779aa7021fa2895f6d75d86df928aedb6ba247db6165da7e5aeb7c026da382a0f785a35ad474f54d5c5a376a0e8e24f9463e859e068d684ed254b95a68dfa8fe3c68c0063a3632313316388896329000f63c263236ac0b0c0f236ac0667b51669906b2a6236ac0ab7702bdb708dab012f258084a30000008dab0842a508dab0)⟩
+theorem qtC : qs9.rqI 2 12559854 Interval.h5T j2C :=
+  ⟨rdE,by decide +kernel⟩
+def rdA : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 0 (entry 27 0x5f5ebcd) (entry 23 0x29485c8347d8) 7766924 2362329034759297385168772 0x33 0x0),
+(QuinticData20.tRC 12377329541 0x6996185d75965544d349249245140f38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x3ffdae4b7c003401b03ffd41e433ffd5b268c0151ddcb56fd5641f873039ffffbd775ffffdb60dfffe27f5dfff00805a00d090462b72c5cc1c3840affffa5c56ffffdaba6fffd9fd78ffeba60190102c090b5aaaa78c49a6077ffff935a7ffff00297fff6ec657ff8261c980932a537accaab5a44cb023ffffefcdbffffbd73bfffd39a4bffcbb2dfc050b9ba3d6181256ba63809fff90e4a6000f97169fff61a6c1fff915f120151f80beaf76bb77c2ec18ffffffe98ffffff788ffffef074fffba28b100b20085d570dccfb4174017fffffa0a7ffffcbfc7fffcd74d7ff7f3e7e80c2bf394aacc698764b6013ffffd61b3ffff3ef73fff817ef3ff1c60d640e0ec011d4940fe53c5500dfffffff5dfffffa6edffff99af5ffe4e0e4e03bb37c0ea100d271129805000271f2efffa2a61b000462a42fffbf5bc900f51b1db4f8e579b21300e7ffffff5d8000000717fffff77e7ffe2d48c807e35fd0a74acb46909700bfffffaaebffff9d78c0000d3e63ff16a9e4c119894e2d29a6af60447809ffffff74dffffd003e000130ad9ff88e7ffa09b7ab1de8b91c46ce21c05000000bb8ffffe4633000100734ffc21100d05551d05740b0ce9e90fe02800000cce7fffee8c58000be4677fdf2e7d182ea3884a9d8e52adf87701400000be13ffff3b914000890143fee3e801c19731a50cd413bb97c3780a00000b7a9ffff6613a00064018dff625cc020de441bda5cbd8da7e19c0500000cc4effff762650004cc830ffa584c11079a997fb271a592550b6038000106f87fff6e34a80040f61c7fc95b84e84305cb3a8f8fe654984b02400000a49bffff81cec0005a99abff8446bac11a9ae6ac6b4c07ce22380a00000a971ffff8e2260004355e1ffb7c4e3e095a3fe6a2c903105910c0500000e0d2ffff8555f00037eed2ffd3ba05f04fcd3b61117478778876048000195e57fff50cb880038bcce7fe259a3082b15193b86239b10442f0340005cef7bffe299334005c0d8ebfe75f345417e3315841a7f3ebaa0e826000153d99fff9760be0013f6cbdffaced9820676a1f3a070d4f6240541101ff4a8bafa3ee81e7065958d68fc6aae1650485caba2ffff1b8ea00015 0x3b5e27b3b5c11900006c53b5d38b4cbced725d067f21a0ed75354ed76eda2019b39b4c22b6ed0133469b931fb668e60ccaf8b4edd9a3057990de39790a658c18261b079a9765556799bbbba9765667889983afeaaaaaaaa6abb85cc0475ccc6eefac285cc00005a5cb4e32c52d15cc9135cb7fc65a569500004155542e4b6468a2410092924939249248db4924490092926db6d02ba55a555aaa9a998ce66d18ce5ee274b5efa8ce6782a29633950d8000537e3399646339ffec555555a6aa555555566555000055965454055596aa95555555556651515556a554001554000550555aa559656aa55555abfeaaa6aaa595aaa5555554540559545415540055555595a9a9a544055a95596aaaa4159959555aaa9555555556aaa44eddac8d22492412936db72596cb236da48a25249b724719379bbbba875432110112346689accdddddcbba976543322211234568abccb9601155555aaa5015546aa5aabeeeaaaaf8256665433445688787765433445788501998217995534935997608e592385d6564d149565f8e36403ed4f4dabc354e4f0a80c365754c06af99e0f0f476385aa491feee7ac66a99ae9742a8005184511d1028516e705121000d519c50391c623a0f4e4718529f524233159994e47188a3fb46b8e9c8e307a33406adf000001c8e33545d47238b)⟩
+theorem qtu : qs9.rqI 2 12559854 Interval.h5T j2u :=
+  ⟨rdA,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rdu
+def read(b p i:Nat):Nat:=
+ (p >>> (i*b))%(1 <<< b)
+def a1o(n block ob rb pb sb tb header data i:Nat):Nat:=
+ if i<n then
+  let h:=read (ob+rb+pb+sb+tb) header (i/block)
+  let r:=read rb (h >>> ob) 0
+  let j:=i%block
+  let y:=(data >>> ((h%(1 <<< ob))+j*r))%(1 <<< r)
+  let v:=read pb (h >>> (ob+rb)) 0
+  if sb=0 then v+y else
+   let s:=read sb (h >>> (ob+rb+pb)) 0
+   let t:=read tb (h >>> (ob+rb+pb+sb)) 0
+   let aaK:=y+(if v%2=0 then v/2 else 0) +
+    (if s%2=0 then s/2*j else 0) +
+    (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+   let ajE:=(if v%2=1 then v/2 else 0) +
+    (if s%2=1 then s/2*j else 0) +
+    (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+   aaK-ajE
+ else 0
+def rows(n block ob rb pb sb tb header data:Nat):List Nat:=
+ (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rdu
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def p1T:rcN:=
+ ⟨rdB,⟨⟨119,((rdu.a1o 120 32 12 5 35 30 25 0x700c01ad14d77fbe3d2c110129e02a581ad48c291ac7178021c0301c9f22720257e7e8c17001952382c38ede33b5be2c97000 0x8089cd3996d117a527eb46d19329144091ea2503424b44697216945fc384612b7b7dd5206828d883146a6972897c7323a5409f39e2ac7c52847b9f990418f4500000000048d3418434877c2401583cf5a40845c6e497a022733b26304d8138c0a507cdd8401abda4000000001c34b40609d050bff50f12e45631a0bb5120d86c426bbcc42b33dec2dca0392e11baf2ba796a26304c65a03b5f869471cabd9078c9c85e6e059b85ef84ad6f741280f78760cf04fdb1e193617cb4b023ad700c887fc0d95ae8cd926304d1484ae632deaf21ab82145e0f0aa5dc04352600c0c000000001ac9905828e0b401212a5741b750c2573213065dd3c1533484ad054d20e6177dd6e0ab87a5a968638db9178499becf7a56c42ab5b649d73258eb8677f00296e20ab5bf162484af05f1daa80c868a1a3a0b72c80b95e80c6f241a27f02d93e00234e000000142cf8784ad1dc03e61eec906060a716cd5f1d94e46dd5b4fb4365be6706a2ef03f8e0e8f4400ed9763d8ee0ad45b8cf137d09c746ca0f89259afc9e2f8ede)),fun j=>if j=0 then 215000 else ((rdu.a1o 120 16 10 5 24 18 0 0x3f0ea78ef49d003b3e902ca0513c222e05f370201e091d5257efb3c00445c0eb9888000222e0539e440001117018b822000088b803d0910000 0x17fa2d41ea6c7f455362a6c000000519131911d2cd0c8895b272904d23b07f9d36b116c9c91d836b1123b048ec0000ff36000048e923a36ae91d16c8b6ae7f9723a2902db22c87fb573b3cff96)) (j-1)⟩,((rdu.a1o 120 16 10 5 26 16 8 0xc77113819800000063b889c0cc000a7471e41be846000f3ff94289f0e000079ffcbfc4386e84e4032e6f5d80a4c16a0d6f3fbca84941bd2627a440a12800 0xfae0e5f8d110bc28a74092587d70688853a03eb829d014e8000030ae95c3fad9fb5b23692240ff6b648da44845a26ba75de135db9e24448003c9967b1f36b51938b62251f7fac870104030db0c13e82c0076730a15dddd7555d1dcde73a4f986044e000485d3)),((rdu.a1o 120 16 11 5 26 19 13 0x798c5837598a4093540001d82e5cf973c9c20a83e0d3b90f4da9ad4070ab2e1e7548b64ac016ca9d8ba81df490900000a4bfec9902a697003da82fbbc86bf163003b8aaa9f1bd1126000 0x4a613352e498580094989b8cd03cce84800000ca0c42b44e49226ee75fb44ddad9edb042cc28d7c7266da5b8acc4ce466bfba7eb574a7c4c06010c7f467957050809e00003d87968c74ec1e895baa4d60ccd48964520a00044889d6db6e0f0ebd5b48d633c1b06000d3273838cd8ea1f57aa544a71eb2ae329e8000ba0a606da3f3e16b0694b918abedb09fcda87b02549ce5a0038e48608c0025b85127c67185582b5f71bb3bd847abbb1d9705b600053184b))⟩,⟨⟨125,((rdu.a1o 126 32 12 5 35 28 26 0xc4738bb1fd5b3a272f219a7a6806abf307be70a058ce91ab1b64008001d91496381011531f860d003ce96a17b7a1e2b4ad2889a000 0x8ce5cb155a39f142fc9ab005792c08069ac51c00000000070f5001a17551110834a87bab6222f431ac5050e22554377ae59dfdd297a8e200e33972e69e164f0eb6ed14cbb7a8b3b1c0be67d00b4cab5944d39d99888b766aa486d65574273dae91cc4c375d2d8dac60a3a23d1633972bc5790dce758ddfc9261ef0a24927092a3920532f1c0000000068a5e048a5a21561bf84b4a468e423fe2762808661d528fcc34f25bb1725790d66c66ef81b89432bc0c33280d4109103bf6e36fd0e48c1fe1933afbb256b5ba3f1fa1c523e24820d78eede6719a35451abc86e1869f6a5bd6023a52be2134470fa39f04d38a000000006daf0569790e480a1a656929249439ef224c34ef5f6bc2730f09869f8799a316aba466bc32bccae1bfd7493de104fde7b48beafb0fea7f1de5ea93dcea6ecf2ea8bc6a18a4524b869f6d6d40e75bb3ee471e33d9d822757ad4671ff87e684d2fca253b908d0280a3e7e6190dc8ae41cfe98e247fa26c18582dd535e5d0e86d40f4578489d4bb9118d825771cd8fcc000000292fa0d2ec4946780191f260978af50f24a4acc936d0a636009680c82d9b50398)),fun j=>if j=0 then 215000 else ((rdu.a1o 126 16 9 5 24 18 0 0x46c325939c9d10445c216ab08110445c1d24f08110445c18df308110445c1499708110445c1053b0811088b8080c8c81105fb400f230a200 0xe6c8000133899c39a93386019cd4868a670acfb00cd36b9a8f618668a29040f618520814820000036b036b029041b5811170a4105fb436b01ec30)) (j-1)⟩,((rdu.a1o 126 128 0 5 26 0 0 0x40b02415 0x500079db0789b05a2443bfd825747167510d17f477ab0434b325606948da0b35866121e344bc9c0350ef05e866ce5554b33a5c1c0e18f237681f5945630e4e3573896ea5007d6d642d93eb7dd42)),((rdu.a1o 126 16 11 5 26 19 14 0x76aed9aeb0c41bcda207b4cb64d7635ea99140987837c30f8cce2dd00d42ec1265d3f06530013d5aff8d2b271ca4c01f0b2125b25e3c12740b65b0f3393a5a42c90784a7972f6097889000 0x168365dde4734f55b66687b2cf0c0c20e00001ec81eb44619b04dceedae87d2eb228b06223bd1c30700000aa2a16195873ab136a1d057b683bf259a6e06883500012897ac662eb3d77a1e4741b162d634f51d81f00028295863e9aa842378b1fa6b9513bc92114110001c1b4fd4fc62bf7cbbd624ee9541a4680f0003c829c60b51f49f14de394aae4335f474c6e838000150a730a2b99cd27a43fe166fb75e6261e56cecd22832b95c5731074540003000001d0d15cb0ae63))⟩⟩
+theorem rdw:p1T.ok 2 12559854 j2z Interval.h5T=true :=Kq
+def p1U:rcN:=
+ ⟨rdC,⟨⟨119,((rdu.a1o 120 64 11 5 34 26 25 0x2051ddc38337d4edf5ad8ded800906d4c36d0a9737a1886d800 0x1870d9487431dbe14e521bc43b2f4610a74f804e95ccc1982c7e4879279a2c78d428e3d35ce4714cc695a6b481674e5b3de3ee8088b731fb27a24c40b215a1c717cd7feda002daeea5ac75a099b076095dcf26878b1bd4cad5a541c309fccea8a47285e27a87db27311870d7b45c9e7280f00d1002fddbe509b7089c201dc8b06b63794165791a047d69a80d1e63e01d2b21c00000000e40c5006b6fcb325ce6978bc54ae636ad5c78f250f9140c7308d0d0eba944074e4d0c3ef93405ac540ef9901535b02240b6d9c8b23f74abc61c364646726987583950c11b35937a7551ec00f62f3931c45fd3a062eaee082c56009c446409d42a806dd39000ce56000000002b1f3010514c041118a0d733e827f14586e900310290de23c50f850d3488b8c5691a871483cf27b88ba25613e75eb2d2589c65ce00ce435579fc976046725069b4c74d54a627ae7ba2d650a99adabdac5d7bdb93f5bfb487b423b21bf93a68db6c51dab33ad579756e3367f03e071e577a55d4fbd09be34af3a51e80f01d297d18945bb8c6662f2d36a4f507a08212b0ccdec92534e3b11a6458c1d948ae56afc80e3df9d2339347)),fun j=>if j=0 then 215000 else ((rdu.a1o 120 16 10 5 24 18 0 0x3f0ea78ef49d782b4b511be25178222e066b1126a2088b82a44510110445c10dc688088222e064b544044111702143a20220d1a2033ebd4400 0x17fa2d41ea6c7f455362a6c0000002891e891de6d6448ecad939b586ff3891d6d208ad92f910c9664b2218c8860000000000000000000000027120000000000000000000000000000048ef36b2247656c9cbd77dd6e37d457ed49f833fce17ed47f9c1fe70000091d491d4)) (j-1)⟩,((rdu.a1o 120 16 10 5 26 17 0 0x63b889c0e4000018ee2270390000063b889d1a010e6f94f4b41240439be64b968480118779d85a3314046d7e87ec3424832b37aaa5524800 0x21a4329f6a365d8e6988766554332210099877665443321108045822ff07d0000ba17422e2e83a245b5155cf6897437fcaa955400dfa56fa9e9daa2110e6d64d319d3d1f4b75e1e8fc3d1f0000053e7852e68e47c1b837e88)),((rdu.a1o 120 16 11 5 26 19 13 0x4b57f5f1c089f70000168addc89af89c90cb3e9cab92d4a69ee80856c364e7e8e0e4b101a8ad7ebab66ee92a00000b612edb047c69b013daa331c19eb5104c0000f856f3f82ac9800 0x67100000e8431737b31072df2bb386d568786f86c2f0ce97c88dd0e796177fda3c003052430f68000013ad34c590f77b6a73b6ab416e8f0356319c82e8f0400020753c386eaccb21784ac8d577eb419860374963d4b47c3dde52b10f611e0741000050a2c043b9a3b3397451d6ba42948500b000346e8268628a4b9c0001b72eda4eb7afdb576abce9dcbddae0da6a2d0c4f8aadbcbaac937555361b0800061e4a3ce3e517b451ce08ea714d6800000500993bf33a76a99db97b973830a81628d55654f579e71c))⟩,⟨⟨89,((rdu.a1o 90 64 11 6 35 28 0 0x80bd77f6d1780ac990b61cd14e618f000 0xc8f0715ceb1cb260b947d7cb3600402bca6e705db197c50af4751928d4f91669eee43aec64374d80376e43155b2338b39849b228ada6de492a2060b20d3119a074a8646619aaa38385947f7b6131db00d4402dd8830d193b96c29145969078d42aa813c07dba0321afd4c00000000ca32948eeefe4e6ae8f59028a44f5397b5b9564963350852d7061f599ca9768d75e9c25d6206b79a7b99caa4a763a0dde9834f6475ebb5461753e5da5c8958fd7186dd65cd2310d77527a25f632c1185e1514640edb359c872526aac6759baa8e9c73170025dfbaac97d2d600e0b3dc99799cb661c73dee26b4ff61d9821acf61e4f8d17b4d90f5cc2ef516e90c9150d2fc7d1f5a16f408826c4eb156d12e1847608ecc36a1b5d3e505395d5e10204a2c339db6405758b580000000013e778c211219514744f0883851352d891940faefdcd4ffcbc95852c9e172a6f7c6103fbab9585cf0e9c2174fb8975ef728ca4fe)),fun j=>if j=0 then 215000 else (entry 23 0x29485cd1c981a170233e9a8674a98cd83c198e4a32d8386527b8c93e01916a9320b2463d1ecc71b218d24d31826c62c07cc4f84188df130f9b461af0cc2d561849953070fc609d9cc0d992805392fe8445f8c2cbe8fa17c0dd2f5f8c5e84813c6cc177c812ed6d45d694cba49e1738252e4e1c5c57dcb827016f3c92dc5645b466cb604216af6d2d3cac5a34fcb3e14166b112cb3f459238cb1be61626b52c2b3c58121caf12c95c02b2b3bfa55ef3caacd09537732a2a8a53cc5ca5fe9148c8d28b29050980c9f0d3939d4b26b1de4c524c9681b928bdb246cd04783d48ce4c916954228e4c4493e08816510f1b321c138433e1485f3710ad57213880422ca483d091) (j-1)⟩,((rdu.a1o 90 128 0 5 26 0 0 0x40b02416 0x2395c18a160a17583819511f554579141acf0c8617a348ad10a5824bd8d5541d65e22018aa00672935ae969701d5dd241b78fee1f5a2f81ce1a18bbf)),((rdu.a1o 90 16 11 5 26 20 0 0xc05ff69e37e256414263df7a3d08c804571f8f97eb1ee411719e7dcf5a92709f02bc46b7e265013df6f794990a000 0x546fd8fbc6f120d9483a140eab338649cde6000003f69accadbdc502488ed44c5267add4257a01f4dd7a4fd9121b7b0db506c00007ec800028371e3fd30ec952821bcc27d00f803da8b67f5f2d9a8edd90ecd8000c1d76dfbaad20685c794e721e13794f1a9285a79927873886099a91391c0000624ab0758e8615789e63bfd303df30ce60000011030312f05c8e06830c6ab2e48f8423951113279af4307000044ab417d1d1983309ca51a0ce8a4b0992a7e808de6e62b5c26849d98377bc250d7128ed00000))⟩⟩
+theorem rdx:p1U.ok 2 12559854 j2A Interval.h5T=true :=Kq
+def pVG:rcN:=
+ ⟨rdD,⟨⟨58,((rdu.a1o 59 64 0 5 33 28 23 0x1557263cbb2c2a02d1b3b1e 0x2784ad049f2e7baa196a7b06f2eb31970282b14c91312901c6f8437613e38c4710c92d659454b015f132cc92d54be08e8b34061fece8b77a841d59e392b717a05523b05d823ddc76d05b0d5e9b913b88b2d7f25efa907a77e5622df7fb53c8d29f32e48e778ad09d61690860c89e12b69e059ed2e6a6b7621617a4504a9e879d02820ab39ed2c80d87583634d7850cd73585f38ba60ccf5887e0438f3bc10140b683f944831041bbb93bd16d8ce5e0e4732667ad4a06e222163ac9cc0000000022e23a83aee3481fe1a890d38273f4cfde195a28dadf83aa70e6784ace8)),fun j=>if j=0 then 215000 else ((rdu.a1o 59 16 10 5 24 19 0 0x20531360f04f94088b844f84102505fb40b5e2851502a27a037be9d000 0x21663b6067e8b22128e1db02c883b603b6000000001b581b58148209664445c1ec30dac05fb42904111706d6029040dac036b0000074c847cc1e84bb88429a8397c7a7a668d184611a123ac0091e0000007f9a187ec318f6532b874c7a)) (j-1)⟩,((rdu.a1o 59 64 0 5 25 0 0 0x31dc44f6 0x85b6058f3c241e70c80003fe191370c85ba4a1a618c7767c21525097cb52a9358bccf734fc80eb14941b5ed273b45437fd85f1b867be681bc3b4ebbb111dccf0a7751973d9bd1b7c41b)),(entry 26 0xc09078309b078c5118631f0520ca67e93341710cf9b2e348a1d8d4ade835caf28d9a25e3704790de7a9638372b4e3385e3963770e7dd553a89be4ec6af23baa5a8f0e2883cc59c8f5454b3ddbcd8f994543eed30cffe81041027fd081b6143073dd12033b45f26a51d722f48bfa2d2870544b723e13309c94e0cfe53d48a5509234147356b5303d51526b86562a6b95ecb665993f216dac9c5d945f1802841631cb759af8ff68fd099aa40bf6bce779b2f4466d64429b6dded6e0a755b974c6)⟩,⟨⟨76,((rdu.a1o 77 128 0 6 32 29 0 0x63cd992b192a32ee0 0xfc30bc66dc9e65a5c06f725ba743822090c7f92b7cb5a0a76acec0845add976b4cb31c314025f9333511b5b52b56040a22d62d5e1b78958e152652950fcad4120b53981607afeaec04d0b01802a832f90129fde4004ab6b50000000000405e2901031fe10240498303f082e7060d075b088f97780b726c8a0eb02d661243e4771628f6d41a5b1c521ed6585c2396f390289975f82ddaa1db33576f033a0124e83ef8bee84518189c4b68bad951e870b35895267a5f6ce750611c90a4636392316635d06d698871d76d51b6307188d3c5725b73f073fbced0731b3cba735a856071eb5f686f6f7b326c77536e697a80ab6868a8b8673cf5686a1a7260704900f6780804a9811fb7c68b6aea8a95c4803ca02bec5baba18271b71a5c9fc2966b3fce159f10d997e92de51d3b13f0a58696fc30bc28)),fun j=>if j=0 then 215000 else ((rdu.a1o 77 16 10 5 24 18 0 0x8ded4bb0523b30445c21af0c8198222e0eb4a64d983c6243bf7929a6175b203d70bcc00 0x394b000053529a8f9f5351a097cfa473a6a2eddd04b9470000000000000000000000000000000000013890000000000000000145699116032fda879e95283b2b94764430d1a35b58134b1b65668b1bc50f291315700000f4f4d13b8103c50d1a4048ec0000032210c8842598c86701835d3f3b49c15d736a35d517a79c)) (j-1)⟩,((rdu.a1o 77 128 0 5 26 0 0 0x40b02416 0x14f9d0d8b30575fa1fe741115f15da141c5c4a80118a26d989345d273016a175e698998aad1debde17b419fae2dadbd4ea707875)),((rdu.a1o 77 32 11 5 26 20 13 0x1bcb5ddb969a4fa9b3018468690721fcc841600002bf0878c97aeb000 0x8e88074c3e5e50a7684a37c9c41b9000011c6288e2730983008f67989e9efca2d5a476a42aa2359ed99a5494e18eb8880d811379f972ed6c1a65aa5fc45a8e562c52c0506c4f504f880000546f59535ffb688072fa2222447403517a314482e00c3c6418df900000005306022ebc2853b1154d47c22b32b6992f7bd6a01d619ca4a8967ef77e8c6236f1fec9c3a91ae5708aefbba92212944b6a1027973c3cd8de4b532a0d0b59d327e7088887))⟩⟩
+theorem rdy:pVG.ok 2 12559854 j2B Interval.h5T=true :=Kq
+def pW3:rcN:=
+ ⟨rdE,⟨⟨24,((rdu.a1o 25 32 0 6 32 0 0 0x2214837221 0x155b08cc7a6ef948ed1938bc426fc2d5c91d922f07805d8a10b7999ae89745dbd3a93eb80c63645cba711412171457c976f61df8d6cf0ac3da5083e230b40170bc2040876a00f032011348133ffcf006ce6c7802b582050102c7cb0055d612c0155ab4800000000)),fun j=>if j=0 then 215000 else (entry 23 0x5290b9a4a4734726068a064d02f599c18f32d83863d1ecc2d56178d982cf8505410b89dfbc92e14e248efe473f788bd3591360f22059443827085f3710ad57213880422ca483d091) (j-1)⟩,(entry 26 0x18ee22763b889d8ee22763b889d8ee22763fb75d92182a653837d9897256767c49a49cd16dd0dddc947e675565c9de8692793e539ea12417b77085f05e9a7cb7759f41c437d56791f696be7df4b3df90e1e),(entry 26 0x105e2bc42037350a3458439d13516c27848339012e4f4c4fb54d5539d8b5b79ced8f92876aa111dbc02de71eeb0dd0a3b775b9a31dbd9a177e1d71e1f7307918f81e5990f79b35e5e801207a4d019ea662e)⟩,⟨⟨44,((rdu.a1o 45 64 0 5 30 30 0 0x1125388d5335c8e5f 0x6eff9639be4b43cb46a891ea32708cb3cdacf346a41ae86bbda6d2551bcdf3a6c3a99f48fc8ce68d38884d18e55bd23d5b4094ace41f89f02a2d1569cce4ae92aa4565e39b6edf984405eb2bd7cc366f12993c4401b433d992a75fc533ce2af5f79dcecff14342b29e77994134b5067988beb5b02e83568ad5a030471c76a73c1ac1b7160222e95c000000005e072e11e6cd17668eedfdd350b27ab43040458583e3bf45acda47015683aeeff9629)),fun j=>if j=0 then 215000 else (entry 23 0x5290b9a4a4734726068a064d0b811a05eb33e9a8678ef4ce95319c18f3360f0667d84cc725197d3332d838656c14ca4f71938d7324f80645aa4c82c918f47b31c6c8634934c580f988df130d786612654c0d9927e30b2f3d5e5ce094b57b69604872a4cb85053b09a3ec12ae09246cd0473f788bd3591360f220594433e1484e201) (j-1)⟩,((rdu.a1o 45 64 0 5 26 0 0 0x40b02417 0x58ab61e3a7cbcfa223c0fd59ab36d19019d44dcbf5ceb85dc0d19d07e4f7c3cd6092)),(entry 26 0xc056813101664c7a34b32cc214ceae1f3487384d57d8236342b0dc16fa37d43f8e27f3e39688dce8ba5d3af207ceecbe13c71810f4b6e23de7b3cfa7e1a3f554410023f640bac4505aa9f42c50111061e4456574d1ab140485ead5297cf84cbd30140a2565480bed668d165fe728d9c5ed06c2bf29bf519c7298189d3a58076ceef9e1377e7969fadea0e0d7b9a8a9f2bc89)⟩⟩
+theorem rdz:pW3.ok 2 12559854 j2C Interval.h5T=true :=Kq
+def p4i:rcN:=
+ ⟨rdA,rcP.aAS 0 0 0 0 0,rcP.aAS 0 0 0 0 0⟩
+theorem rdv:p4i.ok 2 12559854 j2u Interval.h5T=true :=Kq
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rd1 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 103 (entry 38 0xe4792043f9519019be33a8bc8bf60c026aa4b82a019035c09990343002359394428864c8fd511ff8736c947a0cdf95d1d45e45fb0723c702d71bf6570a806d8f4bf7c1ad72f908869405003419ce2e65e46544cc26f18d8dbd5d861939f3ff17f51aa5285e24f10321721186edc5af1fa1e7165b41239858af5f14815fd35d768573d59e9015a234f5d455d732e43154a195804547c5a2a514f4c02ae8532c48d0a14a208c13851e6802e21451d469d450aa893c8140406499c4f777527b13b6be0b2c4e40ded00136a46cac84d139fc28132017e06c4bef4db7812d81784904ad3849c412922d6e3049bfe6206124e42b79848b4194d7120c41c54c473058bc7118dacab1c4543cbe921115d7d6c0435f2d165109b4ed3b041f6c987810607ece3c410ec7be0102749ab84402d0fdad0fef9ed39c3f51614980fb96e90503e7b7edde0f84a9fe443dab2e9bd0f5142ff683ce0398260f1f2c2e543c1a6b5b80eee58d2a43b59928f60ebebcd6343a4132ec60e62fd927438db13cf50e0b98f52c3785c08e30db8417c1836401196d0d68b0aaf83508f9d280d1ca6446433df83bfd0cd3e79c9432c2ceeae0c8e3f022431b20db850c4b7b39c8302dbc27f0bcdf0d4dc2e4b68f6f0b3e6de5042bbabc43e0a8afc33d428b894d8e09c2b502602533b104c08c0210c102097c362e) ((fun i : ℕ => Nat.land (Nat.shiftRight 0x5290b9a4a47333ec2649f00c6926988df130b558609d9cc029c97e30b2f81ba5e84813c6cc177c812ed6d45d694cba49e1738252e4e1c5c57dcb827016f3c92dc5645b466cb604216af6d2d4dc35a7958b4ae5568d3f2d096759f0a0b39ce566b112cc50b5967e8b28b75648e32c80af58df30b17a05626b52c3c53585678b06895604872bf7f757cdc0af57255e2592bb39b574508ae45b55c02b2b5e285677f4ac673157bcf2ad570556684aa88ad5488a2a7ffd54ddcca9773d5265c2a3ba1545514a865cd5042e29f74553cc5ca7545d4e20029b2e95343a4a642ed4bfd2295d76527690a4646947b7628d4be516520a241894371a284c065053b0a01ea93f2be27c34e4f42409dfbc93ae622718684da8189a3ec13149325c29c4a73c892c4b120323233932444f848347d8 (Nat.mul 23 i)) 8388607)) 6089489 2174656018252183411656984 0x47cba3c611d308e1846cc2346118368b98456ca25710f42868d42c6a1235071a824b40859ff2cfd167d103daa1e538ee2274d138c91c12cde166dcb36459ad2cd41668cb33c59992cca1663cb31459852cc0165ecb2ec59712cb61659cb2c4595d2cac1654cb29c59492ca2164fcb274592c6890ac46112207107447e2c3dcb1e458ed2c741638cb1bc58d92c6a1633cb19458c52c60162ecb16c58b12c561629cb144589758472221510fa70765038201acb0cc58612c2e1615cb0a4584e34251a118d084683b501b160c4b04cb0212c0ba6048b01a58082c02000000 0xdc350c2d4dc895acd565d016cd2d73d3e6f5d488d697cd797e23379dd361a01802377bdc766a11832382edfb6d62090dff6b6188fe076a6188fe0b686108ee0f67a198423b84d9a8560c8de1764a0d8123787d8e826048ce2362a05802302ee27609fd7f3f88c0bb8ad7ef59f97e3f48b0b78cd7af49f5fe5f4fd22c2de375cbca7b7f57c3f08a0b78ed6ef19e9fc5ed3a3ecc0228570b40ce4b589e17922794d62785e489e57579dd7922796d5a765e088e63569d97822399d56755dc88e6f549d1772239cd52745dc88e77539cd7621f9fd4a725d487e83529c97521fa2d46715d487e8f509c17421fa4d3e6f5cc86e9b4f9bd7321ba7d3a6f5cc86ea74d9b97221baad366e5c886eaf4c9b571217add326d5c485ebb4b9b171217afd2a6b5c085ec74a9ad70217b2d266a5bc84ecf489a56e213b5d22695b884edb479a16e213b7d1a675b483ee347b7aa49a1eb5b52d3c0b720c520a80beef46b76677ad6d3c0831482a02fbdd12db995e95acef2082af0343b6a645acef2082af0b42b666379d6a3b8820abc5d06d8989e65a4ed204500a40bf1f3e98168207c9cfa5f59c81f2b3d97d67207cbcf65f59c80f333c97966203cdcf25e59880f3b3b97565203cfcee5d59480f433a97165203d2ce65b5907ff4f3996d641ffd4ce25a58c7ff5738969631ffd6cde5958c7ff5f37965621fbd8cda585887ef673595d611fbdacd6575847ef6b35b3257771613a07e1382802fdccd2cb959db580e71f428f7b33b2a557695f3987d0a3e0ccac99515f3987d0a3e2cc653578e51f027f8f309495d1f027f972e9415c1efe7cb64f56c7bfa32c93d5b1efeacae4d5687bfaf2a931591ebecca64b5607afbb2755c79fbf2655879fc32555879fc72455478fcb2591d5537c7809bf4c8a4454c77fdb2090d521dff7c7eb6909c9544db1d84909409feb1c8fd4f1d7fbc6ab08f1c4534d91d425027fdc563852873ffb128d5471cbffc3a3051071c2a2c5046fc0e254f06d),
+(QuinticData20.tRC 16143494359 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffec3c16e001bb38d9ffe89fd91ffe9753e600b315496f001ad7d83cc1cffffdc8aaffffec7e8ffff04812fff77dac5006ea8947779be4f8e1dc057fffcfda87fffec5657ffebbc237ff527ca380896704abb50ebc5a4e003bffffc5db3ffff786cbfffb2919bffbd0f94404e2e4925d5ed02bb26c011ffffffb01fffffc7e5ffffc51c9fff86a4be0148a4edee9b5b0da035c03000027bccffffb40ab000015368fffaa27d300aee4e8174315c3d819a0a7fffffffe7fffff73b7ffff52237ffd7afd7805c9ed71b9be9fd500cc00bff79db6f400fb81a7bff600752c00122f31c0321ffbe5cae8ee7285d845fffffe6d9fffff41a9ffffa10d1ffd7393f60377c136ee226285692e402fffff704effffcd37cffffaf546ffb0ef6610417cc8d96d4ae4a7115a037ffffe6c47fffed3dc80003432c7fd85b3df825ae625ab472111318a5013fffffc38bffff7a0140003e48ebfeba75b341558c31058f79f50dc4e80a000000a89ffffb92ce0003089e5ff55c32520bf8d96debc6b9b80e2540500000183effffd56950002206a6ffa570e1306abcc84757e29903511a0280000162f7fffe3f7c800172c6c7fcefa79483b4022f1a86cf7b80885014000014eebfffeb9404000fe6553fe4ef828420d720a752432f06e43e80a000013fe1fffefb696000b43025ff0b06f26123767eba80ccb6f021d405000015ed0ffff14fb500087a11aff70bcf710a240a71f36c9ef1590ca0480001c5fa7fff05c2c8007155f57fa7e197f85b05d4369606812e885102c000011883ffff27a740009d541bff36a30cc1839b9b9498ba9e3da2680a000012c61ffff3ae1600074a431ff8956b5a0cf7078123fd658fed11c070000182fcffff2cb8b00060a43cffb68fe3106ff19a7d193033c9887e0480002be887ffed16d580061f5ef7fce4e8a283d4711c688f03d8ce433034000a0b713ffcd2e344009f00e93fd639e0ec22989563c270f7f5ca0f82a00024cfcdfff4acae600228a0a1ff71fc7c2097c776b60a7fc884405813037a5b38cf5fafcc3f0b0d90ed4f9c51447f06fa46404fffe7202c00016 0x3f3e4bb3f3c12c00007363f3d4d151b8fcf28446ea23c8fcf58c0fce7f5e2019f4a3ce22bf0e014776fc54613a70f22d1b99f7f3e5b72dba319fbc7f1a8ddcf9a89b07aa9865567899abbaa987667789aa83face82400826b0a8a53825e37a2098ba408ca0978e08c0387e5100001f9426f273d78af701f9431c128c123f285ba62cd796ca1bf2863824fca10380001c29c923491248248252493492449252449000240292493690a9a5554000555540555550055155555455a6a50055aa996665aabeaaaaaaaba955555150155556abe9555565695555546aaaaaa99aa995401559555000669565105656aaaa9955aeaaa556a95556aaa556aa5955559555a996aa65500556aaa4155a6515455a59aabfffa955155abfe82467787665422100110123456666777667777766544333222233445668888752129f29ca2f6a90620c211044329d2a639f194e94a4e728bdac524e5188210002329d4c84a949c140ffffbffeffbaaae84e491b6dc96db6c8dc6e4b6039aba9766789acccdcba9766679acc90269db7c6a8df7a092ac36efffbcdf1aa47dd7a3ab3ebaa8036a4cb72e3a8e4c7f9cc6f5d28164ca66e2c733dd0326bbaa2931f96e59b69de5932c5c9722930004539116300c91116c06122c72000b22e1e8b31bfa8f845d31bfa88ff4f1f7bc09688e31bfa8f0d893d9a78c6fea1a9d4c0ba63000000c6feab9a934c6fea)⟩
+theorem qtM : qs9.rqI 3 12113000 Interval.h55 j3a :=
+  ⟨rd1,by decide +kernel⟩
+def rd2 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 108 ((fun i : ℕ => Nat.land (Nat.shiftRight 0x251823cf5845b133b560cb4d082e92a96f349d096cf2a11b22b6ee7cac80a993a8d1eaa1f495c7530775691c0bfd4aa86dd7d6bbf1ae612514c696fd25b119d7455564655ed071718dcf69140619b1f7d517f4e836b45e1c71655171d2d341c5adb9e0ad16541b7cb857d2722cc159841057854fb87d1f14e85adbf852f8761d414948988c051ae6bb7b14434de398506e7ad2113f489c8404f382e88713a820e01c4e0b18e7e135df880344ce6d26cb1315f78a344bcaf98b412d0064fe84ab55078a128a2bf754499e1cd07124562f94c488ef202e120291188447877889711c1a112dc46875dc3111827ed480458e539db1145176350449c10470110958cbb043ae663ec10cd942f6042bfe26c21092c4a73841d7d8de710598b3e6840f606efc1021d7be24401a2d8060feb9ac9ac3f4410bc10fb6c5d0343e7377e370f830660ec3da34db1b0f4ef8632c3cd5ce35f0f1c433f103c0d975a80eead9bd8c3b4a759e10ebaaf523c3a8c381440e8bb810cc39d2b03d00e5de8a31838c4d90060e0596a358376c001480db1691328362323a730d61170da434e92d96f0d145e35ec33bd206740ccb01fff4329e149520c84cb10f8318b364200c4186b3f43083c32a10c01065f502f8708d930ba518c5f42dab3a8640b32c0d85c2c286a5800ae29750682a5b28f560a4f00ecbc27d4010e5098cc7201c2469bc7f308a1da18282026fd91f (Nat.mul 38 i)) 274877906943)) ((fun i : ℕ => Nat.land (Nat.shiftRight 0x29485cd0b81196c1c31e8f6627c20c2d561827672fe8445f47d0bd7e3178d982ef9025dada8bad2997493c2e704a5c9c38b8afb9704e02de7925b8ac8b68cd96c0842d5eda5a7958b469f967c282ce73959ac44b3142d659fa2ca2dd59238cb202bd637cc2c5e81589ad4b0f14d6159e2c1a2558121cafdfdd5f3702bd5c9578964aece6d5d1422b916d5700acadbcfd5af142b4d115677f4acab8d58ce62b08b555ef3cab9a1d56ab82ac459556684aa88ad5488a2a7ffd54ddcca9773d5265c2a3ba1545514a865cd5042e29f74553cc5ca7545d4e20029b2e95343a4a642ed4bfd2296e8d52baeca4ed2148c8d28f6ec51a97ca2ca4144831286e3450980ca0a761403d527e57c4f869c9e84813bf79275cc44e752c9c61a136a06268fb04c96a898603d2f265257e404a2f6c923bf91f20c231704444f848347d8 (Nat.mul 23 i)) 8388607)) 6146641 2174656018252183411656984 0x8d55462da2e6516308a98450c2246d113087d9432e215b108d8836c411120435001a7ecb3ec59f12cf61679903bea1d738e722711336e91b22cd6966a0b346599e2ccc96650b31e598a2cc296600b2f659762cb8965b0b2ce59622cae96560b2a6594e2ca496510b27e593a2c9a964c0b25659262c9096470b22e59122c8696420b20658fe2c7c963d0b1de58ea2c7296380b1b658d62c6896330b18e58c22c5e962e0b16658ae2c549626da120b087443f221d8e0dea0694031a0178b0b258542c2796128b08a5841341e9a0e4d062702c2c1396090f042781c2c0c1a04cb01c58092c03020009 0xd56ea8593b1cb0652877c7157ca55ecd966cea5c5a083d1d71d2d7321f70db34f9bd7522374d9f5a5f375d975d5fb76d935f5ff78d8f616008cde7626048ddeb606008cdef5f9fd7f2337dd7a7e5f88bdfb5d9f17d22f7fd6e7b5f08ae075a9e97b2282de0b599e57b3ec8a0b783d5eee9dd793e8890b385d5aed9d9f85e0f92242ce1b55bb2757dd783e4880b00ce2353baa737d5764d8f82f8881542c0338bd46715d487e37509c57521f8ed3e705d087e434f9c17421f92d3a6f5cc86e4f4d9b97321b95d366e5cc86e5b4c9b57221b98d2e6c5c485e6b4b9b1712179bd2a6b5c485e77499a9702179ed266a5c085e83489a56f213a1d22695bc84e8f479a56f213a5d1a685b884e9b469a16e213a8d16665b484ea7449956c20fabd12655b083eb3439956c20faed0e655b083ebf429916b20fb1d06635a882ecb4198d6a20bb4d02625a882ed73f9856920bb6cfe615a482ee33e98168207b9cfa605a081eef3d97d68207bccf25e59c81ef73c97967207bfcee5d59880f033b97566203c2cea5c59480f0f3a97165203c4ce65b59480f1738969641ffc7ce25a5907ff2337965631ffc9cde5958c7ff2f36965631ffcccda5958c7ff373595d621fbcecd2565847ef3f34959611fbd1cce565847ef4b33955601fbd3cca555807df5332955601f7d5cc65457c7df5b319515f1f7d7cc6feb22547695f484e62bc7d1382802fd9cc2c7949d8578e51f04d09c0af6f2fb1a5175d5d3947c09fddcbac5945d7574e51f027f7f2d941d6570e41f027f872c93d5b38c7b09fe3caa4d5687b09fe5ca64c5647a09fe6ca24b5607afa327929581ebeac9a4955c79faf25921561e7ecc8e4655478fbb22915541e3efc85541e3f0c81531e3f2c7d521dff2c82b790d5237477097f5c764054076fdb1b8f94f1dbf8c614dfe716533fac5e3a53074ff31452873ff7128d5481cffec3e3251872fff0b8b9431c3054fc6ec0a244eccc1b422),
+(QuinticData20.tRC 15439375778 0x6585d75965544d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffec9176a001b3bc85ffe905125ffe9d6efa00b04b64ee585d20c43d81cffffdd2b4ffffecc7cffff08c50fff7a296f006ce80ff725f8da3e1e2057fffd0ae47fffec9d37ffec15307ff556d0580873279db8b4bef434e303bffffc6713ffff7b9dbfffb3d643ffbe3263c04ceadce5c11e9811a6d811ffffff905fffffcd9dffffc5de1fff88b5020143521c2df53ac54836404fffc3c429000951da4fff909eb6fffca54f700aa849ad6f04103e41980d7ffffff587fffff91a7ffff55267ffd8b5b6805a5f560b72a293f80cb00c008360fdbfe8e7bfcc01832f20bff340a87c03203952db667dfa585d045fffffeb95fffff3afdffff9ea7dffd8f17c6035e18c66d7fd90d792e002fffff716cffffceca2ffff9c238ffb48fb5f03f7166616853c04bb158037ffffe7297fffede22800027e1d7fda4c4158246cb4e2b208b45ff8a4013fffffbebbffff804dc00036b0b3fecb4751c14979de557cdfd684c4e00a0000005b5ffffbd4e20002be2c5ff5ef56f20b86b294ab387c769a2500500000149affffd809b0001f2c5cffaa852f906691005b53ae82669118028000014b97fffe5a788001562147fd1d15b9838d45d04a676ecf33884014000012fcbfffecf464000eba593fe68c212c1f70df4f515d0299bc3e00a000012dcdffff0bfe6000a76ca9ff19f88fe11688c0b67a5bfa8e21c007000014696ffff24a450007e3beeff79a9e2b09ac4e8db3400e80ab0c80380001a70f7fff167dc800699dda7fad795cf856a8905694e2a6d7385002c0000106ebffff35f2c00092b11bff4386b8c170a6c52c90bed23d22600a000011659ffff484260006cc83dff90ff0be0c515aada3c76e93a911807000016b02ffff3a95b0005a2b76ffbb5699b06a3bc84717d76d83c87c04800028ef67ffee5bd88005b66447fd19064d83a137544887429faa43203400096032bffd091df400946207bfd8fc6e0420bc17b7424e71e0ba0f02a000225975fff56e8de00203b079ff7b69dfe08f725ce609e93095c05811033eb6148f6a6cff2f0a50089cafa2fd9a6d069166826fffe8cad600016 0x3e3241d3e3012800007173e314785060f8c279c6ce2338f8c5744f8b7f5e301df6abd0333f2f013f66cc13e0b86cee1cfb593670e1af1d99d11eba790e75bc98e71a069986655556789999876554567898719555155455a9ec956ad0a63a2949569384919aad0654000186aad21faab47bfc78afc40a9e2becebb6197b4a51e2bf0c518815bc57d6794725b3367bc57c0000f15f47f1e0002e48e36d22492924db6db6db91b6da68924124949a6db6d96bfe955405556aaaaa5965655555566499a6a941569aa565105aaa6aaaaaaaa95551555015550115566555655556aaa4955699a95559599a6aaa65550556a565540555956a6555001405401001441554956a6559556aaafaaaaa95515556aaa529249248904000124a48949248a2924924924512936e48d132db6d8d224925249b925b6db6db646da4912494dcb76b581a9f1945ed6290520c21084432150a5b5f194e939ce5183dab4a0c4188000004321d2c7c67393d206aaa96aeaa9556a42db6d24d27248db48929b91817aa976556779bccbba986655679ba702e9d35c2989e75f8e8bb4e3beb8d2ea2275b721a31df7a0032a24aaab09d62476dad679b278a249b2b0b9b06c26efaee74891d76717f62dc489296bbeec8900082d5822e184082b2b48236001482fc812e6a58e7a362e6a54864fa1d5fac8c72b2e6a54e0b573979d0b9a9518d4c40ade4000000b9a95ad385cb9a95)⟩
+theorem qtN : qs9.rqI 3 12113000 Interval.h55 j3b :=
+  ⟨rd2,by decide +kernel⟩
+def rd3 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 88 (entry 37 0x13161a23b3678c7e57929b5079c391f2198f98812857dca3c0eeb37e1c26ff55b4d722550dc674085d1031a28b02b9859130ca4bf2aba1ba5dd74ea1b2e149c6f796a2910274b1f34ea185776a78812b004b0301525b3e6f4a6717750451e5cb400284ebc36313d7d15e4c9c5578aa04d93f47d5267fb6ff6131b46ff8097b9e40104b4ee3e95256172fad128e3b2e549361da380492adc561245357f6e9209176d308f47b78984725207de23541141e918b362ee88b667492a44c4dd26121ee646d710be5a03a884177e9b84124962a42059ae22f1010ea54f87faaeaf1e3f68b90f71f7eb652c0fa4e23ec87c560e01e3dc3dfd661eaf066418f3e61d3c4792c921c23c344bd1b1de9c4c708edcff177c762b3d0383ab86a5de1d00b4c018e53b3e55c7140e8df437f631c3f1ba7f18758dab595e5c6c1d2f84835735a2571a6dc72400d11c5c904676bb1ec83327b92c7194e4f2ac0c851c0484631e2e0d2310c7ccd6180797e060bc6f9ccac5c641be962d8888c381671e71218ae9fb94585439a4f2228acb249a1381390990943c80544457c5b1442029c2877) (entry 23 0x29485ccc725190592313e10612654c029c97d1f42f42409df204bad299738252e4e1c5c57dcb827016f3c92dc5645b466cb604216af6d2d3cac5a34fcb3e14166b112cb3f459238cb202bd637cc2c5e81589ad4b0f14d6159e2c1a2558121cafdfdd5f3702bd5c9578964aece6d5d1422b916d5700acad78a159dfd2b19cc55ef3cab55c15622caab342554456aa445153ffeaa6ee654bb9ea932e151dd0aa2a8a5432e6a821714fba2a9e62e53aa2ea710014d0e9297fa452baeca4ed2148c8d28f6ec51a97ca2ca4144831286e3450980ca0a761403d527e57c4f869c9e84813ae622718684da8189a831d336c12606f84afc8093d62122551236ee88493e08347d8) 6217726 2174656018252183411656984 0x7f953f8c1fa60fb367c9b3dec9ea74f3b2785c3af21d3b0e744726238911bf2cdd166d4b36059aa40d1a866ce324898944be985e0b2e6596e2cb496590b2be595a2caa96540b29659462ca0964f0b26e59322c9696489623289104483a23ecc1ec58f12c761639cb1c458dd2c6c1634cb19c58c92c62162fcb17458b52c58162acb13e60964446a2214e0fca0775038a01b0b0ce58622c2e96160b0a6584f34259a11cd07e703a2c1a960c8f05e782a2c0e3405cb024580d2c028a0004 0x2c6b7935bc53fbfa2851875c3a3653c79c79581f3259295c1f829cc96420767d8f3896d6720b6ad873db525f7956a3bc830ab6ed6f4b5cf6fd6b4e5d488dc359d417622372d63535e089dcf569dd7a22b75d56765e489ddb549d57822777d4e745dc88de7519c9762202cdeb509c5753dc870b37cd3ee69c1753dc870b37dd3ae59bdf25d0f621c2cdff4cb8e6e7c5733d4860af80d2ee29b1f05c8f52ec861502b03383d266b5c486e17489a97021786d1e695c085e23479a56f2178ad1a685bc85e334599d6e2138ed16675b884e43449996d21391d0e655b484e4f439956d21395d0a645b083e5f4198d6b20f99d06635ac83e6f4098d6b20f9cd02635ac83e7b3f9856a20b9fcfed6985e65a8ee208510a80be8b3eb5660795693b8820aba6cf6d497de45a0ed20429ea73cb4e5f791683b4810a7adceed2979e359d283b0811402902fb1ce25b59480ecf3896d65203b4cde5a59080edb3796964203b7cda5959080ee735961631ffbacd65858c7fef33495d621ffbdcd2575887feff33959621ffc0cce565887ff0b32955611fbc3cc6545807ef1731951601fbc6cc2545807ef233094d5f1f7c9cc2c794dd957d213987d1382802fcbcbec6949d8578e61f428f3b2eb16517615e3987d0a3d1cb6c49415d3947c09fd3cb24f570e41f027f5b2b93d5c3907c09fd8ca64c5687b09fdaca24c5687bf772792d591efdfc9a4a5607af8725925581ebe3c8e4755879f9722919561e7e6c85551e7e8c81541e3eac7d541e3ebc82b7911543787809beec764154877fc71b8fd501dbf3c5d4efd716537f6c5e3b53475fe715ab2397f5c152d10360a31d04709009fef108d1481cffdc363151872fff0a8b9431c305a6e296cd3f33c6f08aff88d3b1b422),
+(QuinticData20.tRC 14784662662 0x6996185d75955144d24514514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0x3ffd9c231c0035989dbffd2c68c3ffd464f94015b5f16db78c958586b839ffffbb4f1ffffda861fffe193b1ffef8a4fe00d688f66db028c5583480affffa2ea0ffffd9c5afffd8cfcaffeb05aa7010a44b4d6c8ef234c988077ffff8f4e7fffef9fd7fff6a3827ff7e83de809778a10b5b8c57144bc023ffffffb93fffff874bffff8ea9bfff153eec027cae83dab58a24305d8060003f502dfff4da38a000b836e1fff3a9842014d92bf6d466c30302bc18fffffe806fffff5410ffff72d22ffedb9d5d0173dba8968d26673c95a017fdcdf335805872f247fb42de4080144c3ac80623e3e3b408efd3209b09400000006bfffffe44bffffe723bffed44d8403463e65d9d14cf7204d005ffffeea71ffff9fbc5ffff15561ff6fd7c5a07b16532ec76a8707e23806fffffcb92ffffdd7d70000386d2ffb831ee904683fedd5f94bf03b10c027fffff8047ffff0a7f80005f52d7fdb5be69827c8a12bad722a0d987e0140000006bbffff81ba40004f1a7bfecefb93416397b7bd5684659143b00a000002549ffffb4cda00038ff35ff5e79a460c563bcfa9f8a363fa1c803000002732ffffce7af0002766d4ffa8ea43506d29ff374947498e10dc018000023bf7fffdc5028001b436c7fd0184be83c486558a10d7362d866014000023523fffe3796400136dbbbfe4fcb56c2150c4244e8b942f8c2f00a00002608dfffe66786000ead51dff03fc05e127a0a4f262d16155a14807000001466ffffecc6d00012c008ffdd61f7b04e08135d2ca9b36fe8a00180000103c7ffff19468000c5ace7fecac6268294cb69f93d2a9a6944e00c00000feabffff41f8400088c6dbff4f943f415f03650c894da456a2500a0000104a9ffff546e6000656985ff9829d820bb720a8a3951cc5a9118050000152f6ffff47c870005414c0ffbfd0041064ea3a0b1695d446687c048000262d47ffef8b99800553d577fd49e2f4837178c788800607304320340008be3dbffd3c3fdc008a63f33fdb93aad41eff9353c22e3504020f02a000200795fff624f9a001e0f485ff8444bfe087ab044a095c7ec3c058110306990caf7487638d099dba7aefa9449163062f3cc8afffea5c3e00016 0x3d323893d3012200006fa3d314254f18f4c26f86b222a4f4c55e4f4c771c201dd4a38e22bb0e013756abd3a0376ce614eb393670dfaf1d99d15f3a790e75ac78e71b0699875445678899aa9876555578887200388209fa82060b55a6478209be9f88204720920008206df81f7e0ff6025cc25174d5cc25e00e82649dbb45cc250c213cc55730811c7c000020c65730887c99730804382db91b6d248924825349b6dc6d24924892482092936db6d0e9a969554556a5aaee99955555a6aaa415401410555555baa6aa6a9565555a65a9559aaaaa95400150415510555556547d5f818f3ff8de823f8465e7fffffffe5555554015555555a559544015556954abeaa555551aaaeefbeea95aaeabaff92e5dad8d920004929b6dc96dbb59246d244000149cbb6b59b867920881eff4041a955595a95554546ea55afffea96bf8069986544567899aba987554457899702a6c31b2681c6dd866af0d77e36c6c9a071a6df9aed349802f1fe9f281929fe6ed8f60995705ff90a81aced0b52bca324a7fdb75fd645c1a57fe69af2ba7fc0079c6792b173c79a7a87932001379ec792b4784d7fcf2b47847d3c71b639882f572b4784d186e3597b8ad1e11727400a223000000ad1e2a183fcad1e1)⟩
+theorem qtO : qs9.rqI 3 12113000 Interval.h55 j3c :=
+  ⟨rd3,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def rd4 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 98 (entry 37 0x6faf6a7b49e20264b3ab640925324d9c9457522b0a6f2b4fca3afa7675098ec303803664789aef916db4ce619db2063468b32630b6b33fd17e9635590bbdc229d05c4614d0d2d5664d0c16485be464af46a6a305631cd6252a66208ff94dc86f904a445a87ac50dde939427d170df393c23bdf309ce297ece4ddbe9fcb26a45e622132dedf87c98519e8e44b9bf73e525889234092a212edf09402c4e1e497c5e244247c9a566921df70b6c8ff0961ee477a77fda237f2cf259182c661788a3c8c2ae44379f3fa21a2e8bac109679c74c82e8ba1944103e794e204a78fca1009dd26547f76d01063f50c50a81f73c24a98f9fe7f2e07c321ffbe3db3cea861ea7eab888f3b4789cc79174582e3c2b5d5d01de4cf06b0eda139cac7610733903aa9599d31d25d45680e7bc84a3073277b22039397888a1c70266a10e220d561070625a32a37db2f3a01bc31b7d58db7d13b146c7866414359cdf6eb1a80949d30d1a3c579467a8342da334286eeb195a0e5670c8a3050ec6340b781c311ad43e8184c09eab0c060123e45f3522b8c2f1fa604a17188d0520b52f3966458de779a02b9ae556315672b88b8a6a4bf79c51269ea322736933bd12d1213a108f985b99043a3c35061f8973b1c) ((fun i : ℕ => Nat.land (Nat.shiftRight 0xa5217342e0465b070c7a3d989f0830b558606cc93f18597c0dd2f42409df204bad2997493c2e704a5c9c38b8afb9704e02de7925b8ac8b68cd96c0842d5eda5a7958b469f967c282ce73959ac44b3142d659fa2ca2dd59238cb202bd637cc2c5e81589ad4b0f14d6159e2c1a2558121cafdfdd5f3702bc4b2574508ae01595af142b3bfa563398ac22d557bcf2ae68755aae0ab1165559a12aa22b552228a9fff5537732a5dcf549970a8ee85515452a19735410b8a7dd154f31729d517538800a6cba54d0e92990bb52ff48a5ba354aebb293b48523234a3dbb146a5f28b2905120c4a1b8d1426032829d8500f549f95f13e1a727a1204efde49d731138c3426d40c4d1f60992d513037c25a06e4a73c892c4b120323233932444f848347d8 (Nat.mul 23 i)) 8388607)) 6302780 2174656018252183411656984 0x23d551db08e5846ec2356118b689b9448c222610eba84f841f620bb1034480623f6e1f570f7b87a5c3c509daa8e8bc71e4373b9b42cd7966a8b34a59a02ccd96658b322598c2cc396608b2fa59782cb9965b8b2d2595e58aaa253112868938589534494b240591b2c8b16444b21859072c81163f4b1f058f32c77163a4b1c858df2c6d16354b1a058cb2c6316304b17858b72c59162b4b150589b4848a6221110070783838a81ad00cc58612c2e1615cb0a4584d2c249a114d07260334017160a4b04a68202c0e1a05cb022800c2c020a0000 0xc928541aa645ec249ad14bad6819301b6e19ee0f689363309b1bc4609009be944bfd47bfe295187509b07a7e306f54b368771282602b5cd671955b5ed631c55f5fd5f1f5647dd8756c8d5b1f762d532692d5d1fb63d4f299395f1ff65d4b2d9496120366d47319556320368d3f35965662082ada74ece65c5a0ee2082adaf4dcf6d49816a3bc830ab6dd2f41b62647a56d3c4840af6ed2b45b72677b16f4c0f32e88514c2b03371d1e6a5c486dcb479a97121b72d1a695c086dcf469a57021774d16675bc85dd74499d6f21776d12665b885ddf439996e21777d0a655b484de3429956d21379d06645b084deb4098d6c2137bd02635b084df33f9896b20f7dcfa615a883dff3e9856a20f7fcfad5985e65a8ef20c520a80be133db5260795693b8820ab88cf2d397de55a4ee2082ae373ab465d789673b4810ab91ce6d0971e259ced204500a40be5738c16cf96de1599283b0b4204500a40be6b36969652039ccd65959080e7b3596564203a0cd25859080e8b3395d63203a4cce5758c7fe9b32959621ffa8cca565887feab31955611ffaccc6555847febb30951611ffb0cbe535807eecb2f94d601fbb3cba5257c7eed72e9495f1fbb7cb65157c7eee72d9455f1fbbacb2505787def32c9415e1f7becae4f5747df032a93d5d1f7c1caa4f5747df0f299395c1f3c4ca64e5707cf1b289315b1f3c8ca24c56c7cf2328afe4c7515b478e42b87c1342802fccc9ebe92dd3568e31ec2702bcec9abd929d2564e21ec27f4725929d2564e21ec27f5324925d0560e11e827f5f2391d573847a09fd9c8a4755c7a09fdcc824555479f7b1f911551e7e0c7a4355079f8b1d909531e3e4c724154c78f9b1b901521e3e8c69511dfeac61501dfebc66b18f9c7540dc29c771282602beec5e3c53c76097f1c563a53475fd3128dd4b1d3f6c414a1d3f8c423552473feb0c51c73ff30b8c1461cbfec222d50c7108fffc12295006fc0297895b04f4cd1b822be61e4e06c),
+(QuinticData20.tRC 14174306329 0x6585d75965555134914104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x1ffed2c052001a6349dffe9bbf91ffea8850200ab3ccbed2afd91643d81cffffde3c2ffffed6caffff10732fff7e587b0069bab9b68f7721a81e2057fffd23db7fffed07b7ffecb6ac7ff5ac1f0808332bd1b4044f8bb4e303bffffc80b3ffff8005bfffb636f3ffc04140404aa062859bbd898926d811fffff7e55ffffddf25fffe97c55ffe5755aa028f021a2cb6bdfb3d35c050001b4776fffccc9ad0001f3d20fffad152500acba17f650df0e821960c7ffffff427fffffbc37ffff75117ffdc4b58805aea4a3b22e528c90ca00bffffff93bfffffe903ffffc4373ffeee54d402fa42e6d8e89a9d58648060081aff21fee78a60600c2156fdffc4c6332019bc285ec5b9797ac2e022fffff76fcffffd1284ffff7a494ffbb0b4fd03bc5fe195f663a5b1158037ffffe70f7fffef290800011b177fddc4fe98222bc0e4adb29cd538a4013fffffbe3bffff8abf40002906cbfee95ec9c133d5b3dd5b6c159444e00a0000005a9ffffc3612000238bc5ff6f6d4520aba19a12a38a876c22400700000133effffdc3870001a02feffb3a0e3505f1739c14c1eb19ad110028000013b37fffe887880012220b7fd6eabec8347d5ac4a2ef8c7f1880014000010c53fffef4994000c99c53fe97265141cee6d354fbeb3150c3c00a0000107f5ffff2acc6000902075ff34e7cca0ff5636566ec3102421c005000011c74ffff40de50006d1bfcff89c871308d54f5872efc4be390c803800016fa17fff34e288005b88007fb798dd884ed0638292d48280085002c00000e1ebffff5075c0007f4393ff5ae229414e8f01f48258eeeba2600a00000f119ffff605e60005e6ffdff9ee3d7a0b272eb1236610e7e111807000013a28ffff549130004e5204ffc4040f505ff2ba6b15690a36487c048000238ee7fff0ab028004f6d167fd77d5808344dab9e879407fb8432034000825f73ffd6c69040080f8103fde0410fc1d5fc55b4210055a320f02a0001dd481fff6d190a001c02885ff8c9cdbe08062eafe08d8ae4180581102d1a0280f7e10fc6308f568762faf315adb05d3152b8fffebd73400016 0x3c422ff3c4011e00006de3c413d54de0f0f265c697221cf0f548cf0f7f5e3019f4a3ce333f0e01374eabb360376ae614db18b4eddba71589b11eba790e6d9c38269a057765433445667788765433345677502aa55a65aaaaaaa919914e1998ca8314cc199000034199333400366199000199018a8102aebfffb12bafe7bf4000010932bafee8c57fc2575ff7a83e74ee0add75fe12cd5d7f2a491b6da2492492936db6db6db6db6924914524db725b18aabaaa959aaaaeebffaaaa50016aaa99595555669545aafaaaa95aabbb955aa429248928924120929249b6dc9236da49248a2524524db6916a955595555554456a555a95555565a5afffaaa5aaa9aaaaa5556550015511551565101455555554515944001405a9546ba9a400000655aaaaaa69554016abe432db648da4482494936e492ddadb636d248924929b9249181a18e7b9ac520e41842000023218e952daf7c2318c60f7358a4a0c4188200844329d2b742328b92005100155655005544db6d129272492349249371038999875567899aaaa9987666789ba80263b2da6375b69b7a3a2dc73cf1ba98de69865d8ebc718c02bddc9465788ddc675745a17a68ddc86e56a129fa8a8c98222771995954c55d8977240a3a8b7740071b971291639719c9d712f001172dd71285198c936b28519874ab21983e879fff28519cc331b31ed34a14671591c409709000000a146796771ca1466)⟩
+theorem qtP : qs9.rqI 3 12113000 Interval.h55 j3d :=
+  ⟨rd4,by decide +kernel⟩
+def rdZ : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 102 (entry 37 0x43f090e3f56f03abb089280ee42340078ab061d15d4a01cd9bd42e8a664cc8040312bfa3bf97aba351f8b690e62e0581ea6c2e2b4f38662154ac647cca787f9e9c526884136288c0ffb313f492c2fc9d2d100784d64612e3261db3f4f92c6cd07b09406c787648f39a6fa23f5c079d91da8f0fbc8dd589fc0466d119b122f88c61e915db459cc89fc656624487341222208e695010e77d764086574c69442bad68772125bfa7b1077664f1482e23a5c84104e7823204b98972900abaaba87f8019aa63f5690a3e1f7737a530fa1e8893c7c444575c3dbdeabd51ead7a02e8f3e4e25487931652403c395c47e1dec2dc580ede0032dc7631b4c323abae28e81d2f09dbd8e809a197c734fb6882394e671de1c7b036fc8e27ad65107090dcca837f32c9951bce6f05f8dd1aee0686de3445ba369d8d4ed1b253c2010d7e179e486b4e7719235570b2781a83e48880d2e5c4a3068d7fecda341f6fdaf19e9df55b8ccfba1aa0655abf134321f0835518c9e3e7c0c42e137a4610c4dfc2300396d0117c1def7c0bc1a1b8e05d17ba2602e13acb9e16cef16f00b4a9b5158597274d9c2c4a397f115eead2610ac270d910547c000942979a308d145e238ae89eb24adbc4d5555aa6256680176121b7231188a47c60f041a970cb01ed61d1a6) ((fun i : ℕ => Nat.land (Nat.shiftRight 0xa5217333ec2641648c46f898387e2fe8445f0374bc6cc176b6a2e92785c9c38b827016f3c92dc5645b466cb604216af6d2d3cac5a34fcb3e14166b112cb3f459238cb1be61626b52c3c53585678b06895604872bf7f757cdc0af57255e2592bb39b574508ae45b55c02b2b6f3f56bc50ad344559dfd2b2ae3563398ac22d557bcf2ae68755aae0ab1165559a12aa22b552228a9fff5537732a5dcf549970a8ee85515452a19735410b8a7dd154f31729d517538800a6cba54d0e92990bb52ff48a5ba354aebb294c5f527690a4a8c548c8d29080351edd8a3975546a5f28b2905120c4a1b8d1426032829d8500f549f95f13e1a727a1204efde49d731139d4b2718684dec749b5031358ef266d824c524c9793292d0372539e449a6b4912a891e0f522f4d6440b288347d8 (Nat.mul 23 i)) 8388607)) 6406731 2174656018252183411656984 0x21e550e30865942ec2156109b0841941cc20c610436802d3f961f8b0f9c47ba23d311e370eeb875dc3a109c8a8dfbc6d6435149a270ce3865cb324598d2cc41660cb2fc59792cba165bcb2d459652cb01656cb2ac59512ca61651cb284593d2c9c164ccb25c59292c921647cb23459152c881642cb20c59012c7e163dcb1e458ed2c741638cb1bc58d92c6a1633cb19458c52c60162ecb16c58b12c561629cb14458963046a221110f870755037281a100c6585e2c2c96150b09e584a2c231a108d07c68363818960b0b0506822400e9605d002668085802000000 0x27f950ee98cf515a8741e9a446b0472b247465b312bb3d2cb52054bc6cb66748259c4c4c71b022d534cbcd40d5b4bbd942d5f49be9441d359d22fd51875d6b47c09481db5cd1b068c14b1df5ed170a8cd4d1e35fd0f0f8e1501e761d0b148f1521e427d8f41c6640554e11ec28d9340c7a4573d5838c7c0a366cff24af24a74d5c3947d0a368cf729b064f75d5f3a0b11fc4f0a40bdaf3bcda5b59c82db33ace25c5a082db73a9796920f6dce65d5a082dbb389716820b6fce25c5a082dc33796d6720b71cda5a59881dcb369696620773cd65a59881dd3359696620775cd25959481ddb3395d6420377cce5759080deb3295d642037ccca5759080dff319596320382cc2555887fe1330955621ff87cbe545887fe272f951621ff8ccba535847fe3b2d949601ff91cb6525807fe4f2c9455f1fb96cb25157c7ee632b9415f1fb9acae5057c7ee772a93d5e1fb9fca64e5747de87299395d1f7a4ca24e5747de9b289395d1f7a8c9e4c5707deab279315c1f7acc9a4b56c7cebf2692d5b1f3b1c964b56c7cecf249295a1f3b5c924a5687cedf23925591efb9c8e495647beef2291d581efbdc8a475607befb2191d581efc0c86475607bf0b20919571ebc4c824655c7af1b1f915561ebc7c7e455587af271e911561ebcbc7a445587af331eada4473155464df1e44b0980af3f1dad6437315537c7909bd2c72b4909cb550df1e426f571bace4154cde1e026f631a901523747809bdbc663f548dd1e026f77188f9511e026f83178f5501dfe2c5a3c54077f93158ed4f1dfe6c4e3953876fa3128e14d1dbeac463753075fb31053075fbb0f52c75fbf0e52874fc30fa9e35528d71d025fcf0d8cd491d3f5c2e3252073fdf0851873fe7088b9451c824fef058ad431c7fdc0e295047008ffebfd3f1bfffbfa95891b04f4cd1b84408808be21e4e46dbd21a4d86b),
+(QuinticData20.tRC 13598641597 0x6996185d75965544d34914103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492082081c71c71861451040c3082040 0x3ffdae4b7c003401b03ffd41e433ffd5b268c0151ddcb5943b433b873039ffffbd775ffffdb60dfffe27f5dfff00805a00d090462c95f4c4fc3840affffa5c56ffffdaba6fffd9fd78ffeba60190102c090b63c41f5349a6077ffff935a7ffff00297fff6ec657ff8261c980932a537b157673dc4cb023ffffefcdbffffbd73bfffd39a4bffcbb2dfc050b9ba3d85e70487a63809fff90e4a6000f97169fff61a6c1fff915f120151f80bec1a9ab05c2ec18ffffffe98ffffff788ffffef074fffba28b100b20085d602744c24174017fffffa0a7ffffcbfc7fffcd74d7ff7f3e7e80c2bf394af59256ae4b6014009959993feacf5fbc00ed57ab3ffb127f9403420421d77a2f5d7052845fffffff31ffffff8cdfffff7c49fff7998ba01af9761eba2a655e029002ffffffb8afffffd1d2ffffed776ffef7ea6301d0de9c15b54eb1f4940027ffffe7837fffefb108000079847fdf57a698212616d0abb8c6ba9898013fffffbd2bffff8fcec00022bf5bfef703e3c12a0557cd4c2d24de448009ffffffee9ffffc75ae0001fa419ff76e78660a5d4fdf29c40997ea22005000000edcffffdeb0f000179b7affb7c505905bb315d948abfd065100028000011137fffea2f8800109d2b7fd93d51a8328527fca153799e787c00c00000fcf3ffff05bc4000b9ddbbfeac5142c1bcab202cf01a164843a00a00000f301ffff39b1e000854a39ff413928a0f4cb62ba69777e4b61b005000010898ffff4e0fb0006527a6ff912c145087380b372cb1614b10c0038000156667fff42ea980054ff097fbc3fddd84b3da53b91e3ee32f85002400000d2bbffff5ced400076339bff65a2a0c13f0458147bc2bc24a2600a00000e099ffff6b80a00057c60dffa54b5a60a9f22e7a3397f9e69118070000124e8ffff6070f00048d2c2ffc805ab505b4018ad144bf5d2c87c048000211567fff1bc7480049ddd97fda3af3c831a9d473872d47f6a4320340007942fbffd9a87dc0077f1a5bfe058f19c1bd59e9341f35e46fa0f02a0001bc0a5fff775c1a001a0cae5ff9498a220797a2cea085b78a3005811029ece014f8737643d0853ee37cfb4e038e5057b4fb96fffed42ca00016 0x3b5e27b3b5c11900006c53b5d38b4cbced725d067f21a0ed75354ed76eda2019b39b4c22b6ed0133469b931fb668e60ccaf8b4edd9a3057990de39790a658c18261b079a9765556799bbbba9765667889983afeaaaaaaaa6abb85cc0475ccc6eefac285cc00005a5cb4e32c52d15cc9135cb7fc65a569500004155542548a252c95221a45278344cd495240000077a12a490d4ea0ac445d92a482d104a91052ae56aaaaa959955a4596a95401155a956595a9a55516aafa5aaa5aaabea95501551156baaaaa56654aaaaaaa66a9aabfffffaa95456aaefe90000001544555aaaaaa9550014555665b23f4001880c00006aaa595555555965aaaa50455656aa956ffaaaa9555aabfffaaaaa55155affe909c9246912012492926e492492d91a4d224900129372491028cefecb98653221112235689acdeffffffedcb9865431010123568acdffec806aaaaa5556aaaaa809b6892926e46db4924936d0379987655567899aaa98765556789970220a699606d85d8720969b6fbedaa581c6165da827b6c800291bc8a62d7f5bb6015a53d5f619bb7d62d962719d25f8d5fc6ed7d535364fd6d6ee1797e5c6ec0069ac69251333689091682b001068cc68257a6cbb09d257a6c6c72c17b7ac71677257a6cb57162e68c895e9b140cb808c6400000095e9b8bdce495e9b)⟩
+theorem qtF : qs9.rqI 3 12113000 Interval.h55 j23 :=
+  ⟨rdZ,by decide +kernel⟩
+def rd0 : qs9 :=
+  ⟨⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+⟨⟨0,fun _ => 0,fun _ => 0⟩,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0,fun _ => 0⟩,
+(QuinticData20.rows 60 (entry 36 0xd55963e178dedd77ab717244633640f3e19f5bec961125503209db50f4437724d440fb8a49e62579e4852c1b5346d035ee8455d7998e43f9995c642a3b5010415afd96b401eb3d343eee269ee3dc8b1c8f3cadbce0d3b9cba2d23b17ca1073a9525bf33a14be2063996849e2391a6b20538a06407538286226f37b258c1d373e3b84b36cbfe8283658afe1335e6618133575f00c735074ff25349a76011342f5762433c5e996f335e227463293610fb31cec7f8931101073d3056f7f162fa33fbf62ef4acc2b2e4b073692da61a70d2d05b4ab92c69a6d302bd1c45742b3de30202aaddacf72a2185c9e291366f1528127b324271dd0c6426348c6de24ea5647923b5b1cd52238390ce2085ef20f1e6992ea1) (entry 23 0x29485cc99009872992fc6165e0d5cb9dc816f3c92d87de5a5054b321d964c4e2c68c25871d0b024395ec9a2ba95a56f300ad269958ce62ae9f2557430aa88ad5451f2a725154b4c8a909dd515452a129d53f560a78b0d4e56b29b2e95335f8a60c3d4b591295335527690a48d6d485b728db94515774a1ef8142603281c2c4fd8a49ef1e13c64f275cc44e59d49bf4413669b269d5c4cdb049837392d70d254e6649dd64917c911e7cb23102e4441d88347d8) 6565748 2174656018252183411656984 0x4a5524ec124649130481823ac919b08a4442a420d6102b07f583e621e910ee70743838611b0f0ce9061182f8d17468b634591a2b8d15468a634511a278d134689634491a234b112688534409a1f4d0f2686b68312216510a4a04c402396108b07a58382c1a1a0c0d058682834129e0794032581534091e034b01478063401820030 0x6c5df2e1f5304428e4e1970f294ced14b42d068741f46cfa894205cd2f3ca3e2f73169428ad1741dd4b35b1d28d5733b352bd5f32b512fd6b30b6d331b75ccbee44e06fd7f2ebb61b4f471d8b2cbde2350873d972bc0a2d5207509767ca70d8ddc353cdc1e026dab28c66b2905cc558e11ec28db726afa4c7555d480e61f84f0a40bdcf235707dddf2256c7ddf3215687ce03205687ce17205687ce271f5647ce371e5607be4b1d55c7be5b1d55c7be6b1c55c7be7b1b5587be8b1a5547ae971a905551eba9c65551ebadc61541ebb0c5d531e7b3c5d531e7b7c59531e7b8c5eb09e23f72553460df2a8791302702bbfc56ad8f1c6544dd1e026f1714ab63c719513747809bcac4a3a53cdc1dc26f3f118e54f1dc26f530f8dd4d1dbd9c3a3653476f770c8d14b1d7e1c2e3452c75f930952475f9f0852474fab0651c74fb70551c74fbf03517f1c162d518d51cc24fd7018a5431cbf8bf9411c7fabed3fff2fb88d3e1bffebd93bffef44e46dbc1361b2ec6cc8b),
+(QuinticData20.tRC 13018939818 0x6da6596185d75955144d24514104103cf3cf38e38e34d34d30c30c2cb2cb28a28a2492492081c71861451040c3082040 0x7ffb6d318800668f217ffa977447ffac95ad8029b0901b05efa8cb0d9073ffff7c94bffffb84ebfffc5cc23ffe083494019ba9ac581801d4686a015ffff4e1d1ffffb6639fffb50e5dffd7dec4a01fea069ebeef3a3793180efffff2540ffffe11d6fffee1200fff08507f012263f515e65ff92097c047ffffe0d47ffff7ad37fffa89107ff98de80809f4795aae9a8c0024ba01400010c79bfffd0925c0002d0bd3fff28d474029642935724aaa0005782e000000079fffffe7bdffffdf2f1fff774042015cd4c1ab7d12ecf42b802ffffff588fffff970effff9d372fff03e92b017d9d7d55a7b25578954027ffffff1a7ffffff3b7ffffa7857ffe19398806345fb7acdc391950a900bff2ee54a4020e5f37bfe3d0d7cc0076c4f64033d1485d63b24acf84c045ffffffbc9fffff9bbdffffd748dffe076206038786cf6ae719c9ad25004fffffce08ffffe0b70fffff9b2cffc1da47b040471ec15372aacf7118027fffff7c37ffff29228000386107fe099af3824094c25a797fc86e8840140000001bbffff940c4000374583fefcf758c140209af529bddab0c3e00a0000021b1ffffc0b8a0002a43a5ff77f5fae0b0a1edf68a5a717121e003000001e04ffffd7a390001e0f84ffb737a050611955393f62b148b0e002800001bd57fffe33fb80015286e7fd83f6038354bea679c832319e86801400001b91bfffe92b04000f3e6f3fe9bbbeac1d45edb1cc829828243000a00001e439fffeb83d2000b9a301ff31903da10218fc4a54b7308f215007000000f42fffff0c710000edaceffe3baa17043e5dd332638a06b08a401800000d7e7ffff463780009d1d47ff043419823cfb4c190ee7f4f645000c00000ccc3ffff67f540006cdb2bff70c2cfc12f40c0a47508e93022600a00000ceadffff7731200050cbbdffabefb460a14e32be30bf10e1111807000010ebeffff6cd7500043117cffcc2f7ad0567779cb1328327f687c0480001e7d67fff2db9280044092e7fdd15c9f82ef7fa8286c3f70674320340006fa83bffdcb077c006e78e5bfe2c868bc1a4209a541d5f04cca0f02a000198bb1fff8232960017fd1d9ff9cf3a9207262f6d607daa69d405811026960410f90d5f0e507aa2df8cfbad92311052078d78fffeec11400016 0x3a8a2003a8811500006ad3a893454ba8ea225486672124ea25228ea26e9a2019b2934c22b6cd012b367b529eb566ddfcaad7f3ead596f549505db87302556bd76519057775433455789999875433345677502fe55aabafa6aaa92365688d8d417a3708d9522b446c4f01800046e4611bfe441aa5aaaa6aabaaaa1fc689c7b3d0e271f64bdc1d3d8606271ec6eb5a20c4e3c69be000030aac4e3f26e7138f99555100055505045555555401455555555556955565000445551555544545a955056a6a5556966556a55556aa9940015566655559a5aaa57df000ff1f7ff9b4affeabaabeaaea9954459699a59996955551595556a9a955556655555556aaa4aaabea6aaaaaaaaaaa6aaa9aaa9bfff82e5b646d12000412536db924b6c9636d24892494db92d918fff91b7e3c55ffff2a9a555aaa6aa6554e38db6db6e48e36d249c9181688765434566788887665445567876021e9a689e65655765d866a6bae99a2758554518764a68740261997f6017559958d3f4d9455a19973a018a64090e30825d46655f4cd1d49951661ed8c22d66000619e6122122f6185866127000f61bc60227dd8ac226227dd863ce115d3b8685dc227dd8a6fbf2ab60889f761273a80813000000089f7680b6ec89f76)⟩
+theorem qtG : qs9.rqI 3 12113000 Interval.h55 j24 :=
+  ⟨rd0,by decide +kernel⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace rdS
+def read(b p i:Nat):Nat:=
+ (p >>> (i*b))%(1 <<< b)
+def a1o(n block ob rb pb sb tb header data i:Nat):Nat:=
+ if i<n then
+  let h:=read (ob+rb+pb+sb+tb) header (i/block)
+  let r:=read rb (h >>> ob) 0
+  let j:=i%block
+  let y:=(data >>> ((h%(1 <<< ob))+j*r))%(1 <<< r)
+  let v:=read pb (h >>> (ob+rb)) 0
+  if sb=0 then v+y else
+   let s:=read sb (h >>> (ob+rb+pb)) 0
+   let t:=read tb (h >>> (ob+rb+pb+sb)) 0
+   let aaK:=y+(if v%2=0 then v/2 else 0) +
+    (if s%2=0 then s/2*j else 0) +
+    (if t%2=0 then t/2*(j*(j-1)/2) else 0)
+   let ajE:=(if v%2=1 then v/2 else 0) +
+    (if s%2=1 then s/2*j else 0) +
+    (if t%2=1 then t/2*(j*(j-1)/2) else 0)
+   aaK-ajE
+ else 0
+def rows(n block ob rb pb sb tb header data:Nat):List Nat:=
+ (List.range n).map (a1o n block ob rb pb sb tb header data)
+end rdS
+namespace ahk.Certificate.a9e.a9c
+open ahk.Certificate.Data
+def pVJ:rcN:=
+ ⟨rd1,⟨⟨96,((rdS.a1o 97 32 12 6 37 30 28 0x2f9776908c05305e52aa94f29feb6139f5e642859002f635980f84c5412b0708b4365c0014519c1a1091e076ee141e17000 0xab8b0bbaadc015c94aaa929421e26624c024c89238000000001496376e1f1ce9901d9e2d5c170ec16f90075115ca5c5270965d9542c3c454f41e2a578bf33ce2d472ab8b0ba35cfe40c1f1b4891f3a3c9ac07db1333a7712049c639d50d85dd47140e7eadb16d8f49597d479469e8c5bd386a0cd5a510e865157ee0af093ff5d5716176a23fb372279c5d42a23d0836b78b078309a16e816c46a66e8c9cc36214d68e524141cbffa0b1aa060f384e09e7131828d677bf977221f23fb32a28f461c00000020929be780809b493c2d71b7565ef5e113ec31145de664179ee6136adde34b931b152426a718163f011fd9b975db5a9fc680c723b8d91960b8bee0540740000001a7060c2fe4349b58b548522751f60c5a4ef53e9ca97239134e75db40fae9ae229afcb9342a1e77320b58e09634bbcb3f6fcad6d55de59ff79b3ba5968d228d7add9c1154baedac)),fun j=>if j=0 then 215000 else ((rdS.a1o 97 16 9 5 24 18 0 0x29485c81f088b820e1f881f08a051844429d1088b80fcaf88110520809cfb8a200445c062e088000445c01e8488000 0x91dc0000a685341f38a683408f9c48d94d05da9a047279f38874a46ca41036b00dac000000dac0dac0a4106d60445c290417ed0dac07b0c445c259914820)) (j-1)⟩,((rdS.a1o 97 16 10 5 26 16 0 0x63b889c0d8000031dc44e06c000018ee22703600000c77113a3284312e5429bcf581dc6f317cd65960fe5f9cb3232c00 0x3065b5c9e9b07c3df0002cd2f34adeb1ad9b3ba6382bf206e78bd613ba1f902f583f203f200008eb059dbb585f2a691d9dc2fa4785f8600000b125c6ae6f531b11770002a0a81f853ed1df7c97a7f79f47f37)),((rdS.a1o 97 16 11 5 26 19 15 0xc714c40550cbdff564d7547b884503c2b98d05eb337c73701fdb58d5e49024a62b032d28e45e79a62089a000009b066a0f13268d000009c42ec7f7d06800 0x2fd799cdcbb2d66ec6dfa7177f2555992fe21290017f000010f136d273d52fde40dde1e97468909df239b777d72340c49c3120c11100001d91c6d03e5c9a60cfcdf9dafc6ea838375d038d1ae06c00009e27a5c32235c79cffe57992e9f39bbbf955aa71fb223b0892416f2000a000002d804458446a38f35824d363fc72696f5519cfbe9d2da0f8b2825e80008367115b626a0d902cf0001a7d82d0699cdd6bed5368baac4c49f7cb5f))⟩,⟨⟨141,((rdS.a1o 142 32 12 6 36 28 26 0x3508456f9a5da0e99212b0a90810fb490ab01f9c0192a1f1de20328ac8573369b66007a53b10b970587d2f1335983600000000ee061d85ef165d49b000 0x2e810a4792fe8e796c06139f2f9825e1604d24eea57051a5e47ab805251f6ac198e76a1091458632c2f620a2a59590b5d34f8703891623180d4212e920000000007e36a0dc9e4e9344b542b5f0b24e5dd0819d25c023f75d4000000001cb5b5c0aecdd3c2a60136886af85a97e275043ef464329d89e72d7b3f9d9b75d80af7e36a126d8080a21bdef6863f33e93b8bc843512ee9892e85237d8c6d5020f9067e9c32aa78d325f76d4ecbf880cf957ab16120d2ad7222b3a353f1b50675159d3c6d495608834160972d31088dafa04df1cc000000005e995042dfc813c24a845b30b0d36d242486cd05ec1ef0eaa8a5a30aa675159d54b866d4999866db7d3ccd77cbf6efd30d4e0f666b43af75e88fa4fd11003c2171baac053b1778fc2b2dd4380585d968a8ace917f6c7856f2ab373c961f75df0ed3d40494de0000000064600518d50d7b7918f14f26e5dc36cad74817d65a49fc6ce3bc7f6c8991709fa280c4b2320fc01db5cbe0d4d51c45db7472de9127de1d6ed9c766d14024c43b8db270379b974e7f6c72257534e39e28e45651f807abb470a32d640c3fa3c0c5e870089e1d000deb4000000003906a815a41d056bb1212088a435e43109627db18e32ec3f9dd089e0e3817fe5463935e34865611137600aac9c6d06549b3ee40da31fdb23dc6bbb1e6fed1f2a99e4b4f011f412ba98e)),fun j=>if j=0 then 215000 else ((rdS.a1o 142 16 10 5 24 17 0 0x8d864b2c073a0088b842d56102009af238cb153d1088b830acf1011088b8282171011088b81f95f1011088b8170a71011088b80e7ef10110a4100459494400 0xd391a7200004ce2670e6a4ce180673521a299c2b3ec0334dadacdfe818199b5c5b2cff429056444029e000091d24746d5d23a2d916d5c000006d606d60520836b0222e14820bf686d603d86222e12cc8a41036b00dac00000)) (j-1)⟩,((rdS.a1o 142 256 0 5 26 0 0 0x40b02413 0xf1083c668b5581e3c44b9b4b57c1a7833c81c882652e91a99ae5ac72c4b11a7a7b8bda809df1f8167b8dd7031)),((rdS.a1o 142 16 11 5 26 20 14 0x2b696d0ab5e69e2082f5653e5736f067540000169b0dcdf4da94202424fd1661176c85b701944e37a64d504e52d012ecd04fe839e7a52300edcc1466b5af3849a00c14b5136e45f1241200000dc8bf1353889000 0x241591b1f079ed7b7b5ef162cdd14b9e5d2e8b04f7647e254b0d6cb8ef8000054027fcc94b5dcd0feeec9cc5e365420c981710154000026f24f94fa00029ded09f9064ef285b2dd6256353f5d5bd5fe6f135a0e5a0f546529913be23330000054d28ae2e34c2761a573aa5306586003000012491aa55f68fcb769d630ca56075c0e21ac1b000282897a3a5937d61c84de6675463a0901141200017180e44b41e9364afd0624d84d17c5c0c00040849b72bfecfef9e3c1976c421f08000c3172f1e5b7627c8d7ecf419e746231372c2d71bc45ca4bb571792000003e3a1ed13b725fc791))⟩⟩
+theorem rdV:pVJ.ok 3 12113000 j3a Interval.h55=true :=Kq
+def p4k:rcN:=
+ ⟨rd2,⟨⟨99,((rdS.a1o 100 32 12 6 36 31 0 0x1ea27d34e515a055be8800005b1f41f85c8049bcbdb0f97dcaf03c6c00ec55dc070e65f309b000 0xe9f03c0f21a360a0c3b282499c00000000dde8a21a52769e41de2d77c58acc130963bda167113cd08a5461e268e61b247b1f063548ee80ea728240000000000b58f1a053c952e033f784442f57333624e531e21a3021e99177545dcb24baebe6e0ac43a42319f102702e910169c97f9aced31a3e74df38a2416450a4e4470d5b73fa2d465aee09938df2171c2337c86303bbd1443498bc9e9a0d8a5326fd4855577cfdde4da51498fb3983b31587d2094b7bde1a3af38841b53e607b42edc000000005bace982ec61af11e2847c6130cc51eed0c50970e5f42cce6a78d0309763b7b77a50c6c64b4ae9ced94b999ef5b0fbd1d8d92c806be432d9d234d427d5eb6a6195ef7e8f77595262f27a44c4405a809f81cd5d0c315d571322ed94c366c6ec51fba08760f8e09f9ca00c422040cca2f00949550000000430f4b0eb1ee79da861f3cac1007daa735071feca2c016749f9c469e61a65548617ade411963210b4d6516ddcf6ed83e9b581873662b23af405b773e0262201f)),fun j=>if j=0 then 215000 else ((rdS.a1o 100 16 10 5 24 18 0 0x13e9a852f4222e07d1f4275e111702d78a102f07b0c0e59d4a2f0222e055c1240780ff3419ee0a79e091d50459493c00 0xba86222e0445c0000000000000000000000000000000000000000000000000027110000000a4104b32222e0f6186d602fda1482088b836b0148206d601b5800001b581b5814820ed0db5a32255b2ca41d23c1fe936b45b2c91e0dad123c123c0002281f67c000a248891f9b5c48f2b659b59bfd091db482ad93e444dac3d9fbfcd8000)) (j-1)⟩,((rdS.a1o 100 16 10 5 26 16 0 0x63b889c0c0000031dc44e060000018ee22703007911c893cfa2f83e3ce59476c2741d0b733e67071e11a279debb63c00 0xa340427e19ae090e82a3005f6000003fef3fefaff3dff7f3fafa0b150c5a8995467eaa55554010a484f31d509b53058e67432132956297eb6931cad7c16850000425d7d58e76da85303956d09a5d0e31ce530284d0c73909a109a0001af7ebde)),((rdS.a1o 100 16 11 5 26 20 15 0xea9133e08a81f68245abf322b2f73a519206b0d944b60b1cd873b0879a66b3b2dee6a494802d728fe7a1f24f108407108f727d5936b502200000a9f76d37cd28800 0x5f5d3acd00006f68c882a89714f1da3facd34634bcfc936f6bb10695dd6a18c0000297e5763cded534f18587a2a0c97fddce261212db34ec8010ee40e5000017b1704d373336874370d14c0d7d000000c220c898724c3334141eb7474e7cbd78179643f42194ccd66bb7e2f4efdab991663e1d07000c31713f232abd1c231359106313441c012a9c3f19597b79c59ffbcc204c6b00003f1cf73e73a935b758bc0b45d512a63f24f976692c2a8ed0244570e160100001f22bee71))⟩,⟨⟨125,((rdS.a1o 126 32 12 6 35 27 23 0x22eb4e4b24b381985f13b05ba92a41a1cda6d980f44d241d8c863d22d1f2cc1b000000077905a85c121f8f9b000 0x3232580b6f001338bbd5ba9c2f98a2eb54d4f8dd27bd08a59cad555e251a078758f8507f79068c1f4b022c715027f12ea2137c880eeb437036df7eb3c17478afb609d22e983841baf15941bef786ce0c44d6f0b0583786c58276560c941175a7f6c07aa49bb402e8f23548130bfcf8807c2837fc030954d84011d4c133005d1e29bc016cdeadc00000000053f53e070b28b48c507b09b870a08c7cd804fa3e40000000064cbc045c3101484f2c483b3c0dad51725c5e9461ed2d8f260aba42da1f53f53d8be3fae9a6638eb990fe67b8040f04f827e1f8395c5be7e48d2147519425be2749a6c2466f57caa794e40e1999200d929fa9fe80ab8657c57637bd251fbb0b0ef187049c55000000006968052d4d0da7e2193c642754bd37612948d7e15b34ca6df93280ab8392d702a40b99b3dd91c1e566cdbf8ed70c4add6f77e09065e019acdbb907d31f2fc5ffb7b410ee9d0bbf80ab921b89330289cf9838e41684a0ac6056041e051d9440318d500000000035dd002c36600df66b8341ee90a6ef0e1e72f1c53790c0dac22f22a29f45571268ce56281e9a8784792cf4a55531979e162357c0cf78260550bfcbee51f61f3bcd0b85d28d8a8a207a8bce0558dc497e)),fun j=>if j=0 then 215000 else ((rdS.a1o 126 16 10 5 24 18 0 0x85dd227c209f102b4b4e2e36914411170626b52022088b828aa290110445c100f548088222e05e4ca4044111701e0f520220ad2d0459494400 0x344887da4e4719b32db04ff48910e4716d822442db02db0000842a290447f9c029c0000091d491d46d5f48ea10468a40c767b4d782fd95c7b5084f0002891e891de6d6448ecad939b586ff3891d6d208ad92f910c9664b2218c8860000)) (j-1)⟩,((rdS.a1o 126 128 0 5 26 0 0 0x40b02413 0xcec20e08804717d9a3f54c9dec97a5f371ca7ddad1af8a7477565fabc60d9804b6e8f75a2afae6e1510ca72da48756851b0f2969b5e)),((rdS.a1o 126 16 11 5 26 21 15 0x1195515a0388295428b38fe355cd9984943012d640c818581b196e003458e894e5342a052e009c635315a2b03f949001ea8c5446bddf3249b006362e2e3bb60b892481f9815aeef2537929000 0x95fb899a562bd3dacf4d7d49a1cfcc0c2bc0aec2494e2975e6c526f82afed000006758f2018f6107749a99e257a302b39c000067591866d4d4d505b73e0b90cd150f499d6559539f0e693ce376e7b3e25806bc6583300013499aca5f2a3d3791e0f35aee26620f21d41f00028291823d1a6836368b1fc6c5553d0971241300018190ee57482c37ab95463ce04f9885c0c0004c90a838b09e504803a98e9d37914420800034667652409bc5783ac640149420e400383a61bc4452434b4f5000008aa13c2f9327253f554902))⟩⟩
+theorem rdW:p4k.ok 3 12113000 j3b Interval.h55=true :=Kq
+def p1V:rcN:=
+ ⟨rd3,⟨⟨101,((rdS.a1o 102 32 12 6 36 26 26 0x8fd7bd2ca8e802e62ed8a5aa1f09ce207309f620082f363d80d8e20e92e2a66cb00097b4aba37eb0696c19ef16000 0x2504b752eb11dfae743eee687de493aa749840f617f200000000063ce943079e451f8868219307c5a41504db66020028f918000000001cef4530a193d2a257ec618829059d14238a34343a605a80e975ad3290ec92c40ce8063ce9418dca8dbaddf8bc5dc027b8dd877406951a5dce56458778c49f8e9f494c669e127934afe439e9b0c60734ac852d8e48f86c59d9c46aa8331e74a1d6ea9ca200000001e7a6207bbc9917799203f27cd09eda2197e907137d7a4e7f721391da20b276c6c655fd512b9935058cc82f34958b46ea9ca4e74718de03883bdefd327f0e92303235a20d803bc2388e384bc82f08746c60b89b34056cf37d94802f320061d265423754e4e75a66d526f540a49ce41723d09f53004c6540c6208c1857685a6eb1582839405f050e73967e526ab52a0a1a075a5f5443de3406dc77da30e4d5011f870000000137b04e694353151905089e67c3897952e369600eddd6991)),fun j=>if j=0 then 215000 else ((rdS.a1o 102 16 9 5 24 18 0 0xd354250eb89dd088b81c57dc9b0088b813cc5c81004d790e430fa000445c0a73c88000445c062e088000445c01e8488000 0xc800000320190096032000000000000000000000000000000000000013890000000000000ecfc767e0000123a247436ae48e85b226d5c7f9691d0a40ab644c87edab8ecf2)) (j-1)⟩,((rdS.a1o 102 16 10 5 26 16 8 0x63b889c0b000000031dc44e05800044bb8f048341c0008e11ca493d9c70004297e62efac32c2ea34e739f6bc502001220ba1825d0400 0xdf56ce28bcfaabcc9a9e89707842671455e644b8338a225c112e00006b54df54000fe29e6e7548c35ec679fda3857c55aa458cd1c335488e111c40000092926dc9250a1397ba458fddd474000c1457f658955f64e8210001)),((rdS.a1o 102 16 11 5 26 21 17 0xa61bc2d7d543bb447ca0188b9e044dd2921a83a00b0198984e4012526ad000000c7eae75200289c001738a8f36a0b888414000850a8ca6ca7b60608001318a397ef475224000 0xa18c8796fa250bc000142f64d484ae95d79b9398b78fbf82dc73fe64de570a000044b5429b46a351c064d24bcc4a2af9716b46d1b6270d694b896f45600a8000042c8309730006de01ad2395840a2bccc33a348f01e973deb2f255c248ea136bd12a8c4c46000075c0ebfbf5dfbc93683f1d07000d33750fd63699fb3cb1092056f0000f96529ddb9db979cd6430fd5187a7b3b0a1896c4e3018060008204e))⟩,⟨⟨111,((rdS.a1o 112 32 12 6 35 28 24 0xbfb9b6a692cf0670f734a131573079f8f9871980bb74c94230b110b800abc326803cdbcaeebb1f857854e311a000 0x8fcb7ed67afee7a7be914f0088e86893e9caf288eb16700ffa268c7465807aefa285d020270ffa25fa906407e1dfc26585a9a20e33afb3204f55b1ce018bd2151c05cf5370a0000000006eac41e4888a2b2b9e15e16bfdac08de87f01048d71f9fa16000000005527aa0da2341185512f24ddd5932bac2141747f6509d10c5fceef76eac3e37cde13a8a13d8b9602b7ca0651bca8fa3c1af85b46b3cf273b5a1e92b4ccb4ab121653aa74b87a09e159937759982dca856eac41e752909a7c0360c8a86038a0a60d291601faa40000000013bb5052c5c0688ae85eea1249399833340921814214e4250c8d8887528fb42af96652b0434562b4af14fbdcc0737068b578e582dc9d15ae4a542f154a197b4e57b208ffd11d912380caaea520aade4e3e0f0f9760ad8911227922f41f8482fe8c18ed9685edd3b1d09090a33ee63af90554dcce1722d3fa5c5a83c21f753cce187ade4e21d2f40847576a89546440e4f2bc07e6db000000020570619f3434d5541559fb70e1eaa47be29d4aabf7a8a5c564eb7938e)),fun j=>if j=0 then 215000 else ((rdS.a1o 112 16 9 5 24 18 0 0x8acd21092e9df048ea9c18119f00445c18121c8100445c13cc5c8100445c0f869c8100445c0b40dc810091d5027100a000 0xe95800010a885431f90a853498fc749a15095ea9a4b73b1f8d88ba4cff36000048e923a36ae91d16c8ca377f9723a2902db22c87fb573b3cff96000a1244247e36b848f25b2c6d667fa091daa414b64ec888dac2ecfc767e0000)) (j-1)⟩,((rdS.a1o 112 128 0 5 26 0 0 0x40b02414 0x3adf0bd0313f281c14c243712c595347ba3c9df44c034ce285504c5d271695a8758df81c16)),((rdS.a1o 112 16 11 5 26 20 16 0x3ad668121589f4769c900e834a5e178b9a21ee8024850477e28fe6a5af0066b3a9b999a84494940134cd6e169e9ef051b003cd31e03b4922392480000197ddf32439e9000 0x2cb40ec2d64acdcad3589970ea591739321f932cb5431fe428f900cc8000000c75c53c71659bb2377613001e0f3c1537dc80005b66b2315bbea9353f5a72150aeafa591a52f252dce2bc1d61257bad53866c620320001148ca935da8bcaf69d670ea620a5cce41b01b00027281773858d7ca1a849e5675463a0901141200018188e850442a36ab251228d84d1785a0b000488ca3ba2aacbd7aa1f27ec193b4218cc7736d9b1f54ee906cc2d1d05cd10000103287ed02e8a0))⟩⟩
+theorem rdX:p1V.ok 3 12113000 j3c Interval.h55=true :=Kq
+def p4l:rcN:=
+ ⟨rd4,⟨⟨140,((rdS.a1o 141 32 12 5 36 32 25 0x1166f3c4d117a55e15fd00e681b206544f722128533c8765800000001be410a84a3d700a1d5c00ae60701e232bb0f14b09fe60b0015454405226a482f8d353016000 0x6d52463686e50eb49489c7b885629c004acba160000000006d263884806099953aa04b4ba46c42e9327b5a9202bb56d52462e90a3d9a38edc489324b028551222413847e002eab97800000000168b3106c89d90899cfc07c2226a5ee65a541b4e1d2a90ee41a47ba16fa3ee4a90a3da1519bfe5ad1c7c4b87e1dcdd15c54e6e316b8392e6edfd4386cdec4ad5b75857f2f9899e2fbad6124d0aa13ddfdc258aa9b59432147b43d209cf9e13504fed475b51540ebf9a10d1594d0ab64a542330323a20e090594144846eb6249711492b662e49a81d1cd05c7192a126495624be238ec5882387f22c5538194a792c3492838fcb8bc070e428b1784000000017ebd421846e349277f3c4c7b85187e7d4ebccdefc26d664585a4139de632a474513792d1dd91ac60e0d8dfb04fc7c009d2200000002b9720861e41095ab1af4cb2722d434c6b8438a9d531bc1632a50736948838e579351baa26e2ab0a0b7bda8b4c947a0d3410bdb5a82e15b7bccd1abb580d19c450a80e543632a4a396dd4707020943ec008f2000000208b617dc34ba05a4b6d01b7fa3959a721f4a56e4999692354b335501c39396de4d66c3346d68d578337e9f8ee4813fdaa5112f64871092f6384e15393aebf4d62012693f432164e5b6e)),fun j=>if j=0 then 215000 else ((rdS.a1o 141 16 9 5 24 17 0 0x41442639289f1088b843e6d10221117076b6a2044222e0cb3f4408868d1120015a20088b81d73110001117029cf22000222e0317044000445c01e8488000 0x88820f781bd8318056a09480f7818c0252031803180000ff386fa8afda93f067f9c2fda8ff383fce0000123a923a8dabe91d45b24b6af9fe66)) (j-1)⟩,((rdS.a1o 141 16 10 5 26 16 0 0x18ee22703000000c771138180000063b889c0c0000031dc44e060114b791e5a845f092b9cbc2bb06e04a8ce708484c402705f42031e6081419ba612d81000 0x8511313d4ff903a9b00001362d362ae89f76673c3f1ea56f95a7ec4406de0bcb0a14d6c91b491240be4ab49848537235f24c239226113100023f4a570a970bd6afe9e58cb7b269857f46634c23311900018c3e664089baf5baa9877654432110)),((rdS.a1o 141 16 11 5 26 19 15 0x441f58a253ca3366e20204f2ef4d8f5eac754015ab00fbdd5101864800e5ae3df6116c505bd0dbde7e11660ab0292b0078abda16944fcc4a200000b982ec2987069500000b600ef02d4268800506ac4371c8a364000 0xdd1cc9f987c2ba4ba39b744f1229f00001fc9c2dd5bbc43250000f286aba321a412cd0bbdafdebfaef76bb56e59b92eef33a567b8188b68887c16905223a223810d0440000651913a43a8cf60746089afb1ab29f3bc49c470250000c4639d54f108bb5520af079c3271eceb4c59a6e0ec54f0d49e360d34400120000034a72783d3c424ec4eb174b7d3e3ce15018c5e0c000448ca49c5e31f8b7e4ff53759b529636828239c00067860b40825333887ce5222fef9eed39661ee6337472a9f600002fe422b07dd1ef9a4f89acbab8a990725233190700072050))⟩,⟨⟨91,((rdS.a1o 92 32 11 6 35 29 24 0x32cdbaa8a49c03e73d313608044c94f3d7f1c700f6be0f631977829a33fbbce000 0xea318819dc0a198596a1a60412d89a971b9f768aca0e366f1c89d859fa4c75d4f072dde145a8a26b43d8cf8abc36771aa6b30387119a2aacd477e25b7c881d21428de9b1d3ac22e6199160213163a037be132a5bd941059c1b830dc0e452d0b5989cf9091e5d315070ac6afd051acc084034af6f6f01984080000000000092e5ccb6081c6c3a819841f406a00d45dc503404df00000000272f0609a14c514aa62722c1ff8332e25e4545112586b7ad6c131707fb940092e5cbaa52a032b61fb9fc5687efd2ace4add9bdd9e5ea2a2eb51d5fed91c2cec6d3f4e7aba86df18142d281047c1b8216ac91fa792e5ccb70a39c64d796a531067cf1b2aec80bc8a5102c3453000000003658130cdbd3c1c4c4a631a169b4cc6d4d6da93a894364467e2e3bb7279b8a70a399e784187f88f2be5a25efdc932d6079126cd19b7464389578d3874f4a372320156fd475a624fe7268e18946a6712f6ba74b670a39c8)),fun j=>if j=0 then 215000 else ((rdS.a1o 92 16 10 5 24 19 0 0x207e133ec24f88088b8446f890220222e0ef9024088088b8335889022024754a91144f4c2351a0816514c00 0x110e01e6036005e80a2010e01b00288036003600000000a248891f9b5c48f2b659b59bfd091db482ad93e444dac3d9fbfcd80000001448ed123af36b0891d654a692e24b65f88ce385a0ff306bf5970092f94e6251085300000)) (j-1)⟩,((rdS.a1o 92 128 0 5 26 0 0 0x40b02414 0x15e1b2e67c4b0426bb6e907ff)),((rdS.a1o 92 16 11 5 26 21 17 0x3b959fe60d138d6e84a0112997408581328073c008209337ddd5df206af004f590b5461d681c5a40000011b38e5ddd189120a2875cc8073f9e289000 0x3d0a9850b68eae328f7a66993d011a2e0430000011c63d05587aa27d43b8c9dc4b174a52dfd35894d41184016500002932705621354300de130297e5b94582896a35190243c807700002f05c46a85e94fb47710ddb93aacc315f274c6f039000140a22f6c354ae715af3a68ee49746e27a27ba39b1f25c7812e6a39e889d981417400006323b0d464987a113d93cc9e05aa09766c8c67f89c4824984d5c4a30c5ce0b508e440000178852623))⟩⟩
+theorem rdY:p4l.ok 3 12113000 j3d Interval.h55=true :=Kq
+def pW4:rcN:=
+ ⟨rdZ,⟨⟨99,((rdS.a1o 100 64 11 5 34 27 26 0x3461f7aaf487c5d73da0237fc008e5744c1f33692f05746af000 0x91e30d9cbe97b648e7bc9e48fbcc4160e0270ea07ea83bc0000000008313c8061680841cc65ef464edd6193035be63440833886eaa7b94cffd6631a3aed9733ce4d705b59c7a478c349d00f1e76ad5ac27d72d81f8310a80ca65f84714d13503dfa9fc30ab5caa4d9ebce2f55d6382925a5ca2ee73631f9e630cd38ebc7999776135dd7e89b6a2948f186d13c9fd08cf1ca4613d3d1bf510e37ba4165174512702c8487d8ba533e6207520104a55e180d05d7b6f358f542956a875c195df5d5a47089698e38d4942cd001cc8a5ed751a0952b84be33f00d3e938822dba2a054186440b04a61011b3cf000de2fa00000000001a0bc0cb86be8648bbb82543c598c4630993c9fcef91f5bacb52bc2bd57536e6a6789d065c5baf6b7afae05210b29d68d02914e55ecade9d951132701d6c79a9a6406651305f97fdb2e65af44ae957b495650c504a92d85bfa2a04fe98299872dec3ed566de8c8c18665bc45603883d1884a8d3bf24b94da702c4358c18d0e1a21323ac485a8f27f428)),fun j=>if j=0 then 215000 else ((rdS.a1o 100 32 11 5 24 18 13 0x142e0451900000445c1fd0888120159f1be824ddee49206dafcfba0080c69000 0xec54445c1117000006a5a99a88644358cf96875595066849db2af72679e5f481ec62ed596d828d528efcdeffb6a5a968404b1f4f621314b0999e1cddc52b70dd78216c0438405bd000008862458ada95be40c3541fc970f051cbc8aaecedbd5970b92cbdd3610be815fed58efd5b9f09e31c7878ee4183a6e7f2c8ffd14ed00b78a5d2bf6a25281d717a1b1c75c000009258df998c427902e)) (j-1)⟩,((rdS.a1o 100 128 0 5 25 0 0 0x31dc44f6 0x59f503fc6c1a44109259c2ee8d0e4ecc438d91377fc5832518a12c6cfbf1c93cc77a271f3d708249021e7108cef92490b497961273a58a23ca29e3f8ace332c8d9cb789b2f373cc7838348a84dcd0939ddc8f21db3f310d076ac448451220b14c813941feb55d2f16c98e60797d9c8647570ee193da91772a5c10c9c8cba88435)),((rdS.a1o 100 64 11 5 26 19 13 0x887c82b5756b2b235000017d62f3161b2a800 0x543d3d696664f62c7c309679b75a2db32bd8d5ea6073703886cb879556e26ea31648798f33921506a814b2cf58c9b4164e0000049884958378025bc18480f200939858b034b31f08d2236a87e86ba2c0a639eec80e6b3f6ffbe34f1418e846ba71556aa327fb55247c0844813b06b221f0533d42aa62a5cf83322745ace3ae377277da8beccca0bf09100b18cb8f488c9e54a4f329b38f961c2e571efb14e3f5567f64aeefb94ed9c92f703f2ef9a6888a98843fc471551c85587c000000489a044bc030b441e9b211fc00a1db8583a42ef0630ac92480d181fc91ce58bb04c73222c99e1a9de17609d2ae13a507eea4f7d50d707))⟩,⟨⟨137,((rdS.a1o 138 32 12 6 36 28 26 0x26fd115b4a4d809f1892a21783e0dd84537d1e9c01535259b0f2ba88f1908c4196a0069fff909f7dd85f3a7ccb9b3400000000be242c048b60c369a000 0x93d50a2db60d7c3b6b40a39a7312a744c4841a3e0a11013ab80b360de096e7d08bbc34480422998630000000008ad6c2395ea2e04328730c8643778c093afa580570e77000000000fa70a70c08d8085dc477f25550e60d403c5745d6f0115d2f65b68e47565e8cd2b58ad6c20a69de4c9a8c7725ed5ffbdfc0617fb324caaaacfbf553b4f60935d551f7ef5015c02cfce8b1b2231260be205f3ac1bbba39f5e4ace2b5b0944e4b2810c23ec20964a000000070ca80db4284ed425aca4260433535140c11060d20c23bbe913850b8dda770a4449a74a75a4e4b20b1ec965e7c4431f2c9aa3db6d5af075f1350cf9fdd60d674f86bdb0334c2a0d8fa83db57cf6cdbb83de4eeae9c964487d5e5f15e31ce3cbab8ca399b49aa659f4360f0ea5ec39d73d0d0b0dcbeb682466ee00e915e4da94c1c483f8ed6e7735f51369f3fa587d5eb882b519c000000060b71a181029847bf5c4bde72a1d69a8245e182ea1342456bcc54b2718286e60b82eec6bc5ff89edc3eaf275bc72bd281ae13a515e4b2642120d02105ba6390ed8aac224506040788c04c077000000001b236026b7e417cb860af919845d360195d1b88aa4b22d50990e52ccf469110d546a0864e0165d76a5a880302e6d4a45afc2ac71533bcdbeb256b4e5ab82916ed6f1ca7)),fun j=>if j=0 then 215000 else ((rdS.a1o 138 16 10 5 24 17 0 0xcc6d4a520d461088b842d561021088b83a49e1021088b831be61021088b82932e1021088b820a7610210a410153999450088b80df63901009af20459494000 0x21daf140c6784a28188a06000021daa1da9963f0ed4a41036b00dac000000dac0dac0a4106d60445c290417ed0dac07b0c445c259914820000a1244247e36b848f25b2c6d667fa091daa414b64ec888dac2ecfc767e0000)) (j-1)⟩,((rdS.a1o 138 256 0 5 26 0 0 0x40b02415 0x10ef40dafb0973e0607f43aafc228ff13e400b400464706377041e5429078188e30e4c50828c4495b028b7f166130c333469ae838e1b1e761103da48a020490b7268af154814b25585d353309fd195284d2a906d5ef38b4b1d5cf4f2fc87d88b40c99216765135008db2748de72571d53bb86a5f115702fad)),((rdS.a1o 138 16 11 5 26 20 13 0x390205370ef2a6f0effae58ab43b7c4ec20f2d4d8397da85c195400009793b20fa123e301fad09f8688c1065bb000020cadd943108e5a00004550dc4da2f246c07ca6d8c7a600e824900000fcb278331089000 0x3559da95b2cc600aea19dbf5869260463633328c00000045c60baa48ac15ab6669381358f845bca7a134c12100002021eb11785cba6dd0fe0ddc0c7ba8b83c5d138d1ac06b0000a127f5ca98db46ee8b0cb8880aabfb0d3780003222c1d21204e9dab5d5e52a394c663f0daa1fc918f7051bb2b73da4b8478240000dc6c9f8981a7ac983213664e0e210000104433dd4c9a22c94bdfaf54b08e5f80000dce7ae47ff5a80c8196e3b9a921a62d587ac5d82263cc943ea3d948a6731515400004cc1e8f61ae4fa20d74d1805e0d000387a93eea4f7430cb046e23da5ade49877eabdaa365608104712bcbc585d00001441ba08fbba8c))⟩⟩
+theorem rdT:pW4.ok 3 12113000 j23 Interval.h55=true :=Kq
+def pYs:rcN:=
+ ⟨rd0,⟨⟨25,((rdS.a1o 26 32 0 6 32 31 0 0x12ea5db9350316e060 0xf605de9fe8b27dc9d5808541c843c9f9c0192214bc485dcdbc3a931fbf72ed82c5894700b32a513493283a79802f858b68f2c5ae3f2873371e07ef5f0c63051101759bf1000000000b7ef79d245c317c430b49e364e3ea6c882e2161acc602e1d1634e38f605de99)),fun j=>if j=0 then 215000 else (entry 23 0x29485cd288e9a3930344286682558cf8b499d97c33831e66a688cc8da9961db323428634934c394c97cb1e2de79258121ca72b593967524bed84680108943190e09c216184426354840741) (j-1)⟩,(entry 26 0x63b889d8ee22763b889d8ee22763b889d8ee22763b889d8ee22763b889d8ee22763b889d8ee22763b889d8ee2276464ae596a4f46744891a491866cace99c442fa73b97f9d52a2c7652f51db59357759151df6d3b),(entry 26 0x29ae08caaca912becef0b47ab62e4888cbdac563086d74c6710a32abbf0d2e96637abd10e9dd9b3dff6810ef1874a77749459944596aaa587c691693ec85b5fc917012689c65b2e7296dcdcc583f7394b71d04b51)⟩,⟨⟨54,((rdS.a1o 55 32 10 6 34 29 0 0x1b49ef14849d04c76f900eb33e6387400 0x9d500603f56d4077d6374bbc1b12a73068a6210fbd3f119e6b996c16ec30f1b14428844f11dd879f70fb34ef180dbbccd260bf0594bd0a4b6a19308c8593020763389e90618b044b04e5e2f1203c85913d02bdefb9602004ea2101c4cad4f00db4a1fb0000000004e94d159a2412247e2cefa20c7877065a00a00819ce0000000005f573e09a667889deca4c8405c6c62721b24430a9b2cdc92f5c69dfd317a8bf5a81bbb4e32e3d42ef6f49f6fe291496a2f9e4043acf5cff429eaccd94d44f778f1edaad7cb5e10a250953481ec883b0a35076ca8a906a9d29a12)),fun j=>if j=0 then 215000 else ((rdS.a1o 55 16 10 5 24 19 0 0x77f4518bb3918c0b2a53b819a41302fda0c090e404c2bdd20645794c00 0x48c15799c5e670000184058405230399248c617f9e72db661859554c923fcf330c264919860cc30000221ea5e2991f000147f9d1fe6f53be0cf5c5be9f3bd0b7f9b0f73c5de8539d2363b10a77b4df4f07f9b00000)) (j-1)⟩,(entry 26 0x2058120816048205812081604820581208160482058120816048205812081604820581208160482058120816048205812081604820581208160482058120816048205812081604820581208160482058120816048205812081604820581208160482058120816048205812081604820581208160482058120816048205812081604820581208160482058120816048205812081a0bb208891282a3ce20c955e83c743611a4bc852b7d61e057089cc8862e524f),(entry 26 0x65153d20241c89720d8291d70cb0ca0a2f14070c1d16a31caf1ccc6244345de34d66e0036d1ed0e00687392b094e93a123b6c6a0f214243d98aa0fa9e3a3f711c0fec7cc40b80f506e85a42b837d0f04a144c773517279346c8a691f0f8048bbb6126c12a4aa1bd92e40b44c7bb553591c34e4a7893cb790500ec9943b4f951c955d4a8c8c545026557d332585d1c96ad4495cfdead7fd03d62d37e59678936900c09b121207017505d1823077582b5e6aa22)⟩⟩
+theorem rdU:pYs.ok 3 12113000 j24 Interval.h55=true :=Kq
+end ahk.Certificate.a9e.a9c
+end
+end
+section
+set_option backward.isDefEq.respectTransparency false
+section
+namespace ahk.Certificate.a9e.a9c
+open Finset
+def af6(n d:ℕ):=(n+d-1)/d
+/-- Upper bounds on the jet moments in the three exceptional ranges. -/
+def aNg(group d20:ℕ):=
+ match group with
+ | 4 | 5=>if d20=5200000 then 13000000000000000 else 0
+ | 1=>if d20=5400000 then 12175514329490000 else
+     if d20=5000000 then 10270927734375000 else 0
+ | 2=>if d20=5600000 then 15759884622465000 else 0
+ | 3=>if d20=5400000 then 10941160156250000 else 0
+ | _=>0
+variable{ι:Type*}{I:Finset ι}{r:ι→Dual.Entry}
+variable{a:Lot}{n k:ℕ}
+theorem nXI(x d:ℕ)(hd:0<d):x≤af6 x d*d:=by
+ have h:=Nat.mod_add_div (x+d-1) d
+ have h':=Nat.mod_lt (x+d-1) hd
+ rw[af6,Nat.mul_comm]
+ omega
+theorem rYo(h:a.Full I r)(hd:0<a.denom)
+  (hi:(∑i∈I,a.pay (r i))≤budget n):
+  (∑i∈I,a.units (r i))*a.denom≤(a.steps+1)*n:=by
+ have bound (i:ι) (h':i∈I):
+   (a.units (r i):ℚ)*budget a.denom≤((a.steps:ℚ)+1)*a.pay (r i):=by
+  by_cases hu:a.units (r i)=0
+  · rw[hu,Nat.cast_zero,zero_mul]
+    exact mul_nonneg (by positivity) (h.1 i h')
+  have hlt:a.units (r i) < ⌈(((a.steps:ℚ)+1)*a.pay (r i)/budget a.denom)⌉₊ := by
+   unfold Lot.units at *
+   omega
+  exact((lt_div_iff₀ (by unfold budget;positivity:0<budget a.denom)).mp
+   (Nat.lt_ceil.mp hlt)).le
+ have hq:=sum_le_sum bound
+ rw[←sum_mul,←Nat.cast_sum,←mul_sum] at hq
+ have hx:=hq.trans (mul_le_mul_of_nonneg_left hi (by positivity))
+ apply(Nat.cast_le (α:=ℚ)).mp
+ unfold budget at hx
+ push_cast at hx ⊢
+ linarith only[hx]
+def squeeze(a:Lot)(n:ℕ):=
+ if a.steps=0 then a.weight*af6 n 100000000
+ else af6 (a.weight*100000000*n*(a.steps+1)) (a.denom*a.steps)
+theorem shrink(h:a.Full I r)(hd:0<a.denom)
+  (hi:(∑i∈I,a.pay (r i))≤budget n):
+  (∑i∈I,a.collect (r i))≤budget (squeeze a n):=by
+ unfold Lot.collect squeeze
+ by_cases hs:a.steps=0
+ · simp only[hs,ite_true,←mul_sum]
+   refine le_trans (mul_le_mul_of_nonneg_left hi (Dual.gcn _)) ?_
+   have hu:=Nat.cast_le (α:=ℚ) |>.mpr (Nat.mul_le_mul_left a.weight (nXI n 100000000 (by decide)))
+   unfold value rat budget
+   push_cast at hu ⊢
+   linarith only[hu]
+ simp only[hs,ite_false,←sum_div,←mul_sum,←Nat.cast_sum]
+ apply(div_le_iff₀ (by positivity:(0:ℚ)<a.steps)).mpr
+ have hh:=Nat.mul_le_mul_left (a.weight*100000000) (rYo h hd hi)
+ have hc:=nXI (a.weight*100000000*n*(a.steps+1)) (a.denom*a.steps)
+  (Nat.mul_pos hd (Nat.pos_of_ne_zero hs))
+ have hl:a.weight*100000000*(∑i∈I,a.units (r i)) ≤
+   af6 (a.weight*100000000*n*(a.steps+1)) (a.denom*a.steps)*a.steps:=by
+  apply Nat.le_of_mul_le_mul_right _ hd
+  rw[mul_assoc,show af6 _ _*a.steps*a.denom =
+   af6 (a.weight*100000000*n*(a.steps+1)) (a.denom*a.steps)*(a.denom*a.steps) by ring]
+  exact hh.trans (by rw[show a.weight*100000000*((a.steps+1)*n) =
+   a.weight*100000000*n*(a.steps+1) by ring];exact hc)
+ have hu:=(Nat.cast_le (α:=ℚ)).mpr hl
+ unfold value rat budget
+ push_cast at hu ⊢
+ linarith only[hu]
+def group(aQ9:ℕ)(i:Bin):=if aQ9=0 then
+ if i.lo=4830∨i.lo=5380∨i.lo=5570 then 4 else
+ if i.lo=6600∨i.lo=6630∨i.lo=6760 then 5 else
+ if 5650≤ i.lo∧i.lo≤6190 then 1 else
+ if 6220≤ i.lo∧i.lo≤6570 then 2 else
+ if 6820≤ i.lo∧i.lo≤6960 then 3 else 0
+ else 0
+def Lot.trimmed(g:ℕ)(a:Lot):=
+ if a.anp=0∧0<aNg g a.stop then min a.agx (squeeze a (aNg g a.stop)) else a.agx
+def Lot.Trim(a:Lot)(g:ℕ)(I:Finset ι)(r:ι→Dual.Entry):Prop:=
+ a.anp=0→0<aNg g a.stop→(∑i∈I,a.pay (r i))≤budget (aNg g a.stop)
+theorem Lot.nXO{g:ℕ}(ha:a.Full I r)(hd:0<a.denom)(hr:a.Trim g I r):
+  ∑i∈I,a.collect (r i)≤budget (a.trimmed g):=by
+ unfold trimmed
+ split
+ · rename_i h
+   rcases le_total a.agx (squeeze a (aNg g a.stop)) with hy|hy
+   · rw[min_eq_left hy]
+     exact total ha hd
+   rw[min_eq_right hy]
+   exact shrink ha hd (hr h.1 h.2)
+ exact total ha hd
+theorem rSi{g:ℕ}{l:List Lot}
+  (h:∀a∈l,a.Full I r)(hd:∀a∈l,0<a.denom)(he:∀a∈l,a.Trim g I r):
+  ∑i∈I,(l.map (fun a=>a.collect (r i))).sum≤budget (l.map (Lot.trimmed g)).sum:=by
+ induction l with
+ | nil=>simp[budget]
+ | cons a l ih=>
+  simp only[List.map_cons,List.sum_cons,sum_add_distrib]
+  rw[show budget (a.trimmed g+(l.map (Lot.trimmed g)).sum) =
+   budget (a.trimmed g)+budget (l.map (Lot.trimmed g)).sum by unfold budget;push_cast;ring]
+  exact add_le_add (Lot.nXO (h a (by simp)) (hd a (by simp)) (he a (by simp)))
+   (ih (fun x hx=>h x (List.mem_cons_of_mem _ hx)) (fun x hx=>hd x (List.mem_cons_of_mem _ hx))
+    (fun x hx=>he x (List.mem_cons_of_mem _ hx)))
+def Scheme.thin(s:Scheme)(g upper:ℕ):=
+ s.main*upper*500000+(s.fE9.map (Lot.trimmed g)).sum
+theorem Scheme.rYp{s:Scheme}{upper limit g:ℕ}(hs:s.valid upper limit=true)
+  (hc:s.Covers I r)(hq:(∑i∈I,(r i).Q)≤rat 200 upper)
+  (hr:∀a∈s.fE9,a.Trim g I r):
+  ∑i∈I,(r i).N≤budget (s.thin g upper):=by
+ simp only[valid,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at hs
+ apply le_trans (sum_le_sum hc.2)
+ unfold charge
+ rw[sum_add_distrib,←mul_sum]
+ refine le_trans (add_le_add (mul_le_mul_of_nonneg_left hq (Dual.gcn s.main))
+  (rSi hc.1 hs.2 hr)) ?_
+ unfold budget value rat thin
+ push_cast
+ exact le_of_eq (by ring)
+open f8Q
+def wide(d:Frame):=d.aav-d.trim +
+ max d.trim (max (Frame.four 6-2435/1000*d.pay) (Frame.four 7-2499/1000*d.pay))
+def aQI(k M E:ℕ)(i j:Bin):=
+ budget ((ajC k i).thin (group k i) i.hi)+wide (nU6 M E i j)<26494/100
+instance (k M E:ℕ) (i j:Bin):Decidable (aQI k M E i j):=by unfold aQI;infer_instance
+def rRM(k M E:ℕ):=(aQ9 k).all fun i=>(aQ9 k).all fun j=>
+ if i.lo=j.lo∨i.hi=j.lo then decide (aQI k M E i j) else true
+theorem rSh{k M E:ℕ}{i j:Bin}
+  (ok:rRM k M E=true)(hi:i∈aQ9 k)(hj:j∈aQ9 k)
+  (aih:i=j∨i.hi=j.lo):
+  aQI k M E i j:=by
+ have h:=List.all_eq_true.mp (List.all_eq_true.mp ok i hi) j hj
+ have he:i.lo=j.lo∨i.hi=j.lo:=aih.imp (fun h=>congrArg Bin.lo h) id
+ simpa only[ite_eq_left he,decide_eq_true_eq] using h
+theorem rYq:rRM 0 11912438 15959=true :=Kq
+theorem rYr:rRM 1 12176043 16374=true :=Kq
+theorem rYs:rRM 2 12559854 17484=true :=Kq
+theorem rYt:rRM 3 12113000 16095=true :=Kq
+theorem rYu:rRM 4 13706000 10751=true :=Kq
+end ahk.Certificate.a9e.a9c
+noncomputable section
+namespace ahk.Certificate.a9e.a9c
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ahk.Geo ahk.Dual
+open scoped Classical
+variable{M C G:ℕ}{N:Net Ω (Fin 5)}{E:ℚ}{L:aeP (value M)}
+variable{k f:ℕ}{i j:Bin}
+structure Statement(N:Net Ω (Fin 5)) (C M slope k:ℕ) (E:ℚ) (i j:Bin) (card:ℕ) where
+ children:Children N C i j
+ roots:Finset (Ideal R)
+ row:Ideal R→Entry
+ amv:(∑a∈roots,(row a).Q)≤children.due hHf E
+ aSW:∀a∈(ajC k i).fE9,nh2 roots row a
+ nYk:∀a∈roots, ∃x:Quote,x.gih (row a)∧10000000000000000≤x.score (ajC k i)
+ ajE:(card:ℚ)/f8Q.scale≤(∑a∈roots,(row a).N)+(f8Q.nU6 M slope i j).aav ∨
+  ((card:ℚ)/f8Q.scale≤(∑a∈roots,(row a).N)+wide (f8Q.nU6 M slope i j)) ∧
+  (∀b∈(ajC k i).fE9,b.Trim (group k i) roots row)
+theorem Statement.bound{slope card:ℕ}(a:Statement N C M slope k E i j card)(hk:k≤4)
+  (s:idp N G C E L f (f8Q.aQ9 k) i j)
+  (hf:(f8Q.nU6 M slope i j).safe (f8Q.agx k i)):
+  (ok:rRM k M slope=true)→card<264940000000000000:=by
+ intro ok
+ have hq:=(max_lt_iff.mp (a.children.both s)).1
+ have hv:=ceX k hk i s.hFQ.row
+ have cover:(ajC k i).Covers a.roots a.row:=by
+  constructor
+  · intro b hb
+    obtain⟨n,w,ℓ,lo,hi,hg,hm,hc⟩:=a.aSW b hb
+    exact Lot.nmn hg hm hc
+  intro b hb
+  obtain⟨x,hx,hc⟩:=a.nYk b hb
+  exact Quote.charge hx hv hc
+ have hu:=a.amv.trans hq.le
+ rcases a.ajE with he|⟨he,ht⟩
+ · exact Scheme.below hv cover hu hf he
+ have hw:=rSh ok s.hFQ.row s.hFQ.aTj s.hFQ.aih
+ have ht':=Scheme.rYp hv cover hu ht
+ apply(Nat.cast_lt (α:=ℚ)).mp
+ unfold aQI at hw
+ unfold f8Q.scale at he
+ push_cast
+ linarith only[ht',he,hw]
+end ahk.Certificate.a9e.a9c
+end
+noncomputable section
+namespace baw.avW.Mixed.dQE
+open baw.baA ahk ahk.Geo ahk.Geo.ahm.ahl
+open ahk.Certificate.a9e ahk.Certificate.a9e.a9c
+open abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+variable{g f:a5j}{w:K}{t:Finset K}{r:I→K}
+variable{B V:Polynomial K}{a h m:ℕ}
+theorem gxr(h m:ℕ)(hl:1145≤h):
+  rRM (band h m) (ak5 h m).mass (ak5 h m).slope=true:=by
+ unfold band ak5
+ split_ifs
+ · exact rYq
+ · exact rYr
+ · exact rYs
+ · exact rYt
+ · exact rYu
+end baw.avW.Mixed.dQE
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.a9c
+open Finset f8Q ahk.Dual
+open scoped Classical
+variable{ι:Type}{I:Finset ι}{r:ι→Dual.Entry}{s:Scheme}
+def au4(k:ℕ):=(aQ9 k).all fun i=>decide (100000000≤(ajC k i).main)
+theorem rSj{k:ℕ}(hk:k≤4){i:Bin}(hi:i∈aQ9 k):1≤value (ajC k i).main:=by
+ have h:au4 k=true:=by interval_cases k<;>decide+kernel
+ have hv:100000000≤(ajC k i).main:=of_decide_eq_true (List.all_eq_true.mp h i hi)
+ exact(show(1:ℚ)≤value 100000000 by norm_num[value,rat]).trans (Dual.val_le.mpr hv)
+theorem ae1{upper:ℕ}{x:ℚ}{y:ℕ}(hc:s.Covers I r)
+  (h₀:1≤value s.main)(hx:0≤x)
+  (hq:(∑i∈I,(r i).Q)+x≤rat 200 upper)
+  (hl:(∑i∈I,(s.fE9.map (fun a=>a.collect (r i))).sum)≤budget y):
+  (∑i∈I,(r i).N)+x≤budget (s.main*upper*500000+y):=by
+ have hu:=sum_le_sum hc.2
+ unfold Scheme.charge at hu
+ rw[sum_add_distrib,←mul_sum] at hu
+ have hh:=mul_le_mul_of_nonneg_left hq (show 0≤value s.main from Dual.gcn s.main)
+ have he:=mul_le_mul_of_nonneg_right h₀ hx
+ have hy:value s.main*rat 200 upper+budget y=budget (s.main*upper*500000+y):=by
+  unfold budget value rat;push_cast;ring
+ rw[←hy]
+ linarith only[hu,hh,he,hl]
+theorem atw{k M e:ℕ}{i j:Bin}{card:ℕ}{x:ℚ}
+  (hk:k≤4)(hi:i∈aQ9 k)(hj:j∈aQ9 k)(hadj:i=j∨i.hi=j.lo)
+  (hs:(nU6 M e i j).safe (agx k i))(ok:rRM k M e=true)
+  (hc:(ajC k i).Covers I r)
+  (hx:0≤x)(hq:(∑a∈I,(r a).Q)+x≤rat 200 i.hi)
+  (ajE:(card:ℚ)/scale≤(∑a∈I,(r a).N)+x+(nU6 M e i j).aav ∨
+   ((card:ℚ)/scale≤(∑a∈I,(r a).N)+x+wide (nU6 M e i j)) ∧
+   (∀b∈(ajC k i).fE9,b.Trim (group k i) I r)):
+  card<264940000000000000:=by
+ have hv:=ceX k hk i hi
+ simp only[Scheme.valid,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at hv
+ have hu (y:ℕ):=ae1 (y:=y) hc (rSj hk hi) hx hq
+ apply(Nat.cast_lt (α:=ℚ)).mp
+ push_cast
+ rcases ajE with he|⟨he,ht⟩
+ · obtain⟨_,_,_,_,_,_,_,_,_,_,hb⟩:=hs
+   have hr:(∑a∈I,(r a).N)+x≤budget (agx k i):=by
+    rw[←hv.1]
+    exact hu _ (Scheme.qs7 hc.1 hv.2)
+   unfold budget at hr
+   unfold f8Q.scale at he
+   linarith only[hr,hb,he]
+ have hw:=rSh ok hi hj hadj
+ have hr:(∑a∈I,(r a).N)+x≤budget ((ajC k i).thin (group k i) i.hi):=
+  hu _ (rSi hc.1 hv.2 ht)
+ unfold aQI at hw
+ unfold f8Q.scale at he
+ linarith only[hr,he,hw]
+end ahk.Certificate.a9e.a9c
+end
+end
+end
+section
+set_option backward.isDefEq.respectTransparency false
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{J P:Ideal R}{G C:ℕ}{z:ℚ}
+variable{g:a5j}{w:K}{Γ:Finset K}{cut:K→Ideal R}
+def puh(z:ℚ):ℕ→ℚ
+ | 1=>value 45000
+ | 2=>value 215000
+ | 3=>value 900000
+ | 4=>z
+ | _=>0
+structure puc(N:Net Ω (Fin 5)) (C:ℕ) (z:ℚ) (J:Ideal R):Prop where
+ prime:J.IsPrime
+ proper:dim J<5
+ small:age N C J≤puh z (dim J)
+ pure:∀P:Ideal R,P.IsPrime→ P<J→dim P<5→puh z (dim P)<age N C P
+structure Assignment(N:Net Ω (Fin 5)) (C:ℕ) (z:ℚ)
+  (g:a5j)(w:K)(Γ:Finset K)(cut:K→Ideal R):Prop where
+ has:∀v∈Γ,puc N C z (cut v)
+ pw1:∀v∈Γ,cut v≤bhv g w v
+theorem nYf(C:ℕ)(z:ℚ)(hz:∀v∈Γ,N.top (bhv g w v)=0):
+  ∃cut,Assignment N C z g w Γ cut:=by
+ have there (v) (h:v∈Γ):∃J,puc N C z J∧J≤bhv g w v:=by
+  let U:=(Finset.range 5).filter fun d=>
+   ∃J:Ideal R,J.IsPrime∧J≤bhv g w v∧dim J=d∧age N C J≤puh z d
+  have h₀:0∈U:=by
+   refine mem_filter.mpr ⟨mem_range.mpr (by decide),_,ptB ..,le_rfl,rSk ..,?_⟩
+   simp[age,hz v h,puh]
+  have hh:U.Nonempty:=⟨_,h₀⟩
+  obtain⟨hd,J,hj,hle,he,ht⟩:=mem_filter.mp (max'_mem U hh)
+  refine⟨J,⟨hj,he.trans_lt (mem_range.mp hd),by rw[he];exact ht,?_⟩,hle⟩
+  intro P hp hl hu
+  by_contra! hg
+  have hm:dim P∈U:=mem_filter.mpr ⟨mem_range.mpr hu,P,hp,hl.le.trans hle,rfl,hg⟩
+  have hs:=hHz hp hl hj.ne_top
+  exact hs.not_ge ((le_max' _ _ hm).trans he.symm.le)
+ choose! u hu hv using there
+ exact⟨u,hu,hv⟩
+theorem puc.antichain(q:puc N C z J)(r:puc N C z P)(h:J≤P):J=P:=by
+ by_contra h₀
+ exact q.small.not_gt (r.pure J q.prime (lt_of_le_of_ne h h₀) q.proper)
+theorem puc.over(h:puc N C z J)(d:ℕ)(hd:d<5):Over N C J d (puh z d):=by
+ intro P hp hj he
+ exact he ▸ (h.pure P hp hj (he ▸ hd)).le
+theorem puc.divisor{E:ℚ}(p:puc N C z J)(s:kCp G C E)(hd:dim J=4):
+  f2k.lGN N (z*baw.avW.factor C) J:=by
+ have h:=p.small
+ rw[hd] at h
+ exact⟨p.prime,hd,(div_le_iff₀ s.fac).mp h⟩
+def divisors(Γ:Finset K)(cut:K→Ideal R):=Γ.filter fun v=>dim (cut v)=4
+theorem Assignment.divisors{E:ℚ}(h:Assignment N C z g w Γ cut)
+  (s:kCp G C E):
+  ∀P∈(Section.divisors Γ cut).image cut,f2k.lGN N (z*baw.avW.factor C) P:=by
+ intro P hp
+ obtain⟨v,hv,rfl⟩:=mem_image.mp hp
+ obtain⟨hs,hd⟩:=mem_filter.mp hv
+ exact(h.has v hs).divisor s hd
+theorem Assignment.product{A:Finset (Ideal R)}{φ:Ideal R→R}{Δ:Finset K}
+  (h:Assignment N C z g w Γ cut)(hs:Δ⊆Γ)(hc:∀v∈Δ,cut v∈A)
+  (hr:f2k.Roots A φ):
+  ∀v∈Δ,MvPolynomial.aeval (point g w v) (∏P∈A,φ P)=0:=by
+ intro v hv
+ apply h.pw1 v (hs hv)
+ rw[hr.span _ (hc v hv)]
+ exact Ideal.mem_span_singleton.mpr (dvd_prod_of_mem _ (hc v hv))
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{J P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{i₁ j₁:Bin}{I₀:Finset (Ideal R)}
+def hE5(i:Bin)(N:Net Ω (Fin 5))(C:ℕ)(P:Ideal R):=
+ if P= ⊥ then value i.stop else max (value 215000) (age N C P)
+def nUZ(j:Bin):=value (j.gap+215100)
+theorem puc.clear(q:puc N C (nUZ j₁) J):
+  Over N C J 4 (value 215000+value j₁.gap):=by
+ refine fun M hm hl hd=>le_trans ?_ (q.over 4 (by decide) M hm hl hd)
+ norm_num[puh,nUZ,value,rat]
+ linarith
+def hGf(I:Finset (Ideal R))(owner:Ideal R→Ideal R)(P:Ideal R):=I.filter fun J=>owner J=P
+structure gjv(N:Net Ω (Fin 5)) (C:ℕ) (i₁:Bin) (J P:Ideal R):Prop where
+ cover:P≤J
+ real:P≠ ⊥ → P.IsPrime∧dim P=3∧age N C P≤(value i₁.stop)
+ least:∀M:Ideal R,M.IsPrime→dim M=3→M≤J→(if P= ⊥ then (value i₁.stop) else age N C P)≤age N C M
+theorem rYi(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(J:Ideal R):
+  ∃P,gjv N C i₁ J P:=by
+ by_cases h:∃j, ∃P:Ideal R,P.IsPrime∧dim P=3∧P≤J ∧
+   age N C P≤(value i₁.stop)∧j=N.top P
+ · obtain⟨P,hp,hd,hj,ht,he⟩:=Nat.find_spec h
+   refine⟨P,hj,fun _=>⟨hp,hd,ht⟩,?_⟩
+   intro M hm hm' hl
+   have hn:P≠ ⊥ := by intro hb;rw[hb,pwB,Fintype.card_fin] at hd;omega
+   rw[ite_eq_right hn]
+   rcases le_total (value i₁.stop) (age N C M) with ha|ha
+   · exact ht.trans ha
+   have hh:N.top P≤N.top M:=he.symm.trans_le (Nat.find_min' h ⟨M,hm,hm',hl,ha,rfl⟩)
+   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr hh) (by unfold baw.avW.factor;positivity)
+ refine⟨⊥,bot_le,fun he=>(he rfl).elim,?_⟩
+ intro M hm hd hl
+ rw[ite_eq_left rfl]
+ exact le_of_not_ge fun ht=>h ⟨_,M,hm,hd,hl,ht,rfl⟩
+def hFq(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(J:Ideal R):=(rYi N C i₁ J).choose
+theorem hFo(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(J:Ideal R):
+  gjv N C i₁ J (hFq N C i₁ J):=(rYi N C i₁ J).choose_spec
+theorem gjv.high(hc:value 900000<value i₁.stop)(h:gjv N C i₁ J P):hE5 i₁ N C P≤(value i₁.stop):=by
+ unfold hE5;split
+ · exact le_rfl
+ next hn=>exact max_le ((show value 215000<value 900000 by norm_num[value,rat]).trans hc).le (h.real hn).2.2
+theorem gjv.rUF(h:gjv N C i₁ J P)(q:puc N C (nUZ j₁) J)(hd:dim J=3):
+  hE5 i₁ N C P≤(value 900000):=by
+ have ht:=q.small
+ rw[hd] at ht
+ have hm:(if P= ⊥ then (value i₁.stop) else age N C P)≤(value 900000):=
+  (h.least J q.prime hd le_rfl).trans ht
+ unfold hE5
+ split<;>rename_i he
+ · rwa[ite_eq_left he] at hm
+ rw[ite_eq_right he] at hm
+ exact max_le (show value 215000<value 900000 by norm_num[value,rat]).le hm
+theorem gjv.low(hc:value 900000<value i₁.stop)(h:gjv N C i₁ J P)(q:puc N C (nUZ j₁) J)(hd:dim J≤2):
+  (value 900000)<hE5 i₁ N C P:=by
+ unfold hE5;split
+ · exact hc
+ next hn=>
+  obtain⟨hp,he,_⟩:=h.real hn
+  have hl:P<J:=lt_of_le_of_ne h.cover (by rintro rfl;omega)
+  have ht:=q.pure P hp hl (by omega)
+  rw[he] at ht
+  exact lt_of_lt_of_le ht (le_max_right _ _)
+theorem gjv.a4b(h:gjv N C i₁ J P)(q:puc N C (nUZ j₁) J)(hn:P≠ ⊥):
+  lGN N C P (value 215000) (value j₁.gap) (hE5 i₁ N C P):=by
+ refine⟨by rw[hE5,ite_eq_right hn];exact le_max_right _ _,?_⟩
+ intro M hm hl hd
+ exact q.clear M hm (hl.trans_le h.cover) hd
+theorem puc.d5e{τ:ℚ}(q:puc N C (nUZ j₁) J)(hd:1≤dim J)(hu:dim J≤2)
+  (hs:Over N C J 3 τ):hHr N C J (nX8 J) (value 215000) (value j₁.gap) (value 170000) (τ-(value 215000)):=by
+ refine⟨?_,q.clear,by rw[add_sub_cancel];exact hs,(q.over 2 (by decide))⟩
+ have h:=q.small
+ unfold nX8
+ interval_cases he:dim J
+ · change age N C J≤value 45000 at h
+   have hh:value 45000=kCr (value 215000) (value 170000) (1-1):=by
+    norm_num[kCr,value,rat]
+   rwa[←hh]
+ exact h
+theorem gjv.d5e(h:gjv N C i₁ J P)(q:puc N C (nUZ j₁) J)(hd:1≤dim J)(hu:dim J≤2):
+  hHr N C J (nX8 J) (value 215000) (value j₁.gap) (value 170000) (hE5 i₁ N C P-(value 215000)):=by
+ apply q.d5e hd hu
+ intro M hm hl he
+ have hh:=h.least M hm he hl.le
+ unfold hE5;split<;>rename_i hn
+ · rwa[ite_eq_left hn] at hh
+ rw[ite_eq_right hn] at hh
+ exact max_le ((show value 215000<value 900000 by norm_num[value,rat]).le.trans (q.over 3 (by decide) M hm hl he)) hh
+def fiber(Δ:Finset K)(cut:K→Ideal R)(J:Ideal R):=
+ Δ.filter fun z=>cut z=J
+theorem hGb{v:K}:v∈fiber Δ cut J↔v∈Δ∧cut v=J:=mem_filter
+theorem pwY(Δ:Finset K)(cut:K→Ideal R)(hh:∀v∈Δ,cut v∈I₀):
+  (∑J∈I₀,((fiber Δ cut J).card:ℚ))=Δ.card:=by
+ have h:=sum_fiberwise_of_maps_to hh (fun _=>(1:ℚ))
+ simpa[fiber] using h
+theorem h4p(Δ:Finset K)(cut:K→Ideal R)(I₀:Finset (Ideal R)):
+  Set.PairwiseDisjoint (I₀:Set (Ideal R)) (fiber Δ cut):=by
+ intro i _ j _ h
+ exact Finset.disjoint_left.mpr fun _ h₁ h₂=>
+  h ((hGb.mp h₁).2.symm.trans (hGb.mp h₂).2)
+theorem Assignment.hGc(q:Assignment N C (nUZ j₁) g w₀ Γ cut)(hs:Δ⊆Γ):
+  On g w₀ J (fiber Δ cut J):=by
+ intro z hz f hf
+ obtain⟨h,he⟩:=hGb.mp hz
+ rw[←he] at hf
+ exact q.pw1 z (hs h) hf
+def aSG(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(cut:K→Ideal R):=hFq N C i₁ ∘ cut
+def hFt(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(Δ:Finset K)(cut:K→Ideal R):=
+ insert ⊥ (Δ.image (aSG N C i₁ cut))
+def hGd(Δ:Finset K)(cut:K→Ideal R):=(Δ.image cut).filter fun J=>dim J≤2
+def rYh(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(J:Ideal R):Prop:=
+ 1≤dim J∧dim J≤3 ∧
+ (dim J≤2→ Child J (nX8 J)) ∧
+ (hFq N C i₁ J≠ ⊥ → Parent (hFq N C i₁ J) (hGo (hFq N C i₁ J)))
+structure Regular(N:Net Ω (Fin 5)) (C:ℕ) (i₁:Bin) (j₁:Bin)
+  (g:a5j)(w₀:K)(Γ Δ:Finset K)(cut:K→Ideal R):Prop
+  extends Assignment N C (nUZ j₁) g w₀ Γ cut where
+ time:value 900000<value i₁.stop
+ sub:Δ⊆Γ
+ ok:∀z∈Δ,rYh N C i₁ (cut z)
+namespace Regular
+variable(q:Regular N C i₁ j₁ g w₀ Γ Δ cut)
+include q
+theorem kid(h:J∈hGd Δ cut):
+  puc N C (nUZ j₁) J∧1≤dim J∧dim J≤2∧Child J (nX8 J):=by
+ obtain⟨hi,hd⟩:=mem_filter.mp h
+ obtain⟨v,hv,rfl⟩:=mem_image.mp hi
+ exact⟨q.has v (q.sub hv),(q.ok v hv).1,hd,(q.ok v hv).2.2.1 hd⟩
+theorem hFr(hp:P∈hFt N C i₁ Δ cut)(hn:P≠ ⊥):
+  Parent P (hGo P)∧lGN N C P (value 215000) (value j₁.gap) (hE5 i₁ N C P) ∧
+   hE5 i₁ N C P≤(value i₁.stop):=by
+ obtain⟨v,hv,rfl⟩:=mem_image.mp ((mem_insert.mp hp).resolve_left hn)
+ have h:=hFo N C i₁ (cut v)
+ exact⟨(q.ok v hv).2.2.2 hn,h.a4b (q.has v (q.sub hv)) hn,h.high q.time⟩
+theorem hGZ:On g w₀ P (fiber Δ (aSG N C i₁ cut) P):=by
+ intro z hz F hf
+ obtain⟨hv,he⟩:=hGb.mp hz
+ rw[←he] at hf
+ exact q.pw1 z (q.sub hv) ((hFo N C i₁ (cut z)).cover hf)
+theorem cover(ht:(value 900000)<hE5 i₁ N C P):
+  ((fiber Δ (aSG N C i₁ cut) P).card:ℚ) ≤
+   ∑i∈hGf (hGd Δ cut) (hFq N C i₁) P,((fiber Δ cut i).card:ℚ):=by
+ let I:=hGf (hGd Δ cut) (hFq N C i₁) P
+ have hs:fiber Δ (aSG N C i₁ cut) P⊆I.biUnion (fiber Δ cut):=by
+  intro v hv
+  obtain⟨h,he⟩:=hGb.mp hv
+  have hh:=(q.ok v h).2.1
+  have hl:dim (cut v)≤2:=by
+   by_contra! hn
+   rw[←he] at ht
+   exact ht.not_ge ((hFo N C i₁ (cut v)).rUF (q.has v (q.sub h)) (by omega))
+  exact mem_biUnion.mpr ⟨cut v,mem_filter.mpr ⟨mem_filter.mpr ⟨mem_image_of_mem cut h,hl⟩,he⟩,
+   hGb.mpr ⟨h,rfl⟩⟩
+ have h:=card_le_card hs
+ rw[card_biUnion (h4p Δ cut I)] at h
+ exact_mod_cast h
+end Regular
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M:ℕ}{E:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}{i j:Bin}
+namespace Regular
+variable(q:Regular N C i j g w Γ Δ cut)
+include q
+def children:a9c.Children N C i j where
+ nodes:=hGd Δ cut
+ dim:=nX8
+ hEc:=fun a=>hE5 i N C (hFq N C i a)-value 215000
+ separate:=fun a ha b hb=>(q.kid ha).1.antichain (q.kid hb).1
+ valid:=fun _ ha=>(q.kid ha).2.2.2
+ d5e:=by
+  intro a ha
+  obtain⟨h,h₁,h₂,_⟩:=q.kid ha
+  exact(hFo N C i a).d5e h h₁ h₂
+ nonneg:=by
+  intro a ha
+  obtain⟨h,_,h₂,_⟩:=q.kid ha
+  have ht:=(hFo N C i a).low q.time h h₂
+  exact sub_nonneg.mpr ((show value 215000≤value 900000 by norm_num[value,rat]).trans ht.le)
+ stop:=by
+  intro a _
+  have hc:215000≤ i.stop:=by
+   have ht:=q.time
+   norm_num[value,rat] at ht
+   by_contra! hh
+   have hm:(i.stop:ℚ)<215000:=by exact_mod_cast hh
+   linarith
+  refine(sub_le_sub ((hFo N C i a).high q.time) le_rfl).trans ?_
+  unfold value rat
+  rw[Nat.cast_sub hc,sub_div]
+theorem rUP(E:ℚ):
+  (∑a∈hGd Δ cut,hHf.cfa E (value 170000)
+   (hE5 i N C (hFq N C i a)-value 215000) a (nX8 a)) =
+   q.children.due hHf E:=rfl
+theorem nXV:
+  (∑a∈hFt N C i Δ cut,((fiber Δ (aSG N C i cut) a).card:ℚ))=Δ.card:=by
+ exact pwY _ _ fun _ hv=>mem_insert_of_mem (mem_image_of_mem _ hv)
+end Regular
+end ahk.Certificate.a9e.Section
+end
+noncomputable section
+namespace baw.avW.Mixed.dQE
+open baw.baA ahk ahk.Geo
+open ahk.Certificate.a9e ahk.Certificate.a9e.a9c
+open abk.Protocol abk.a5m abk.a5m.Orbit
+open scoped Classical
+variable{g:a5j}{w:K}{t:Finset K}{h m:ℕ}
+variable{N:Net Ω (Fin 5)}{rows:aeP (Dual.val (ak5 h m).mass)}{i j:Bin}
+theorem r5i(h m:ℕ)(hl:1145≤h):
+  f8Q.dLS (ak5 h m).mass (ak5 h m).slope
+   (f8Q.agx (band h m)) (f8Q.aQ9 (band h m))=true:=by
+ unfold band ak5
+ split_ifs
+ · exact f8Q.gam
+ · exact f8Q.f9w
+ · exact f8Q.f9x
+ · exact f8Q.f9y
+ · exact f8Q.f9z
+theorem aeS.safe(s:aeS g w t h m N rows i j):
+  (f8Q.nU6 (ak5 h m).mass (ak5 h m).slope i j).safe (f8Q.agx (band h m) i):=
+ f8Q.dLS.safe (r5i h m (by have:=s.low;omega)) s.sel.hFQ.row s.sel.hFQ.aTj s.sel.hFQ.aih
+theorem aeS.assignment(s:aeS g w t h m N rows i j):
+  ∃cut,Section.Assignment N ((ak5 h m).cost h*1000) (Section.nUZ j) g w t cut:=
+ Section.nYf _ _ s.akt
+end baw.avW.Mixed.dQE
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo ahk.Geo.f2k f8Q
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M:ℕ}{E z:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+def rRH(d:f8Q.Frame):=
+ max d.trim (max (f8Q.Frame.four 6-2435/1000*d.pay)
+  (f8Q.Frame.four 7-2499/1000*d.pay))
+theorem rS5(d:f8Q.Frame)(u:ℚ)(h:0≤d.pay)(hl:d.trim≤u)
+  (hb:4≤wt (fsQ slots) F→1≤wt (fsP slots) F →
+   6≤wt (fsT slots 1) F→ rRH d≤u):
+  ceY F (d.pay*f8Q.scale) (u*f8Q.scale):=by
+ unfold f8Q.Frame.trim at hl
+ obtain⟨ht,hl⟩:=max_le_iff.mp hl
+ obtain⟨h5,h4⟩:=max_le_iff.mp hl
+ refine⟨mul_nonneg h (by norm_num[f8Q.scale]),?_,?_,?_,?_,?_⟩
+ · unfold f8Q.scale;linarith only[ht]
+ · norm_num[rS6,f8Q.Frame.four,f8Q.p,a6J.a6M.p,f8Q.scale] at h4 ⊢
+   linarith only[h4]
+ · norm_num[rS6,f8Q.Frame.four,f8Q.p,a6J.a6M.p,f8Q.scale] at h5 ⊢
+   linarith only[h5]
+ · intro hx hy h₆
+   have h6:=(max_le_iff.mp (max_le_iff.mp (hb hx hy h₆)).2).1
+   norm_num[rS6,f8Q.Frame.four,f8Q.p,a6J.a6M.p,f8Q.scale] at h6 ⊢
+   linarith only[h6]
+ intro hx hy h₇
+ have h7:=(max_le_iff.mp (max_le_iff.mp (hb hx hy (by omega))).2).2
+ norm_num[rS6,f8Q.Frame.four,f8Q.p,a6J.a6M.p,f8Q.scale] at h7 ⊢
+ linarith only[h7]
+theorem rS2(d:f8Q.Frame)(hp:0≤d.pay)
+  (ss:baH N G C E rows)(b:Bounded N (z*unitC C) G C)
+  (hf:f2l N (z*unitC C) C F)
+  (u:a6I.Input r g Γ B₁ V₁ J a w)(hs:Δ⊆Γ)
+  (hz:∀v∈Δ,MvPolynomial.aeval (point g w v) F=0)(ajE:ℚ)
+  (hl:d.trim≤ajE)(hw:nXF N C z (304/100)→ rRH d≤ajE):
+  (Δ.card:ℚ)/f8Q.scale≤d.pay*rS7 F+ajE:=by
+ have ha:ceY F (d.pay*f8Q.scale) (ajE*f8Q.scale):=by
+  refine rS5 d ajE hp hl ?_
+  intro hx hy h₆
+  rcases ss.reU b with q|q
+  · exact hw q
+  have hb:=(q hf).2 hx hy
+  omega
+ have h₁:=ha.bound u hs hf.1 (b.agu hf) hz
+ apply(div_le_iff₀ (show 0<f8Q.scale by norm_num[f8Q.scale])).mpr
+ linarith only[h₁]
+theorem rS3(d:f8Q.Frame)(hp:0≤d.pay)
+  (ss:baH N G C E rows)(b:Bounded N (z*unitC C) G C)
+  (u:a6I.Input r g Γ B₁ V₁ J a w)(sel:Assignment N C z g w Γ cut)
+  (hs:Δ⊆Γ)(hc:∀v∈Δ,cut v∈A₀)
+  (hr:ahk.Geo.f2k.Roots A₀ φ)(he:∀P∈A₀,f2k.lGN N (z*unitC C) P)
+  (hm:∀P∈A₀, ¬ Fixed (φ P))
+  (ajE:ℚ)(hl:d.trim≤ajE)(hw:nXF N C z (304/100)→ rRH d≤ajE):
+  (Δ.card:ℚ)/f8Q.scale≤d.pay*rS7 (∏P∈A₀,φ P)+ajE:=by
+ refine rS2 d hp ss b (hr.force ?_) u hs (sel.product hs hc hr) ajE hl hw
+ intro P hP
+ have hx:=hr.span P hP
+ have hv:=he P hP
+ obtain⟨i,hi,hi'⟩:=rqf b.weights (rS4 hv b hx) (hm _ hP)
+ exact pqR b.weights.valid hv.1 (hr.prime P hP) hx hv.2.2 ⟨i,hi,hi'.le⟩
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace baw.avW
+open baw.baA abk.Geometry MvPolynomial Finset
+open ahk.Geo
+open scoped Classical
+variable{h a b G C n r d l:ℕ}{N:Net Ω (Fin 5)}{P:Ideal R}
+variable{τ F:Type} [Field F][Algebra Ω F][Finite τ]
+variable{π:R →ₐ[Ω] MvPolynomial τ F}{J:Ideal (MvPolynomial τ F)}
+variable{axis:Bool}
+theorem bbV.pwG(q:bbV N G C)(hπ:Restriction π)(hj:J.IsPrime)
+  (h:psy (J.comap π))(hd:dim (J.comap π)=4)
+  (hn:dim J+r=dim (J.comap π))(hn':5=n+r):
+  ∃Q:pud N π J n C,rYO Q r:=by
+ obtain⟨f,hf,hg⟩:=h
+ obtain⟨i,hi,hw⟩:∃i,pderiv i f∉J.comap π∧N.w i=C:=by
+  rcases hg with ht|ht
+  · exact⟨3,ht,q.first⟩
+  · exact⟨4,ht,q.second⟩
+ have he:(univ.erase i).card=4:=by simp
+ refine rYU (u:=univ.erase i) hπ hj q.valid ?_ (fun j _=>q.high j)
+  (by omega) hn ((Fintype.card_fin _).trans hn') ?_
+ · let:=hj.comap π
+   apply rYR (f:=f) N.bound
+   · rwa[bb6]
+   · rwa[bb6]
+ · erw [rYQ N.w (mem_univ i)]
+   rw[he,hd,hw,show pwF N.w univ=1 by simp[pwF],one_mul,
+    show 4-4=0 by decide,pow_zero,mul_one]
+end baw.avW
+end
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo ahk.Geo.f2k
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+abbrev rPC:=fy4 slots Ω baw.avW.baD.aEO
+def house:ℚ:=20*f8Q.A*f8Q.B*f8Q.V
+def rON(P:Ideal R)(d:ℕ):=deg P rPC/88024^d
+def puv(b₁ G C d:ℕ):=C^b₁*G^(5-d-b₁)
+def rSr(b₁:ℕ)(E:ℚ)(P:Ideal R)(d:ℕ):=
+ rON P d/(house*E^(5-d-b₁))
+theorem rPY:0<house:=by norm_num[house,f8Q.A,f8Q.B,f8Q.V]
+theorem rYj(P:Ideal R)(d:ℕ):0≤rON P d:=
+ div_nonneg (rO6 (hFj ..) _) (by positivity)
+theorem rUS(he:0<E):0≤rSr b₁ E P d:=
+ div_nonneg (rYj ..) (mul_pos rPY (pow_pos he _)).le
+theorem rYV:(fzb 5 baw.avW.baD.aEO:ℚ)=house*88024^5:=by
+ norm_num[fzb,Nat.factorial,Fin.prod_univ_two,house,f8Q.A,f8Q.B,f8Q.V,baw.avW.baD.aEO]
+theorem rYT(hs:kCp G C E)(hd:d+b₁≤5):
+  rSr b₁ E P d*(fzb 5 baw.avW.baD.aEO:ℚ)/(unitC C)^(5-d)*puv b₁ G C d =
+   deg P rPC:=by
+ rw[rSr,rON,puv,rYV,baw.avW.factor]
+ push_cast
+ rw[hs.ratio,mul_pow,mul_pow]
+ have hc:=hs.pos
+ have he:=hs.aaS
+ have hm:=rPY
+ have he₁:(C:ℚ)^(5-d)=C^b₁*C^(5-d-b₁):=
+  by rw[←pow_add,show b₁+(5-d-b₁)=5-d by omega]
+ have he₂:(88024:ℚ)^5=88024^d*88024^(5-d):=
+  by rw[←pow_add,show d+(5-d)=5 by omega]
+ rw[he₁,he₂]
+ field_simp
+def psD(P:Ideal R):=if psy P then 1 else 0
+def rUR(E:ℚ)(P:Ideal R):=rSr (psD P) E P 4
+theorem puc.rYP(h:puc N C z P)(ss:baH N G C E rows)(hd:dim P=4)
+  (hb:z≤b)(a:ℚ):
+  boa N whole rPC (unitC C) (fzb 5 baw.avW.baD.aEO) 5 P b (rUR E P) 4 (fun _=>a):=by
+ have hv:4+psD P≤5:=by unfold psD;split<;>decide
+ have hp:Nonempty (pud N whole P 5 (puv (psD P) G C 4)):=by
+  unfold psD
+  split
+  · obtain⟨Q,_⟩:=ss.weights.pwG (π:=whole) (pwJ ..) h.prime (by assumption) hd
+     (n:=5) (r:=0) rfl rfl
+    simp only[puv,show 5-4-1=0 from rfl,pow_zero,pow_one,mul_one]
+    exact⟨Q⟩
+  letI:=h.prime.comap whole
+  refine pwD (u:=univ) (pwJ ..) h.prime ss.weights.valid
+   (pwM _ _) (fun i _=>ss.weights.high i)
+   (by change dim P≤_;simp[hd]) (r:=0) rfl (Fintype.card_fin _) ?_
+  change pwF N.w univ*G^((univ:Finset (Fin 5)).card-dim P)≤_
+  simp[pwF,hd,puv]
+ refine⟨hd,rUS ss.scale.aaS,⟨_,hp,(rYT ss.scale hv).le⟩,?_,?_⟩
+ · have ht:=h.small
+   rw[hd,puh] at ht
+   exact ht.trans hb
+ intro J hj hJ hu
+ have:=hHz hj hJ h.prime.ne_top
+ omega
+theorem rYW(hf:F≠0)(hd:dim (Ideal.span {F})=4):
+  rS7 F≤rON (Ideal.span {F}) 4/house:=by
+ have hs:dWq rPC (aDf slots F) F:=
+  fyD slots (D:=88024) (m:=14448) (by decide) _ hf
+ have he:baA.agx slots rPC 4 F=deg (Ideal.span {F}) rPC:=by
+  unfold baA.agx deg mixed
+  rw[hd,hs.symbol (n:=4) (pwH slots Ω baw.avW.baD.aEO) (hFj ..)
+   (fyP ..) (by rw[pwB];decide)]
+ have hu:=pwO (E:=slots) baw.avW.baD.aEO hf
+ rw[baA.normalized,rYV,he,pwN] at hu
+ have hn:=pvx (wt (fsQ slots) F) (wt (fsP slots) F)
+ norm_num[rS7,rON,owe,baw.avW.baD.aEO,house,f8Q.A,f8Q.B,f8Q.V] at hu ⊢
+ linarith only[hu,hn,Nat.cast_nonneg (α:=ℚ) (wt (fsT slots 0) F),
+  Nat.cast_nonneg (α:=ℚ) (wt (fsT slots 1) F)]
+theorem rYX(hs:ahk.Geo.f2k.Roots A₀ φ):
+  rS7 (∏P∈A₀,φ P)= ∑P∈A₀,rS7 (φ P):=by
+ induction A₀ using Finset.induction_on with
+ | empty=>
+  simp[rS7,owe,pvw,wt,MvPolynomial.support_one,fsQ,fsP,fsT]
+ | @insert a s ha ih=>
+  have hr:=hs.sub (subset_insert a s)
+  have hn:=(hs.prime a (mem_insert_self _ _)).ne_zero
+  rw[prod_insert ha,sum_insert ha,←ih hr]
+  simp only[rS7,owe,pvw,wt,
+   bcA _ (bcs slots) hn hr.pq7,
+   bcA _ (bcr slots) hn hr.pq7,
+   bcA _ (fy8 slots 1) hn hr.pq7,Nat.cast_add]
+  ring
+theorem rYS(hs:ahk.Geo.f2k.Roots A₀ φ)(he:∀P∈A₀,lGN N t P)
+  (th:Bounded N t G C)(hh:0<E)(hr:E≤20)
+  (r:ℚ)(h0:0≤r)(h1:r≤1)
+  (hn:1/20<r→ ∀P∈A₀, ¬ Fixed (φ P)):
+  r*rS7 (∏P∈A₀,φ P)≤ ∑P∈A₀,rUR E P:=by
+ rw[rYX hs,mul_sum]
+ refine sum_le_sum fun P hP=> ?_
+ have hsp:=hs.span P hP
+ have hdim:=(he P hP).2.1
+ have hl:rS7 (φ P)≤rON P 4/house:=by
+  rw[hsp] at hdim
+  have hi:=rYW (hs.prime P hP).ne_zero hdim
+  rwa[←hsp] at hi
+ have hg:0≤rS7 (φ P):=rVf _
+ rw[rUR,rSr,psD]
+ split
+ · simp only[show 5-4-1=0 from rfl,pow_zero,mul_one]
+   simpa only[one_mul] using (mul_le_mul_of_nonneg_right h1 hg).trans (by simpa only[one_mul] using hl:1*rS7 (φ P)≤_)
+ rename_i hL
+ have hr':r≤1/20:=by
+  by_contra! h
+  have hm:=hn h P hP
+  have hu:=rS4 (he P hP) th hsp
+  have hv (i:Fin 5) (hd:degreeOf i (φ P)≠0):pderiv i (φ P)∉P:=by
+   have hi:=rqx hu hd
+   intro hq
+   have hdv:φ P∣pderiv i (φ P):=by
+    apply Ideal.mem_span_singleton.mp
+    rwa[←hsp]
+   exact(kfc hi).not_ge (MvPolynomial.totalDegree_le_of_dvd_of_isDomain hdv hi)
+  apply hL
+  have hz:φ P∈P:=by
+   have hi:φ P∈Ideal.span ({φ P}:Set R):=Ideal.subset_span (Set.mem_singleton _)
+   rwa[←hsp] at hi
+  refine⟨φ P,hz,?_⟩
+  by_cases h₃:degreeOf 3 (φ P)=0
+  · exact .inr (hv 4 (fun h₄=>hm ⟨h₃,h₄⟩))
+  exact .inl (hv 3 h₃)
+ rw[show 5-4-0=1 from rfl,pow_one,←div_div]
+ apply(le_div_iff₀ hh).mpr
+ have hlt:=mul_le_mul hr' hr hh.le (by norm_num)
+ linarith only[hl,hg,mul_le_mul_of_nonneg_right hlt hg]
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace baw.baA
+section
+open ahk Finset
+variable{a b m q x y d v μ:ℚ}{rows:aeP μ}
+/-- A supporting line for the cost of a family with two starting times. -/
+theorem rUd(hb:0≤b)(hm:b< m)(ha:b<a)(hq:0≤q)
+  (hx:0≤x)(hy:1-b*y>0)(hd:0≤d)
+  (hx':a*x=a*y+(b*q/m)*(a-m))
+  (hd':d*(1-b*y)=(m-b)*b*q/m^2)
+  (hv:v≤1)(h:(a-b*v)*x≤1-v):
+  (a-b)*(y+d)-(m-b)*d≤(1-v)*(1-b*y):=by
+ have hp:=hb.trans_lt ha
+ have hn:=hb.trans_lt hm
+ have ht:(a-b)*x≤(1-v)*(1-b*x):=by linarith only[h]
+  -- The residual denominator is positive.
+ have hr:0<1-b*x:=by
+  by_contra! hu
+  have h₁:=ht.trans (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hv) hu)
+  have h₂:=nonpos_of_mul_nonpos_right h₁ (sub_pos.mpr ha)
+  rw[le_antisymm h₂ hx] at hu
+  norm_num at hu
+ have hw:(1-b*x)*d*(a-m)≤(a-b)*(x-y):=by
+  have he:a*((a-b)*(x-y)-(1-b*x)*d*(a-m)) =
+    ((b^2*q/m^2)+(b^2*q/m)*d)*(a-m)^2:=by
+   have he':a*(x-y)=b*q/m*(a-m):=by linarith only[hx']
+   calc
+    _=((a-b)+b*d*(a-m))*(a*(x-y))-a*(d*(1-b*y))*(a-m):=by ring
+    _=_:=by rw[he',hd'];field_simp;ring
+  exact sub_nonneg.mp (nonneg_of_mul_nonneg_right (he.symm ▸ (show 0 ≤
+    ((b^2*q/m^2)+(b^2*q/m)*d)*(a-m)^2 by positivity)) hp)
+ apply le_of_mul_le_mul_left _ hr
+ linarith only[hw,mul_le_mul_of_nonneg_left ht hy.le]
+theorem rUb(hb:0≤b)(hm:b< m)(hu:m<μ)
+  (hx:0≤x)(hq:0≤q)
+  (h:∀i<rows.n,b<rows.level i→ ∀v:ℚ,0≤v→v≤1→v^5<rows.R i →
+   (1-b/rows.level i*v)*(rows.level i*x+(rows.level i-b)*q)≤1-v):
+  (m-b+1673/10000*b)*(x+((m-b)/m)*q)≤1673/10000:=by
+ have hp:=hb.trans_lt hm
+ let y:=x+((m-b)/m)*q
+ have hn:0≤y:=add_nonneg hx (mul_nonneg (div_nonneg (sub_nonneg.mpr hm.le) hp.le) hq)
+ have hh:∃i<rows.n,0<rows.R i∧m<rows.level i:=by
+  by_contra! hs
+  have he:∀j<1,rows.hHt (aha 1 j) m:=by
+   intro j hj
+   have he':j=0:=by omega
+   exact⟨hp.le,fun i hi hr=>hs i hi (by simpa[he',aha] using hr)⟩
+  exact hu.not_ge (by simpa using rows.integrate (by decide:0<1) he)
+ obtain⟨i,hi,hv,ha⟩:=hh
+ have hy:0<1-b*y:=by
+  have he:=h i hi (hm.trans ha) 0 le_rfl (by norm_num) (by simpa using hv)
+  simp only[mul_zero,sub_zero,one_mul] at he
+  have h₀:m*y≤1:=by
+   have h₁:m*y=m*x+(m-b)*q:=by unfold y;field_simp
+   rw[h₁]
+   linarith only[he,mul_le_mul_of_nonneg_right ha.le hx,
+    mul_le_mul_of_nonneg_right ha.le hq]
+  by_cases h':y=0
+  · simp[h']
+  exact sub_pos.mpr ((mul_lt_mul_of_pos_right hm (lt_of_le_of_ne hn (Ne.symm h'))).trans_le h₀)
+ let d:=(m-b)*b*q/m^2/(1-b*y)
+ have hd:0≤d:=by unfold d;have:=sub_pos.mpr hm;positivity
+ by_cases hz:y+d=0
+ · change _*y≤_
+   rw[show y=0 by linarith only[hz,hn,hd]]
+   norm_num
+ have hs:=lt_of_le_of_ne (add_nonneg hn hd) (Ne.symm hz)
+ let z:=b+(m-b)*d/(y+d)
+ have hl:b≤z:=le_add_of_nonneg_right (div_nonneg (mul_nonneg (sub_nonneg.mpr hm.le) hd) hs.le)
+ have he (a:ℚ):(a-z)*(y+d)=(a-b)*(y+d)-(m-b)*d:=by
+  unfold z
+  rw[sub_add_eq_sub_sub,sub_mul,div_mul_cancel₀ _ hs.ne']
+ have ht:(μ-z)*(y+d)≤1673/10000*(1-b*y):=by
+  apply rT9 (rows:=rows) (hb.trans hl) hs.le hy.le
+  intro j hj h₀ v hv hw hr
+  rw[he]
+  let a:=rows.level j
+  have ha:b<a:=hl.trans_lt h₀
+  have h₁:=hb.trans_lt ha
+  let u:=x+((a-b)/a)*q
+  have hu':0≤u:=add_nonneg hx (mul_nonneg (div_nonneg (sub_nonneg.mpr ha.le) h₁.le) hq)
+  refine rUd hb hm ha hq hu' hy hd ?_ (div_mul_cancel₀ _ hy.ne') hw ?_
+  · unfold u y;field_simp;ring
+  have hw':(a-b*v)*u=(1-b/a*v)*(a*x+(a-b)*q):=by unfold u;field_simp
+  rw[hw']
+  exact h j hj ha v hv hw hr
+ rw[he] at ht
+ change _*y≤_
+ linarith only[ht,mul_le_mul_of_nonneg_right hu.le hs.le]
+end
+section
+open Finset abk.Geometry
+open scoped Classical
+variable{σ K τ F ι:Type} [Field K][Field F][Algebra K F][Fintype σ][Fintype τ]
+local notation "A" => MvPolynomial σ K
+local notation "B" => MvPolynomial τ F
+variable{J P:Ideal (MvPolynomial τ F)}
+variable{D E:Submodule F (MvPolynomial τ F)}
+variable{n m r j t:ℕ}
+variable{U:Finset ι}{T:ι→hJd τ F}
+variable{v:ℕ→ι→ℚ}{c b:ℕ→ℚ}{d:ℕ→ℕ}
+variable{Λ W:ℚ}{N:Net K σ}{π:MvPolynomial σ K →ₐ[K] MvPolynomial τ F}
+variable{z:ι→ℚ}{low:ι→ℕ→ℚ}
+variable{q:ι→ℚ}{k:ι→ℕ}{a x:ℚ}{y:ℕ→ℚ}{l:ℕ}
+variable{L:ι→Ideal (MvPolynomial τ F)}
+variable {u S s «Z» B₀ R : ℚ} {κ : Type} [Fintype κ] {e : (Fin 3 ⊕ κ) ≃ τ}
+variable{lim:κ→ℕ}{ℓ:ι→ℚ}
+variable[Infinite F]
+variable{μ:ℚ}{rows:ahk.aeP μ}
+variable{v₀ b₀ x₀:ℚ}
+variable{y₀:ι→ℚ→ℕ→ℚ}
+theorem Focus.puj{m₀:ℚ}(L₁:ι→ℚ)(h:Focus N π e lim Λ 5 rows)
+  (hn:∀i∈U, ∀j∈U,L i≤L j→i=j)
+  (hh:∀a>b₀, ∀i∈U,boa N π (fy4 e F lim) Λ (fzb 5 lim) 5
+   (L i) (z i) (q i) (k i) (y₀ i a))
+  (hd:∀a>b₀, ∀i∈U, ∀j<5,k i≤j→z i≤y₀ i a (j+1))
+  (hy:∀a>b₀, ∀i∈U,y₀ i a 5≤a)
+  (hq:∀a>b₀, ∀i∈U, ∀j<5,k i≤j→j<4→y₀ i a (j+1)≤b₀)
+  (ha:∀i∈U,0≤z i∧z i≤b₀)(hb:0≤b₀)
+  (ho:∀i∈U,0≤ℓ i)
+  (hp:∀i∈U,0≤L₁ i)(hm:b₀< m₀)(hu:m₀<μ)
+  (hg:∀a>b₀, ∀i∈U,a*ℓ i+(a-b₀)*L₁ i≤arh a (z i) (y₀ i a) (q i) (k i) 5):
+  (m₀-b₀+1673/10000*b₀)*((∑i∈U,ℓ i)+((m₀-b₀)/m₀)*∑i∈U,L₁ i)≤1673/10000:=by
+ apply rUb (rows:=rows) hb hm hu (sum_nonneg ho) (sum_nonneg hp)
+ intro i hi h₀ v hv hw hr
+ obtain⟨t,d,ht,he,hs⟩:=h.axa _ hi ((pow_nonneg hv 5).trans_lt hr)
+ have hp:=hb.trans_lt h₀
+ have hu:=div_nonneg hb hp.le
+ have hl:=(div_le_one hp).mpr h₀.le
+ have hx:=h.hE4.sum (z:=z) (q:=q) (k:=k) (low:=fun j=>y₀ j (rows.level i))
+  ht hs.d3a he hn (by rw[hs.volume];exact hh _ h₀) (hd _ h₀) (hy _ h₀) (Factors.drop hu)
+  (fun j hj=>Balance.rT7 h₀ (ha _ hj).2 (ha _ hj).1 (hq _ h₀ j hj))
+ have ht':=sub_nonneg.mpr ((mul_le_of_le_one_right hu hw).trans hl)
+ have hc:=(mul_le_mul_of_nonneg_left ((sum_le_sum (hg _ h₀)).trans hx) ht').trans
+  (hs.rUa hu hl hv hw hr.le)
+ rw[sum_add_distrib,←mul_sum,←mul_sum] at hc
+ exact hc
+end
+section
+open ahk Finset
+variable{a b m q x y d v μ:ℚ}{rows:aeP μ}
+theorem rUc{s:ℚ}(hs₀:0≤ s)(hb:0≤b)(hm:b< m)(hu:m<μ-s)
+  (hx:0≤x)(hq:0≤q)
+  (h:∀i<rows.n,b<(rows.level i-s)→ ∀v:ℚ,0≤v→v≤1→v^5<rows.R i →
+   (1-b/(rows.level i-s)*v)*((rows.level i-s)*x+((rows.level i-s)-b)*q)≤1-v):
+  (m-b+1673/10000*b)*(x+((m-b)/m)*q)≤1673/10000:=by
+ have hp:=hb.trans_lt hm
+ let y:=x+((m-b)/m)*q
+ have hn:0≤y:=add_nonneg hx (mul_nonneg (div_nonneg (sub_nonneg.mpr hm.le) hp.le) hq)
+ have hh:∃i<rows.n,0<rows.R i∧m<(rows.level i-s):=by
+  by_contra! hs
+  have he:∀j<1,rows.hHt (aha 1 j) (m+s):=by
+   intro j hj
+   have he':j=0:=by omega
+   exact⟨add_nonneg hp.le hs₀,fun i hi hr=>sub_le_iff_le_add.mp (hs i hi (by simpa[he',aha] using hr))⟩
+  exact hu.not_ge (sub_le_iff_le_add.mpr (by simpa using rows.integrate (by decide:0<1) he))
+ obtain⟨i,hi,hv,ha⟩:=hh
+ have hy:0<1-b*y:=by
+  have he:=h i hi (hm.trans ha) 0 le_rfl (by norm_num) (by simpa using hv)
+  simp only[mul_zero,sub_zero,one_mul] at he
+  have h₀:m*y≤1:=by
+   have h₁:m*y=m*x+(m-b)*q:=by unfold y;field_simp
+   rw[h₁]
+   linarith only[he,mul_le_mul_of_nonneg_right ha.le hx,
+    mul_le_mul_of_nonneg_right ha.le hq]
+  by_cases h':y=0
+  · simp[h']
+  exact sub_pos.mpr ((mul_lt_mul_of_pos_right hm (lt_of_le_of_ne hn (Ne.symm h'))).trans_le h₀)
+ let d:=(m-b)*b*q/m^2/(1-b*y)
+ have hd:0≤d:=by unfold d;have:=sub_pos.mpr hm;positivity
+ by_cases hz:y+d=0
+ · change _*y≤_
+   rw[show y=0 by linarith only[hz,hn,hd]]
+   norm_num
+ have hs:=lt_of_le_of_ne (add_nonneg hn hd) (Ne.symm hz)
+ let z:=b+(m-b)*d/(y+d)
+ have hl:b≤z:=le_add_of_nonneg_right (div_nonneg (mul_nonneg (sub_nonneg.mpr hm.le) hd) hs.le)
+ have he (a:ℚ):(a-z)*(y+d)=(a-b)*(y+d)-(m-b)*d:=by
+  unfold z
+  rw[sub_add_eq_sub_sub,sub_mul,div_mul_cancel₀ _ hs.ne']
+ have ht:(μ-s-z)*(y+d)≤1673/10000*(1-b*y):=by
+  rw[sub_sub]
+  apply rT9 (rows:=rows) (add_nonneg hs₀ (hb.trans hl)) hs.le hy.le
+  intro j hj h₀ v hv hw hr
+  rw[←sub_sub,he]
+  let a:=(rows.level j-s)
+  have ha:b<a:=hl.trans_lt (by unfold a;linarith only[h₀])
+  have h₁:=hb.trans_lt ha
+  let u:=x+((a-b)/a)*q
+  have hu':0≤u:=add_nonneg hx (mul_nonneg (div_nonneg (sub_nonneg.mpr ha.le) h₁.le) hq)
+  refine rUd hb hm ha hq hu' hy hd ?_ (div_mul_cancel₀ _ hy.ne') hw ?_
+  · unfold u y;field_simp;ring
+  have hw':(a-b*v)*u=(1-b/a*v)*(a*x+(a-b)*q):=by unfold u;field_simp
+  rw[hw']
+  exact h j hj ha v hv hw hr
+ rw[he] at ht
+ change _*y≤_
+ linarith only[ht,mul_le_mul_of_nonneg_right hu.le hs.le]
+end
+section
+open Finset abk.Geometry
+open scoped Classical
+variable{σ K τ F ι:Type} [Field K][Field F][Algebra K F][Fintype σ][Fintype τ]
+local notation "A" => MvPolynomial σ K
+local notation "B" => MvPolynomial τ F
+variable{J P:Ideal (MvPolynomial τ F)}
+variable{D E:Submodule F (MvPolynomial τ F)}
+variable{n m r j t:ℕ}
+variable{U:Finset ι}{T:ι→hJd τ F}
+variable{v:ℕ→ι→ℚ}{c b:ℕ→ℚ}{d:ℕ→ℕ}
+variable{Λ W:ℚ}{N:Net K σ}{π:MvPolynomial σ K →ₐ[K] MvPolynomial τ F}
+variable{z:ι→ℚ}{low:ι→ℕ→ℚ}
+variable{q:ι→ℚ}{k:ι→ℕ}{a x:ℚ}{y:ℕ→ℚ}{l:ℕ}
+variable{L:ι→Ideal (MvPolynomial τ F)}
+variable {u S s «Z» B₀ R : ℚ} {κ : Type} [Fintype κ] {e : (Fin 3 ⊕ κ) ≃ τ}
+variable{lim:κ→ℕ}{ℓ:ι→ℚ}
+variable[Infinite F]
+variable{μ:ℚ}{rows:ahk.aeP μ}
+variable{v₀ b₀ x₀:ℚ}
+variable{y₀:ι→ℚ→ℕ→ℚ}
+theorem Focus.offset{m₀:ℚ}(L₁:ι→ℚ)(h:Focus N π e lim Λ 5 rows)
+  (hn:∀i∈U, ∀j∈U,L i≤L j→i=j)
+  (hh:∀a>b₀, ∀i∈U,boa N π (fy4 e F lim) Λ (fzb 5 lim) 5
+   (L i) (z i) (q i) (k i) (y₀ i a))
+  (hd:∀a>b₀, ∀i∈U, ∀j<5,k i≤j→z i≤y₀ i a (j+1))
+  (hy:∀a>b₀, ∀i∈U,y₀ i a 5≤a)
+  (hq:∀a>b₀, ∀i∈U, ∀j<5,k i≤j→j<4→y₀ i a (j+1)≤b₀)
+  (ha:∀i∈U,z i=x₀∨(z i=b₀∧k i=4))
+  (hb:0≤x₀)(hs:x₀≤b₀)
+  (ho:∀i∈U,0≤ℓ i)
+  (hp:∀i∈U,0≤L₁ i)(hm:b₀< m₀)(hu:m₀<μ)
+  (hg:∀a>b₀, ∀i∈U,(a-x₀)*ℓ i+(a-b₀)*L₁ i≤arh a (z i) (y₀ i a) (q i) (k i) 5):
+  (m₀-b₀+1673/10000*(b₀-x₀))*((∑i∈U,ℓ i)+((m₀-b₀)/(m₀-x₀))*∑i∈U,L₁ i)≤1673/10000:=by
+ have hh':=rUc (rows:=rows) hb (sub_nonneg.mpr hs)
+  (show b₀-x₀< m₀-x₀ by linarith) (show m₀-x₀<μ-x₀ by linarith) (sum_nonneg ho) (sum_nonneg hp)
+ rw[sub_sub_sub_cancel_right] at hh'
+ apply hh'
+ intro i hi ht₀ v hv hw hr
+ have h₀:b₀<rows.level i:=by linarith only[ht₀]
+ obtain⟨t,d,ht,he,hw'⟩:=h.axa _ hi ((pow_nonneg hv 5).trans_lt hr)
+ have hn':=sub_pos.mpr (hs.trans_lt h₀)
+ have hu':=div_nonneg (sub_nonneg.mpr hs) hn'.le
+ have hl:=(div_le_one hn').mpr (sub_le_sub h₀.le (le_refl x₀))
+ have hx:=h.hE4.sum (z:=z) (q:=q) (k:=k) (low:=fun j=>y₀ j (rows.level i))
+  ht hw'.d3a he hn (by rw[hw'.volume];exact hh _ h₀) (hd _ h₀) (hy _ h₀) (Factors.drop hu')
+  (by
+   intro j hj
+   rcases ha j hj with h|⟨h,he⟩
+   · rw[h]
+     exact Balance.drop (hs.trans_lt h₀) hs (hq _ h₀ j hj)
+   rw[h,he]
+   refine⟨h₀,?_,fun _ _ _ _=>le_rfl⟩
+   intro l hl hl'
+   rw[show l=4 by omega]
+   simp[rT8])
+ have ht':=sub_nonneg.mpr ((mul_le_of_le_one_right hu' hw).trans hl)
+ have hc:=(mul_le_mul_of_nonneg_left ((sum_le_sum (hg _ h₀)).trans hx) ht').trans
+  (hw'.rUa hu' hl hv hw hr.le)
+ rw[sum_add_distrib,←mul_sum,←mul_sum] at hc
+ rw[sub_sub_sub_cancel_right]
+ exact hc
+end
+end baw.baA
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{I₀ J₀:Finset (Ideal R)}{m₀ τ:ℚ}
+def puw(z:ℚ)(a:ℚ)(j:ℕ):=if j=4 then z else a
+structure adJ(N:Net Ω (Fin 5)) (C:ℕ) (z τ:ℚ) (P:Ideal R):Prop where
+ prime:P.IsPrime
+ psC:dim P=3
+ a4b:age N C P≤τ
+ clear:∀J:Ideal R,J.IsPrime→J<P→dim J=4→z<age N C J
+theorem adJ.pug(hf:adJ N C z τ P)(q:bbV N G C):
+  Nonempty (pud N whole P 5 (puv 0 G C 3)):=by
+ letI:=hf.prime.comap whole
+ refine pwD (u:=univ) (pwJ ..) hf.prime q.valid
+  (pwM _ _) (fun i _=>q.high i)
+  (by change dim P≤_;simp[hf.psC]) (r:=0) rfl (Fintype.card_fin _) ?_
+ change pwF N.w univ*G^((univ:Finset (Fin 5)).card-dim P)≤_
+ simp[pwF,hf.psC,puv]
+theorem adJ.puf(hf:adJ N C z τ P)(q:bbV N G C)(hh:psy P):
+  Nonempty (pud N whole P 5 (puv 1 G C 3)):=by
+ obtain⟨Q,_⟩:=q.one (π:=whole) (pwJ ..) hf.prime hh hf.psC (n:=5) (r:=0) rfl rfl
+ rw[puv,show 5-3-1=1 from rfl,pow_one,pow_one,mul_comm]
+ exact⟨Q⟩
+theorem adJ.advance(hf:adJ N C z τ P)(ss:baH N G C E rows)(a:ℚ):
+  boa N whole rPC (unitC C) (fzb 5 baw.avW.baD.aEO) 5 P τ (rSr (psD P) E P 3)
+   3 (puw z a):=by
+ have hb:3+psD P≤5:=by unfold psD;split<;>decide
+ have hq:Nonempty (pud N whole P 5 (puv (psD P) G C 3)):=by
+  unfold psD
+  split
+  · exact hf.puf ss.weights (by assumption)
+  exact hf.pug ss.weights
+ refine⟨hf.psC,rUS ss.scale.aaS,⟨_,hq,(rYT ss.scale hb).le⟩,hf.a4b,?_⟩
+ intro J hj hJ hu
+ have hd:=hHz hj hJ hf.prime.ne_top
+ rw[hf.psC] at hd
+ have he:dim J=4:=by omega
+ rw[he]
+ exact(hf.clear J hj hJ he).le
+theorem speed(ss:baH N G C E rows)(hs₀:0≤τ)(hs:τ≤z)
+  (hm:z< m₀)(hu:m₀<value M)
+  (h₃:∀i∈I₀,adJ N C z τ i)
+  (h₄:∀i∈J₀,puc N C z i∧dim i=4):
+  (m₀-z+1673/10000*(z-τ))*
+   ((∑i∈I₀,rSr (psD i) E i 3*(z-τ))+
+   ((m₀-z)/(m₀-τ))*∑i∈J₀,rUR E i)≤1673/10000:=by
+ have hn:∀i∈I₀ ∪ J₀, ∀j∈I₀ ∪ J₀,i≤j→i=j:=by
+  intro i hi j hj h
+  rcases mem_union.mp hi with hi|hi<;>rcases mem_union.mp hj with hj|hj
+  · exact hJX (h₃ i hi).prime (h₃ j hj).prime.ne_top h
+     (by rw[(h₃ i hi).psC,(h₃ j hj).psC])
+  · exact hJX (h₃ i hi).prime (h₄ j hj).1.prime.ne_top h
+     (by rw[(h₃ i hi).psC,(h₄ j hj).2];decide)
+  · by_contra hh
+    obtain⟨hp,hd⟩:=h₄ i hi
+    have ht:=hp.small
+    rw[hd,puh] at ht
+    exact ht.not_gt ((h₃ j hj).clear _ hp.prime (lt_of_le_of_ne h hh) hd)
+  exact(h₄ i hi).1.antichain (h₄ j hj).1 h
+ have hd:Disjoint I₀ J₀:=by
+  refine disjoint_left.mpr (fun i hi hj=> ?_)
+  have:=(h₃ i hi).psC
+  have:=(h₄ i hj).2
+  omega
+ have hh (i) (hi:i∈I₀ ∪ J₀) (h:i∉J₀):=h₃ i ((mem_union.mp hi).resolve_right h)
+ have nHK (u w:Ideal R→ℚ):
+   (∑i∈I₀ ∪ J₀,if i∈J₀ then u i else w i) =
+   (∑i∈I₀,w i) + ∑i∈J₀,u i:=by
+  rw[sum_union hd]
+  exact congrArg₂ (· + ·) (sum_congr rfl fun i hi=>if_neg (disjoint_left.mp hd hi))
+   (sum_congr rfl fun i hi=>if_pos hi)
+ have hv:=Focus.offset (L:=id) (U:=I₀ ∪ J₀) (b₀:=z) (x₀:=τ)
+  (z:=fun i=>if i∈J₀ then z else τ)
+  (q:=fun i=>if i∈J₀ then rUR E i else rSr (psD i) E i 3)
+  (k:=fun i=>if i∈J₀ then 4 else 3)
+  (y₀:=fun i a j=>if i∈J₀ then a else puw z a j)
+  (ℓ:=fun i=>if i∈J₀ then 0 else rSr (psD i) E i 3*(z-τ))
+  (fun i=>if i∈J₀ then rUR E i else 0) ss.five hn
+  (by
+   intro a ha i hi
+   by_cases hj:i∈J₀
+   · simp only[if_pos hj]
+     exact(h₄ i hj).1.rYP ss (h₄ i hj).2 le_rfl a
+   simp only[if_neg hj]
+   exact(hh i hi hj).advance ss a)
+  (by
+   intro a ha i hi j hj hk
+   split
+   · exact ha.le
+   unfold puw
+   split
+   · exact hs
+   exact hs.trans ha.le)
+  (by intro a _ i _;split<;>exact le_rfl)
+  (by
+   intro a ha i hi j hj hk hx
+   split<;>rename_i hv
+   · rw[if_pos hv] at hk
+     omega
+   rw[if_neg hv] at hk
+   rw[show j=3 by omega]
+   rfl)
+  (by intro i _;split<;>simp[*])
+  hs₀ hs
+  (by intro i _;split;exact le_rfl;exact mul_nonneg (rUS ss.scale.aaS) (sub_nonneg.mpr hs))
+  (by intro i _;split;exact rUS ss.scale.aaS;exact le_rfl)
+  hm hu (by
+   intro a ha i _
+   by_cases hj:i∈J₀<;>simp[hj,puw,arh,min_eq_right ha.le]<;>exact le_of_eq (by ring))
+ rw[nHK (fun _=>0) (fun i=>rSr (psD i) E i 3*(z-τ)),
+  nHK (rUR E) (fun _=>0),sum_const_zero,sum_const_zero,zero_add,add_zero] at hv
+ exact hv
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}  {F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{a τ m₀:ℚ}{I₀:Finset (Ideal R)}{ω:Ideal R→ℚ}
+def hHU:=value 215000
+def median:=value 900000
+theorem pui:hHU< median:=by norm_num[hHU,median,value,rat]
+theorem ajc:hGU<hHU:=by norm_num[hGU,hHU,value,rat]
+def aS6(z τ a:ℚ):ℕ→ℚ
+| 1=>hGU
+| 2=>hHU
+| 3=>τ
+| 4=>z
+| _=>a
+def fRZ:ℕ→ℚ
+| 0=>0
+| 1=>hGU
+| _=>hHU
+structure pua(N:Net Ω (Fin 5)) (C:ℕ) (z:ℚ) (P:Ideal R) (d:ℕ) (τ:ℚ):Prop where
+ prime:P.IsPrime
+ psC:dim P=d
+ lower:median≤τ
+ upper:τ≤z
+ top:age N C P≤fRZ d
+ above:∀J:Ideal R,J.IsPrime→J<P→dim J<5→aS6 z τ 0 (dim J)≤age N C J
+theorem pua.site(hl:pua N C z P d τ)(hs:kCp G C E)(hd:d+b₁≤5)
+  (hq:Nonempty (pud N whole P 5 (puv b₁ G C d)))(a:ℚ):
+  boa N whole rPC (unitC C) (fzb 5 baw.avW.baD.aEO) 5 P (fRZ d) (rSr b₁ E P d) d
+   (aS6 z τ a):=by
+ refine⟨hl.psC,rUS hs.aaS,⟨_,hq,(rYT hs hd).le⟩,hl.top,?_⟩
+ intro J hj hJ hu
+ have hv:=hl.above J hj hJ hu
+ have hd':=hHz hj hJ hl.prime.ne_top
+ have hv':1≤dim J:=by omega
+ change aS6 z τ a (dim J)≤age N C J
+ have he:aS6 z τ a (dim J)=aS6 z τ 0 (dim J):=by interval_cases he:dim J<;>rfl
+ rw[he];exact hv
+theorem pua.raw(hl:pua N C z P d τ)(q:bbV N G C)(hd:d≤5):
+  Nonempty (pud N whole P 5 (puv 0 G C d)):=by
+ letI:=hl.prime.comap whole
+ refine pwD (u:=univ) (pwJ ..) hl.prime q.valid (pwM _ _) (fun i _=>q.high i)
+  (by change dim P≤_;simp[hl.psC,hd]) (r:=0) rfl (Fintype.card_fin _) ?_
+ change pwF N.w univ*G^((univ:Finset (Fin 5)).card-dim P)≤_
+ simp[pwF,hl.psC,puv]
+theorem pua.both(hl:pua N C z P d τ)(q:bbV N G C)(hd:d≤3)
+  (ht:dQI P):Nonempty (pud N whole P 5 (puv 2 G C d)):=by
+ obtain⟨Q,_⟩:=q.two (pwJ ..) hl.prime ht (hl.psC.le.trans hd) (n:=5) (r:=0) rfl rfl
+ change pud N whole P 5 (C*C*G^(3-dim P)) at Q
+ rw[puv,pow_two,show 5-d-2=3-d by omega,←hl.psC]
+ exact⟨Q⟩
+def puz(z:ℚ)(d:ℕ)(τ:ℚ):=
+ match d with
+ | 0=>hGU*hHU*τ*z
+ | 1=>(hHU-hGU)*(τ-hGU)*(z-hGU)
+ | _=>(τ-hHU)*(z-hHU)
+theorem puA(hz:median<z)(ht:median≤τ)(d:ℕ):0<puz z d τ:=by
+ have h₁:=pus
+ have h₂:=h₁.trans ajc
+ have h₃:=h₂.trans (pui.trans_le ht)
+ have h₄:=(pus.trans (ajc.trans (pui.trans hz)))
+ have hv:=sub_pos.mpr ajc
+ have hw:=sub_pos.mpr (ajc.trans (pui.trans_le ht))
+ have hx:=sub_pos.mpr (ajc.trans (pui.trans (hz)))
+ have hy:=sub_pos.mpr (pui.trans_le ht)
+ have hz:=sub_pos.mpr (pui.trans (hz))
+ unfold puz;split<;>positivity
+theorem puu(hz:median<z)(hd:d≤2):fRZ d≤z:=by
+ have h₀:=(pus.trans (ajc.trans (pui.trans hz))).le
+ have h₁:=(pui.trans (hz)).le
+ have h₂:=ajc.le.trans h₁
+ interval_cases d<;>assumption
+theorem aL8(hz:median<z)(hd:d≤2)(ht:median≤τ)(ha:z<a)
+  (j:ℕ)(hj:j<5)(hl:d≤j):fRZ d≤aS6 z τ a (j+1):=by
+ have h₀:=pus.le
+ have h₁:=ajc.le
+ have h₂:=pui.le.trans ht
+ have h₃:=pui.le.trans (hz.le)
+ have h₄:=ha.le
+ interval_cases d<;>interval_cases j<;>simp[fRZ,aS6]<;>linarith
+theorem under(hz:median<z)(ht:τ≤z)(j:ℕ)(hj:j<4):aS6 z τ a (j+1)≤z:=by
+ have h₁:=(pui.trans (hz)).le
+ have h₂:=ajc.le.trans h₁
+ interval_cases j<;>first | exact ht | exact h₁ | exact h₂ | exact le_refl _
+theorem puy(hz:median<z)(hd:d≤2)(ht:τ≤z)(ha:z<a)(x:ℚ):
+  (a-fRZ d)*(x*puz z d τ)=arh a (fRZ d) (aS6 z τ a) x d 5:=by
+ have h₁:=(pui.trans (hz)).le.trans ha.le
+ have h₂:=ajc.le.trans h₁
+ interval_cases d <;>
+  simp[puz,fRZ,aS6,arh,min_eq_right h₁,min_eq_right h₂,
+   min_eq_right (ht.trans ha.le),min_eq_right ha.le]<;>ring
+def rUT(z E:ℚ)(P:Ideal R)(d:ℕ)(x:ℚ):=
+ (if d=0 then 1 else 1/2:ℚ)*(rSr 2 E P d*puz z d x)
+theorem r5H(hz:median<z)(he:0<E)(ht:median≤τ):0≤rUT z E P d τ:=by
+ have hh:=mul_nonneg (rUS (b₁:=2) (P:=P) (d:=d) he) (puA hz ht d).le
+ unfold rUT
+ split<;>exact mul_nonneg (by norm_num) hh
+theorem lKt(hz:median<z)(he:0<E)(hd:d≤1)(ht:median≤τ)(hu:τ≤z)
+  (ha:z<a):a*rUT z E P d τ ≤
+   arh a (fRZ d) (aS6 z τ a) (rSr 2 E P d) d 5:=by
+ rw[←puy hz (by omega) hu ha,rUT, ←mul_assoc]
+ refine mul_le_mul_of_nonneg_right ?_
+  (mul_nonneg (rUS he) (puA hz ht _).le)
+ have hx:2*hGU≤z:=by
+  exact(show 2*hGU≤ median by norm_num[hGU,median,value,rat]).trans hz.le
+ interval_cases d<;>simp[fRZ]<;>linarith
+theorem rUQ(ss:baH N G C E rows)(hz:median<z)
+  (hm:z< m₀)(hu:m₀<value M)
+  (hp:∀i∈I₀,puc N C z i)
+  (hl:∀i∈I₀,dim i≠4→dim i≤1∧dQI i∧pua N C z i (dim i) (ω i)):
+  (m₀-z+1673/10000*z) *
+   ((∑i∈I₀,if dim i=4 then 0 else rUT z E i (dim i) (ω i)) +
+   ((m₀-z)/m₀)*∑i∈I₀,if dim i=4 then rUR E i else 0)≤1673/10000:=by
+ have hb:z≤z:=le_rfl
+ have hpos:0<z:=pus.trans (ajc.trans (pui.trans hz))
+ refine Focus.puj (L:=id) (U:=I₀) (b₀:=z)
+  (z:=fun i=>if dim i=4 then z else fRZ (dim i))
+  (q:=fun i=>if dim i=4 then rUR E i else rSr 2 E i (dim i))
+  (k:=dim)
+  (y₀:=fun i a j=>if dim i=4 then a else aS6 z (ω i) a j)
+  (ℓ:=fun i=>if dim i=4 then 0 else rUT z E i (dim i) (ω i))
+  (fun i=>if dim i=4 then rUR E i else 0) ss.five
+  (fun i hi j hj=>(hp i hi).antichain (hp j hj)) ?_ ?_ ?_ ?_ ?_
+  (hpos.le.trans hb) ?_ ?_ hm hu ?_
+ · intro a ha i hi
+   by_cases hd:dim i=4
+   · simp only[hd,ite_true]
+     exact(hp i hi).rYP ss hd le_rfl a
+   simp only[if_neg hd]
+   obtain⟨hn,hq,ht⟩:=hl i hi hd
+   exact ht.site ss.scale (by omega) (ht.both ss.weights (by omega) hq) a
+ · intro a ha i hi j hj hk
+   by_cases hd:dim i=4
+   · simpa only[hd,ite_true] using ha.le
+   simp only[if_neg hd]
+   obtain⟨hn,hq,ht⟩:=hl i hi hd
+   exact aL8 hz (by omega) ht.lower (hb.trans_lt ha) j hj hk
+ · intro a _ i _;split<;>exact le_rfl
+ · intro a ha i hi j hj hk hx
+   by_cases hd:dim i=4
+   · omega
+   simp only[if_neg hd]
+   exact(under hz (hl i hi hd).2.2.upper j hx).trans hb
+ · intro i hi
+   split
+   · exact⟨hpos.le.trans hb,le_rfl⟩
+   rename_i hd
+   have he:=(hl i hi hd).1
+   refine⟨?_,(puu hz (by omega)).trans hb⟩
+   rcases he.eq_or_lt with h|h
+   · rw[h];exact pus.le
+   rw[show dim i=0 by omega];exact le_rfl
+ · intro i hi;split
+   · exact le_rfl
+   rename_i hd
+   exact r5H hz ss.scale.aaS (hl i hi hd).2.2.lower
+ · intro i _;split
+   · exact rUS ss.scale.aaS
+   exact le_rfl
+ intro a ha i hi
+ by_cases hd:dim i=4
+ · simp only[hd,ite_true,mul_zero,zero_add]
+   simp[arh,mul_comm]
+ simp only[if_neg hd,mul_zero,add_zero]
+ obtain⟨hn,_,ht⟩:=hl i hi hd
+ exact lKt hz ss.scale.aaS hn ht.lower ht.upper (hb.trans_lt ha)
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{J P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+theorem rPc : rPC = «Y» * S^3120000 * T^276800 := by
+ rw[←pw2]
+ change ba8 slots Ω 88024 28896 _=_
+ congr 1
+ funext i;fin_cases i<;>rfl
+theorem r5I(hp:P.IsPrime):1≤deg P rPC:=by
+ have hh:0<deg P rPC:=pta hp.ne_top (hFj ..) (pwH slots Ω baw.avW.baD.aEO)
+ unfold deg mixed at hh ⊢
+ have hcast:(0:ℤ)<symbol P (List.replicate (dim P) rPC):=by exact_mod_cast hh
+ exact_mod_cast (show(1:ℤ)≤ symbol P (List.replicate (dim P) rPC) by omega)
+theorem r5F(hp:dim P=1):
+  rON P 1=hGH P+f8Q.A*gdJ P+f8Q.B*hGL P:=by
+ have h₀:hEW ([]:List System):=by simp[hEW]
+ rw[rON,deg,hp,List.replicate_succ,List.replicate_zero,rPc,
+  pto h₀ hp.le (hDM.mul (geD.pow _)) hGD,
+  pto h₀ hp.le hDM geD]
+ unfold hGH gdJ hGL f8Q.A f8Q.B
+ push_cast;ring
+variable{i₁ j₁:Bin}{τ x m₀ b₀:ℚ}
+def hGV(P:Ideal R)(τ:ℚ):=
+ 35*hGL P+gdJ P+710000000*(17/10000)*hG2 τ*hGH P
+def nX0(I:Finset (Ideal R))(t₀:Ideal R→ℚ):=
+ ∑P∈nXY I,hGV P (t₀ P)
+theorem r5G(hp:dim P=1)(hn:median≤τ)(hz:median<z):
+  hGV P τ≤710000000/(z-hGU)*(rON P 1*puz z 1 τ):=by
+ have h₁:0≤gdJ P:=ggN hp.le
+ have h₂:0≤hGL P:=gdM (l:=[T]) (by simpa[hEW] using hGD) hp.le
+ have he:171/20000≤hG2 τ:=by
+  unfold hG2
+  norm_num[median,hGU,value,rat] at hn ⊢
+  linarith
+ have hu:=mul_le_mul_of_nonneg_right he h₁
+ have hv:=mul_le_mul_of_nonneg_right he h₂
+ unfold hGV
+ rw[r5F hp]
+ change _≤_*(_*((hHU-hGU)*hG2 τ*(z-hGU)))
+ rw[←mul_assoc _ _ (z-hGU),←mul_assoc _ _ (z-hGU)]
+ have hpos:=sub_pos.mpr (ajc.trans (pui.trans hz))
+ rw[mul_right_comm _ _ (z-hGU),div_mul_cancel₀ _ hpos.ne']
+ norm_num[hGU,hHU,value,rat,f8Q.A,f8Q.B]
+ linarith only[hu,hv,h₁,h₂]
+theorem rUV(he:0<E)(hz:median<z)(hP:P.IsPrime)
+  (hp:house*E^3/(hGU*hHU*median*z)≤b₀):
+  1≤b₀*rUT z E P 0 median:=by
+ have hh:1≤rON P 0:=by simpa[rON] using r5I hP
+ have hn:=rPY
+ have hd:=puA hz (le_refl median) 0
+ have hv:0<b₀:=lt_of_lt_of_le (div_pos (mul_pos hn (pow_pos he _)) hd) hp
+ rw[rUT,ite_eq_left rfl,one_mul,rSr,div_mul_eq_mul_div,←mul_div_assoc,
+  le_div_iff₀ (by positivity),one_mul]
+ have h₀:=(div_le_iff₀ hd).mp hp
+ exact h₀.trans (mul_le_mul_of_nonneg_left (by simpa using (mul_le_mul_of_nonneg_right hh hd.le)) hv.le)
+theorem rUU(he:0<E)(hz:median<z)
+  (hp:2*(house*E^2*710000000/(z-hGU))≤b₀)
+  (hP:dim P=1)(ht:median≤τ):
+  hGV P τ≤b₀*rUT z E P 1 τ:=by
+ apply(r5G hP ht hz).trans
+ refine le_trans ?_ (mul_le_mul_of_nonneg_right hp (r5H hz he ht))
+ rw[rUT,ite_eq_right (by decide:¬(1:ℕ)=0),rSr]
+ have hn:=rPY
+ have hd:=sub_pos.mpr (ajc.trans (pui.trans hz))
+ exact le_of_eq (by norm_num;field_simp)
+theorem puc.hLi(q:puc N C z P)(hz:median<z)(hd:dim P≤2):
+  pua N C z P (dim P) median:=by
+ refine⟨q.prime,rfl,le_rfl,hz.le,?_,?_⟩
+ · have hh:=q.small
+   interval_cases he:dim P
+   · exact hh
+   · exact(show age N C P≤value 45000 from hh).trans (by norm_num[fRZ,hGU,value,rat])
+   exact hh
+ intro J hj hl hv
+ have hx:=q.pure J hj hl hv
+ have h₀:=hHz hj hl q.prime.ne_top
+ have hpos:1≤dim J:=by omega
+ interval_cases he:dim J
+ · exact(show age N C J>value 45000 from hx).le.trans' (by norm_num[aS6,hGU,value,rat])
+ · exact hx.le
+ · exact hx.le
+ exact hx.le
+theorem gjv.hLi{F₀:Ideal R}(h:gjv N C i₁ P F₀)(q:puc N C (nUZ j₁) P)
+  (hc:median<value i₁.stop)(hu:value i₁.stop≤nUZ j₁)(hd:dim P≤2):
+  pua N C (nUZ j₁) P (dim P) (hE5 i₁ N C F₀):=by
+ have hq:=q.hLi (hc.trans_le hu) hd
+ refine⟨q.prime,rfl,(h.low hc q hd).le,(h.high hc).trans hu,hq.top,?_⟩
+ intro J hj hl hv
+ have h₀:=hq.above J hj hl hv
+ by_cases he:dim J=3
+ · rw[he]
+   have hh:=h.least J hj he hl.le
+   change hE5 i₁ N C F₀≤_
+   unfold hE5;split<;>rename_i hn
+   · rwa[ite_eq_left hn] at hh
+   rw[ite_eq_right hn] at hh
+   exact max_le (pui.le.trans (q.over 3 (by decide) J hj hl he)) hh
+ interval_cases hh:dim J<;>first | exact h₀ | omega
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{i₁ j₁:Bin}{τ x m₀ b₀:ℚ}
+def pqB(Γ:Finset K)(cut:K→Ideal R):=Γ.filter fun z=>dim (cut z)=0
+theorem Regular.rUl{p₁:ℚ}(q:Regular N C i₁ j₁ g w₀ Γ Δ cut)
+  (ss:baH N G C E rows)(hsTime:value i₁.stop<nUZ j₁)
+  (hb₀:house*E^3/(hGU*hHU*median*nUZ j₁)≤b₀)
+  (hb₁:2*(house*E^2*710000000/(nUZ j₁-hGU))≤b₀)
+  (hm:nUZ j₁< m₀)(hu:m₀<value M)
+  (hc:p₁*aae.scale≤b₀*((m₀-nUZ j₁)/m₀))
+  (hmax:b₀*(1673/10000)≤x*aae.scale*(m₀-nUZ j₁+1673/10000*nUZ j₁)):
+  ((pqB Γ cut).card:ℚ)+nX0 (hGd Δ cut)
+   (fun i=>hE5 i₁ N C (hFq N C i₁ i)) +
+   p₁*aae.scale*(∑i∈(divisors Γ cut).image cut,rUR E i)≤x*aae.scale:=by
+ have hz:median<nUZ j₁:=q.time.trans hsTime
+ let picks₀:=(pqB Γ cut).image cut
+ let picks₁:=nXY (hGd Δ cut)
+ let t':=fun i=>hE5 i₁ N C (hFq N C i₁ i)
+ let ω:=fun i=>if dim i=0 then median else t' i
+ have hs (v) (hv:v∈pqB Γ cut):cut v=bhv g w₀ v:=by
+  obtain⟨h,h'⟩:=mem_filter.mp hv
+  exact hJX (q.has v h).prime (ptB g w₀ v).ne_top (q.pw1 v h)
+   (by rw[h'];exact Nat.zero_le _)
+ have hx (i) (hi:i∈picks₀):puc N C (nUZ j₁) i∧dim i=0∧dQI i:=by
+  obtain⟨v,hv,rfl⟩:=mem_image.mp hi
+  obtain⟨h,h'⟩:=mem_filter.mp hv
+  exact⟨q.has v h,h',by rw[hs v hv];exact pw3 ..⟩
+ have hy (i) (hi:i∈picks₁):puc N C (nUZ j₁) i∧dim i=1∧dQI i∧pua N C (nUZ j₁) i 1 (t' i):=by
+  have hv:i∈hGd Δ cut:=(mem_filter.mp hi).1
+  obtain⟨h₀,hd,hu,hc⟩:=q.kid hv
+  have hb:=(mem_filter.mp hi).2
+  unfold nX8 at hb
+  have hi₁:dim i=1:=by omega
+  have hline:Line i:=by
+   rcases hc with hl|hl
+   · exact hl.2
+   have:=hl.2.size
+   omega
+  have hl:=(hFo N C i₁ i).hLi h₀ q.time hsTime.le hu
+  rw[hi₁] at hl
+  exact⟨h₀,hi₁,hline.asH,hl⟩
+ have pick (i) (hi:i∈picks₀ ∪ picks₁):puc N C (nUZ j₁) i∧dim i≤1∧dQI i ∧
+   pua N C (nUZ j₁) i (dim i) (ω i):=by
+  dsimp only[ω]
+  rcases mem_union.mp hi with h|h
+  · obtain⟨hp,hd,hl⟩:=hx i h
+    rw[ite_eq_left hd]
+    exact⟨hp,by omega,hl,hp.hLi hz (by omega)⟩
+  obtain⟨hp,hd,hl,ht⟩:=hy i h
+  rw[hd,ite_eq_right (by decide:¬(1:ℕ)=0)]
+  exact⟨hp,le_rfl,hl,ht⟩
+ let divs:=(divisors Γ cut).image cut
+ have hv (i) (hi:i∈divs):puc N C (nUZ j₁) i∧dim i=4:=by
+  obtain⟨v,hv,rfl⟩:=mem_image.mp hi
+  obtain⟨h,h'⟩:=mem_filter.mp hv
+  exact⟨q.has v h,h'⟩
+ have ha (i) (hi:i∈picks₀ ∪ picks₁):dim i≠4:=by
+  have:=(pick i hi).2.1
+  omega
+ have hd:Disjoint (picks₀ ∪ picks₁) divs:=
+  disjoint_left.mpr (fun i hi hj=>ha i hi (hv i hj).2)
+ have hh:=rUQ (I₀:=(picks₀ ∪ picks₁) ∪ divs) (ω:=ω) ss hz hm hu
+  (fun i hi=>(mem_union.mp hi).elim (fun h=>(pick i h).1) (fun h=>(hv i h).1))
+  (fun i hi hn=>(pick i ((mem_union.mp hi).resolve_right (fun h=>hn (hv i h).2))).2)
+ have nHK (u w:Ideal R→ℚ):
+   (∑i∈(picks₀ ∪ picks₁) ∪ divs,if dim i=4 then u i else w i) =
+   (∑i∈picks₀ ∪ picks₁,w i) + ∑i∈divs,u i:=by
+  rw[sum_union hd]
+  exact congrArg₂ (· + ·) (sum_congr rfl fun i hi=>if_neg (ha i hi))
+   (sum_congr rfl fun i hi=>if_pos (hv i hi).2)
+ rw[nHK (fun _=>0) (fun i=>rUT (nUZ j₁) E i (dim i) (ω i)),
+  nHK (rUR E) (fun _=>0),sum_const_zero,sum_const_zero,zero_add,add_zero] at hh
+ have hx':0<nUZ j₁:=pus.trans (ajc.trans (pui.trans hz))
+ have hn:0≤b₀:=le_trans (div_nonneg (mul_nonneg rPY.le (pow_nonneg ss.scale.aaS.le _))
+  (puA hz (le_refl median) 0).le) hb₀
+ have hb:b₀*((∑i∈picks₀ ∪ picks₁,rUT (nUZ j₁) E i (dim i) (ω i))+
+    ((m₀-nUZ j₁)/m₀)*∑i∈divs,rUR E i)≤x*aae.scale:=by
+  apply le_of_mul_le_mul_right _ (show 0< m₀-nUZ j₁+1673/10000*nUZ j₁ from
+   add_pos (sub_pos.mpr hm) (by positivity))
+  linarith only[hmax,mul_le_mul_of_nonneg_left hh hn]
+ have hdis:Disjoint picks₀ picks₁:=by
+  refine disjoint_left.mpr fun i hi hj=> ?_
+  have h:=(hx i hi).2.1
+  have h':=(hy i hj).2.1
+  omega
+ have hcard:picks₀.card=(pqB Γ cut).card:=by
+  apply card_image_of_injOn
+  intro i hi j hj he
+  rw[hs i hi,hs j hj] at he
+  exact bhw g w₀ he
+ rw[mul_add,mul_sum,←mul_assoc] at hb
+ refine le_trans (add_le_add ?_ (mul_le_mul_of_nonneg_right hc
+  (sum_nonneg (s:=divs) (fun i _=>show 0≤rUR E i from rUS ss.scale.aaS)))) hb
+ rw[sum_union hdis]
+ refine add_le_add ?_ ?_
+ · rw[←hcard,show(picks₀.card:ℚ)= ∑_∈picks₀,(1:ℚ) by simp]
+   refine sum_le_sum fun i hi=> ?_
+   have hd:=(hx i hi).2.1
+   rw[show ω i=median by exact ite_eq_left hd,hd]
+   exact rUV ss.scale.aaS hz (hx i hi).1.prime hb₀
+ unfold nX0
+ refine sum_le_sum fun i hi=> ?_
+ obtain⟨_,hd,_,hl⟩:=hy i hi
+ rw[show ω i=t' i by exact ite_eq_right (by omega),hd]
+ exact rUU ss.scale.aaS hz hb₁ hd hl.lower
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{i₁ j₁:Bin}{τ x m₀ b₀:ℚ}
+def rYk(N:Net Ω (Fin 5))(C:ℕ)(P:Ideal R):=
+ P≠ ⊥ ∧ ¬ Parent P (hGo P)
+def dNL(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(Γ:Finset K)(cut:K→Ideal R):=
+ Γ.filter fun z=>rYk N C (aSG N C i₁ cut z)
+def pxN(Γ:Finset K)(cut:K→Ideal R):=
+ Γ.filter fun z=>dim (cut z)=1∧ ¬Line (cut z)
+def rYl(Γ:Finset K)(cut:K→Ideal R):=
+ Γ.filter fun z=>dim (cut z)=2∧ ¬hEX (cut z)
+def kR7(N:Net Ω (Fin 5))(C:ℕ)(i₁:Bin)(Γ:Finset K)(cut:K→Ideal R):=
+ Γ.filter fun z=>rYh N C i₁ (cut z)
+def rSq(P:Ideal R):ℚ:=
+ if psy P then 371882391*rON P 3 else 6700000*rON P 3
+theorem Assignment.keep(sel:Assignment N C (nUZ j₁) g w₀ Γ cut)
+  (hc:median<value i₁.stop):Regular N C i₁ j₁ g w₀ Γ (kR7 N C i₁ Γ cut) cut:=
+ ⟨sel,hc,Finset.filter_subset ..,fun _ h=>(mem_filter.mp h).2⟩
+theorem Assignment.cover(sel:Assignment N C (nUZ j₁) g w₀ Γ cut)(i₁:Bin):(Γ.card:ℚ)≤(kR7 N C i₁ Γ cut).card+(Section.divisors Γ cut).card +
+  (dNL N C i₁ Γ cut).card+(pqB Γ cut).card +
+  (pxN Γ cut).card+((rYl Γ cut).card:ℚ):=by
+ have hc:Γ⊆kR7 N C i₁ Γ cut ∪ (Section.divisors Γ cut ∪ (dNL N C i₁ Γ cut ∪
+   (pqB Γ cut ∪ (pxN Γ cut ∪ rYl Γ cut)))):=by
+  intro z hz
+  simp only[kR7,Section.divisors,dNL,pqB,pxN,rYl,mem_union,mem_filter,hz,true_and]
+  by_cases ht:dim (cut z)=4
+  · exact .inr (.inl ht)
+  by_cases hb:rYk N C (aSG N C i₁ cut z)
+  · exact .inr (.inr (.inl hb))
+  by_cases h₀:dim (cut z)=0
+  · exact .inr (.inr (.inr (.inl h₀)))
+  by_cases hl:dim (cut z)=1∧ ¬Line (cut z)
+  · exact .inr (.inr (.inr (.inr (.inl hl))))
+  by_cases hs:dim (cut z)=2∧ ¬hEX (cut z)
+  · exact .inr (.inr (.inr (.inr (.inr hs))))
+  have h₅:=(sel.has z hz).proper
+  left
+  refine⟨by omega,by omega,?_,fun he=>Classical.byContradiction fun h=>hb ⟨he,h⟩⟩
+  intro hd
+  have hh:dim (cut z)=1∨dim (cut z)=2:=by omega
+  rcases hh with hh|hh
+  · exact .inl ⟨by rw[nX8,hh],Classical.byContradiction fun h=>hl ⟨hh,h⟩⟩
+  exact .inr ⟨by rw[nX8,hh],Classical.byContradiction fun h=>hs ⟨hh,h⟩⟩
+ have hu:=Finset.card_le_card hc
+ have hv:Γ.card≤(kR7 N C i₁ Γ cut).card+((Section.divisors Γ cut).card +
+   ((dNL N C i₁ Γ cut).card+((pqB Γ cut).card +
+   ((pxN Γ cut).card+(rYl Γ cut).card)))):=by
+  apply le_trans hu
+  iterate 4
+   apply le_trans (card_union_le _ _)
+   apply Nat.add_le_add_left
+  exact card_union_le _ _
+ simp only[←add_assoc] at hv
+ exact_mod_cast hv
+theorem Assignment.rUn(sel:Assignment N C (nUZ j₁) g w₀ Γ cut)
+  (ss:baH N G C E rows)(hg:value i₁.stop≤nUZ j₁)
+  (hd:∀P:Ideal R,adJ N C (nUZ j₁) (value i₁.stop) P→(¬∃axis,Parent P axis) →
+   ∀Δ⊆Γ,On g w₀ P Δ→(Δ.card:ℚ)≤rSq P)
+  (hm:nUZ j₁< m₀)(hu:m₀<value M)
+  {u w:ℚ}(hp:0≤u)
+  (hq:371882391*(house*E)≤u*aae.scale*(nUZ j₁-value i₁.stop))
+  (hr:6700000*(house*E^2)≤u*aae.scale*(nUZ j₁-value i₁.stop))
+  (hc:w≤u*((m₀-nUZ j₁)/(m₀-value i₁.stop)))
+  (hx:u*(1673/10000)≤x*(m₀-nUZ j₁+1673/10000*(nUZ j₁-value i₁.stop))):
+  ((dNL N C i₁ Γ cut).card:ℚ) +
+   w*aae.scale*(∑i∈(Section.divisors Γ cut).image cut,rUR E i)≤x*aae.scale:=by
+ let B₀:=dNL N C i₁ Γ cut
+ let R₀:=B₀.image (aSG N C i₁ cut)
+ have hh (P) (hP:P∈R₀):adJ N C (nUZ j₁) (value i₁.stop) P∧ ¬∃axis,Parent P axis:=by
+  obtain⟨z,hz,rfl⟩:=mem_image.mp hP
+  obtain⟨hz,hne,hbad⟩:=mem_filter.mp hz
+  have h₀:=hFo N C i₁ (cut z)
+  obtain⟨hp,hd,hv⟩:=h₀.real hne
+  refine⟨⟨hp,hd,hv,?_⟩,?_⟩
+  · intro J hj hJ he
+    have h:=(sel.has z hz).pure J hj (hJ.trans_le h₀.cover) (by omega)
+    rw[he] at h
+    exact h
+  rintro ⟨axis,h⟩
+  exact hbad (by rw[h.pwW];exact h)
+ let V₀:=(Section.divisors Γ cut).image cut
+ have hv (i) (hi:i∈V₀):puc N C (nUZ j₁) i∧dim i=4:=by
+  obtain⟨v,hv,rfl⟩:=mem_image.mp hi
+  obtain⟨h,h'⟩:=mem_filter.mp hv
+  exact⟨sel.has v h,h'⟩
+ have hh':=speed ss (by unfold value rat;positivity) hg hm hu (fun i hi=>(hh i hi).1) hv
+ have hs:0≤aae.scale:=by norm_num[aae.scale]
+ have he:u*aae.scale*((∑i∈R₀,rSr (psD i) E i 3*(nUZ j₁-value i₁.stop))+
+   ((m₀-nUZ j₁)/(m₀-value i₁.stop))*∑i∈V₀,rUR E i)≤x*aae.scale:=by
+  apply le_of_mul_le_mul_right _ (show 0< m₀-nUZ j₁+1673/10000*(nUZ j₁-value i₁.stop) from
+   add_pos_of_pos_of_nonneg (sub_pos.mpr hm) (mul_nonneg (by norm_num) (sub_nonneg.mpr hg)))
+  linarith only[mul_le_mul_of_nonneg_left hh' (mul_nonneg hp hs),mul_le_mul_of_nonneg_right hx hs]
+ rw[mul_add,mul_sum] at he
+ refine le_trans (add_le_add ?_ ?_) he
+ swap
+ ·
+  rw[←mul_assoc]
+  apply mul_le_mul_of_nonneg_right _ (sum_nonneg (s:=V₀) (fun _ _=>rUS ss.scale.aaS))
+  linarith only[mul_le_mul_of_nonneg_right hc hs]
+ rw[←pwY (I₀:=R₀) B₀ (aSG N C i₁ cut) (fun i hi=>mem_image_of_mem _ hi)]
+ refine le_trans (b:=∑i∈R₀,rSq i) (sum_le_sum ?_) (sum_le_sum ?_)
+ ·
+  intro P hP
+  refine hd P (hh P hP).1 (hh P hP).2 _ ?_ ?_
+  · exact fun _ hz=>(mem_filter.mp (hGb.mp hz).1).1
+  intro z hz f hf
+  obtain⟨hz,he⟩:=hGb.mp hz
+  rw[←he] at hf
+  exact sel.pw1 z (mem_filter.mp hz).1 ((hFo N C i₁ (cut z)).cover hf)
+ let y:=u*aae.scale
+ intro i hi
+ rw[rSr,div_mul_eq_mul_div (rON i 3),mul_div_assoc' y]
+ apply(le_div_iff₀ (mul_pos rPY (pow_pos ss.scale.aaS _))).mpr
+ have ha:=rYj i 3
+ have ht₁:=mul_le_mul_of_nonneg_left hq ha
+ have ht₀:=mul_le_mul_of_nonneg_left hr ha
+ by_cases hv':psy i <;>
+  norm_num[psD,hv',rSq,y]<;>linarith only[ht₁,ht₀]
+end ahk.Certificate.a9e.Section
+end
+end
+section
+section
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+theorem rSP(a:ℕ)(ha:a≤14448):standard (Fin 5) Ω^a≤rPC:=by
+ rw[rPD]
+ intro f hf
+ rw[MvPolynomial.mem_restrictTotalDegree,MvPolynomial.totalDegree] at hf
+ rw[rPC,fy4,ba8,MvPolynomial.mem_restrictSupport_iff]
+ intro m hm
+ have hh:=(Finset.sup_le_iff.mp hf) m hm
+ rw[Finsupp.sum_fintype _ _ (fun _=>rfl),Fin.sum_univ_five] at hh
+ change m 0+m 1+m 2≤88024∧m 1+2*m 2≤28896∧_
+ refine⟨by omega,by omega,?_⟩
+ intro i
+ fin_cases i
+ · change m 3≤3119999+1;omega
+ change m 4≤276799+1;omega
+theorem rSK{a:ℕ}(P:Ideal R)(h:standard (Fin 5) Ω^a≤rPC):
+  (a:ℚ)^dim P*deg P (standard (Fin 5) Ω)≤deg P rPC:=by
+ rw[←deg_pow (ptD _ _)]
+ exact k1V P ((ptD _ _).pow a) (hFj slots Ω baw.avW.baD.aEO) h
+theorem rYE(hp:P.IsPrime)(hd:dim P=d):
+  (14448/88024:ℚ)^d*deg P (standard (Fin 5) Ω)≤rON P d:=by
+ have h:=rSK P (rSP 14448 le_rfl)
+ rw[hd] at h
+ rw[div_pow,div_mul_eq_mul_div,rON]
+ exact div_le_div_of_nonneg_right h (by positivity)
+theorem rSm(hp:P.IsPrime)(hd:dim P=d):
+  (14448/88024:ℚ)^d≤rON P d:=by
+ let D:=standard (Fin 5) Ω
+ have hh:0<deg P D:=pta hp.ne_top (ptD ..) (ptC _ _)
+ have h:1≤deg P D:=by
+  unfold deg mixed at hh ⊢
+  have hcast:(0:ℤ)<symbol P (List.replicate (dim P) D):=by exact_mod_cast hh
+  exact_mod_cast (show(1:ℤ)≤ symbol P (List.replicate (dim P) D) by omega)
+ exact le_trans (le_mul_of_one_le_right (by positivity) h) (rYE hp hd)
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace baw.baA
+open Module Finset MvPolynomial abk.Geometry
+open scoped Classical Pointwise
+variable{K E L ι σ κ:Type} [Field K][Field E][Field L][Algebra K E][Algebra K L]
+ [Algebra E L][IsScalarTower K E L][Fintype ι][Fintype κ][Fintype σ]
+local notation "R" => MvPolynomial ι K
+local notation "S" => MvPolynomial σ K
+variable{A:Submodule K (MvPolynomial ι K)}{U:κ→ Submodule K (MvPolynomial ι K)}
+variable{l:List (Submodule K (MvPolynomial ι K))}
+variable{θ:MvPolynomial ι K →ₐ[K] E}{δ:MvPolynomial σ K →ₐ[K] L}
+variable{π:MvPolynomial ι K →ₐ[K] MvPolynomial σ K}
+variable{I:Ideal (MvPolynomial ι K)}{J:Ideal (MvPolynomial σ K)}
+open scoped nonZeroDivisors
+variable{n p:ℕ}{j:σ}
+section
+def rOK(π:R →ₐ[K] S)(J:Ideal S)(n:ℕ)(j:σ):Prop:=
+ ∀r:Fin n→R,(∑i,π (r i)*MvPolynomial.X j^i.val)∈J→ ∀i,π (r i)∈J
+theorem rOK.indep(hp:rOK π (RingHom.ker δ) n j)
+  (hm:rYD θ)(h:δ.comp π=rYG θ L):
+  LinearIndependent E (fun i:Fin n=>δ (MvPolynomial.X j)^i.val):=by
+ rw[Fintype.linearIndependent_iff]
+ intro c hc i
+ choose a b hb ha using fun i=>hm (c i)
+ let D:= ∏i,b i
+ let f:=fun i=>a i * ∏j∈univ.erase i,b j
+ have hn:θ D≠0:=by
+  unfold D;rw[map_prod];exact prod_ne_zero_iff.mpr fun i _=>hb i
+ have hh (i):θ (f i)=θ D*c i:=by
+  have hx:b i*(∏j∈univ.erase i,b j)=D:=mul_prod_erase _ b (mem_univ _)
+  rw[←ha i,←hx,map_mul]
+  rw[map_mul]
+  field_simp [hb i]
+ have hv (i):δ (π (f i))=algebraMap E L (θ D*c i):=by
+  rw[←hh,←AlgHom.comp_apply,h]
+  rfl
+ have ht:(∑i,π (f i)*MvPolynomial.X j^i.val)∈RingHom.ker δ:=by
+  rw[RingHom.mem_ker,map_sum]
+  simp only[Algebra.smul_def] at hc
+  simp only[map_mul,hv,map_pow,mul_assoc]
+  rw[←mul_sum]
+  exact mul_eq_zero_of_right _ hc
+ have hz:=RingHom.mem_ker.mp (hp f ht i)
+ change δ (π (f i))=0 at hz
+ rw[hv] at hz
+ exact(mul_eq_zero.mp ((map_eq_zero_iff _ (algebraMap E L).injective).mp hz)).resolve_left hn
+theorem rOK.size(hp:rOK π (RingHom.ker δ) n j)
+  (hm:rYD θ)(h:δ.comp π=rYG θ L){m:ℕ}(he:n≤ m):
+  n≤rYH E δ m:=by
+ have:=((ptD σ K).pow m).2
+ let U := «over» E ((standard σ K ^ m : Submodule K S).map δ.toLinearMap)
+ have hu (i:Fin n):δ (MvPolynomial.X j)^i.val∈U:=by
+  apply rYJ
+  refine⟨MvPolynomial.X j^i.val,?_,map_pow δ _ _⟩
+  change MvPolynomial.X j^i.val∈standard σ K^m
+  rw[rPD,mem_restrictTotalDegree]
+  exact((totalDegree_pow _ _).trans (by simpa using (i.isLt.le.trans he)))
+ haveI:Module.Finite E U:=by unfold U;infer_instance
+ simpa[rYH,U] using ((hp.indep hm h).codRestrict U hu).fintype_card_le_finrank
+end
+section
+variable[Infinite K]
+theorem rYM(hm:rYD θ)(h:δ.comp π=rYG θ L)
+  (hd:dim (RingHom.ker δ)=dim (RingHom.ker θ))(hfree:rOK π (RingHom.ker δ) n j):
+  ∃d:ℕ,n≤d∧ ∀l:List (Submodule K R),hEW l →
+   dim (RingHom.ker θ)≤l.length →
+   mixed (RingHom.ker δ) (l.map (carry π))=(d:ℚ)*mixed (RingHom.ker θ) l:=by
+ let I:=RingHom.ker θ
+ let p:=List.replicate (dim I) (standard ι K)
+ have hp:hEW p:=hEW.replicate (ptD _ _) _
+ have hq:dim (RingHom.ker θ)≤p.length:=(List.length_replicate ..).ge
+ have hpos:0<mixed I p:=pta (RingHom.ker_isPrime θ).ne_top
+  (ptD _ _) (ptC _ _)
+ obtain⟨r,hr⟩:=horizontal hm h hp (hd.le.trans hq) hq
+ refine⟨rYH E δ (r+n),hfree.size hm h (Nat.le_add_left ..),?_⟩
+ intro l hl hd'
+ obtain⟨s,hs⟩:=horizontal hm h hl (hd.le.trans hd') hd'
+ have he:=(hr (r+n+s) (by omega)).symm.trans (hr (r+n) (Nat.le_add_right ..))
+ rw[hs (r+n+s) (by omega),mul_right_cancel₀ hpos.ne' he]
+theorem rPq(hj:J.IsPrime)
+  (π:R →ₐ[K] S)(hd:dim J=dim (J.comap π))(hfree:rOK π J n j):
+  ∃d:ℕ,n≤d∧ ∀l:List (Submodule K R),hEW l →
+   dim (J.comap π)≤l.length →
+   mixed J (l.map (carry π))=(d:ℚ)*mixed (J.comap π) l:=by
+ let I:=J.comap π
+ let:I.IsPrime:=hj.comap π
+ let L:=FractionRing (S ⧸ J)
+ let E:=FractionRing (R ⧸ I)
+ let ψ:=(bb3 J).comp π
+ have he:RingHom.ker ψ=I:=congrArg (fun Q:Ideal S=>Q.comap π) (bb6 J)
+ let g:=Ideal.Quotient.liftₐ I ψ (fun x hx=>show x∈RingHom.ker ψ by rw[he];exact hx)
+ have hg:Function.Injective g:=by
+  apply(injective_iff_map_eq_zero _).mpr
+  intro x hx
+  obtain⟨a,rfl⟩:=Ideal.Quotient.mk_surjective x
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr (by rw[←he];exact hx)
+ let u:E →ₐ[K] L:=IsFractionRing.liftAlgHom hg
+ let:Algebra E L:=u.toRingHom.toAlgebra
+ let:IsScalarTower K E L:=IsScalarTower.of_algebraMap_eq fun x=>(u.commutes x).symm
+ have h:(bb3 J).comp π=rYG (bb3 I) L:=by
+  apply AlgHom.ext
+  intro x
+  change ψ x=u (algebraMap (R ⧸ I) E (Ideal.Quotient.mk I x))
+  rw[show u=IsFractionRing.liftAlgHom hg from rfl,IsFractionRing.liftAlgHom_apply,
+   IsFractionRing.lift_algebraMap]
+  rfl
+ have hh:=rYM (j:=j) (n:=n) (rYI I) h (by rw[bb6,bb6];exact hd)
+  (by rw[bb6];exact hfree)
+ rw[bb6,bb6] at hh
+ exact hh
+end
+section
+theorem rO7[CharP K p](hp:J.IsPrime)(D:Derivation K S S)
+  (hj:D (MvPolynomial.X j)∉J)(hπ:∀r,D (π r)=0)
+  (hD:∀f∈J,D f∈J)(h:n≤p):rOK π J n j:=by
+ induction n with
+ | zero=>exact fun _ _ i=>Fin.elim0 i
+ | succ n ih=>
+  intro r hr i
+  let x:=(MvPolynomial.X j:S)
+  let g:Fin n→R:=fun i=>(i.succ.val:R)*r i.succ
+  have he:D (∑i,π (r i)*x^i.val)=D x*(∑i,π (g i)*x^i.val):=by
+   rw[Fin.sum_univ_succ,map_add,Fin.val_zero,pow_zero,mul_one,hπ,zero_add,map_sum,mul_sum]
+   apply sum_congr rfl
+   intro b _
+   rw[Derivation.leibniz,hπ,Derivation.leibniz_pow,smul_zero,add_zero,smul_eq_mul,
+    nsmul_eq_mul,Fin.val_succ,Nat.add_sub_cancel]
+   unfold g
+   rw[map_mul,map_natCast,Fin.val_succ]
+   ring
+  have hm:=hD _ hr
+  rw[he] at hm
+  have ht:=ih (by omega) g ((hp.mem_or_mem hm).resolve_left hj)
+  have hs (v:Fin n):π (r v.succ)∈J:=by
+   have hn:(v.succ.val:K)≠0:=by
+    rw[Ne,CharP.cast_eq_zero_iff K p]
+    exact Nat.not_dvd_of_pos_of_lt (by simp) (v.succ.isLt.trans_le h)
+   have hh:=ht v
+   unfold g at hh
+   rw[map_mul,map_natCast] at hh
+   refine(hp.mem_or_mem hh).resolve_left ?_
+   rw[←map_natCast (algebraMap K S)]
+   exact fun hz=>hp.ne_top (Ideal.eq_top_of_isUnit_mem _ hz
+    ((isUnit_iff_ne_zero.mpr hn).map _))
+  refine Fin.cases ?_ hs i
+  rw[Fin.sum_univ_succ,Fin.val_zero,pow_zero,mul_one] at hr
+  exact(J.add_mem_iff_left (J.sum_mem fun v _=>Ideal.mul_mem_right _ _ (hs v))).mp hr
+theorem rPk{f:ι→σ}(D:Derivation K S S)
+  (hx:∀i,D (MvPolynomial.X (f i))=0)(a:R):
+  D (rename f a)=0:=by
+ induction a using MvPolynomial.induction_on with
+ | C c=>rw[rename_C];exact D.map_algebraMap _
+ | add a b ha hb=>rw[map_add,map_add,ha,hb,add_zero]
+ | mul_X a i ha=>rw[map_mul,rename_X,Derivation.leibniz,hx,ha,smul_zero,smul_zero,add_zero]
+end
+end baw.baA
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable{j₀:Fin 5}{S₀:Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+section
+theorem rPl(h:¬ psy P)(hf:F∈P):pderiv 3 F∈P∧pderiv 4 F∈P:=
+ ⟨Classical.byContradiction fun h'=>h ⟨F,hf,Or.inl h'⟩,Classical.byContradiction fun h'=>h ⟨F,hf,Or.inr h'⟩⟩
+theorem rYN (hp : P.IsPrime) (h : ¬dQI P) :
+    ∃ D : Derivation Ω R R, (∀ f ∈ P, D f ∈ P) ∧
+      (∀ i, D (MvPolynomial.X (rqG slots i)) = 0) ∧ ∃ j, D (MvPolynomial.X j) ∉ P := by
+  by_cases hh : psy P
+  · obtain ⟨F,hF,h'⟩ := hh
+    let D : Derivation Ω R R := (pderiv 3 F) • pderiv 4 - (pderiv 4 F) • pderiv 3
+    have he (i : Fin 5) : D (MvPolynomial.X i) = pderiv 3 F * pderiv 4 (MvPolynomial.X i : R) -
+        pderiv 4 F * pderiv 3 (MvPolynomial.X i : R) := rfl
+    refine ⟨D,fun f hf => Classical.byContradiction fun hn => h ⟨F,hF,f,hf,hn⟩,?_,?_⟩
+    · intro i
+      rw [he,pderiv_X_of_ne (show rqG slots i ≠ 4 by fin_cases i <;> decide),
+        pderiv_X_of_ne (show rqG slots i ≠ 3 by fin_cases i <;> decide),mul_zero,mul_zero,sub_zero]
+    rcases h' with h'|h'
+    · exact ⟨4,by rw [he,pderiv_X_self,pderiv_X_of_ne (show (4:Fin 5) ≠ 3 by decide)]
+                  simpa using h'⟩
+    exact ⟨3,by rw [he,pderiv_X_self,pderiv_X_of_ne (show (3:Fin 5) ≠ 4 by decide)]
+                simpa using h'⟩
+  refine ⟨pderiv 3,fun f hf => (rPl hh hf).1,fun i =>
+    pderiv_X_of_ne (show rqG slots i ≠ 3 by fin_cases i <;> decide),3,?_⟩
+  rw [pderiv_X_self]
+  exact hp.one_notMem
+theorem rYL(hp:P.IsPrime)(h:¬ dQI P):
+  ∃j,rOK pxe P bb9 j:=by
+ let:CharP Ω bb9:=charP_of_injective_ringHom (algebraMap dVZ Ω).injective bb9
+ obtain⟨D,hd,hv,j,hj⟩:=rYN hp h
+ exact⟨j,rO7 hp D hj (rPk D hv) hd le_rfl⟩
+theorem mnx(hp:P.IsPrime)(h:¬ dQI P)(hd:dim P=dim (psN P)):
+  (bb9:ℚ)*deg (psN P) aoc ≤ deg P «Y» := by
+ obtain⟨j,hj⟩:=rYL hp h
+ obtain⟨a,ha,he⟩:=rPq hp pxe hd hj
+ have hh:=he _ (hEW.replicate rPg (dim P)) (by
+  rw[List.length_replicate];exact hd.ge)
+ rw [List.map_replicate,show carry pxe aoc = «Y» from rPf] at hh
+ rw[deg,deg,hh,hd]
+ exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr ha) (rO6 rPg _)
+end
+section
+def psO(P:Ideal R):=deg (psN P) aoc/88024^(dim (psN P))
+theorem psQ(P:Ideal R):0≤psO P:=
+ div_nonneg (rO6 rPg _) (by positivity)
+theorem psR(hp:P.IsPrime)(hd:dim (psN P)=3):
+  psO P=Dual.V:=by
+ have hz:psN P= ⊥ := (hJX (show(⊥ : Ideal lI2).IsPrime from inferInstance)
+  (hp.comap pxe).ne_top bot_le (by rw[pwB,Fintype.card_fin];exact hd.ge)).symm
+ let V:=ba8 fzd Ω 88021 28892 (adu fy2 aEO)
+ have hn:V≠ ⊥ := by
+  have he:(1:lI2)∈V:=ifk fzd
+  intro h
+  rw[h,Submodule.mem_bot] at he
+  exact one_ne_zero he
+ obtain⟨d,q⟩:=fyJ (E:=fzd) (A:=adu fy2 aEO) MonomialOrder.lex
+  (Fintype.card_fin 3) le_rfl hn le_rfl
+ have he:d 0=fzb 3 (adu fy2 aEO):=q.volume
+ rw[psO,hd,hz,aoc,q.d3a.fyK.2,he,rYF]
+ ring
+theorem rPj : «Y» ≤ rPC := by
+ intro f hf
+ obtain⟨h₁,h₂,h₃⟩:=(ba9 slots).mp hf
+ apply(ba9 slots).mpr
+ exact⟨h₁,h₂,fun i=>(h₃ i).trans (by fin_cases i<;>exact Nat.zero_le _)⟩
+theorem rSu(hp:P.IsPrime)(h:¬dQI P)(hd:dim P=dim (psN P)):
+  (bb9:ℚ)*psO P≤rON P (dim P):=by
+ have hh:=(mnx hp h hd).trans (k1V _ hDM (hFj ..) rPj)
+ rw[rON,psO,←hd,←mul_div_assoc]
+ exact div_le_div_of_nonneg_right hh (by positivity)
+end
+end ahk.Certificate.a9e.Section
+end
+end
+end
+end
+section
+section
+noncomputable section
+namespace baw.nUE
+open MvPolynomial Finset
+open scoped Classical
+variable{k:Type} [Field k]{n i:ℕ}
+local notation "B" => MvPolynomial (Fin n) k
+local notation "A" => MvPolynomial (Fin (n+1)) k
+variable{P:Ideal (MvPolynomial (Fin (n+1)) k)}{F:MvPolynomial (Fin (n+1)) k}
+open baw.baA abk.Geometry Algebra
+variable{I:Ideal (MvPolynomial (Fin n) k)}
+variable{U:Submodule k (MvPolynomial (Fin n) k)}
+section
+abbrev incl(k:Type) [Field k] (n:ℕ):
+  MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin (n+1)) k:=rename Fin.castSucc
+def ga6(I:Ideal B):A →ₐ[k] Polynomial (B ⧸ I):=
+ (Polynomial.mapAlgHom (Ideal.Quotient.mkₐ k I)).comp (roll k n).toAlgHom
+def cyl(I:Ideal B):=RingHom.ker (ga6 I)
+def base(P:Ideal A):=P.comap (incl k n)
+theorem rOT(f:A):ga6 I f=Polynomial.map (Ideal.Quotient.mk I) (roll k n f):=rfl
+theorem rO5(hp:I.IsPrime):(cyl I).IsPrime:=RingHom.ker_isPrime _
+theorem rO3(f:A):f∈cyl I↔ ∀i,(roll k n f).coeff i∈I:=by
+ rw[cyl,RingHom.mem_ker,rOT,Polynomial.ext_iff]
+ simp only[Polynomial.coeff_zero,Polynomial.coeff_map,Ideal.Quotient.eq_zero_iff_mem]
+theorem ao3(hp:I.IsPrime):dim (cyl I)=dim I+1:=by
+ have hs:Function.Surjective (ga6 I):=(Polynomial.map_surjective (Ideal.Quotient.mk I)
+  Ideal.Quotient.mk_surjective).comp (roll k n).surjective
+ have he := AlgEquiv.trdeg_eq (R:=k) («A»:=A ⧸ cyl I) (A':=Polynomial (B ⧸ I))
+  (Ideal.quotientKerAlgEquivOfSurjective (f:=ga6 I) hs)
+ rw [←trdeg_add_eq k (B ⧸ I) («A»:=Polynomial (B ⧸ I)),Polynomial.trdeg_of_isDomain,rPr hp,
+  rPr (rO5 hp)] at he
+ exact_mod_cast he
+theorem rPu:roll k n (MvPolynomial.X (Fin.last n))=Polynomial.X:=by
+ rw[rPv,rename_X,finRotate_last,finSuccEquiv_X_zero]
+theorem rO1(P:Ideal A):cyl (base P)≤P:=by
+ intro f hf
+ have hh:=(rO3 f).mp hf
+ have he:f= ∑i∈(roll k n f).support,
+   incl k n ((roll k n f).coeff i)*MvPolynomial.X (Fin.last n)^i:=by
+  apply(roll k n).injective
+  rw[map_sum]
+  simp only[map_mul,map_pow,rPu,incl,rPx]
+  exact Polynomial.as_sum_support_C_mul_X_pow _
+ rw[he]
+ exact P.sum_mem (fun i _=>Ideal.mul_mem_right _ _ (hh i))
+theorem fQz(hp:P.IsPrime):dim P≤dim (base P)+1:=
+ (ptc (rO1 P)).trans_eq (ao3 (hp.comap (incl k n)))
+theorem rO4(hp:P.IsPrime)(hd:dim (base P)<dim P):cyl (base P)=P:=
+ hJX (rO5 (hp.comap _)) hp.ne_top (rO1 P)
+  (by rw[ao3 (I:=base P) (hp.comap (incl k n))];exact hd)
+end
+section
+local notation "tₓ" => (MvPolynomial.X (Fin.last n) : A)
+section
+theorem rOV(I:Ideal B):Function.Surjective (ga6 I):=
+ (Polynomial.map_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective).comp
+  (roll k n).surjective
+theorem rOW(I:Ideal B):ga6 I tₓ=Polynomial.X:=by
+ rw[rOT,rPu,Polynomial.map_X]
+theorem rOU(I:Ideal B)(f:B):
+  ga6 I (incl k n f)=Polynomial.C (Ideal.Quotient.mk I f):=by
+ rw[rOT,incl,rPx,Polynomial.map_C]
+theorem rO0(I:Ideal B):base (cyl I)=I:=by
+ ext f
+ rw[base,Ideal.mem_comap,cyl,RingHom.mem_ker,rOU,Polynomial.C_eq_zero,
+  Ideal.Quotient.eq_zero_iff_mem]
+def rOO(I:Ideal B):A →ₐ[k] B ⧸ I:=
+ ((Polynomial.aeval 0).restrictScalars k).comp (ga6 I)
+theorem rOS(I:Ideal B)(f:A):
+  rOO I f=Polynomial.eval 0 (ga6 I f):=rfl
+theorem rOP(I:Ideal B):base (RingHom.ker (rOO I))=I:=by
+ ext f
+ rw[base,Ideal.mem_comap,RingHom.mem_ker,rOS,rOU,
+  Polynomial.eval_C,Ideal.Quotient.eq_zero_iff_mem]
+theorem rOQ(I:Ideal B):cyl I⊔Ideal.span {tₓ}=RingHom.ker (rOO I):=by
+ apply le_antisymm
+ · apply sup_le
+   · intro f hf
+     have hh:ga6 I f=0:=hf
+     rw[RingHom.mem_ker,rOS,hh,Polynomial.eval_zero]
+   rw[Ideal.span_singleton_le_iff_mem,RingHom.mem_ker,rOS,rOW,Polynomial.eval_X]
+ intro f hf
+ rw[RingHom.mem_ker,rOS,←Polynomial.coeff_zero_eq_eval_zero] at hf
+ obtain⟨g,hg⟩:=Polynomial.X_dvd_iff.mpr hf
+ obtain⟨u,rfl⟩:=rOV I g
+ have he:f-tₓ*u∈cyl I:=by
+  rw[cyl,RingHom.mem_ker,map_sub,map_mul,rOW,hg,sub_self]
+ exact Submodule.mem_sup.mpr ⟨_,he,_,Ideal.mem_span_singleton.mpr (dvd_mul_right _ _),sub_add_cancel _ _⟩
+theorem rOR(hp:I.IsPrime):dim (RingHom.ker (rOO I))=dim I:=by
+ have hs:Function.Surjective (rOO I):=by
+  intro z
+  obtain⟨y,rfl⟩:=Ideal.Quotient.mk_surjective z
+  exact⟨incl k n y,by rw[rOS,rOU,Polynomial.eval_C]⟩
+ have he := AlgEquiv.trdeg_eq (R:=k) («A»:=A ⧸ RingHom.ker (rOO I)) (A':=B ⧸ I)
+  (Ideal.quotientKerAlgEquivOfSurjective hs)
+ rw[rPr (RingHom.ker_isPrime _),rPr hp] at he
+ exact_mod_cast he
+end
+section
+variable[Infinite k]
+variable{l:List (Submodule k (MvPolynomial (Fin n) k))}
+def ray(k:Type)[Field k](n:ℕ):=j4Q k (MvPolynomial.X (Fin.last n):
+ MvPolynomial (Fin (n+1)) k)
+theorem rO2(hp:I.IsPrime)(hl:hEW l)(hd:dim I≤l.length):
+  mixed I l≤mixed (cyl I) (ray k n :: l.map (carry (incl k n))):=by
+ have ht:tₓ∉cyl I:=by
+  rw[cyl,RingHom.mem_ker,rOW]
+  exact Polynomial.X_ne_zero
+ have hh:NZ (cyl I) tₓ:=fun _ h=>((rO5 hp).mem_or_mem h).resolve_left ht
+ have h₀:hEW (l.map (carry (incl k n))):=by
+  intro B₀ h
+  obtain⟨V,hV,rfl⟩:=List.mem_map.mp h
+  exact rOX _ (hl _ hV)
+ have hx:=hh.keA h₀ (by rw[ao3 hp,List.length_map];omega)
+  (m6V tₓ) (Submodule.subset_span (by simp))
+ rw[rOQ] at hx
+ apply le_trans _ hx
+ obtain⟨a,ha,he⟩:=rPp (RingHom.ker_isPrime (rOO I)) (incl k n)
+  ((rOR hp).trans (congrArg dim (rOP I).symm))
+ have hv:=he l hl ((congrArg dim (rOP I)).le.trans hd)
+ change _=_*mixed (base (RingHom.ker (rOO I))) l at hv
+ rw[rOP] at hv
+ rw[hv]
+ exact le_mul_of_one_le_left (gdM hl hd) (by exact_mod_cast (show 1≤a from ha))
+theorem ao2(hp:P.IsPrime)(he:dim P=dim (base P)+1)
+  (hl:hEW l)(hd:dim (base P)≤l.length):
+  mixed (base P) l≤mixed P (ray k n :: l.map (carry (incl k n))):=by
+ have h:=rO2 (I:=base P) (hp.comap _) hl hd
+ rwa[rO4 hp (by omega)] at h
+end
+end
+end baw.nUE
+namespace ahk.Certificate.a9e.Section
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable{j₀:Fin 5}{S₀:Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+open baw.nUE
+section
+abbrev rOL:=MvPolynomial (Fin 4) Ω
+def rPt(i:Fin 5):Fin 4→Fin 5:= ![0,1,2,i]
+def rPm(i:Fin 5):rOL →ₐ[Ω] R:=rename (rPt i)
+def rPs(i:Fin 5)(P:Ideal R):=P.comap (rPm i)
+def segment(i:Fin 5):=j4Q Ω (MvPolynomial.X i:R)
+theorem rPn(i:Fin 5):
+  (rPm i).comp (incl Ω 3)=pxe:=by
+ ext j:1
+ simp only[rPm,incl,pxe,AlgHom.comp_apply,MvPolynomial.rename_X]
+ fin_cases j<;>rfl
+theorem rPo:rPm 3=incl Ω 4:=by
+ have he:rPt 3=Fin.castSucc:=by funext i;fin_cases i<;>rfl
+ rw[rPm,he]
+theorem rPb(P:Ideal R):rPs 3 P=base (n:=4) P:=by
+ rw[rPs,rPo];rfl
+theorem rO9(P:Ideal R)(i:Fin 5):base (n:=3) (rPs i P)=psN P:=by
+ ext f
+ change (rPm i).comp (incl Ω 3) f∈P↔pxe f∈P
+ rw[rPn]
+theorem rPw(f:rOL):
+  roll Ω 4 (rPm 4 f)=Polynomial.map (incl Ω 3).toRingHom (roll Ω 3 f):=by
+ let h:=(roll Ω 4).toAlgHom.comp (rPm 4)
+ let h':=(Polynomial.mapAlgHom (incl Ω 3)).comp (roll Ω 3).toAlgHom
+ have he:h=h':=by
+  ext i:1
+  change roll Ω 4 (rPm 4 (MvPolynomial.X i)) =
+   Polynomial.map (incl Ω 3).toRingHom (roll Ω 3 (MvPolynomial.X i))
+  induction i using Fin.lastCases with
+  | last=>
+   rw[rPm,MvPolynomial.rename_X,rPu,Polynomial.map_X]
+   exact rPu (n:=4)
+  | cast i=>
+   rw[rPm,MvPolynomial.rename_X]
+   have hh:rPt 4 i.castSucc=i.castSucc.castSucc:=by fin_cases i<;>rfl
+   rw[hh,←MvPolynomial.rename_X,rPx,←MvPolynomial.rename_X,rPx,Polynomial.map_C]
+   rfl
+ exact AlgHom.congr_fun he f
+theorem rPa(hp:P.IsPrime)(hd:dim (rPs 3 P)<dim P):
+  rPs 4 P=cyl (n:=3) (psN P):=by
+ rw[rPb] at hd
+ have hc:=rO4 (n:=4) hp hd
+ ext f
+ rw[rPs,Ideal.mem_comap,rO3]
+ conv_lhs=>rw[←hc]
+ rw[rO3,rPw]
+ simp only[Polynomial.coeff_map,←rO9 P 3,rPb]
+ rfl
+theorem rPi(hp:P.IsPrime)(i:Fin 5):
+  dim (psN P)≤dim (rPs i P)∧dim (rPs i P)≤dim (psN P)+1:=by
+ have h:(rPs i P).IsPrime:=hp.comap _
+ rw[←rO9 P i]
+ exact⟨ie7 _ h,fQz h⟩
+theorem rPB(hp:P.IsPrime)(hd:dim (psN P)<dim P):
+  dim (rPs 3 P)=dim (psN P)+1∨dim (rPs 4 P)=dim (psN P)+1:=by
+ by_cases he:dim (rPs 3 P)<dim P
+ · right;rw[rPa hp he,ao3 (I:=psN P) (hp.comap _)]
+ exact Or.inl (le_antisymm (rPi hp 3).2 (by omega))
+end
+section
+theorem rOZ(i:Fin 5):
+  carry (rPm i) (ray Ω 3)=segment i:=by
+ simp[carry,rPm,ray,j4Q,segment,Submodule.map_span]
+ rfl
+theorem rOY(i:Fin 5):
+  carry (rPm i) (carry (incl Ω 3) aoc) = «Y» := by
+ have h : carry ((rPm i).comp (incl Ω 3)) aoc = «Y» := by
+  rw[rPn];exact rPf
+ rw[carry,carry,←Submodule.map_comp]
+ exact h
+theorem rPd(hp:P.IsPrime)(h:¬psy P)(hs:i₀=3∨i₀=4):
+  ∃j,rOK (rPm i₀) P bb9 j:=by
+ let:CharP Ω bb9:=charP_of_injective_ringHom (algebraMap dVZ Ω).injective bb9
+ rcases hs with rfl | rfl
+ · exact⟨4,rO7 hp (pderiv 4) (by rw[pderiv_X_self];exact hp.one_notMem)
+    (rPk (f:=rPt 3) _ (fun i=>pderiv_X_of_ne (by fin_cases i<;>decide)))
+    (fun _ hf=>(rPl h hf).2) le_rfl⟩
+ exact⟨3,rO7 hp (pderiv 3) (by rw[pderiv_X_self];exact hp.one_notMem)
+   (rPk (f:=rPt 4) _ (fun i=>pderiv_X_of_ne (by fin_cases i<;>decide)))
+   (fun _ hf=>(rPl h hf).1) le_rfl⟩
+theorem lAx(hp:P.IsPrime)(he:dim P=dim (psN P)+1)
+  (hd:dim P=dim (rPs i₀ P))(hs:i₀=3∨i₀=4)
+  (hn:n=1∨(n=bb9∧ ¬ psy P)):
+  (n:ℚ)*deg (psN P) aoc ≤ mixed P (segment i₀::List.replicate (dim (psN P)) «Y») := by
+ have ha:∃a:ℕ,n≤a∧ ∀l:List (Submodule Ω rOL),hEW l →
+   dim (rPs i₀ P)≤l.length →
+   mixed P (l.map (carry (rPm i₀)))=(a:ℚ)*mixed (rPs i₀ P) l:=by
+  rcases hn with rfl | ⟨rfl,hn⟩
+  · exact rPp hp (rPm i₀) hd
+  obtain⟨j,hj⟩:=rPd hp hn hs
+  exact rPq hp _ hd hj
+ obtain⟨a,ha,hm⟩:=ha
+ have hp':(rPs i₀ P).IsPrime:=hp.comap _
+ have hc:=ao2 (n:=3) hp' (by rw[rO9,←hd,he])
+  (hEW.replicate rPg (dim (psN P))) (by rw[rO9,List.length_replicate])
+ rw[rO9,List.map_replicate] at hc
+ have hm':=hm _ ((hEW.replicate (rOX (incl Ω 3) rPg)
+  (dim (psN P))).cons (m6V (MvPolynomial.X (Fin.last 3):rOL))) (by
+   rw[List.length_cons,List.length_replicate,←hd,he])
+ change mixed P ((ray Ω 3::List.replicate (dim (psN P))
+  (carry (incl Ω 3) aoc)).map (carry (rPm i₀)))=_ at hm'
+ rw[List.map_cons,List.map_replicate,rOY,rOZ] at hm'
+ rw[hm']
+ exact mul_le_mul (Nat.cast_le.mpr ha) hc (rO6 rPg _) (by positivity)
+end
+section
+theorem rPh(hk:k≤14448):standard (Fin 3) Ω^k≤aoc:=by
+ rw[rPD]
+ intro f hf
+ rw[MvPolynomial.mem_restrictTotalDegree,MvPolynomial.totalDegree] at hf
+ rw[aoc,fy4,ba8,MvPolynomial.mem_restrictSupport_iff]
+ intro m hm
+ have hh:=(Finset.sup_le_iff.mp hf) m hm
+ rw[Finsupp.sum_fintype _ _ (fun _=>rfl),Fin.sum_univ_three] at hh
+ change m 0+m 1+m 2≤88024∧m 1+2*m 2≤28896∧_
+ exact⟨by omega,by omega,fun i=>Fin.elim0 i⟩
+theorem rPe{J:Ideal lI2}(h:standard (Fin 3) Ω^k≤aoc):
+  (k:ℚ)^dim J*deg J (standard (Fin 3) Ω)≤deg J aoc:=by
+ rw[←deg_pow (ptD ..)]
+ exact k1V _ ((ptD ..).pow k) rPg h
+theorem psP(hp:P.IsPrime):
+  (14448/88024:ℚ)^dim (psN P)≤psO P:=by
+ let D:=standard (Fin 3) Ω
+ have hh:0<deg (psN P) D:=pta
+  (show(psN P).IsPrime from hp.comap _).ne_top (ptD ..) (ptC _ _)
+ have h:1≤deg (psN P) D:=by
+  unfold deg mixed at hh ⊢
+  have hcast:(0:ℤ)<symbol (psN P) (List.replicate (dim (psN P)) D):=by exact_mod_cast hh
+  exact_mod_cast (show(1:ℤ)≤ symbol (psN P) (List.replicate (dim (psN P)) D) by omega)
+ have he:=rPe (J:=psN P) (k:=14448) (rPh le_rfl)
+ rw[psO,div_pow]
+ apply div_le_div_of_nonneg_right _ (by positivity)
+ push_cast at he
+ exact(le_mul_of_one_le_right (by positivity) h).trans he
+theorem rPA(hk:k≤276800)(hs:i₀=3∨i₀=4):segment i₀^k≤rPC:=by
+ have hb (f:R) (a:Fin 2→ℕ) (ha:∀i,a i≤baw.avW.baD.aEO i+1)
+   (hf:f∈ba8 slots Ω 0 0 a):f∈rPC:=by
+  obtain⟨h₁,h₂,h₃⟩:=(ba9 slots).mp hf
+  apply(ba9 slots).mpr
+  exact⟨h₁.trans (by decide),h₂.trans (by decide),fun i=>(h₃ i).trans (ha i)⟩
+ rcases hs with rfl | rfl
+ · rw[segment,←rOM,S,rPy]
+   exact fun f hf=>hb f _ (by intro i;fin_cases i<;>simp[baw.avW.baD.aEO];omega) hf
+ rw[segment,←ps9,T,rPy]
+ exact fun f hf=>hb f _ (by intro i;fin_cases i<;>simp[baw.avW.baD.aEO];omega) hf
+theorem rPz(hk:k≤276800)(hs:i₀=3∨i₀=4)(hd:dim P=d+1):
+  (k:ℚ)*mixed P (segment i₀::List.replicate d «Y») ≤ deg P rPC := by
+ have h₁:=hEW.replicate hDM d
+ have h₂:amg (segment i₀):=m6V _
+ have h₃:amg rPC:=hFj ..
+ have hv:=hJu (I:=P) h₁ (by simp[hd]) (h₂.pow k) h₃ (rPA hk hs)
+ rw[hJv h₁ (by simp[hd]) h₂] at hv
+ rw[deg,hd,List.replicate_succ]
+ refine le_trans hv ?_
+ have h₄:hEW [rPC]:=by simpa[hEW] using h₃
+ have hh:=replicate_mono (I:=P) (n:=d) h₄ (by simp[hd]) hDM h₃ rPj
+ rw[ptn (h₁.cons h₃) (by simp[hd]) (List.perm_append_singleton _ _).symm,
+   ptn ((hEW.replicate h₃ d).cons h₃) (by simp[hd]) (List.perm_append_singleton _ _).symm]
+ exact hh
+end
+section
+theorem qrw(hp:P.IsPrime)(he:dim P=dim (psN P)+1)
+  (hn:n=1∨(n=bb9∧ ¬ psy P)):
+  f8Q.B*(n:ℚ)*psO P≤rON P (dim P):=by
+ have ha (i:Fin 5) (hs:i=3∨i=4) (hd:dim (rPs i P)=dim (psN P)+1):
+   f8Q.B*(n:ℚ)*psO P≤rON P (dim P):=by
+  have hh:=(mul_le_mul_of_nonneg_left (lAx hp he (he.trans hd.symm) hs hn)
+   (show(0:ℚ)≤(276800:ℕ) by norm_num)).trans (rPz (by decide:276800≤276800) hs he)
+  push_cast at hh
+  unfold f8Q.B psO rON
+  rw[he,pow_succ]
+  apply(le_div_iff₀ (by positivity)).mpr
+  convert hh using 1
+  field_simp
+ rcases rPB hp (by omega) with h|h
+ · exact ha 3 (.inl rfl) h
+ exact ha 4 (.inr rfl) h
+/-- In dimension three there are two copies of the chosen segment in
+the linear part of the expansion with one fixed jet factor. -/
+private theorem rPF(hu:amg U)(hv:amg V)(hd:dim P=3)
+  (e : rPC = «Y» * U^k * V^n) (hn : 276800 ≤ n) :
+  (553600:ℚ) * mixed P [V,«Y»,«Y»] ≤ deg P rPC := by
+ have hw:amg rPC:=hFj ..
+ have h₀:=hJu (I:=P) (hDS hw hw) hd.le hDM hw rPj
+ rw[deg,hd]
+ refine le_trans ?_ h₀
+ rw[e,pth hDM (hDM.mul (hu.pow k)) hv hd]
+ have h₁:=gdM (I:=P)
+  ((hDS (hDM.mul (hu.pow k)) hDM).cons (hDM.mul (hu.pow k))) hd.le
+ have h₂:=gdM (I:=P) ((hDS hDM hv).cons hv) hd.le
+ have h₃:=gdM (I:=P) ((hDS hDM hv).cons hu) hd.le
+ have h₄:=gdM (I:=P) ((hDS hDM hv).cons hDM) hd.le
+ have h₅:(553600:ℚ)≤2*(n:ℚ):=by exact_mod_cast (show 553600≤2*n by omega)
+ have he:=ptn (I:=P) ((hDS hDM hDM).cons hv) hd.le
+  ((List.Perm.swap «Y» V [«Y»]).trans ((List.Perm.swap «Y» V []).cons «Y»))
+ rw[he,pto (hDS hDM hv) hd.le hDM hu]
+ linarith only[h₁,mul_nonneg (sq_nonneg (n:ℚ)) h₂,
+  mul_nonneg (show 0≤2*(n:ℚ) by positivity) (mul_nonneg (Nat.cast_nonneg k) h₃),
+  mul_le_mul_of_nonneg_right h₅ h₄]
+private theorem rPE(hs:i₀=3∨i₀=4)(hd:dim P=3):
+  (553600:ℚ) * mixed P [segment i₀,«Y»,«Y»] ≤ deg P rPC := by
+ rcases hs with rfl | rfl
+ · rw[segment,←rOM]
+   exact rPF hGD geD hd
+    (show rPC = «Y» * T^276800 * S^3120000 by rw [rPc,mul_right_comm]) (by decide)
+ rw[segment,←ps9]
+ exact rPF geD hGD hd rPc (by decide)
+theorem rO8(hp:P.IsPrime)(hd:dim P=3)(hj:dim (psN P)=2)
+  (hn:¬ psy P):
+  2*f8Q.B*(bb9:ℚ)*psO P≤rON P 3:=by
+ have he:dim P=dim (psN P)+1:=by omega
+ have ha (i:Fin 5) (hs:i=3∨i=4) (h:dim (rPs i P)=dim (psN P)+1):
+   2*f8Q.B*(bb9:ℚ)*psO P≤rON P 3:=by
+  have hs':=lAx hp he (he.trans h.symm) hs (.inr ⟨rfl,hn⟩)
+  rw[hj] at hs'
+  have h₁:=(mul_le_mul_of_nonneg_left hs' (show(0:ℚ)≤553600 by norm_num)).trans
+   (rPE hs hd)
+  rw[f8Q.B,psO,rON,hj]
+  apply(le_div_iff₀ (by norm_num)).mpr
+  convert h₁ using 1
+  ring
+ rcases rPB hp (by omega) with h|h
+ · exact ha 3 (.inl rfl) h
+ exact ha 4 (.inr rfl) h
+theorem psT(hp:P.IsPrime):
+  dim (psN P)≤dim P∧dim P≤dim (psN P)+2:=by
+ have hh:=fQz (n:=4) hp
+ rw[←rPb] at hh
+ exact⟨ie7 _ hp,by have:=(rPi hp 3).2;omega⟩
+end
+end ahk.Certificate.a9e.Section
+end
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable{j₀:Fin 5}{S₀:Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+open baw.nUE
+section
+theorem rSU(h:NZ P F)(n:ℕ):
+  (P⊔Ideal.span {F^(n+1)}).colon {F}=P⊔Ideal.span {F^n}:=by
+ ext x
+ rw[Submodule.mem_colon_singleton]
+ constructor
+ · intro hx
+   obtain⟨u,hu,v,hv,he⟩:=Submodule.mem_sup.mp hx
+   obtain⟨y,rfl⟩:=Ideal.mem_span_singleton'.mp hv
+   have hu':x-y*F^n∈P:=by
+    apply h
+    rw[show F*(x-y*F^n)=u by rw[pow_succ] at he;linear_combination -he]
+    exact hu
+   simpa using Submodule.add_mem_sup hu' (Ideal.mem_span_singleton'.mpr ⟨y,rfl⟩:y*F^n∈Ideal.span {F^n})
+ intro hx
+ obtain⟨u,hu,v,hv,rfl⟩:=Submodule.mem_sup.mp hx
+ obtain⟨y,rfl⟩:=Ideal.mem_span_singleton'.mp hv
+ rw[smul_eq_mul,add_mul,mul_assoc,←pow_succ]
+ exact Submodule.add_mem_sup (P.mul_mem_right _ hu) (Ideal.mem_span_singleton'.mpr ⟨y,rfl⟩)
+theorem rSW(P:Ideal R)(F:R)(n:ℕ):
+  P⊔Ideal.span {F^(n+1)}⊔Ideal.span {F}=P⊔Ideal.span {F}:=by
+ rw[sup_assoc]
+ congr 1
+ apply sup_eq_right.mpr
+ apply Ideal.span_le.mpr
+ apply Set.singleton_subset_iff.mpr
+ rw[pow_succ]
+ exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self F)
+theorem rSV(hf:NZ P F)(hl:hEW L)(hd:dim P≤L.length+1)(hn:0<n):
+  (n:ℚ)*mixed (P⊔Ideal.span {F}) L≤mixed (P⊔Ideal.span {F^n}) L:=by
+ induction n,hn using Nat.le_induction with
+ | base=>simp
+ | succ n hn ih=>
+  have hh:=rS1 hl ((hf.pow (n+1)).aFO hd) F
+  rw[rSU hf,rSW] at hh
+  have he:mixed (P⊔Ideal.span {F}) L+mixed (P⊔Ideal.span {F^n}) L ≤
+    mixed (P⊔Ideal.span {F^(n+1)}) L:=by
+   unfold mixed
+   exact_mod_cast hh
+  push_cast
+  linarith only[he,ih]
+theorem ptu(hf:NZ P F)(hl:hEW L)(hd:dim P≤L.length+1)
+  (hn:0<n)(h:F^n-H∈P)(hu:amg U)(hv:H∈U):
+  (n:ℚ)*mixed (P⊔Ideal.span {F}) L≤mixed P (U::L):=by
+ have hq:NZ P H:=by
+  intro x hx
+  apply hf.pow n
+  have hx':=P.mul_mem_right x h
+  rw[sub_mul] at hx'
+  simpa using P.add_mem hx' hx
+ have hh:P⊔Ideal.span {F^n}=P⊔Ideal.span {H}:=by
+  apply le_antisymm<;>apply sup_le le_sup_left<;>apply Ideal.span_le.mpr <;>
+   apply Set.singleton_subset_iff.mpr
+  · simpa using Submodule.add_mem_sup h (Ideal.mem_span_singleton_self H)
+  simpa using Submodule.add_mem_sup (P.neg_mem h) (Ideal.mem_span_singleton_self (F^n))
+ refine(rSV hf hl hd hn).trans ?_
+ rw[hh]
+ exact hq.keA hl hd hu hv
+end
+section
+theorem rSY(hp:P≠ ⊤)(hd:dim P=d):
+  (14448/88024:ℚ)^d*deg P (standard (Fin 5) Ω)≤rON P d:=by
+ have h:=rSK P (rSP 14448 le_rfl)
+ rw[hd] at h
+ rw[div_pow,div_mul_eq_mul_div,rON]
+ exact div_le_div_of_nonneg_right h (by positivity)
+theorem rSX(hp:P≠ ⊤)(hd:dim P=d):
+  (14448/88024:ℚ)^d≤rON P d:=by
+ let D:=standard (Fin 5) Ω
+ have hh:0<deg P D:=pta hp (ptD ..) (ptC _ _)
+ have h:1≤deg P D:=by
+  unfold deg mixed at hh ⊢
+  have hcast:(0:ℤ)<symbol P (List.replicate (dim P) D):=by exact_mod_cast hh
+  exact_mod_cast (show(1:ℤ)≤ symbol P (List.replicate (dim P) D) by omega)
+ exact le_trans (le_mul_of_one_le_right (by positivity) h) (rSY hp hd)
+def rPM(U:System)(P:Ideal R)(d:ℕ):=
+ mixed P (U::List.replicate d rPC)/88024^d
+theorem rPN(hu:amg U)(hd:dim P=d+1):0≤rPM U P d:=
+ div_nonneg (gdM ((hEW.replicate (hFj ..) _).cons hu) (by simp[hd]))
+  (by positivity)
+theorem rSs(hp:P.IsPrime)(hd:dim P=d+1)(hs:gdy P 3)
+  (he:geN∈P)(hm:P≤bhv g w₀ z₀):
+  bb9*(14448/88024:ℚ)^d≤rPM T P d:=by
+ let F:=ptx 3 (point g w₀ z₀)
+ let H:=ptx 4 (point g w₀ z₀)
+ have hn:F∉P:=hs _
+ have hf:NZ P F:=fun x h=>(hp.mem_or_mem h).resolve_left hn
+ have h₁:P⊔Ideal.span {F}≤bhv g w₀ z₀:=
+  sup_le hm (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (pty _ _)))
+ have h₂:=ptB g w₀ z₀
+ obtain⟨D₀,h₀,_⟩:=Ideal.exists_minimalPrimes_le h₁
+ have h₃:dim D₀+1=dim P:=MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hn h₀
+ have h₄:dim (P⊔Ideal.span {F})=d:=
+  le_antisymm (hf.aFO hd.le) (le_trans (by omega) (ptc h₀.le))
+ have h₅:=rSX (show P⊔Ideal.span {F}≠ ⊤ from fun e=>h₂.ne_top (top_unique (e ▸ h₁))) h₄
+ have hx:F^bb9-H∈P:=by
+  let:CharP Ω bb9:=charP_of_injective_ringHom (algebraMap dVZ Ω).injective bb9
+  unfold F H ptx
+  rw[sub_pow_char,←map_pow,←(show point g w₀ z₀ 4=point g w₀ z₀ 3^bb9 from d0g g w₀ z₀),show ∀a b c:R,a-b-(c-b)=a-c by intros;ring]
+  exact he
+ have hh:H∈T:=by
+  apply T.sub_mem
+  · rw[ps9];exact Submodule.subset_span (by simp)
+  exact Submodule.one_le.mpr hGD.1 (Submodule.mem_one.mpr ⟨point g w₀ z₀ 4,rfl⟩)
+ have hv:=ptu hf (hEW.replicate (show amg rPC from hFj ..) d)
+  (by simp[hd]) (show 0<bb9 by decide) hx hGD hh
+ refine(mul_le_mul_of_nonneg_left h₅ (Nat.cast_nonneg bb9)).trans ?_
+ rw[rON,deg,h₄,←mul_div_assoc,rPM]
+ exact div_le_div_of_nonneg_right hv (by positivity)
+end
+section
+theorem rSM(hu:amg U)(hv:amg V)(h:rPC=U*V^n)(hd:dim P=d+1):
+  ((n:ℚ)/88024)*rPM V P d≤rON P (d+1):=by
+ have hl:=hEW.replicate (show amg rPC from hFj ..) d
+ have hv':n*mixed P (V::List.replicate d rPC)≤deg P rPC:=by
+  rw[deg,hd,List.replicate_succ]
+  conv_rhs=>arg 2;lhs;rw[h]
+  rw[pto hl (by simp[hd]) hu hv]
+  exact le_add_of_nonneg_left (gdM (hl.cons hu) (by simp[hd]))
+ rw[rPM,rON,pow_succ]
+ convert div_le_div_of_nonneg_right hv' (show(0:ℚ)≤88024^d*88024 by positivity) using 1
+ ring
+theorem rSo(hd:dim P=d+1):
+  f8Q.B*rPM T P d≤rON P (d+1):=by
+ have hh:=rSM (hDM.mul (geD.pow _)) hGD rPc hd
+ push_cast at hh
+ exact hh
+theorem rST : rPC = «Y» * T^276800 * S^3120000 := by
+ rw[rPc,mul_right_comm]
+theorem rSO(hp:P.IsPrime)(hd:dim P=3)(hs:gdy P 3)(hu:amg U):
+  mixed P [S,U,S]=0:=by
+ let:Infinite (Generic 1):=Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
+ have hm:=hE9 fza hp (rSQ hp hs)
+ rw[hd,Fintype.card_fin] at hm
+ have hj:dim (P.map (dIt fza Ω))≤2:=by omega
+ have h₁:=hu.rSJ (Generic 1) (dIt fza Ω)
+ have he:=hJv (l:=[fyZ (Generic 1) (dIt fza Ω) U])
+  (by simpa[hEW] using h₁) hj (ptD (Fin 4) (Generic 1)) 0
+ rw[pow_zero,Nat.cast_zero,zero_mul] at he
+ rw[ptn (I:=P) ((hDS hu geD).cons geD) hd.le ((List.Perm.swap S U []).cons S),
+  rSS hp hs (hDS geD hu) (by simp[hd]),List.map_cons,List.map_cons,
+  List.map_nil,rSI,he]
+end
+section
+theorem ptd(hp:P.IsPrime)(hd:dim P=3)(hs:gdy P 3)
+  (hu:amg U)(n:ℕ):
+  mixed P [S,U*S^n,U*S^n]=mixed P [U,U,S] ∧
+  3*n*mixed P [S,U*S^n,U*S^n]≤mixed P [U*S^n,U*S^n,U*S^n]:=by
+ have hh:=hu.mul (geD.pow n)
+ have h₁:mixed P [U,S,S]=0:=(ptn ((hDS geD geD).cons hu) hd.le
+  (List.Perm.swap S U [S])).trans (rSO hp hd hs hu)
+ have h₃:=gdM (I:=P) ((hDS hu hu).cons hu) hd.le
+ rw[pto (J:=P) (hDS hh hh) hd.le hu geD,
+  pth (J:=P) geD hu geD hd,pth (J:=P) hu hu geD hd,h₁,
+  rSO hp hd hs geD,rSO hp hd hs hu]
+ constructor
+ · ring
+ linarith only[h₃]
+theorem rSp(hp:P.IsPrime)(hd:dim P=3)(hs:gdy P 3):
+  3*f8Q.A*rPM S P 2≤rON P 3 ∧
+  2*f8Q.B*a7k P≤rPM S P 2:=by
+ have hh:=ptd hp hd hs (hDM.mul (hGD.pow 276800)) 3120000
+ rw[←rST] at hh
+ have hh':=hh.1
+ have he:=hh.2
+ have hw : mixed P [«Y»*T^276800,«Y»*T^276800,S] = mixed P [S,«Y»*T^276800,«Y»*T^276800] :=
+  ptn ((hDS (hDM.mul (hGD.pow _)) geD).cons
+   (hDM.mul (hGD.pow _))) hd.le
+   (((List.Perm.swap S _ []).cons _).trans (List.Perm.swap S _ [_]))
+ rw[hw,pth geD hDM hGD hd] at hh'
+ have h₁:=gdM (I:=P) ((hDS hDM geD).cons hDM) hd.le
+ have h₂:=gdM (I:=P) ((hDS geD hGD).cons hGD) hd.le
+ rw[rON,deg,hd,rPM,a7k,f8Q.A,f8Q.B]
+ simp only[List.replicate_succ,List.replicate_zero]
+ push_cast at hh' he
+ constructor<;>linarith only[hh',he,h₁,h₂]
+end
+end ahk.Certificate.a9e.Section
+end
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+section
+variable{b₁ m:ℕ}
+local notation "whole" => AlgHom.id Ω R
+open MvPolynomial (aeval)
+open ahk.Height
+variable{v:K}
+theorem rSZ(h:∀i,ptx i (point g w₀ v)∈J):
+  bhv g w₀ v≤J:=by
+ have he:Ideal.Quotient.mkₐ Ω J =
+   (Algebra.ofId Ω (R ⧸ J)).comp (aeval (R:=Ω) (point g w₀ v)):=by
+  apply MvPolynomial.algHom_ext
+  intro i
+  rw[AlgHom.comp_apply,MvPolynomial.aeval_X]
+  exact Ideal.Quotient.eq.mpr (h i)
+ intro F hF
+ change aeval (R:=Ω) (point g w₀ v) F=0 at hF
+ apply Ideal.Quotient.eq_zero_iff_mem.mp
+ rw[←Ideal.Quotient.mkₐ_eq_mk Ω,he,AlgHom.comp_apply,hF,map_zero]
+theorem ptG(hp:P.IsPrime)(hd:dim P=2)
+  (hz:P≤bhv g w₀ v):
+  ∃i≠(2:Fin 5),ptx i (point g w₀ v)∉P:=by
+ by_contra! h
+ let F:=ptx 2 (point g w₀ v)
+ have hm:bhv g w₀ v≤P⊔Ideal.span {F}:=by
+  apply rSZ
+  intro i
+  by_cases hi:i=2
+  · subst i
+    exact(le_sup_right:Ideal.span {F}≤P⊔Ideal.span {F})
+     (Ideal.subset_span (Set.mem_singleton _))
+  exact(le_sup_left:P≤P⊔Ideal.span {F}) (h i hi)
+ have hu:P⊔Ideal.span {F}≤bhv g w₀ v:=
+  sup_le hz (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (pty _ _)))
+ have hn:F∉P:=by
+  intro ha
+  have h₀:=ptc (hm.trans (sup_le le_rfl
+   (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr ha))))
+  rw[rSk] at h₀
+  omega
+ have h₂:=ptB g w₀ v
+ obtain⟨D₀,h₀,_⟩:=Ideal.exists_minimalPrimes_le hu
+ have h₃:dim D₀+1=dim P:=
+  MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hn h₀
+ have h₄:=ptc (hm.trans h₀.le)
+ rw[rSk] at h₄
+ omega
+theorem rS0(i:Fin 5)(hi:i≠2)(y:Fin 5→Ω)(r:ℕ)(hr:r≤28896):
+  ptx i y^r∈rPC:=by
+ have hh:(j4Q Ω (MvPolynomial.X i:R))^r≤rPC:=by
+  apply ptH
+  intro n hn
+  rw[rPC,fy4,ba8,MvPolynomial.mem_restrictSupport_iff,
+   MvPolynomial.support_X_pow]
+  intro m hm
+  simp only[Finset.mem_coe,Finset.mem_singleton] at hm
+  subst m
+  let u:=Finsupp.single i n
+  change u 0+u 1+u 2≤88024∧u 1+2*u 2≤28896∧_
+  have h₀ (j:Fin 5):u j≤n:=by
+   rw[show u=Finsupp.single i n from rfl,Finsupp.single_apply]
+   split<;>omega
+  have hz:u 2=0:=Finsupp.single_eq_of_ne hi.symm
+  refine⟨by have:=h₀ 0;have:=h₀ 1;omega,by have:=h₀ 1;omega,?_⟩
+  intro k
+  fin_cases k
+  · change u 3≤3120000;exact(h₀ _).trans (by omega)
+  change u 4≤276800;exact(h₀ _).trans (by omega)
+ refine hh (Submodule.pow_mem_pow _ ?_ r)
+ refine Submodule.sub_mem _ (m7W _) ?_
+ exact Submodule.one_le.mpr (m6V _).1 (Submodule.mem_one.mpr ⟨y i,rfl⟩)
+theorem rSR(hp:P.IsPrime)(hd:dim P=2)(hz:P≤bhv g w₀ v):
+  (28896*14448:ℚ)≤mixed P (List.replicate 2 rPC):=by
+ obtain⟨i,hi,hn⟩:=ptG hp hd hz
+ let F:=ptx i (point g w₀ v)
+ have hf:NZ P F:=fun x h=>(hp.mem_or_mem h).resolve_left hn
+ have h₁:P⊔Ideal.span {F}≤bhv g w₀ v:=
+  sup_le hz (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (pty _ _)))
+ have h₂:=ptB g w₀ v
+ obtain⟨D₀,h₀,_⟩:=Ideal.exists_minimalPrimes_le h₁
+ have h₃:dim D₀+1=dim P:=
+  MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hn h₀
+ have h₄:dim (P⊔Ideal.span {F})=1:=
+  le_antisymm (hf.aFO hd.le) (le_trans (by omega) (ptc h₀.le))
+ have h₅:=rSX (show P⊔Ideal.span {F}≠ ⊤ from fun e=>h₂.ne_top (top_unique (e ▸ h₁))) h₄
+ have hx (r:ℕ) (hr:0<r) (hr':r≤28896):=
+  ptu hf (hEW.replicate (show amg rPC from hFj ..) 1)
+   (by simp[hd]) hr (show F^r-F^r∈P from by rw[sub_self];exact zero_mem _)
+   (show amg rPC from hFj ..) (rS0 i hi (point g w₀ v) r hr')
+ have hv:=hx 28896 (by decide) le_rfl
+ rw[rON,deg,h₄] at h₅
+ norm_num[List.replicate_succ] at hv h₅ ⊢
+ linarith only[hv,h₅]
+end
+section
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable{j₀:Fin 5}{S₀:Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+open baw.nUE
+section
+theorem psZ(hz:On g w₀ J Γ)(hv:¬ gdy J 3):
+  (Γ.card:ℚ)≤1:=by
+ obtain⟨c,hc⟩:=not_forall_not.mp hv
+ have he (z:K) (hx:z∈Γ):point g w₀ z 3=c:=by
+  simpa only[map_sub,MvPolynomial.aeval_X,MvPolynomial.aeval_C,sub_eq_zero,
+   Algebra.algebraMap_self_apply] using hz z hx _ hc
+ suffices Γ.card≤1 by exact_mod_cast this
+ exact Finset.card_le_one.mpr fun x hx y hy=>
+  npV g w₀ ((he x hx).trans (he y hy).symm)
+theorem pxR(hz:On g w₀ J Γ)(hv:¬ gdy J 4):
+  (Γ.card:ℚ)≤1:=by
+ let:CharP Ω bb9:=charP_of_injective_ringHom (algebraMap dVZ Ω).injective bb9
+ obtain⟨c,hc⟩:=not_forall_not.mp hv
+ have he (z:K) (hx:z∈Γ):point g w₀ z 3^bb9=c:=by
+  rw[←(show point g w₀ z 4=point g w₀ z 3^bb9 from d0g g w₀ z)]
+  simpa only[map_sub,MvPolynomial.aeval_X,MvPolynomial.aeval_C,sub_eq_zero,
+   Algebra.algebraMap_self_apply] using hz z hx _ hc
+ suffices Γ.card≤1 by exact_mod_cast this
+ exact Finset.card_le_one.mpr fun x hx y hy=>npV g w₀
+  (frobenius_inj Ω bb9 ((he x hx).trans (he y hy).symm))
+theorem ptw(hp:P.IsPrime)(hj:J.IsPrime)(hi:P≤J)
+  (hd:lWr P≠ ⊥)(hf:geN∉P)(hg:geN∈J):
+  dim (lWr J)=0:=by
+ let f:MvPolynomial (Fin 2) Ω:=MvPolynomial.X 0^bb9-MvPolynomial.X 1
+ have he (D₀:Ideal R):f∈lWr D₀↔geN∈D₀:=by
+  rw[lWr,Ideal.mem_comap]
+  unfold f
+  rw[map_sub,map_pow,MvPolynomial.rename_X,MvPolynomial.rename_X]
+  rfl
+ have hs:lWr P<lWr J:=
+  lt_of_le_not_ge (Ideal.comap_mono hi) fun h=>hf ((he P).mp (h ((he J).mpr hg)))
+ have ht:(lWr P).IsPrime:=hp.comap _
+ have hu:=hHz ht hs (show(lWr J).IsPrime from hj.comap _).ne_top
+ have hv:=hHz (show(⊥ : Ideal (MvPolynomial (Fin 2) Ω)).IsPrime from inferInstance)
+  (bot_lt_iff_ne_bot.mpr hd) ht.ne_top
+ rw[pwB,Fintype.card_fin] at hv
+ omega
+theorem ptv(hj:J.IsPrime)(hd:dim (lWr J)=0)
+  (hm:J≤bhv g w₀ z₀):¬ gdy J 3:=by
+ have ht:(lWr J).IsPrime:=hj.comap _
+ have hs:(lWr (bhv g w₀ z₀)).IsPrime:=(ptB ..).comap _
+ have he:=hJX ht hs.ne_top (Ideal.comap_mono hm) (by rw[hd];exact Nat.zero_le _)
+ let f:MvPolynomial (Fin 2) Ω:=MvPolynomial.X 0-MvPolynomial.C (point g w₀ z₀ 3)
+ have hv (D₀:Ideal R):f∈lWr D₀↔ptx 3 (point g w₀ z₀)∈D₀:=by
+  rw[lWr,Ideal.mem_comap]
+  unfold f
+  rw[map_sub,MvPolynomial.rename_X,MvPolynomial.rename_C]
+  rfl
+ exact fun h=>h _ ((hv J).mp (he.symm ▸ (hv _).mpr (pty _ _)))
+end
+section
+theorem rSL(hp:P.IsPrime)(hd:dim P=d+1)(hi:lWr P≠ ⊥)
+  (hf:geN∉P)(hz:On g w₀ P Γ):
+  (14448/88024:ℚ)^d*Γ.card≤bb9*rPM S P d+rPM T P d:=by
+ obtain⟨D₀,hq⟩:=gds hp hf hd
+ have hh:=ggx hq hp hd hf hz (fun z _=>ggG g w₀ z)
+  (show(0:ℚ)≤14448^d by positivity) (agx:=fun J=>mixed J (List.replicate d rPC))
+  (by
+   intro J hJ δ hδ hv
+   obtain⟨hj,hle,hf',hd'⟩:=hq.has J hJ
+   have ho:(δ.card:ℚ)≤1:=by
+    rcases δ.eq_empty_or_nonempty with rfl|⟨z,hz'⟩
+    · simp
+    exact psZ hv (ptv hj (ptw hp hj hle hi hf hf')
+     (g:=g) (w₀:=w₀) (z₀:=z) (fun _ h=>hv z hz' _ h))
+   have he:=rSm hj hd'
+   rw[div_pow,rON,deg,hd'] at he
+   exact(mul_le_of_le_one_right (by positivity) ho).trans
+    ((div_le_div_iff_of_pos_right (by positivity)).mp he))
+ have hl:=hEW.replicate (show amg rPC from hFj ..) d
+ have hk (n:ℕ) {D:List (Ideal R)}
+   (q:Divisor P (MvPolynomial.X 3^n-MvPolynomial.X 4) d D):
+   (D.map (fun J=>mixed J (List.replicate d rPC))).sum ≤
+   n*mixed P (S::List.replicate d rPC)+mixed P (T::List.replicate d rPC):=by
+  have he:=q.ptj _ _ hl (by simp) ((geD.pow n).mul hGD) (ptk n)
+  rw[ptm hl (by simp[hd]) (geD.pow n) hGD,hJv hl (by simp[hd]) geD] at he
+  exact he
+ rw[rPM,rPM,div_pow,div_mul_eq_mul_div,←mul_div_assoc,←add_div]
+ exact div_le_div_of_nonneg_right (hh.trans (hk bb9 hq)) (by positivity)
+theorem rSy(hp:P.IsPrime)(hd:dim P=2+1)(hi:lWr P≠ ⊥)
+  (hf:geN∉P)(hz:On g w₀ P Γ):
+  ((28896*14448:ℚ)/88024^2)*Γ.card≤bb9*rPM S P 2+rPM T P 2:=by
+ obtain⟨D₀,hq⟩:=gds hp hf hd
+ have hh:=ggx hq hp hd hf hz (fun z _=>ggG g w₀ z)
+  (show(0:ℚ)≤28896*14448 by positivity) (agx:=fun J=>mixed J (List.replicate 2 rPC))
+  (by
+   intro J hJ δ hδ hv
+   obtain⟨hj,hle,hf',hd'⟩:=hq.has J hJ
+   rcases δ.eq_empty_or_nonempty with rfl|⟨z,hz'⟩
+   · have he:=rSm hj hd'
+     rw[div_pow,rON,deg,hd'] at he
+     rw[Finset.card_empty,Nat.cast_zero,mul_zero]
+     exact le_trans (by positivity) ((div_le_div_iff_of_pos_right (by positivity)).mp he)
+   have ho:=psZ hv (ptv hj (ptw hp hj hle hi hf hf')
+     (g:=g) (w₀:=w₀) (z₀:=z) (fun _ h=>hv z hz' _ h))
+   have he:=rSR hj hd' (g:=g) (w₀:=w₀) (v:=z) (fun _ h=>hv z hz' _ h)
+   exact(mul_le_of_le_one_right (show(0:ℚ)≤28896*14448 by positivity) ho).trans he)
+ have hl:=hEW.replicate (show amg rPC from hFj ..) 2
+ have hk (n:ℕ) {D:List (Ideal R)}
+   (q:Divisor P (MvPolynomial.X 3^n-MvPolynomial.X 4) 2 D):
+   (D.map (fun J=>mixed J (List.replicate 2 rPC))).sum ≤
+   n*mixed P (S::List.replicate 2 rPC)+mixed P (T::List.replicate 2 rPC):=by
+  have he:=q.ptj _ _ hl (by simp) ((geD.pow n).mul hGD) (ptk n)
+  rw[ptm hl (by simp[hd]) (geD.pow n) hGD,hJv hl (by simp[hd]) geD] at he
+  exact he
+ rw[rPM,rPM,div_mul_eq_mul_div,←mul_div_assoc,←add_div]
+ exact div_le_div_of_nonneg_right (hh.trans (hk bb9 hq)) (by positivity)
+end
+end
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{J:Ideal R}
+variable{l₀:Projection}{j₁:Bin}
+open MvPolynomial (pderiv)
+local instance:Infinite (Generic 1):=Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
+namespace gaY
+variable(l₀)
+variable{s r₁:ℚ}{n:ℕ}
+theorem rY7(q:bbV N G C)(hp:P.IsPrime)(hi:independent l₀.e P)
+  (hd:dim P=2)(h:psy P):Nonempty (pud N l₀.π (l₀.image P) 4 (C*G^2)):=by
+ letI:=(l₀.prime hp hi).comap l₀.π
+ obtain⟨f,hf,hg⟩:=h
+ obtain⟨i,hi',hw⟩:∃i,pderiv i f∉P∧N.w i=C:=by
+  rcases hg with ht|ht
+  · exact⟨3,ht,q.first⟩
+  · exact⟨4,ht,q.second⟩
+ have he:(univ.erase i).card=4:=by simp
+ have hc:=l₀.center hp hi
+ refine pwD (u:=univ.erase i) l₀.direct (l₀.prime hp hi) q.valid ?_
+  (fun j _=>q.high j) (by rw[he,hc,hd];decide) (r:=1) (by rw[hc];exact l₀.dimension hp hi) rfl ?_
+ · apply rYR (f:=f) N.bound
+   · rwa[bb6,hc]
+   · rwa[bb6,hc]
+ erw [rYQ N.w (mem_univ i)]
+ rw[he,hc,hd,hw,show pwF N.w univ=1 by simp[pwF],one_mul]
+theorem rY6{M₁:Ideal (MvPolynomial (Fin 4) (Generic 1))}
+  (hp:P.IsPrime)(hi:independent l₀.e P)(hd:dim P=2)
+  (ht:hHr N C P 1 z s b r₁)(a:ℚ)
+  (hm:M₁.IsPrime)(h:M₁<l₀.image P)(hu:dim M₁<4):
+  kCu a z s r₁ (dim M₁)≤height N l₀.π (unitC C) M₁:=by
+ have hl:=l₀.rY2 hp hi h
+ have hh:=hHz (hm.comap l₀.π) hl hp.ne_top
+ rw[hd,l₀.shift hm] at hh
+ have h₀:2≤dim M₁:=by omega
+ interval_cases he:dim M₁
+ · exact ht.2.2.1 _ (hm.comap _) hl (by rw[l₀.shift hm,he])
+ exact ht.2.1 _ (hm.comap _) hl (by rw[l₀.shift hm,he])
+theorem hMm(hp:P.IsPrime)(hi:independent l₀.e P)(hd:dim P=2)
+  (hw : rPC = «Y» * l₀.v^l₀.m * l₀.u^n) (hs : mixed P [l₀.u,l₀.u] = 0) :
+  deg (l₀.image P) l₀.D=88024*rPM l₀.u P 1:=by
+ have he:=l₀.dimension hp hi
+ rw[hd] at he
+ have hj:dim (l₀.image P)=1:=Nat.succ.inj he
+ have hf:=hDM.mul (l₀.gv.pow l₀.m)
+ have hh := l₀.proj hp hi (L:=[«Y» * l₀.v^l₀.m]) (by simpa [hEW] using hf) hd.le
+ rw[deg,hj,Projection.D,l₀.frame,rPM,List.replicate_one,List.replicate_one,hw]
+ rw[ptn (hDS l₀.gu (hf.mul (l₀.gu.pow n))) hd.le (List.Perm.swap ..),
+  pto (L:=[l₀.u]) (by simpa[hEW] using l₀.gu) hd.le hf l₀.gu,
+  hs,ptn (hDS hf l₀.gu) hd.le (List.Perm.swap ..),hh,List.map_cons,List.map_nil]
+ unfold Projection.image
+ ring
+end gaY
+def rSD(l:Projection)(E:ℚ)(P:Ideal R):=rPM l.u P 1/(4*l.β*Dual.V*E^2)
+def rSE(l:Projection)(E:ℚ)(P:Ideal R):=(median-hHU)*rSD l E P
+structure Side(N:Net Ω (Fin 5)) (C:ℕ) (j₁:Bin) (l:Projection) (P:Ideal R):Prop where
+ pick:puc N C (nUZ j₁) P
+ size:dim P=2
+ asH:psy P
+ free:independent l.e P
+ edge:deg (l.image P) l.D=88024*rPM l.u P 1
+theorem rY4(h:puc N C (nUZ j₁) P)(hd:dim P=2)(hs:gdy P 3)
+  (hh:psy P):Side N C j₁ hHf P:=by
+ have hi:independent hHf.e P:=rSQ h.prime hs
+ exact⟨h,hd,hh,hi,gaY.hMm hHf h.prime hi hd (n:=3120000) rST (rY0 h.prime hd hs)⟩
+theorem rY5(h:puc N C (nUZ j₁) P)(hd:dim P=2)(hs:gdy P 4)
+  (hh:psy P):Side N C j₁ idy P:=by
+ have hi:independent idy.e P:=rY1 h.prime hs
+ exact⟨h,hd,hh,hi,gaY.hMm idy h.prime hi hd (n:=276800) rPc (rYY h.prime hd hs)⟩
+namespace Side
+variable(q₀:Side N C j₁ l₀ P)
+include q₀
+theorem rYZ(he:0<E):0≤rSD l₀ E P:=by
+ have:=l₀.β_pos
+ have:=Dual.hHe
+ exact div_nonneg (rPN l₀.gu q₀.size) (by positivity)
+theorem rY3(he:0<E):0≤rSE l₀ E P:=
+ mul_nonneg (sub_nonneg.mpr pui.le) (q₀.rYZ he)
+theorem a5c(hs:kCp G C E):
+  rSD l₀ E P*(l₀.W:ℚ)/unitC C^(4-1)*(↑(C*G^2:ℕ):ℚ) =
+   deg (l₀.image P) l₀.D:=by
+ have hc:(0:ℚ)<C:=Nat.cast_pos.mpr hs.pos
+ have he:=hs.aaS
+ have hb:=l₀.β_pos
+ have hv:=Dual.hHe
+ rw[q₀.edge,l₀.rRR,rSD,baw.avW.factor]
+ push_cast
+ rw[hs.ratio]
+ field_simp
+theorem site(q:bbV N G C)(hs:kCp G C E)(a:ℚ):
+  boa N l₀.π l₀.D (unitC C) l₀.W 4 (l₀.image P) (kCr hHU (value 170000) 1)
+   (rSD l₀ E P) 1 (kCu a hHU (value j₁.gap) (median-hHU)):=by
+ have ht:=q₀.pick.d5e (by rw[q₀.size];decide) q₀.size.le (q₀.pick.over 3 (by decide))
+ rw[nX8,q₀.size,show 2-1=1 from rfl] at ht
+ have hp:=q₀.pick.prime
+ exact⟨Nat.succ.inj ((l₀.dimension hp q₀.free).trans q₀.size),q₀.rYZ hs.aaS,
+  ⟨_,gaY.rY7 l₀ q hp q₀.free q₀.size q₀.asH,(q₀.a5c hs).le⟩,
+  (l₀.rRW hp q₀.free).le.trans ht.1,fun _=>gaY.rY6 l₀ hp q₀.free q₀.size ht a⟩
+end Side
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{J:Ideal R}
+variable{ls:List Bin}{limit:ℕ}
+variable{i j:Bin}{k f:ℕ}{p₁:Projection}{L:aeP (value M)}
+local instance:Infinite (Generic 1):=Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
+theorem rSC(s:idp N G C E L f ls i j)
+  (hp:p₁=hHf∨p₁=idy)
+  (hF:Focus N p₁.π fyS (adu p₁.o baw.avW.baD.aEO) (unitC C) 4 L)
+  (I₀:Finset (Ideal R))(u ℓ:Ideal R→ℚ)
+  (hn:∀a∈I₀,puc N C (nUZ j) a∧independent p₁.e a∧nX8 a≤1)
+  (hq:∀a∈I₀, ∀t:ℚ,boa N p₁.π p₁.D (unitC C) p₁.W 4 (p₁.image a)
+   (kCr hHU (value 170000) (nX8 a)) (u a) (nX8 a) (kCu t hHU (value j.gap) (ℓ a)))
+  (hh:∀a∈I₀,0≤ℓ a∧ℓ a≤value (i.stop-215000)):
+  (∑a∈I₀,share (value 170000) (nX8 a) (ℓ a) (u a))<rat 200 i.hi:=by
+ obtain⟨hg,hc,h₁,h₂⟩:=hFO s.hFQ.valid'
+ have hmon:value (i.stop-215000)≤value (j.stop-215000):=
+  Dual.val_le.mpr (Nat.sub_le_sub_right s.hFQ.stop _)
+ have hw:p₁.rSA N C L hHU (value j.gap) (value (j.stop-215000)) (value 170000)
+   (∑a∈I₀,share (value 170000) (nX8 a) (ℓ a) (u a)):=by
+  let pay:p₁.rSz N C hHU (value j.gap) (value (j.stop-215000)) (value 170000):=
+   ⟨Ideal R,I₀,id,nX8,u,ℓ,hF.hE4,hg,hc,(h₁.trans h₂),(Dual.gcn _),
+    (fun a ha b hb h=>(hn a ha).1.antichain (hn b hb).1
+     (p₁.compare (hn a ha).1.prime (hn a ha).2.1 (hn b hb).1.prime (hn b hb).2.1 h)),
+    hq,fun a ha=>(hn a ha).2.2,fun a ha=>(hh a ha).1,fun a ha=>(hh a ha).2.trans hmon⟩
+  exact Projection.rSz.a9j p₁ pay
+ by_contra! hu
+ apply s.hFQ.upper
+ have hw':=hw.weaken hg hc hu
+ rcases hp with rfl|rfl
+ · exact Or.inl hw'
+ exact Or.inr hw'
+theorem rSH(ht:median<value i.stop):median-hHU≤value (i.stop-215000):=by
+ have hc:215000≤ i.stop:=Dual.val_le.mp (pui.trans ht).le
+ refine(sub_le_sub ht.le le_rfl).trans ?_
+ unfold hHU value rat
+ rw[Nat.cast_sub hc,sub_div]
+theorem rSF(s:idp N G C E L f ls i j)
+  (ht:median<value i.stop)(hp:p₁=hHf∨p₁=idy)
+  (hF:Focus N p₁.π fyS (adu p₁.o baw.avW.baD.aEO) (unitC C) 4 L)
+  (hs:∀a∈A₀,Side N C j p₁ a):
+  (∑a∈A₀,rSE p₁ E a)<rat 200 i.hi:=by
+ have he (a) (ha:a∈A₀):nX8 a=1:=by rw[nX8,(hs a ha).size]
+ have hc:=rSC s hp hF A₀ (rSD p₁ E) (fun _=>median-hHU)
+  (fun a ha=>⟨(hs a ha).pick,(hs a ha).free,(he a ha).le⟩)
+  (fun a ha t=>by rw[he a ha];exact(hs a ha).site s.hFy.weights s.hFy.scale t)
+  (fun _ _=>⟨sub_nonneg.mpr pui.le,rSH ht⟩)
+ apply lt_of_eq_of_lt _ hc
+ apply sum_congr rfl
+ intro a ha
+ rw[he a ha]
+ rfl
+theorem rSG(s:idp N G C E L f ls i j)
+  (ht:median<value i.stop)(hp:p₁=hHf∨p₁=idy)
+  (hF:Focus N p₁.π fyS (adu p₁.o baw.avW.baD.aEO) (unitC C) 4 L)
+  (hs:∀a∈A₀,Side N C j p₁ a):
+  (∑a∈A₀,rPM p₁.u a 1)≤rat 200 i.hi*(4*p₁.β*Dual.V*E^2)/(median-hHU):=by
+ have hh:=(rSF s ht hp hF hs).le
+ simp only[rSE,rSD,←mul_sum,←sum_div,←mul_div_assoc] at hh
+ have hu:=(div_le_iff₀ (mul_pos (mul_pos (mul_pos (by norm_num) p₁.β_pos) Dual.hHe)
+  (pow_pos s.hFy.scale.aaS _))).mp hh
+ rw[mul_comm] at hu
+ exact(le_div_iff₀ (sub_pos.mpr pui)).mpr hu
+theorem Regular.joined(reg:Regular N C i j g w₀ Γ Δ cut)(s:idp N G C E L f ls i j)
+  (hs:∀a∈A₀,Side N C j hHf a)(hn:∀a∈A₀, ¬ hEX a):
+  reg.children.due hHf E+(∑a∈A₀,rSE hHf E a)<rat 200 i.hi:=by
+ let J₀:=hGd Δ cut
+ let R₀:=J₀ ∪ A₀
+ let ℓ (a:Ideal R):=if a∈A₀ then median-hHU else reg.children.hEc a
+ let y (a:Ideal R):=if a∈A₀ then rSD hHf E a else hHf.cost E a (nX8 a)
+ have he (a) (ha:a∈A₀):nX8 a=1:=by rw[nX8,(hs a ha).size]
+ have hdis:Disjoint J₀ A₀:=by
+  apply Finset.disjoint_left.mpr
+  intro a ha hx
+  have h:=(reg.kid ha).2.2.2
+  rw[he a hx] at h
+  exact hn a hx ((h.resolve_left (by omega)).2)
+ have hq (a) (ha:a∈R₀):puc N C (nUZ j) a∧independent hHf.e a∧nX8 a≤1:=by
+  rcases mem_union.mp ha with h|h
+  · have hh:=(reg.kid h).2.2.2
+    exact⟨(reg.kid h).1,hHf.rSB hh,hh.small⟩
+  exact⟨(hs a h).pick,(hs a h).free,(he a h).le⟩
+ have hℓ (a) (ha:a∈R₀):0≤ℓ a∧ℓ a≤value (i.stop-215000):=by
+  unfold ℓ
+  split<;>rename_i h
+  · exact⟨sub_nonneg.mpr pui.le,rSH reg.time⟩
+  have ht:=(mem_union.mp ha).resolve_right h
+  exact⟨reg.children.nonneg a ht,reg.children.stop a ht⟩
+ have hh:=rSC s (p₁:=hHf) (Or.inl rfl) s.hFy.left R₀ y ℓ hq (by
+  intro a ha t
+  by_cases h:a∈A₀
+  · simp only[ℓ,y,if_pos h,he a h]
+    exact(hs a h).site s.hFy.weights s.hFy.scale t
+  simp only[ℓ,y,if_neg h]
+  have ht:=(mem_union.mp ha).resolve_right h
+  exact hHf.kCL s.hFy.weights s.hFy.scale (reg.kid ht).2.2.2
+   (reg.children.d5e a ht) t) hℓ
+ apply lt_of_eq_of_lt _ hh
+ rw[show R₀=J₀ ∪ A₀ from rfl,sum_union hdis]
+ congr 1
+ · unfold a9c.Children.due
+   apply sum_congr (show reg.children.nodes=J₀ from rfl)
+   intro a ha
+   have hn:=Finset.disjoint_left.mp hdis ha
+   simp only[ℓ,y,if_neg hn]
+   rfl
+ apply sum_congr rfl
+ intro a ha
+ simp only[ℓ,y,if_pos ha,he a ha]
+ rfl
+end ahk.Certificate.a9e.Section
+end
+end
+end
+section
+section
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace ahk.Certificate.a9e
+namespace f8Q.Frame
+variable{d:Frame}{cost:ℕ}
+theorem puC:0<f8Q.last:=by norm_num[f8Q.last]
+theorem puB:f8Q.last<f8Q.mid:=by norm_num[f8Q.last,f8Q.mid]
+theorem gj8:0<f8Q.scale:=by norm_num[f8Q.scale]
+theorem rPY:0<f8Q.H:=by norm_num[f8Q.H,f8Q.A,f8Q.B,f8Q.V]
+theorem ordered(s:d.safe cost):
+  f8Q.last<d.cut∧d.cut<d.gate∧d.stop<d.gate∧0<d.stop∧0<d.gate:=by
+ obtain⟨_,_,hm,hs,_⟩:=s
+ unfold cut at *
+ exact⟨puB.trans (hm.trans hs),by linarith,by linarith,puC.trans (puB.trans hm),
+  by linarith only[hm,hs,puC,puB]⟩
+theorem rP0(s:d.safe cost):
+  H*d.slope^3/(f8Q.last*f8Q.start*f8Q.mid*d.gate)≤d.j*scale:=by
+ obtain⟨h₁,h₂,_,_,_⟩:=ordered s
+ have hc:=puC.trans h₁
+ have he:=s.1
+ have hh:=rPY
+ have ht:0<f8Q.last*f8Q.start*f8Q.mid:=
+  by norm_num[f8Q.last,f8Q.start,f8Q.mid]
+ have hm:=mul_le_mul_of_nonneg_right (le_max_left d.points (2*d.avr)) gj8.le
+ rw[points,div_mul_cancel₀ _ gj8.ne'] at hm
+ exact le_trans (div_le_div_of_nonneg_left (by positivity) (by positivity)
+  (mul_le_mul_of_nonneg_left h₂.le ht.le)) hm
+theorem rPX(s:d.safe cost):
+  2*(H*d.slope^2*710000000/(d.gate-f8Q.last))≤d.j*scale:=by
+ obtain⟨h₁,h₂,_,_,_⟩:=ordered s
+ have hh:=rPY
+ have hm:=mul_le_mul_of_nonneg_right (le_max_right d.points (2*d.avr)) gj8.le
+ rw[avr,mul_assoc,div_mul_cancel₀ _ gj8.ne'] at hm
+ exact le_trans (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_left (by positivity)
+  (sub_pos.mpr h₁) (by linarith only[h₂])) (by norm_num)) hm
+theorem rP1(s:d.safe cost):
+  0≤d.aK5 ∧
+  371882391*(H*d.slope)≤d.aK5*scale*(d.gate-d.stop) ∧
+  6700000*(H*d.slope^2)≤d.aK5*scale*(d.gate-d.stop):=by
+ have hg:=sub_pos.mpr (ordered s).2.2.1
+ have he:=s.1
+ have hs:=gj8
+ have hh:=rPY
+ have hu:d.coeff*H*d.slope/scale/(d.gate-d.stop)≤d.aK5:=le_max_left _ _
+ have hc:371882391≤d.coeff:=le_max_left _ _
+ have hc':6700000*d.slope≤d.coeff:=le_max_right _ _
+ have hv:0<d.coeff:=by linarith only[hc]
+ refine⟨le_trans (by positivity) hu,?_⟩
+ have hw:=(div_le_iff₀ hs).mp ((div_le_iff₀ hg).mp hu)
+ constructor
+ · linarith only[hw,mul_le_mul_of_nonneg_right hc (mul_pos hh he).le]
+ linarith only[hw,mul_le_mul_of_nonneg_right hc' (mul_pos hh he).le]
+theorem rPV(s:d.safe cost):
+  d.j*scale*(1673/10000)≤d.j*d.aax 0*scale*(d.mass-d.gate+1673/10000*d.gate):=by
+ have hm:=sub_pos.mpr s.2.2.2.2.1
+ have hg:=(ordered s).2.2.2.2
+ have hb:0<d.mass-d.gate+1673/10000*d.gate:=by positivity
+ unfold aax mdH
+ rw[sub_zero]
+ exact le_of_eq (by field_simp)
+theorem rPW(s:d.safe cost):
+  d.aK5*(1673/10000)≤d.aK5*d.aax d.stop*
+   (d.mass-d.gate+1673/10000*(d.gate-d.stop)):=by
+ have hm:=sub_pos.mpr s.2.2.2.2.1
+ have hg:=sub_pos.mpr (ordered s).2.2.1
+ have hb:0<d.mass-d.gate+1673/10000*(d.gate-d.stop):=by positivity
+ unfold aax mdH
+ exact le_of_eq (by rw[mul_assoc,div_mul_cancel₀ _ hb.ne'])
+theorem rPZ{M E:ℕ}{i j:Bin}(s:(nU6 M E i j).safe cost):
+  (nU6 M E i j).mass<value M:=by
+ have h:=(ordered s).2.2.2.2.trans s.2.2.2.2.1
+ cases M with
+ | zero=>norm_num[nU6,value,rat] at h
+ | succ m=>norm_num[nU6,value,rat];linarith
+end f8Q.Frame
+end ahk.Certificate.a9e
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo ahk.Geo.f2k
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+open baE.gip
+variable{h:ℕ}
+theorem sj1(x y:ℚ)(hx:0≤x)(hl:x<110/10)(hy:95/100≤y):
+  nVi 84528*x^3≤y*(1/20*(444/100*x))*f8Q.scale:=by
+ have h:0≤nVi 84528:=by norm_num[nVi,Dual.V]
+ have h₁:=mul_le_mul_of_nonneg_left
+  (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx hl.le 2) hx) h
+ have h₂:=mul_le_mul_of_nonneg_right hy hx
+ norm_num[nVi,Dual.V,f8Q.scale] at h₁ ⊢
+ linarith only[h₁,h₂,hx]
+theorem sj0(hs:ahk.Geo.f2k.Roots A₀ φ)(he:∀P∈A₀,f2k.lGN N (z*unitC C) P)
+  (th:Bounded N (z*unitC C) G C)(hl:0<E)(hu:E≤20)
+  (sel:Assignment N C z g w Γ cut)(hs₀:Δ⊆Γ)(hm:∀v∈Δ,cut v∈A₀)
+  (hf:∀P∈A₀,Fixed (φ P))(u:Agreement g w Γ h)(hh:nku h)
+  (hn:264940000000000000=Γ.card)(y:ℚ)(hy:95/100≤y):
+  (Δ.card:ℚ)/f8Q.scale≤y * ∑P∈A₀,rUR E P:=by
+ have hx:=sj2 hs he th
+ rw[hs.total] at hx
+ have hh₀ (P:Ideal R) (_:P∈A₀):0≤owe slots (φ P):=pvx _ _
+ have hy₀:0≤y:=by linarith
+ have hb:=rYS hs he th hl hu (1/20) (by norm_num) (by norm_num) (by intro h;norm_num at h)
+ refine le_trans ?_ (mul_le_mul_of_nonneg_left hb hy₀)
+ apply(div_le_iff₀ (show 0<f8Q.scale by norm_num[f8Q.scale])).mpr
+ rw[rYX hs,mul_sum,mul_sum,sum_mul,←pwY Δ cut hm]
+ refine sum_le_sum fun P hP=> ?_
+ have hz:=hh₀ P hP
+ have hsmall:=(single_le_sum hh₀ hP).trans_lt hx
+ have hin:φ P∈P:=by
+  have h:φ P∈Ideal.span ({φ P}:Set R):=Ideal.subset_span (Set.mem_singleton _)
+  rwa[←hs.span P hP] at h
+ have hon:On g w P (fiber Δ cut P):=by
+  intro v hv F hF
+  obtain⟨h,he⟩:=hGb.mp hv
+  rw[←he] at hF
+  exact sel.pw1 v (hs₀ h) hF
+ have hfit:=sjP u hn hh (hs.prime P hP) (hf P hP) (hsmall.trans_le (by norm_num))
+  (Γ:=fiber Δ cut P) ((filter_subset _ Δ).trans hs₀) (fun v hv=>hon v hv _ hin)
+ refine(hfit.trans (sj1 _ y hz hsmall hy)).trans ?_
+ exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+  (le_add_of_nonneg_right (mul_nonneg (by norm_num) (Nat.cast_nonneg _))) (by norm_num)) hy₀)
+  (by norm_num[f8Q.scale])
+def rUk(Γ:Finset K)(cut:K→Ideal R)(E:ℚ):=
+ ∑P∈(divisors Γ cut).image cut,rUR E P
+theorem rUj(ss:baH N G C E rows)(b:Bounded N (z*unitC C) G C)
+  (sel:Assignment N C z g w Γ cut)(u:Agreement g w Γ h)(hh:nku h)
+  (hn:264940000000000000=Γ.card)(hu:E≤20)
+  (d:f8Q.Frame)(hp:95/100≤d.pay)(ajE:ℚ)
+  (hl:d.trim≤ajE)(hw:nXF N C z (304/100)→ rRH d≤ajE):
+  ((divisors Γ cut).card:ℚ)/f8Q.scale≤d.pay*rUk Γ cut E+ajE:=by
+ let D:=divisors Γ cut
+ let I₀:=D.image cut
+ have hs:D⊆Γ:=filter_subset _ _
+ have he:∀P∈I₀,f2k.lGN N (z*unitC C) P:=sel.divisors ss.scale
+ obtain⟨φ,hφ⟩:=pxK he
+ let A₁:=I₀.filter (fun P=>Fixed (φ P))
+ let A₂:=I₀.filter (fun P=> ¬Fixed (φ P))
+ have hs₁:A₁⊆I₀:=filter_subset _ _
+ have hs₂:A₂⊆I₀:=filter_subset _ _
+ let f:=fun v=>Fixed (φ (cut v))
+ have h₁:=sj0 (hφ.sub hs₁) (fun _ h=>he _ (hs₁ h)) b ss.scale.aaS hu sel
+  ((filter_subset f D).trans hs) (fun v hv=>mem_filter.mpr
+   ⟨mem_image_of_mem cut (mem_filter.mp hv).1,(mem_filter.mp hv).2⟩)
+  (fun _ h=>(mem_filter.mp h).2) u hh hn d.pay hp
+ obtain⟨r,B,V,J,a,ch,hg,ha⟩:=u
+ have hc:a6I.Input r g Γ B V J a w:=
+  ⟨ch,hg,by have:=hh.low;omega,by have:=hh.high;omega⟩
+ have hpay:0≤d.pay:=by linarith only[hp]
+ have h₂:=rS3 d hpay ss b hc sel ((filter_subset (fun v=> ¬ f v) D).trans hs) (fun v hv=>mem_filter.mpr
+  ⟨mem_image_of_mem cut (mem_filter.mp hv).1,(mem_filter.mp hv).2⟩)
+  (hφ.sub hs₂) (fun _ h=>he _ (hs₂ h)) (fun _ h=>(mem_filter.mp h).2) ajE hl hw
+ have hb:=rYS (hφ.sub hs₂) (fun _ h=>he _ (hs₂ h)) b ss.scale.aaS hu
+  1 (by norm_num) le_rfl (fun _ _ h=>(mem_filter.mp h).2)
+ rw[one_mul] at hb
+ have ht:=add_le_add h₁ (h₂.trans (add_le_add (mul_le_mul_of_nonneg_left hb hpay) (le_refl ajE)))
+ rw[←add_div,←Nat.cast_add,card_filter_add_card_filter_not,←add_assoc,←mul_add] at ht
+ have hw:(∑P∈A₁,rUR E P)+(∑P∈A₂,rUR E P)=rUk Γ cut E:=
+  sum_filter_add_sum_filter_not _ _ _
+ rwa[hw] at ht
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo ahk.Dual
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{C:ℕ}{E:ℚ}
+variable{g:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}{i j:Bin}
+def rUG(N:Net Ω (Fin 5))(C:ℕ)(i:Bin)(E:ℚ)(a:Ideal R):=
+ hHf.cfa E (value 170000)
+  (hE5 i N C (hFq N C i a)-value 215000) a (nX8 a)
+def nX7(p:Projection)(E:ℚ)(P:Ideal R):=
+ if P= ⊥ then 0 else p.a9j E (hGo P) P
+def nYa(E:ℚ)(P:Ideal R):=
+ 586300000000*nX7 hHf E P+41700000000*nX7 idy E P
+def hF9(N:Net Ω (Fin 5))(C:ℕ)(i:Bin)(A:Ideal R):=
+ if nX8 A=1 then hF4 A else hGV A (hE5 i N C (hFq N C i A))
+def nXT(N:Net Ω (Fin 5))(C:ℕ)(i:Bin)(E:ℚ)(Δ:Finset K)
+  (cut:K→Ideal R)(P:Ideal R):=
+ nYa E P + ∑A∈hGf (hGd Δ cut) (hFq N C i) P,hF9 N C i A
+def hGX(n:ℕ)(aDc:ℚ):=
+ max 0 (((n:ℚ)-max 0 aDc)/f8Q.scale)
+theorem hGY(n:ℕ)(aDc:ℚ):hGX n aDc≤(n:ℚ)/f8Q.scale:=by
+ have hs:=f8Q.Frame.gj8
+ exact max_le (by positivity)
+  (div_le_div_of_nonneg_right (sub_le_self _ (le_max_left ..)) hs.le)
+theorem nX1(n:ℕ){aDc:ℚ}(hd:0≤aDc):
+  (n:ℚ)≤hGX n aDc*f8Q.scale+aDc:=by
+ rw[←sub_le_iff_le_add,←div_le_iff₀ f8Q.Frame.gj8]
+ unfold hGX
+ rw[max_eq_right hd]
+ exact le_max_right ..
+/-- Group the multiplicity, time and two section degrees at the same prime.
+    The extra element accounts for children without a threefold parent. -/
+def h4y(N:Net Ω (Fin 5))(C:ℕ)(i:Bin)(E:ℚ)(Δ:Finset K)(cut:K→Ideal R)
+  (pick:Ideal R→Family)(P:Ideal R):Entry where
+ family:=if P= ⊥ then .base else pick P
+ t:=hE5 i N C P
+ N:=hGX (fiber Δ (aSG N C i cut) P).card (nXT N C i E Δ cut P)
+ Q:= ∑A∈hGf (hGd Δ cut) (hFq N C i) P,rUG N C i E A
+ G:=if P= ⊥ then 0 else akY (hGo P) E*a7k P
+ H:=if P= ⊥ then 0 else hHf.a9j E (hGo P) P
+ J:=if P= ⊥ then 0 else idy.a9j E (hGo P) P
+namespace Regular
+variable(q:Regular N C i j g w Γ Δ cut)(E:ℚ)(pick:Ideal R→Family)
+include q
+theorem nYg:
+  (∑P∈hFt N C i Δ cut,(h4y N C i E Δ cut pick P).Q) =
+   q.children.due hHf E:=by
+ have kar:∀A∈hGd Δ cut,hFq N C i A∈hFt N C i Δ cut:=by
+  intro A ha
+  obtain⟨z,hz,rfl⟩:=mem_image.mp (mem_filter.mp ha).1
+  exact mem_insert_of_mem (mem_image_of_mem (aSG N C i cut) hz)
+ rw[←q.rUP]
+ exact sum_fiberwise_of_maps_to kar (rUG N C i E)
+end Regular
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable{j₀:Fin 5}{S₀:Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+open Flow baE
+open MvPolynomial (eval aeval mem_vars_iff_degreeOf_ne_zero degreeOf_le_iff)
+variable{d₀ w₁ a₁ m:ℕ}{Q₁ Q₂:Raw}{q:ℚ}{I₁:Finset K}
+section
+def rPR(a:ℕ):Fin 2→ℕ:= ![a,0]
+structure Trace(g:a5j) (w₀:K) (Γ:Finset K) (k d w a:ℕ) (q:ℚ) where
+ e:(Fin 3 ⊕ Fin k) ≃ Fin (3+k)
+ b:Fin k→ℕ
+ pos:∀i,0<b i
+ J:Ideal (MvPolynomial (Fin (3+k)) Ω)
+ prime:J.IsPrime
+ size:dim J=1
+ x:K→Fin (3+k)→Ω
+ inj:Set.InjOn x ↑Γ
+ on:∀z∈Γ,x z∈MvPolynomial.zeroLocus Ω J
+ bound:mixed J [ba8 e Ω d w b]≤q
+ lift:∀{n F},F∈afH slots d w (rPR a) n →
+  ∃f,f∈afH e d w b n∧ ∀z,eval (x z) f=eval (point g w₀ z) F
+namespace Trace
+variable(tr:Trace g w₀ Γ k d w₁ a₁ q)
+include tr
+theorem proper(hs:Γ'⊆Γ)(hF:Bound Q₁ d w₁ (rPR a₁))
+  (hz:∀z∈Γ',eval (kfg g w₀ z) Q₁=0)
+  (hv:∃z∈Γ,eval (kfg g w₀ z) Q₁≠0):(Γ'.card:ℚ)≤q:=by
+ have h:bb4 Q₁∈afH slots d w₁ (rPR a₁) 1:=by
+  simpa[afH] using qse.mp hF
+ obtain⟨f,hf,he⟩:=tr.lift h
+ have he' (z:K):aeval (tr.x z) f =
+   algebraMap dVZ Ω (eval (kfg g w₀ z) Q₁):=by
+  rw[MvPolynomial.aeval_eq_eval,he,←MvPolynomial.aeval_eq_eval,h5A]
+ have hn:f∉tr.J:=by
+  intro hh
+  obtain⟨z,hz',hv⟩:=hv
+  have h₀:=tr.on z hz' f hh
+  exact hv ((map_eq_zero_iff _ (algebraMap dVZ Ω).injective).mp ((he' z).symm.trans h₀))
+ have hh:=Height.ska (u:=Γ'.attach) (z:=fun z=>tr.x z) tr.prime tr.size.le
+  (fyC tr.e Ω d w₁ tr.b) hn (by simpa[afH] using hf)
+  (fun i j h=>Subtype.ext (tr.inj (hs i.property) (hs j.property) h))
+  (fun z _ a ha=>tr.on z (hs z.property) a ha)
+  (fun z _=>by rw[he',hz _ z.property,map_zero])
+ simpa using hh.trans tr.bound
+end Trace
+end
+section
+namespace Trace
+variable(tr:Trace g w₀ Γ k d w₁ a₁ q)
+include tr
+theorem qqS{F:R}(hF:F∈afH slots (2*d) (2*w₁) (fun i=>2*rPR a₁ i) n):
+  ∃f,f∈afH tr.e (2*d) (2*w₁) (fun i=>2*tr.b i) n ∧
+   ∀z,eval (tr.x z) f=eval (point g w₀ z) F:=by
+ simp only[afH,←mul_assoc] at hF ⊢
+ exact tr.lift (n:=n*2) hF
+theorem regular(hw:1≤w₁)(hd:w₁≤d)(hm:w₁=2*m)
+  (hs:Γ'⊆Γ)(pk:baE.gip.Agreement g w₀ Δ h)(hh:h≤5588)(hΓ:Γ⊆Δ)
+  (hF:Bound Q₁ d w₁ (rPR a₁))
+  (hz:∀z∈Γ',eval (kfg g w₀ z) Q₁=0)
+  (hv:∀z∈Γ',eval (kfg g w₀ z) (pderiv 2 Q₁)≠0):
+  (Γ'.card:ℚ)≤264248*q:=by
+ have hx:∀z∈Γ',aeval (point g w₀ z) (bb4 Q₁)=0:=
+  fun z h=>by rw[h5A,hz z h,map_zero]
+ have hr:∀z∈Γ',eval (point g w₀ z) (bb4 (rTA Q₁).B)≠0:=by
+  intro z h
+  apply(rTE _).mpr
+  rw[bb4,MvPolynomial.pderiv_map]
+  change aeval (point g w₀ z) (bb4 (pderiv 2 Q₁))≠0
+  rw[h5A,ne_eq,map_eq_zero_iff _ (algebraMap dVZ Ω).injective]
+  exact hv z h
+ have hc:=rTC hx hr
+ have hd':=rTF hF hw hd
+ obtain⟨A₀,hA,he⟩:=tr.qqS hd'.rT1
+ choose G₀ hg he' using fun i=>tr.qqS (hd'.rT2 i)
+ have hu:baE.gip.Coverage tr.J tr.e (2*d) (2*w₁) (fun i=>2*tr.b i):=
+  baE.gip.Coverage.rTS hd'.positive (hd'.positive.trans hd'.range)
+   (fun i=> .inl (Nat.mul_pos (by decide) (tr.pos i)))
+ have h₁:(Γ'.card:ℚ)≤66062^1*mixed tr.J (List.replicate 1
+   (afH tr.e (2*d) (2*w₁) (fun i=>2*tr.b i) 2)):=by
+  refine hu.agx hd'.range hA (fun i _=>hg i) pk hh (hs.trans hΓ) ?_ ?_
+   (tr.inj.mono (Finset.coe_subset.mpr hs)) tr.prime le_rfl tr.size
+   (fun z h=>tr.on z (hs h))
+  · intro z h i hi
+    rw[he,he']
+    exact hc z h i hi
+  intro z h
+  rw[he];exact hr z h
+ have h₂:afH tr.e (2*d) (2*w₁) (fun i=>2*tr.b i) 2 =
+   ba8 tr.e Ω d w₁ tr.b^4:=by
+  subst w₁
+  rw[afH,hJg tr.e (by omega:2*m≤d)]
+  simp only[←mul_assoc]
+  rfl
+ rw[List.replicate_one,h₂,hJv (l:=[]) (by simp[hEW]) tr.size.le (fyC ..)] at h₁
+ norm_num at h₁
+ linarith only[tr.bound,h₁]
+end Trace
+end
+section
+def rPO(d m a:ℕ):=(m+1)^2*(d-m+1)*(a+1)
+def c6z(g:a5j)(w₀:K)(Γ:Finset K)(d w a:ℕ)(H:Raw):Prop:=
+ H≠0∧Bound H d w (rPR a)∧ ∀z∈Γ,eval (kfg g w₀ z) H=0
+theorem sj9(g:a5j)(w₀:K)(hd:2*m≤d)
+  (hc:Γ.card<rPO d m a₁):
+  ∃H:Raw,c6z g w₀ Γ d (2*m) a₁ H:=by
+ let D₀:=ba8 slots dVZ d (2*m) (rPR a₁)
+ let T₀:D₀ →ₗ[dVZ] (Γ→dVZ):=LinearMap.pi fun z=>
+  (aeval (R:=dVZ) (kfg g w₀ z)).toLinearMap.comp D₀.subtype
+ have hm:=ifi slots dVZ hd (rPR a₁) 1
+ rw[pow_one] at hm
+ have he:Module.finrank dVZ D₀=rPO d m a₁:=by
+  simpa[rPR,rPO,Fin.prod_univ_two,D₀] using hm
+ by_contra! hn
+ have hi:Function.Injective T₀:=by
+  apply(injective_iff_map_eq_zero T₀).mpr
+  intro H hH
+  apply Subtype.ext
+  by_contra ht
+  refine hn H ⟨ht,H.property,fun z hz=> ?_⟩
+  rw[←MvPolynomial.aeval_eq_eval]
+  exact congrFun hH ⟨z,hz⟩
+ have h₁:=LinearMap.finrank_le_finrank_of_injective hi
+ rw[he] at h₁
+ simp only[Module.finrank_pi,Fintype.card_coe] at h₁
+ omega
+theorem Trace.dcl(tr:Trace g w₀ Γ k d w₁ a₁ q)(hd:2*m≤d)(hw:2*m≤w₁)
+  (hq:0≤q)(hn:q+1<rPO d m a₁)(hc:q<Γ.card):
+  ∃H:Raw,c6z g w₀ Γ d (2*m) a₁ H:=by
+ have h₀: ⌊q⌋₊+1≤Γ.card:=Nat.succ_le_of_lt (Nat.floor_lt hq |>.mpr hc)
+ have h₁: ⌊q⌋₊+1<rPO d m a₁:=by
+  exact_mod_cast (add_le_add_left (Nat.floor_le hq) (1:ℚ)).trans_lt hn
+ obtain⟨δ,hδ,hδ'⟩:=Finset.exists_subset_card_eq h₀
+ obtain⟨H,hH,hB,hz⟩:=sj9 g w₀ hd (Γ:=δ) (a₁:=a₁) (by omega)
+ refine⟨H,hH,hB,?_⟩
+ by_contra! he
+ have hk:=tr.proper hδ (hB.sj8 hw) hz he
+ rw[hδ',Nat.cast_add,Nat.cast_one] at hk
+ exact(Nat.lt_floor_add_one q).not_ge hk
+theorem c6z.least(hG:∃H:Raw,c6z g w₀ Γ d w₁ a₁ H):
+  ∃H:Raw,c6z g w₀ Γ d w₁ a₁ H ∧
+   ∀F:Raw,c6z g w₀ Γ d w₁ a₁ F→H.totalDegree≤F.totalDegree:=by
+ let Z₁:=fun n=> ∃H:Raw,c6z g w₀ Γ d w₁ a₁ H∧H.totalDegree=n
+ have hex:∃n,Z₁ n:=by obtain⟨H,h⟩:=hG;exact⟨_,H,h,rfl⟩
+ obtain⟨H,hH,hn⟩:=Nat.find_spec hex
+ exact⟨H,hH,fun F hF=>hn.le.trans (Nat.find_min' hex ⟨F,hF,rfl⟩)⟩
+end
+section
+theorem c6z.skd(hG:c6z g w₀ Γ d w₁ a₁ Q₁)
+  (h₀:degreeOf 0 Q₁=0)(h₁:degreeOf 1 Q₁=0)(h₂:degreeOf 2 Q₁=0):
+  Γ.card≤a₁:=by
+ have hb:Bound Q₁ 0 0 (rPR a₁):=by
+  apply rRa.mpr
+  intro e he
+  have hx:=degreeOf_le_iff.mp h₀.le _ he
+  have hy:=degreeOf_le_iff.mp h₁.le _ he
+  have hz:=degreeOf_le_iff.mp h₂.le _ he
+  exact⟨by omega,by omega,(rRa.mp hG.2.1 e he).2.2⟩
+ have he:bb4 Q₁∈(j4Q Ω (MvPolynomial.X 3:R))^a₁:=by
+  rw[←rOM,S,rPy]
+  have hh:(fun i:Fin 2=>a₁*(![1,0] i))=rPR a₁:=by
+   funext i;fin_cases i<;>simp[rPR]
+  rw[hh]
+  exact qse.mp hb
+ let π:=Polynomial.aeval (R:=Ω) (MvPolynomial.X 3:R)
+ let W:=(Polynomial.degreeLE Ω a₁).map π.toLinearMap
+ have hh:(j4Q Ω (MvPolynomial.X 3:R))^a₁≤W:=by
+  apply Height.ptH
+  intro i hi
+  exact⟨Polynomial.X^i,Polynomial.mem_degreeLE.mpr (by simpa using hi),Polynomial.aeval_X_pow _⟩
+ obtain⟨f,hf,hf'⟩:=hh he
+ change Polynomial.aeval (MvPolynomial.X 3:R) f=bb4 Q₁ at hf'
+ have hn:f≠0:=by
+  intro h
+  rw[h,map_zero] at hf'
+  exact hG.1 (skb (hf'.symm.trans (map_zero _).symm))
+ have hc:Γ.image (fun z=>point g w₀ z 3)⊆f.roots.toFinset:=by
+  intro y hy
+  obtain⟨z,hz,rfl⟩:=mem_image.mp hy
+  rw[Multiset.mem_toFinset,Polynomial.mem_roots hn,Polynomial.IsRoot]
+  have hv:=congrArg (aeval (R:=Ω) (point g w₀ z)) hf'
+  rw[←Polynomial.aeval_algHom_apply,MvPolynomial.aeval_X,h5A,hG.2.2 _ hz,map_zero] at hv
+  simpa only[Polynomial.coe_aeval_eq_eval] using hv
+ have hc':=Finset.card_le_card hc
+ rw[Finset.card_image_of_injective _ (npV g w₀)] at hc'
+ exact hc'.trans ((Multiset.toFinset_card_le _).trans
+  ((Polynomial.card_roots' _).trans (Polynomial.natDegree_le_of_degree_le (Polynomial.mem_degreeLE.mp hf))))
+end
+section
+theorem skc(h:Bound Q₁ d w₁ (rPR a₁))(j:Fin 5):
+  Bound (pderiv j Q₁) d w₁ (rPR a₁):=by
+ apply rRa.mpr
+ intro e he
+ obtain⟨h₀,h₁,h₂,h₃⟩:=rRa.mp h _ (rqz he)
+ simp only[Finsupp.add_apply] at *
+ exact⟨by omega,by omega,by omega,by omega⟩
+theorem c6z.ahF(h:c6z g w₀ Γ d w₁ a₁ Q₁)
+  (hm:∀F:Raw,c6z g w₀ Γ d w₁ a₁ F→Q₁.totalDegree≤F.totalDegree)
+  (hd:d<bb9)(hj:i₀=0∨i₀=1∨i₀=2)(hv:degreeOf i₀ Q₁≠0):
+  ∃z∈Γ,eval (kfg g w₀ z) (pderiv i₀ Q₁)≠0:=by
+ have hx:degreeOf i₀ Q₁<bb9:=by
+  apply lt_of_le_of_lt _ hd
+  apply degreeOf_le_iff.mpr
+  intro e he
+  have ht:=(rRa.mp h.2.1 _ he).1
+  rcases hj with rfl | rfl | rfl<;>omega
+ have hn:pderiv i₀ Q₁≠0:=by
+  apply MvPolynomial.pderiv_ne_zero_of_natCast_ne_zero
+  rw[Ne,CharP.cast_eq_zero_iff dVZ bb9]
+  exact fun hh=>hx.not_ge (Nat.le_of_dvd (Nat.pos_of_ne_zero hv) hh)
+ by_contra! hh
+ exact(kfc hn).not_ge (hm _ ⟨hn,skc h.2.1 _,hh⟩)
+theorem sj4(hv:degreeOf 1 Q₁=0)(hw:degreeOf 2 Q₁=0):
+  degreeOf 2 (Flow.move Q₁)=0∧pderiv 1 (Flow.move Q₁)=pderiv 0 Q₁:=by
+ have hd {F:Raw} (h:degreeOf 1 F=0):pderiv 1 F=0:=
+  MvPolynomial.pderiv_eq_zero_of_notMem_vars (fun hm=>mem_vars_iff_degreeOf_ne_zero.mp hm h)
+ have hx (j:Fin 5):degreeOf j (kff Q₁)≤degreeOf j Q₁:=
+  degreeOf_le_iff.mpr fun _ h=>degreeOf_le_iff.mp le_rfl _ (kgD Q₁ h)
+ rw[Flow.move,Flow.slope,hd hv,mul_zero,mul_zero,add_zero,Flow.aaE]
+ constructor
+ · apply Nat.eq_zero_of_le_zero
+   apply(MvPolynomial.degreeOf_add_le _ _ _).trans
+   apply max_le ((hx _).trans hw.le)
+   apply(MvPolynomial.degreeOf_mul_le _ _ _).trans
+   have hh:=(bb0 2 0 Q₁).trans hw.le
+   simpa[MvPolynomial.degreeOf_X] using hh
+ rw[map_add,hd (Nat.eq_zero_of_le_zero ((hx _).trans hv.le)),MvPolynomial.pderiv_mul,
+  hd (Nat.eq_zero_of_le_zero ((bb0 1 0 Q₁).trans hv.le)),pderiv_X_self]
+ simp
+theorem sj3{z:K}(h:eval (kfg g w₀ z) Q₁≠0):
+  eval (kfg g w₀ z) (2*Q₁)≠0:=by
+ have hn:((2:ℕ):dVZ)≠0:=by
+  rw[Ne,CharP.cast_eq_zero_iff dVZ bb9]
+  decide
+ rw[map_mul,map_ofNat]
+ exact mul_ne_zero (by simpa using hn) h
+end
+section
+theorem c6z.ske(hG:c6z g w₀ Γ d w₁ a₁ Q₁)(hv:degreeOf 2 Q₁=0)
+  (z:K)(hz:z∈Γ):eval (kfg g w₀ z) (Flow.move Q₁)=0:=by
+ rw[qsf _ _ _ _ hv,hG.2.2 _ hz,mCD]
+theorem sj5(hg:∃Q:Raw,c6z g w₀ Γ d w₁ a₁ Q)
+  (hc:a₁<Γ.card)(hd:d<bb9):
+  ∃F:Raw,Bound F d (w₁+2) (rPR a₁) ∧
+   (∀z∈Γ,eval (kfg g w₀ z) F=0) ∧
+   ∃z∈Γ,eval (kfg g w₀ z) (pderiv 2 F)≠0:=by
+ obtain⟨H,hH,hm⟩:=c6z.least hg
+ by_cases hw:degreeOf 2 H=0
+ · by_cases hv:degreeOf 1 H=0
+   · have h₀:degreeOf 0 H≠0:=fun e=>hc.not_ge (hH.skd e hv hw)
+     obtain⟨z,hz,hz'⟩:=hH.ahF hm hd (.inl rfl) h₀
+     obtain⟨hu,hv'⟩:=sj4 hv hw
+     refine⟨Flow.move (Flow.move H),hH.2.1.move.move,fun i hi=> ?_,z,hz,?_⟩
+     · rw[qsf _ _ _ _ hu,hH.ske hw _ hi,mCD]
+     rw[qsd hu,Flow.slope,hv']
+     exact sj3 hz'
+   obtain⟨z,hz,hz'⟩:=hH.ahF hm hd (.inr (.inl rfl)) hv
+   refine⟨Flow.move H,hH.2.1.move.sj8 (by omega),hH.ske hw,z,hz,?_⟩
+   rw[qsd hw,Flow.slope]
+   exact sj3 hz'
+ exact⟨H,hH.2.1.sj8 (by omega),hH.2.2,hH.ahF hm hd (.inr (.inr rfl)) hw⟩
+theorem Trace.cfa(tr:Trace g w₀ Γ k d (2*m+2) a₁ q)
+  (pk:baE.gip.Agreement g w₀ Δ h)(hh:h≤5588)(hΓ:Γ⊆Δ)
+  (hd:2*m+2≤d)(hl:d<bb9)(hq:0≤q)
+  (hn:q+1<rPO d m a₁)(hc:a₁<Γ.card):
+  (Γ.card:ℚ)≤264249*q:=by
+ by_cases ht:(Γ.card:ℚ)≤q
+ · linarith
+ obtain⟨H,hH,hz,hv⟩:=sj5 (tr.dcl (m:=m) (by omega) (by omega) hq hn (lt_of_not_ge ht)) hc hl
+ let δ:=Γ.filter (fun z=>eval (kfg g w₀ z) (pderiv 2 H)=0)
+ have hs:δ⊆Γ:=Finset.filter_subset ..
+ have h₁:=tr.proper hs (skc hH 2) (fun z h=>(mem_filter.mp h).2) hv
+ have h₂:=tr.regular (by omega) hd (by omega:2*m+2=2*(m+1))
+  (Finset.sdiff_subset (s:=Γ) (t:=δ)) pk hh hΓ hH
+  (fun i hi=>hz i (mem_sdiff.mp hi).1)
+  (fun i hi he=>(mem_sdiff.mp hi).2 (mem_filter.mpr ⟨(mem_sdiff.mp hi).1,he⟩))
+ have he:((Γ \ δ).card:ℚ)+δ.card=Γ.card:=by exact_mod_cast card_sdiff_add_card_eq_card hs
+ linarith only[h₁,h₂,he]
+end
+section
+theorem sj6(pk:baE.gip.Agreement g w₀ Δ h)(hs:Γ⊆Δ)(hp:P.IsPrime)
+  (hd:dim (psN P)=1)(hz:On g w₀ P Γ):
+  Nonempty (Trace g w₀ Γ 0 11003 3612 0 (11003*psO P)):=by
+ refine⟨fzd,(fun _=>0),fun i=>Fin.elim0 i,psN P,hp.comap _,hd,
+  jets g w₀,baE.gip.rTL pk hs,?_,?_,?_⟩
+ · intro z h' f hf
+   rw[MvPolynomial.aeval_eq_eval,rTK,←MvPolynomial.aeval_eq_eval]
+   exact hz z h' (pxe f) hf
+ · let D:=ba8 fzd Ω 11003 3612 (fun _=>0)
+   have hd':amg D:=fyC ..
+   have he:D^8=aoc:=by
+    unfold D aoc fy4
+    rw[show 3612=2*1806 from rfl,hJg fzd (by decide:2*1806≤11003)]
+    congr 1
+    funext i
+    exact Fin.elim0 i
+   rw[psO,←he,deg_pow hd',hd,deg,hd,List.replicate_one]
+   exact le_of_eq (by simp only[D];norm_num;ring)
+ intro n F hF
+ obtain⟨f,hf,rfl⟩:=rTW (d:=11003) (w:=3612) (n:=n) hF
+ exact⟨f,hf,fun z=>rTK ..⟩
+theorem mUk(pk:baE.gip.Agreement g w₀ Δ h)(hh:h≤5588)(hs:Γ⊆Δ)(hp:P.IsPrime)
+  (hd:dim (psN P)=1)(hz:On g w₀ P Γ)(hc:psO P≤2600000):
+  (Γ.card:ℚ)≤2907531747*psO P:=by
+ have hx:=psQ P
+ rcases Γ.eq_empty_or_nonempty with rfl | h₀
+ · simp only[card_empty,Nat.cast_zero]
+   exact mul_nonneg (by norm_num) hx
+ obtain⟨tr⟩:=sj6 pk hs hp hd hz
+ have hm:11003*psO P+1<rPO 11003 1805 0:=by
+  norm_num[rPO];linarith only[hc]
+ have hu:=Trace.cfa (m:=1805) tr pk hh hs (by decide) (by decide)
+  (mul_nonneg (by norm_num) hx) hm (card_pos.mpr h₀)
+ linarith only[hu,hx]
+/-- On the forward side the larger edge bound requires more interpolation slots.
+Here the fourth power of the test box is the full jet box. -/
+theorem sj7(pk:baE.gip.Agreement g w₀ Δ h)(hs:Γ⊆Δ)(hp:P.IsPrime)
+  (hd:dim (psN P)=1)(hz:On g w₀ P Γ):
+  Nonempty (Trace g w₀ Γ 0 22006 7224 0 (22006*psO P)):=by
+ refine⟨fzd,(fun _=>0),fun i=>Fin.elim0 i,psN P,hp.comap _,hd,
+  jets g w₀,baE.gip.rTL pk hs,?_,?_,?_⟩
+ · intro z h' f hf
+   rw[MvPolynomial.aeval_eq_eval,rTK,←MvPolynomial.aeval_eq_eval]
+   exact hz z h' (pxe f) hf
+ · let D:=ba8 fzd Ω 22006 7224 (fun _=>0)
+   have hd':amg D:=fyC ..
+   have he:D^4=aoc:=by
+    unfold D aoc fy4
+    rw[show 7224=2*3612 from rfl,hJg fzd (by decide:2*3612≤22006)]
+    congr 1
+    funext i
+    exact Fin.elim0 i
+   rw[psO,←he,deg_pow hd',hd,deg,hd,List.replicate_one]
+   exact le_of_eq (by simp only[D];norm_num;ring)
+ intro n F hF
+ obtain⟨f,hf,rfl⟩:=rTW (d:=22006) (w:=7224) (n:=n) hF
+ exact⟨f,hf,fun z=>rTK ..⟩
+theorem sjV(pk:baE.gip.Agreement g w₀ Δ h)(hh:h≤5588)(hs:Γ⊆Δ)(hp:P.IsPrime)
+  (hd:dim (psN P)=1)(hz:On g w₀ P Γ)(hc:psO P≤3160590):
+  (Γ.card:ℚ)≤5815063494*psO P:=by
+ have hx:=psQ P
+ rcases Γ.eq_empty_or_nonempty with rfl | h₀
+ · simp only[card_empty,Nat.cast_zero]
+   exact mul_nonneg (by norm_num) hx
+ obtain⟨tr⟩:=sj7 pk hs hp hd hz
+ have hm:22006*psO P+1<rPO 22006 3611 0:=by
+  norm_num[rPO];linarith only[hc]
+ have hu:=Trace.cfa (m:=3611) tr pk hh hs (by decide) (by decide)
+  (mul_nonneg (by norm_num) hx) hm (card_pos.mpr h₀)
+ linarith only[hu,hx]
+end
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{h:ℕ}{J:Ideal R}
+structure Interval(z τ μ E:ℚ):Prop where
+ akE:0≤τ
+ order:τ<z
+ limit:∃m,z< m∧m<μ ∧
+  house*E^2*(1673/10000)≤40000000*(m-z+1673/10000*(z-τ))*(z-τ)
+theorem adJ.small(hf:adJ N C z τ P)(ss:baH N G C E rows)
+  (sd:Interval z τ (value M) E):rON P 3≤40000000:=by
+ obtain⟨hs,hg,m,hz,hu,hc⟩:=sd
+ have hh:=speed (I₀:={P}) (J₀:=∅) ss hs hg.le hz hu
+  (by simpa using hf) (by simp)
+ simp only[sum_singleton,sum_empty,mul_zero,add_zero,rSr] at hh
+ have hp:=rPY
+ have he:=ss.scale.aaS
+ have ht:=sub_pos.mpr hg
+ have hm:=sub_pos.mpr hz
+ have hv:0<(m-z+1673/10000*(z-τ))*(z-τ):=by positivity
+ apply le_of_mul_le_mul_left _ hv
+ have h₀:house*E^(5-3-psD P)≤house*E^2:=by
+  refine mul_le_mul_of_nonneg_left ?_ hp.le
+  unfold psD
+  split
+  · simp only[show 5-3-1=1 from rfl,pow_one]
+    have hh:=ss.scale.ratio
+    have h₁:1≤E:=by
+     have hw:C≤G:=by
+      have h₀:=ss.weights.high 3
+      rw[ss.weights.first] at h₀
+      exact h₀
+     have h₀:(C:ℚ)≤G:=by exact_mod_cast hw
+     rw[hh] at h₀
+     have hpos:(0:ℚ)<C:=by exact_mod_cast ss.scale.pos
+     nlinarith only[hpos,h₀]
+    nlinarith
+  exact le_rfl
+ have hpos:0<house*E^(5-3-psD P):=by positivity
+ rw[show rON P 3/(house*E^(5-3-psD P))*(z-τ) =
+  rON P 3*(z-τ)/(house*E^(5-3-psD P)) by ring,←mul_div_assoc] at hh
+ have h₁:=(div_le_iff₀ hpos).mp hh
+ linarith only[h₁,hc,mul_le_mul_of_nonneg_right h₀ (by norm_num:(0:ℚ)≤1673/10000)]
+theorem adJ.rSn(hf:adJ N C z τ P)(ss:baH N G C E rows)(sd:Interval z τ (value M) E)
+  (hd:dim (psN P)=3):dQI P:=by
+ by_contra hn
+ have h:=rSu hf.prime hn (hf.psC.trans hd.symm)
+ rw[psR hf.prime hd,hf.psC] at h
+ have he:=h.trans (hf.small ss sd)
+ norm_num[bb9,Dual.V] at he
+theorem adJ.rSw(hf:adJ N C z τ P)(ss:baH N G C E rows)(sd:Interval z τ (value M) E)
+  (hd:dim (psN P)=2):psy P:=by
+ by_contra hn
+ have h:=rO8 hf.prime hf.psC hd hn
+ have he:=(mul_le_mul_of_nonneg_left (psP hf.prime)
+  (mul_nonneg (mul_nonneg (by norm_num) (show 0≤f8Q.B by norm_num[f8Q.B])) (Nat.cast_nonneg _))).trans
+  (h.trans (hf.small ss sd))
+ norm_num[hd,bb9,f8Q.B] at he
+theorem adJ.rSt(hf:adJ N C z τ P)(ss:baH N G C E rows)(sd:Interval z τ (value M) E)
+  (hs:lWr P= ⊥)(hv:gdy P 0)(hd:dim (psN P)≠1):
+  ∃axis,Parent P axis:=by
+ have hh:=psT hf.prime
+ have he:=hf.psC
+ have:dim (psN P)=2∨dim (psN P)=3:=by omega
+ rcases this with h | h
+ · exact⟨false,hf.prime,he,hs,hv,h,hf.rSw ss sd h⟩
+ exact⟨true,hf.prime,he,hs,hv,h,hf.rSn ss sd h⟩
+theorem adJ.rSx(hf:adJ N C z τ P)(ss:baH N G C E rows)(sd:Interval z τ (value M) E)
+  (hs:gdy P 3)(hm:P≤bhv g w₀ z₀):geN∉P:=by
+ intro he
+ have h₀:rON P 3≤42468807:=by
+  exact(hf.small ss sd).trans (by norm_num)
+ have h:=rSs (d:=2) hf.prime hf.psC hs he hm
+ have hh:=(mul_le_mul_of_nonneg_left h (show 0≤f8Q.B by norm_num[f8Q.B])).trans
+  ((rSo hf.psC).trans h₀)
+ norm_num[bb9,f8Q.B] at hh
+theorem adJ.fsW(hf:adJ N C z τ P)(ss:baH N G C E rows)(sd:Interval z τ (value M) E)
+  (hi:lWr P≠ ⊥)(hs:gdy P 3)(hz:On g w₀ P Γ):
+  (Γ.card:ℚ)≤371882391*rON P 3:=by
+ rcases Γ.eq_empty_or_nonempty with rfl|⟨z,hz'⟩
+ · simpa using mul_nonneg (show(0:ℚ)≤371882391 by norm_num)
+    ((show(0:ℚ)≤(14448/88024)^3 by positivity).trans (rSm hf.prime hf.psC))
+ have he:=hf.rSx ss sd hs (g:=g) (w₀:=w₀) (z₀:=z) (fun _ h=>hz z hz' _ h)
+ have hh:=rSy hf.prime hf.psC hi he hz
+ have hl:=(rSp hf.prime hf.psC hs).1
+ have ht:=rSo (d:=2) hf.psC
+ norm_num[bb9,f8Q.A,f8Q.B] at hh hl ht
+ linarith only[hh,hl,ht,Nat.cast_nonneg (α:=ℚ) Γ.card]
+theorem psW(hp:P.IsPrime)(hd:dim P=3)(ht:dim (psN P)=1):
+  psO P≤a7k P:=by
+ have hm:=rPi hp 3
+ rw[rPb] at hm
+ have hb:dim (base (n:=4) P)=2:=by have:=fQz (n:=4) hp;omega
+ have he:base (n:=3) (base (n:=4) P)=psN P:=by rw[←rPb,rO9]
+ have hp':(base (n:=4) P).IsPrime:=hp.comap _
+ have h₁:=ao2 (n:=3) hp' (by rw[he,hb,ht])
+  (l:=[aoc]) (by simpa[hEW] using rPg) (by rw[he,ht];rfl)
+ rw[he,List.map_cons,List.map_nil] at h₁
+ have hl:hEW [ray Ω 3,carry (incl Ω 3) aoc]:=by
+  apply hEW.cons
+  · simpa[hEW] using rOX (incl Ω 3) rPg
+  exact m6V _
+ have h₂:=ao2 (n:=4) hp (by rw[hd,hb]) hl (by rw[hb];rfl)
+ have hs:=rOZ 3
+ rw[rPo,segment,←rOM] at hs
+ have hy:=rOY 3
+ rw[rPo] at hy
+ rw[List.map_cons,List.map_cons,List.map_nil,hs,hy,show ray Ω 4=T from ps9.symm] at h₂
+ have hv : mixed P [T,S,«Y»] = mixed P [«Y»,S,T] :=
+  ptn ((hDS geD hDM).cons hGD) hd.le
+   (((List.Perm.swap «Y» S []).cons T).trans ((List.Perm.swap «Y» T [S]).trans
+    ((List.Perm.swap S T []).cons «Y»)))
+ rw[psO,ht,deg,ht,List.replicate_one,pow_one,a7k,←hv]
+ exact div_le_div_of_nonneg_right (h₁.trans h₂) (by norm_num)
+theorem adJ.rSv(hf:adJ N C z τ P)(ht:dim (psN P)=1)(hs:gdy P 3):
+  600*psO P≤rON P 3:=by
+ have h:=psW hf.prime hf.psC ht
+ obtain⟨h₁,h₂⟩:=rSp hf.prime hf.psC hs
+ norm_num[f8Q.A,f8Q.B] at h₁ h₂
+ linarith only[h₁,h₂,h,psQ P]
+theorem ps6(hv:dQI P):psy P:=by
+ by_contra hn
+ obtain⟨F,hF,H,_,hh⟩:=hv
+ obtain⟨h₀,h₁⟩:=rPl hn hF
+ exact hh (P.sub_mem (P.mul_mem_right _ h₀) (P.mul_mem_right _ h₁))
+theorem psJ(hz:On g w₀ P Γ)(hu:¬ gdy P 0)
+  (p:baE.gip.Agreement g w₀ Δ h)(hΓ:Γ⊆Δ):
+  (Γ.card:ℚ)≤1:=by
+ obtain⟨r,B,V,F,a,hp,_⟩:=p
+ obtain⟨c,hc⟩:=not_forall_not.mp hu
+ have he (z) (hx:z∈Γ):point g w₀ z 0=c:=by
+  simpa only[map_sub,MvPolynomial.aeval_X,MvPolynomial.aeval_C,sub_eq_zero,
+   Algebra.algebraMap_self_apply] using hz z hx _ hc
+ suffices Γ.card≤1 by exact_mod_cast this
+ apply Finset.card_le_one.mpr
+ intro x hx y hy
+ exact hp.inj (hΓ hx) (hΓ hy) (baE.gip.embed_injective ((he x hx).trans (he y hy).symm))
+theorem adJ.others(hf:adJ N C z τ P)(ss:baH N G C E rows)(sd:Interval z τ (value M) E)
+  (pk:baE.gip.Agreement g w₀ Δ h)(ht:nku h)(hs:Γ⊆Δ)(hz:On g w₀ P Γ)
+  (hb:¬ ∃axis,Parent P axis):(Γ.card:ℚ)≤rSq P:=by
+ have h₀:=rSm hf.prime hf.psC
+ have h₁:0≤rON P 3:=by linarith only[h₀]
+ have h₂:6700000*rON P 3≤rSq P:=by
+  unfold rSq
+  split<;>linarith only[h₁]
+ have h₃:1≤rSq P:=by linarith only[h₀,h₂]
+ by_cases hv:gdy P 0
+ case neg=>exact(psJ hz hv pk hs).trans h₃
+ by_cases ha:gdy P 3
+ case neg=>exact(psZ hz ha).trans h₃
+ by_cases hj:dim (psN P)=1
+ · have h₄:=hf.rSv hj ha
+   have h₅:=hf.small ss sd
+   have h₆:=mUk pk ht.high hs hf.prime hj hz (by linarith only[h₄,h₅])
+   linarith only[h₄,h₆,h₁,h₂]
+ have hn:lWr P≠ ⊥ := fun he=>hb (hf.rSt ss sd he hv hj)
+ have h₄:=hf.fsW ss sd hn ha hz
+ have ho:psy P:=by
+  have hl:=psT hf.prime
+  have hd:=hf.psC
+  have he:dim (psN P)=2∨dim (psN P)=3:=by omega
+  exact he.elim (hf.rSw ss sd) (fun h=>ps6 (hf.rSn ss sd h))
+ rw[rSq,if_pos ho]
+ linarith only[h₁,h₄]
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g J:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+open f8Q
+def screen(d:f8Q.Frame):=
+ house*d.slope^2*(1673/10000) ≤
+  40000000*(d.mass-d.gate+1673/10000*(d.gate-d.stop))*(d.gate-d.stop)∧d.qs6<11*f8Q.p
+instance (d:f8Q.Frame):Decidable (screen d):=by unfold screen;infer_instance
+def nYe(ls:List Bin)(M e:ℕ):=
+ ls.all fun i=>ls.all fun j=>
+  if i.lo=j.lo∨i.hi=j.lo then decide (screen (nU6 M e i j)) else true
+def check(k M e:ℕ):=nYe (aQ9 k) M e
+theorem rUe:check 0 11912438 15959=true :=Kq
+theorem rUf:check 1 12176043 16374=true :=Kq
+theorem rUg:check 2 12559854 17484=true :=Kq
+theorem rUh:check 3 12113000 16095=true :=Kq
+theorem rUi:check 4 13706000 10751=true :=Kq
+open baw.avW.Mixed.dQE (band ak5)
+theorem rRI(h m:ℕ):check (band h m) (ak5 h m).mass (ak5 h m).slope=true:=by
+ unfold baw.avW.Mixed.dQE.band baw.avW.Mixed.dQE.ak5
+ split_ifs
+ · exact rUe
+ · exact rUf
+ · exact rUg
+ · exact rUh
+ · exact rUi
+variable{k e f:ℕ}{i j:Bin}{L:aeP (value M)}
+variable{ls:List Bin}{limit:ℕ}
+theorem aDf(s:idp N G C ((e:ℚ)/1000) L f ls i j)
+  (hs:(nU6 M e i j).safe limit)(ok:nYe ls M e=true):
+  (nU6 M e i j).qs6<11*f8Q.p:=by
+ have h:=List.all_eq_true.mp (List.all_eq_true.mp ok i s.hFQ.row) j s.hFQ.aTj
+ have he:i.lo=j.lo∨i.hi=j.lo:=s.hFQ.aih.imp (fun h=>congrArg Bin.lo h) id
+ have hw:screen (nU6 M e i j):=by simpa only[ite_eq_left he,decide_eq_true_eq] using h
+ exact hw.2
+theorem rUm(s:idp N G C ((e:ℚ)/1000) L f ls i j)
+  (hs:(nU6 M e i j).safe limit)(ok:nYe ls M e=true):
+  Interval (nUZ j) (value i.stop) (value M) ((e:ℚ)/1000):=by
+ have h:=List.all_eq_true.mp (List.all_eq_true.mp ok i s.hFQ.row) j s.hFQ.aTj
+ have he:i.lo=j.lo∨i.hi=j.lo:=s.hFQ.aih.imp (fun h=>congrArg Bin.lo h) id
+ have hw:screen (nU6 M e i j):=by simpa only[ite_eq_left he,decide_eq_true_eq] using h
+ obtain⟨_,_,h₀,h₁,_⟩:=Frame.ordered hs
+ exact⟨h₁.le,h₀,_,hs.2.2.2.2.1,Frame.rPZ hs,hw.1⟩
+def nU1(N:Net Ω (Fin 5))(C:ℕ)(i:Bin)(Γ:Finset K)(cut:K→Ideal R):=
+ nX0 (hGd (kR7 N C i Γ cut) cut) (fun a=>hE5 i N C (hFq N C i a))
+def aKV(d:f8Q.Frame):=d.j*d.aax 0+d.aK5*d.aax d.stop
+theorem rRJ(s:idp N G C ((e:ℚ)/1000) L f ls i j)
+  (hs:(nU6 M e i j).safe limit)(ok:nYe ls M e=true)
+  (sel:Assignment N C (nUZ j) g w Γ cut){h:ℕ}
+  (u:baE.gip.Agreement g w Γ h)(hh:nku h)
+  (hn:264940000000000000=Γ.card)(ajE:ℚ)
+  (hl:(nU6 M e i j).trim≤ajE)
+  (hw:nXF N C (nUZ j) (304/100)→ rRH (nU6 M e i j)≤ajE):
+  ((pqB Γ cut).card+(dNL N C i Γ cut).card+((divisors Γ cut).card:ℚ)+nU1 N C i Γ cut)/scale ≤
+   aKV (nU6 M e i j)+ajE:=by
+ let d:=nU6 M e i j
+ have hd:d.safe limit:=hs
+ have hwin:=rUm s hs ok
+ have hs₀:median<value i.stop:=by
+  have h₀:=hd.2.2.1
+  change mid<value i.stop at h₀
+  exact lt_of_eq_of_lt (by norm_num[median,mid,value,rat]) h₀
+ have hsg:value i.stop<nUZ j:=hwin.order
+ have hgd:nUZ j<d.mass:=hd.2.2.2.2.1
+ have hμ:d.mass<value M:=Frame.rPZ hs
+ have h₀:house*d.slope^3/(hGU*hHU*median*nUZ j)≤d.j*scale:=by
+  have hx:hGU=f8Q.last:=by norm_num[hGU,f8Q.last]
+  have hy:hHU=f8Q.start:=by norm_num[hHU,f8Q.start,value,rat]
+  have hz:median=f8Q.mid:=by norm_num[median,f8Q.mid,value,rat]
+  rw[hx,hy,hz]
+  exact Frame.rP0 hd
+ have h₁:2*(house*d.slope^2*710000000/(nUZ j-hGU))≤d.j*scale:=by
+  rw[show hGU=f8Q.last by norm_num[hGU,f8Q.last]]
+  exact Frame.rPX hd
+ have hx:=(sel.keep hs₀).rUl s.hFy hsg h₀ h₁ hgd hμ
+  (p₁:=d.qsZ) (by
+   change d.qsZ*scale≤d.j*scale*((d.mass-d.gate)/d.mass)
+   unfold Frame.qsZ
+   exact le_of_eq (by ring)) (Frame.rPV hd)
+ obtain⟨hₐ,hb,hc⟩:=Frame.rP1 hd
+ have hy:=sel.rUn s.hFy hsg.le
+  (fun _ hP ha _ ht hz=>hP.others s.hFy hwin u hh ht hz ha)
+  hgd hμ hₐ hb hc (w:=d.qs5) (by
+   change d.qs5≤d.aK5*((d.mass-d.gate)/(d.mass-d.stop))
+   unfold Frame.qs5
+   exact le_of_eq (by ring)) (Frame.rPW hd)
+ have hz:=rUj s.hFy s.bounded sel u hh hn hd.2.1 d hd.2.2.2.2.2.1 ajE hl hw
+ rw[div_le_iff₀ Frame.gj8] at hz ⊢
+ change ((pqB Γ cut).card:ℚ)+nU1 N C i Γ cut+d.qsZ*scale*rUk Γ cut d.slope ≤
+  d.j*d.aax 0*scale at hx
+ change ((dNL N C i Γ cut).card:ℚ)+d.qs5*scale*rUk Γ cut d.slope ≤
+  d.aK5*d.aax d.stop*scale at hy
+ change ((divisors Γ cut).card:ℚ)≤(d.pay*rUk Γ cut d.slope+ajE)*scale at hz
+ change _≤(aKV d+ajE)*scale
+ unfold aKV
+ unfold Frame.pay at hz
+ linarith only[hx,hy,hz]
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{J:Ideal R}
+theorem pua.pxS(hl:pua N C z P 1 τ)(q:bbV N G C):
+  Nonempty (pud N whole P 5 (puv 1 G C 1)):=by
+ let:=hl.prime.comap whole
+ obtain⟨v,hv,hsize,_⟩:=a6K.complete bb9
+  (pwM (bb3 (P.comap whole)) N.w) N.bound (fun i _=>q.high i)
+  (by rw[bb6];change dim P≤_;simp[hl.psC])
+ rw[bb6] at hsize
+ have hh:v.card=1:=hsize.trans hl.psC
+ obtain⟨i,he⟩:=card_eq_one.mp hh
+ refine pwD (pwJ ..) hl.prime q.valid hv (fun i _=>q.high i) hsize.ge
+  (r:=0) rfl (Fintype.card_fin _) ?_
+ rw[hsize,Nat.sub_self,pow_zero,mul_one,he]
+ exact ne1 q i
+variable{j₁ i₁:Bin}{cost e h:ℕ}{D:f8Q.Frame}
+theorem uniform(ss:baH N G C D.slope rows)(s:D.safe cost)(hm:D.mass<value M)
+  (hd:d≤2)(hb:d+b₁≤5)
+  (hl:∀i∈A₀,pua N C D.gate i d median)
+  (hp:∀i∈A₀,Nonempty (pud N whole i 5 (puv b₁ G C d))):
+  (∑i∈A₀,rON i d)≤house*D.slope^(5-d-b₁)*D.aax (fRZ d)/puz D.cut d median:=by
+ have hg:D.cut<D.gate:=(f8Q.Frame.ordered s).2.1
+ have hc:median<D.cut:=by
+  rw[show median=f8Q.mid by norm_num[median,f8Q.mid,value,rat]]
+  exact s.2.2.1.trans s.2.2.2.1
+ have hz:=hc.trans hg
+ have ht:=s.2.2.2.2.1
+ have hv:=puu hz hd
+ have hn:0≤fRZ d:=by
+  have h₀:=pus.le
+  have h₁:=h₀.trans ajc.le
+  interval_cases d<;>first | exact le_rfl | exact h₀ | exact h₁
+ have hh:=Focus.offset (L:=id) (U:=A₀) (b₀:=D.gate) (x₀:=fRZ d)
+  (z:=fun _=>fRZ d) (q:=fun i=>rSr b₁ D.slope i d)
+  (k:=fun _=>d) (y₀:=fun _=>aS6 D.gate median)
+  (ℓ:=fun i=>rSr b₁ D.slope i d*puz D.gate d median) (fun _=>0) ss.five
+  (fun i hi j hj h=>hJX (hl i hi).prime (hl j hj).prime.ne_top h
+   (by rw[(hl i hi).psC,(hl j hj).psC]))
+  (fun a _ i hi=>(hl i hi).site ss.scale hb (hp i hi) a)
+  (fun _ ha _ _=>aL8 hz hd le_rfl ha)
+  (fun _ _ _ _=>le_rfl)
+  (fun _ _ _ _ j _ _ hj=>under hz hz.le j hj)
+  (fun _ _=>Or.inl rfl) hn hv
+  (fun i _=>mul_nonneg (rUS s.1) (puA hz le_rfl d).le)
+  (fun _ _=>le_rfl) ht hm
+  (fun a ha i _=>by rw[mul_zero,add_zero];exact(puy hz hd hz.le ha _).le)
+ simp only[sum_const_zero,mul_zero,add_zero,rSr,←sum_mul,←sum_div] at hh
+ have hx:0<D.mass-D.gate+1673/10000*(D.gate-fRZ d):=
+  add_pos_of_pos_of_nonneg (sub_pos.mpr ht) (mul_nonneg (by norm_num) (sub_nonneg.mpr hv))
+ have hu:=(le_div_iff₀ hx).mpr (by rw[mul_comm];exact hh:
+   ((∑i∈A₀,rON i d)/(house*D.slope^(5-d-b₁))*puz D.gate d median) *
+    (D.mass-D.gate+1673/10000*(D.gate-fRZ d))≤1673/10000)
+ have hw:puz D.cut d median≤puz D.gate d median:=by
+  have hp:=pus
+  have hq:=hp.trans ajc
+  have hr:=hq.trans pui
+  have h₁:=sub_pos.mpr ajc
+  have h₂:=sub_pos.mpr (ajc.trans pui)
+  have h₃:=sub_pos.mpr pui
+  interval_cases d<;>simp only[puz] <;>
+   apply mul_le_mul_of_nonneg_left<;>first | positivity | linarith only[hg]
+ apply(le_div_iff₀ (puA hc le_rfl _)).mpr
+ apply le_trans (mul_le_mul_of_nonneg_left hw (sum_nonneg (fun i _=>rYj i d)))
+ rw[div_mul_eq_mul_div] at hu
+ rw[mul_comm (house*_)]
+ exact(div_le_iff₀ (mul_pos rPY (pow_pos s.1 _))).mp hu
+theorem rUN(ss:baH N G C D.slope rows)(s:D.safe cost)(hm:D.mass<value M)
+  (hl:∀i∈A₀,pua N C D.gate i 1 median):
+  (∑i∈A₀,rON i 1)≤D.lines:=by
+ have hh:=uniform ss s hm (by decide:1≤2) (by decide:1+1≤5) hl
+  (fun i hi=>(hl i hi).pxS ss.weights)
+ simp only[puz,fRZ,show hGU=f8Q.last by norm_num[hGU,f8Q.last],
+  show hHU=f8Q.start by norm_num[hHU,f8Q.start,value,rat],
+  show median=f8Q.mid by norm_num[median,f8Q.mid,value,rat]] at hh
+ exact hh
+theorem sjZ(ss:baH N G C D.slope rows)(s:D.safe cost)(hm:D.mass<value M)
+  (hl:∀i∈A₀,pua N C D.gate i 2 median):
+  (∑i∈A₀,rON i 2)≤D.qs6:=by
+ have hh:=uniform ss s hm (by decide:2≤2) (by decide:2+0≤5) hl
+  (fun i hi=>(hl i hi).raw ss.weights (by decide))
+ simp only[puz,fRZ,
+  show hHU=f8Q.start by norm_num[hHU,f8Q.start,value,rat],
+  show median=f8Q.mid by norm_num[median,f8Q.mid,value,rat]] at hh
+ exact hh
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{J:Ideal R}
+variable{j₁ i₁:Bin}{cost e h:ℕ}{D:f8Q.Frame}
+theorem pxO(hp:P.IsPrime)(hv:gdy P 0)(hm:P≤bhv g w₀ z₀):
+  1≤dim (psN P):=by
+ have ht:(psN P).IsPrime:=hp.comap _
+ have hs:(psN (bhv g w₀ z₀)).IsPrime:=(ptB ..).comap _
+ by_contra! hd
+ have he:=hJX ht hs.ne_top (Ideal.comap_mono hm) (by omega)
+ let f:lI2:=MvPolynomial.X 0-MvPolynomial.C (point g w₀ z₀ 0)
+ have hw (D₀:Ideal R):f∈psN D₀↔ptx 0 (point g w₀ z₀)∈D₀:=by
+  rw[psN,Ideal.mem_comap]
+  unfold f
+  rw[map_sub,MvPolynomial.rename_X,MvPolynomial.rename_C]
+  rfl
+ exact hv _ ((hw P).mp (he.symm ▸ (hw _).mpr (pty _ _)))
+theorem pua.rUO(hl:pua N C D.gate P 1 median)(ss:baH N G C D.slope rows)
+  (s:D.safe cost)(hm:D.mass<value M)(pk:baE.gip.Agreement g w₀ Δ h)(ht:nku h)(hs:Γ⊆Δ)
+  (hz:On g w₀ P Γ)(hb:¬ Line P):(Γ.card:ℚ)≤61/10*rON P 1:=by
+ have h₀:=rSm hl.prime hl.psC
+ have h₁:1≤61/10*rON P 1:=by linarith only[h₀]
+ rcases Γ.eq_empty_or_nonempty with rfl|⟨z,hz'⟩
+ · exact le_trans (by simp) h₁
+ by_cases hv:gdy P 0
+ case neg=>exact(psJ hz hv pk hs).trans h₁
+ by_cases h₃:gdy P 3
+ case neg=>exact(psZ hz h₃).trans h₁
+ by_cases h₄:gdy P 4
+ case neg=>exact(pxR hz h₄).trans h₁
+ have hn:¬dQI P:=fun h=>hb ⟨hl.prime,hl.psC,hv,h₃,h₄,h⟩
+ have hv':=pxO hl.prime hv (g:=g) (w₀:=w₀) (z₀:=z) (fun _ h=>hz z hz' _ h)
+ have hd:=le_antisymm ((psT hl.prime).1.trans hl.psC.le) hv'
+ have hu:=rSu hl.prime hn (hl.psC.trans hd.symm)
+ rw[hl.psC] at hu
+ have h₂:rON P 1≤8700000000000:=by
+  have hh:=rUN (A₀:={P}) ss s hm (by simpa using hl)
+  simp only[sum_singleton] at hh
+  obtain⟨_,_,_,_,_,_,_,_,_,hs,_⟩:=s
+  norm_num[f8Q.scale] at hs
+  linarith only[hh,hs]
+ norm_num[bb9] at hu
+ have hc:=mUk pk ht.high hs hl.prime hd hz (by linarith only[hu,h₂])
+ linarith only[h₀,hu,hc]
+theorem Assignment.lines(sel:Assignment N C (nUZ j₁) g w₀ Γ cut)
+  (ss:baH N G C (e/1000) rows)(s:(f8Q.nU6 M e i₁ j₁).safe cost)
+  (pk:baE.gip.Agreement g w₀ Γ h)(ht:nku h):
+  ((pxN Γ cut).card:ℚ)≤33/1000*f8Q.scale:=by
+ let D:=f8Q.nU6 M e i₁ j₁
+ have hgate:median<D.gate:=by
+  rw[show median=f8Q.mid by norm_num[median,f8Q.mid,value,rat]]
+  exact s.2.2.1.trans (f8Q.Frame.ordered s).2.2.1
+ have hm:=f8Q.Frame.rPZ s
+ let B₀:=pxN Γ cut
+ let R₀:=B₀.image cut
+ have hh (P) (hP:P∈R₀):pua N C D.gate P 1 median∧ ¬Line P:=by
+  obtain⟨z,hz,rfl⟩:=mem_image.mp hP
+  obtain⟨hz,hd,hb⟩:=mem_filter.mp hz
+  have h:=(sel.has z hz).hLi hgate (by omega)
+  rw[hd] at h
+  exact⟨h,hb⟩
+ have hl:=rUN (A₀:=R₀) ss s hm (fun i hi=>(hh i hi).1)
+ rw[←pwY (I₀:=R₀) B₀ cut (fun i hi=>mem_image_of_mem _ hi)]
+ have hs:B₀⊆Γ:=Finset.filter_subset ..
+ calc
+  _≤ ∑i∈R₀,61/10*rON i 1:=sum_le_sum fun i hi=>
+   (hh i hi).1.rUO ss s hm pk ht (fun _ hz=>hs (hGb.mp hz).1)
+    (sel.hGc hs) (hh i hi).2
+  _≤_:=by
+   rw[←mul_sum]
+   obtain⟨_,_,_,_,_,_,_,_,_,hs,_⟩:=s
+   exact(mul_le_mul_of_nonneg_left hl (by norm_num)).trans hs
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open ahk.Geo
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open scoped Classical
+variable{J P:Ideal R}{L:List System}{U V:System}
+variable{n i j G C:ℕ}{N:Net Ω (Fin 5)}
+open ahk.Dual (A B)
+variable{axis:Bool}{d:ℕ}
+variable{E z s r b a x:ℚ}
+variable{μ:ℚ}{rows:aeP μ}
+variable{k l:ℕ}
+local notation "unitC" => baw.avW.factor
+open MvPolynomial (degreeOf pderiv rename)
+variable{F H:R}{i₀:Fin 5}
+open ahk.Dual (Entry Family Phase dQA val)
+open ahk.Certificate (Parameters)
+variable{p:Parameters}{c:Phase}{D₁:dQA}
+variable{ρ:Entry}
+variable{tab:aeP (val p.mass)}
+variable{κ:Type}{U₀:Finset κ}{M:κ→Ideal R}{ax:κ→Bool}
+variable{w t count:κ→ℚ}{u:κ→Entry}{B₀:Finset κ}
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Certificate.Data
+open dZX.dZY (dZ1)
+variable{g:a5j}{w₀:K}{Γ:Finset K}{h:ℕ}{U₁:Submodule a6C.L dZ1}
+variable{J₁:Ideal R}{Γ':Finset K}{τ:ℚ}
+open ahk.Dual (ps8 Active Frame ps7 avX Curve θ)
+variable{J₀ I₀:Finset (Ideal R)}{f:Ideal R→Finset K}
+variable{t₀:Ideal R→ℚ}
+variable{O₀:Finset (Ideal R)}{owner:Ideal R→Ideal R}{bag:Ideal R→Finset K}
+variable{Q:aeH}{u₀:Ideal R→Entry}{cost extra:ℚ}
+variable{cut:K→Ideal R}{z₀:K}{Δ Λ:Finset K}{M₀:Ideal R}
+open MvPolynomial (pderiv_X_self pderiv_X_of_ne)
+variable{j₀:Fin 5}{S₀:Finset (Ideal R)}
+local notation "whole" => AlgHom.id Ω R
+open Flow baE
+open MvPolynomial (eval aeval mem_vars_iff_degreeOf_ne_zero degreeOf_le_iff)
+variable{d₀ w₁ a₁ m:ℕ}{Q₁ Q₂:Raw}{q:ℚ}{I₁:Finset K}
+open baw.nUE
+section
+variable{m₀:Fin 4 →₀ ℕ}
+theorem rPL(f:rOL)(d w a:ℕ):
+  incl Ω 4 f∈ba8 slots Ω d w (rPR a)↔
+  f∈ba8 fyS Ω d w (fun _=>a):=by
+ rw[incl,ba8,ba8,MvPolynomial.mem_restrictSupport_iff,MvPolynomial.mem_restrictSupport_iff,
+  MvPolynomial.support_rename_of_injective (Fin.castSucc_injective _)]
+ have hh (m:Fin 4 →₀ ℕ):Finsupp.mapDomain Fin.castSucc m∈box slots d w (rPR a)↔
+   m∈box fyS d w (fun _=>a):=by
+  let r:=Finsupp.mapDomain Fin.castSucc m
+  have h₀:r 0=m 0:=Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective 4) m 0
+  have h₁:r 1=m 1:=Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective 4) m 1
+  have h₂:r 2=m 2:=Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective 4) m 2
+  have h₃:r 3=m 3:=Finsupp.mapDomain_apply_of_injective (Fin.castSucc_injective 4) m 3
+  have h₄:r 4=0:=Finsupp.mapDomain_of_notMem_range _ _ (by
+   rintro ⟨i,h⟩;fin_cases i<;>contradiction)
+  change (r 0+r 1+r 2≤d∧r 1+2*r 2≤w∧_)↔
+   (m 0+m 1+m 2≤d∧m 1+2*m 2≤w∧_)
+  rw[h₀,h₁,h₂]
+  apply and_congr_right
+  intro _
+  apply and_congr_right
+  intro _
+  constructor
+  · intro hs i
+    fin_cases i
+    exact h₃.ge.trans (hs 0)
+  intro hs i
+  fin_cases i
+  · exact h₃.le.trans (hs 0)
+  exact h₄.le
+ constructor
+ · exact fun h m hm=>(hh m).mp (h (mem_image.mpr ⟨m,hm,rfl⟩))
+ intro h m hm
+ obtain⟨t,ht,rfl⟩:=mem_image.mp hm
+ exact(hh t).mpr (h ht)
+theorem rPQ(hf:F∈afH slots d w₁ (rPR a₁) n):
+  ∃f,f∈afH fyS d w₁ (fun _=>a₁) n∧incl Ω 4 f=F:=by
+ have he:(fun i=>n*rPR a₁ i)=rPR (n*a₁):=by
+  funext i;fin_cases i<;>simp[rPR]
+ rw[afH,he] at hf
+ have hx:=((ba9 slots).mp hf).2.2 1
+ rw[fy9] at hx
+ have h₀:degreeOf 4 F=0:=Nat.eq_zero_of_le_zero hx
+ have hh:∃f:rOL,incl Ω 4 f=F:=by
+  apply MvPolynomial.exists_rename_eq_of_vars_subset_range _ _ (Fin.castSucc_injective 4)
+  intro i hi
+  fin_cases i
+  · exact⟨0,rfl⟩
+  · exact⟨1,rfl⟩
+  · exact⟨2,rfl⟩
+  · exact⟨3,rfl⟩
+  exact(mem_vars_iff_degreeOf_ne_zero.mp hi h₀).elim
+ obtain⟨f,rfl⟩:=hh
+ exact⟨f,(rPL f _ _ _).mp hf,rfl⟩
+end
+section
+theorem rPS(hp:P.IsPrime)(hd:dim P=2)(ht:dim (psN P)=1)
+  (hi:dim (rPs i₀ P)=2)(hs:i₀=3∨i₀=4):
+  psO P≤rPM (segment i₀) P 1:=by
+ have hu:amg (segment i₀):=m6V _
+ have hh:=lAx hp (by rw[hd,ht]) (hd.trans hi.symm) hs (n:=1) (.inl rfl)
+ rw[ht,List.replicate_one,Nat.cast_one,one_mul] at hh
+ have hv:amg rPC:=hFj ..
+ have hx:=hJu (I:=P) (l:=[segment i₀]) (by simpa[hEW] using hu)
+  hd.le hDM hv rPj
+ rw[ptn (hDS hDM hu) hd.le (List.Perm.swap ..),
+   ptn (hDS hv hu) hd.le (List.Perm.swap ..)] at hx
+ rw[psO,ht,rPM,List.replicate_one]
+ exact div_le_div_of_nonneg_right (hh.trans hx) (by positivity)
+theorem rPU(hp:P.IsPrime)(hd:dim P=2)(ht:dim (psN P)=1)
+  (hi:dim (rPs 3 P)≠2):
+  dim (base (n:=4) P)=1∧14448/88024≤rPM T P 1:=by
+ have hm:=rPi hp 3
+ obtain h|h:=rPB hp (by omega)
+ · omega
+ have he:=rPS hp hd ht (i₀:=4) (by omega) (.inr rfl)
+ rw[segment,←ps9] at he
+ have hx:=psP hp
+ rw[ht,pow_one] at hx
+ rw[←rPb]
+ exact⟨by omega,hx.trans he⟩
+theorem rPP{d m a₁ n r:ℕ}(hd:2*m+2≤d)
+  (h₀:n*d≤88024)(h₁:n*(2*m+2)≤28896)(h₂:n*a₁≤3120000+r):
+  carry (incl Ω 4) ((ba8 fyS Ω d (2*m+2) (fun _=>a₁))^n)≤rPC*S^r:=by
+ rw [rPc,mul_right_comm _ (T^276800),mul_assoc «Y»,←pow_add,←pw2]
+ rw[show 2*m+2=2*(m+1) by omega,hJg fyS (by omega:2*(m+1)≤d)]
+ rintro _ ⟨f,hf,rfl⟩
+ have hh:=(rPL f _ _ _).mpr (show f∈ba8 fyS Ω (n*d) (n*(2*(m+1)))
+  (fun _=>n*a₁) from hf)
+ apply hJf slots _ _ _ hh
+ · exact h₀
+ · rw[show 2*(m+1)=2*m+2 by omega];exact h₁
+ intro i
+ fin_cases i
+ · exact h₂
+ exact Nat.zero_le _
+theorem rPI(hp:P.IsPrime)(hd:dim P=2)(hb:dim (base (n:=4) P)=1)
+  {U:Submodule Ω rOL}(hu':amg U){u r:ℕ}(hr:carry (incl Ω 4) (U^u)≤rPC*S^r)
+  (hn:0<u){q:ℚ}(hy:88024*rPM T P 1 +
+   (r:ℚ)*(88024/276800)*rPM S P 1≤(u:ℚ)*q):
+  mixed (base P) [U]≤q:=by
+ have hl:hEW [U^u]:=by
+  simpa[hEW] using hu'.pow u
+ have hh:=ao2 (n:=4) hp (by rw[hb,hd]) hl (by simp[hb])
+ rw[List.map_cons,List.map_nil,hJv (l:=[]) (by simp[hEW]) hb.le hu',
+  show ray Ω 4=T from ps9.symm] at hh
+ have hv:=rOX (incl Ω 4) (hu'.pow u)
+ have hu:amg rPC:=hFj ..
+ have step (r:ℕ) (h:carry (incl Ω 4) (U^u)≤rPC*S^r):
+   mixed P [T,carry (incl Ω 4) (U^u)]≤mixed P [T,rPC]+r*mixed P [S,T]:=by
+  have h₁:=hJu (I:=P) (l:=[T]) (by simpa[hEW] using hGD)
+   hd.le hv (hu.mul (geD.pow r)) h
+  rw[ptn (hDS hv hGD) hd.le (List.Perm.swap ..),
+    pto (J:=P) (L:=[T]) (by simpa[hEW] using hGD) hd.le hu geD r,
+    ptn (hDS hu hGD) hd.le (List.Perm.swap ..)] at h₁
+  exact h₁
+ have h₁:=step r hr
+ have h₂:=gdM (I:=P) (hDS (hDM.mul (geD.pow 3120000)) geD) hd.le
+ have h₃:276800*mixed P [S,T]≤mixed P [S,rPC]:=by
+  rw[ptn (hDS geD hGD) hd.le (List.Perm.swap ..),
+   ptn (hDS geD hu) hd.le (List.Perm.swap ..),rPc,
+   pto (J:=P) (L:=[S]) (by simpa[hEW] using geD) hd.le
+    (hDM.mul (geD.pow 3120000)) hGD 276800]
+  push_cast
+  linarith only[h₂]
+ simp only[rPM,List.replicate_one] at hy
+ apply le_of_mul_le_mul_left _ (show(0:ℚ)<u by exact_mod_cast hn)
+ linarith only[hh,h₁,hy,mul_le_mul_of_nonneg_left h₃ (Nat.cast_nonneg (α:=ℚ) r)]
+theorem rPK(pk:baE.gip.Agreement g w₀ Δ h)(hh:h≤5588)(hs:Γ⊆Δ)(hp:P.IsPrime)
+  (hd:dim P=2)(hb:dim (base (n:=4) P)=1) (hz:On g w₀ P Γ)
+  (u m d a₁ r:ℕ)(q:ℚ)(hd':2*m+2≤d)(hc:d<bb9)
+  (h₀:u*d≤88024)(h₁:u*(2*m+2)≤28896)(h₂:u*a₁≤3120000+r)
+  (ha:0<a₁)(hn:0<u)(hi:a₁<Γ.card)
+  (hy:88024*rPM T P 1+(r:ℚ)*(88024/276800)*rPM S P 1≤(u:ℚ)*q)
+  (hx:0≤q)(hm:q+1<rPO d m a₁):
+  (Γ.card:ℚ)≤264249*q:=by
+ have bound:=rPI hp hd hb (fyC ..) (rPP hd' h₀ h₁ h₂) hn hy
+ suffices Nonempty (Trace g w₀ Γ 1 d (2*m+2) a₁ q) by
+  exact Trace.cfa this.some pk hh hs hd' hc hx hm hi
+ refine⟨fyS,(fun _=>a₁),fun i=>ha,base (n:=4) P,hp.comap _,hb,
+  fun z=>point g w₀ z ∘ Fin.castSucc,?_,?_,bound,?_⟩
+ · intro z _ y _ he
+   exact npV g w₀ (congrFun he 3)
+ · intro z h f hf
+   rw[MvPolynomial.aeval_eq_eval,←MvPolynomial.eval_rename,←MvPolynomial.aeval_eq_eval]
+   exact hz z h _ hf
+ intro n F hF
+ obtain⟨f,hf,rfl⟩:=rPQ hF
+ exact⟨f,hf,fun z=>(MvPolynomial.eval_rename ..).symm⟩
+set_option maxHeartbeats 10000000 in
+theorem rPJ(pk:baE.gip.Agreement g w₀ Δ h)(hh:h≤5588)(hs:Γ⊆Δ)(hp:P.IsPrime)
+  (hd:dim P=2)(ht:dim (psN P)=1)(hi:dim (rPs 3 P)≠2)
+  (hz:On g w₀ P Γ)(hc:rPM T P 1≤35650000):
+  (Γ.card:ℚ)≤14860000000*rPM S P 1+29300000*rPM T P 1:=by
+ have h₂:=rPN (d:=1) geD hd
+ obtain⟨hb,h₀⟩:=rPU hp hd ht hi
+ by_cases hΓ:200000<Γ.card
+ case neg=>
+  have h₃:(Γ.card:ℚ)≤200000:=by exact_mod_cast (not_lt.mp hΓ)
+  linarith only[h₃,h₀,h₂]
+ have step (u m d a₁ r:ℕ) (q:ℚ):=rPK pk hh hs hp hd hb hz u m d a₁ r q
+ by_cases hR:4365483*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 247 57 356 12631 0 (356372470/1000000*rPM T P 1+0/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤4365483*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:1982320*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 481 29 183 68914 30027634 (183002080/1000000*rPM T P 1+19852310150/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤1982320*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:1426357*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 602 23 146 104109 59553618 (146219270/1000000*rPM T P 1+31459127516/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤1426357*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:1200565*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 628 22 140 105098 62881544 (140165606/1000000*rPM T P 1+31841870174/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤1200565*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:1071604*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 687 20 128 130764 86714868 (128128094/1000000*rPM T P 1+40139489471/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤1071604*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:972863*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 687 20 128 125627 83185749 (128128094/1000000*rPM T P 1+38505893777/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤972863*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:873183*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 721 19 122 140808 98402568 (122085992/1000000*rPM T P 1+43401644141/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤873183*rPM T P 1:=(lt_of_not_ge hR).le
+ by_cases hR:739313*rPM T P 1≤1000000000*rPM S P 1
+ · have hv:=step 758 18 116 158637 117126846 (116126650/1000000*rPM T P 1+49138540979/1000000*rPM S P 1)
+     Dp Dp Dp Dp Dp Dp Dp (by omega)
+     (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+     (by norm_num[rPO];linarith only[hc,h₀,hL])
+   linarith only[hv,h₀,h₂,hR]
+ have hL:1000000000*rPM S P 1≤739313*rPM T P 1:=(lt_of_not_ge hR).le
+ have hv:=step 794 17 110 177547 137852318 (110861461/1000000*rPM T P 1+55211377782/1000000*rPM S P 1)
+   Dp Dp Dp Dp Dp Dp Dp (by omega)
+   (by push_cast;linarith only[h₀,h₂]) (by linarith only[h₀,h₂])
+   (by norm_num[rPO];linarith only[hc,h₀,hL])
+ linarith only[hv,h₀,h₂]
+theorem rPT(hp:P.IsPrime)(hd:dim P=2)(ht:dim (psN P)=1)
+  (hi:dim (rPs 3 P)=2):psO P≤rPM S P 1:=by
+ have he:=rPS hp hd ht hi (.inl rfl)
+ rwa[segment,←rOM] at he
+end
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{J:Ideal R}
+variable{h:ℕ}{D:f8Q.Frame}
+theorem sjX(hp:P.IsPrime)(hd:dim (psN P)=2)
+  (hz:On g w₀ P Γ)(hs:Γ⊆Δ)(hx:psO P<11)
+  (pk:baE.gip.Agreement g w₀ Δ h)(hn:264940000000000000=Δ.card)(ht:nku h):
+  (Γ.card:ℚ)≤baE.gip.nVi 84528*psO P^3:=by
+ obtain⟨f,hf,he⟩:=sjW hp nsx
+  (show dim (psN P)+1=Fintype.card (Fin 3) by rw[hd,Fintype.card_fin])
+ change Prime (pxe f) at hf
+ change psN P=Ideal.span {f} at he
+ have hv:pxe f∈P:=by
+  change f∈psN P
+  rw[he];exact Ideal.mem_span_singleton_self _
+ have hnz:f≠0:=fun h=>hf.ne_zero (by rw[h,map_zero])
+ have hh:psO P= owe slots (pxe f):=by
+  rw[psO,deg,hd,he,List.replicate_succ,List.replicate_one,sjU hnz];ring
+ rw[hh] at hx ⊢
+ exact baE.gip.sjP pk hn ht hf (nkx f) hx hs (fun z h=>hz z h _ hv)
+theorem sjS(hp:P.IsPrime)(hd:dim P=2)(hm:¬ dQI P)
+  (hj:dim (psN P)=2)
+  (hz:On g w₀ P Γ)(hs:Γ⊆Δ)
+  (pk:baE.gip.Agreement g w₀ Δ h)(hn:264940000000000000=Δ.card)(ht:nku h)
+  (h₁:rON P 2≤D.qs6)(h₂:D.qs6<11*f8Q.p):
+  (Γ.card:ℚ)≤D.rate*rON P 2:=by
+ have hm':=rSu hp hm (hd.trans hj.symm)
+ rw[hd] at hm'
+ have hx:=psQ P
+ have hp₀:0<f8Q.p:=by norm_num[f8Q.p]
+ have he:psO P≤D.qs6/f8Q.p:=by
+  apply(le_div_iff₀ hp₀).mpr
+  rw[mul_comm]
+  exact hm'.trans h₁
+ have hy:psO P<11:=he.trans_lt ((div_lt_iff₀ hp₀).mpr h₂)
+ have hv:=sjX hp hj hz hs hy pk hn ht
+ have hb:=mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx he 2) hx
+ rw[←pow_succ] at hb
+ have hr:16/10000*(D.qs6/f8Q.p)^2*f8Q.scale/f8Q.p≤D.rate:=
+  le_max_right _ _
+ have hc:baE.gip.nVi 84528≤16/10000*f8Q.scale:=by
+  norm_num[baE.gip.nVi,Dual.V,f8Q.scale]
+ calc
+  _≤_:=hv
+  _≤_:=mul_le_mul_of_nonneg_right hc (pow_nonneg hx 3)
+  _≤_:=mul_le_mul_of_nonneg_left hb (by norm_num[f8Q.scale]:(0:ℚ)≤16/10000*f8Q.scale)
+  _=(16/10000*(D.qs6/f8Q.p)^2*f8Q.scale/f8Q.p)*(f8Q.p*psO P):=by field_simp
+  _≤_:=mul_le_mul hr hm' (mul_nonneg hp₀.le hx)
+   ((show(0:ℚ)≤14175 by norm_num).trans (le_max_left _ _))
+def sjT(P:Ideal R):Prop:=gdy P 3∧gdy P 4∧psy P
+def sjQ(J:Ideal R):=14860000000*rPM S J 1+29300000*rPM T J 1
+def sjR(D:f8Q.Frame)(J:Ideal R):=
+ D.rate*rON J 2+if sjT J then sjQ J else 0
+theorem bhu(hp:P.IsPrime)(hd:dim P=2)
+  (pk:baE.gip.Agreement g w₀ Δ h)(ht:nku h)(hn:264940000000000000=Δ.card)
+  (hs:Γ⊆Δ)(hz:On g w₀ P Γ)(hb:¬ hEX P)
+  (ha:rON P 2≤D.qs6)(hc:D.qs6<11*f8Q.p)
+  (h₅:sjT P→ rPM S P 1≤3160590)
+  (h₆:sjT P→ rPM T P 1≤35650000):
+  (Γ.card:ℚ)≤ sjR D P:=by
+ have h₀:=rSm hp hd
+ have h₃':=rYj P 2
+ have ht':=rPN (d:=1) hGD hd
+ have hs':=rPN (d:=1) geD hd
+ have h₁:D.rate*rON P 2≤ sjR D P:=by
+  apply le_add_of_nonneg_right
+  split
+  · unfold sjQ;positivity
+  exact le_rfl
+ have h₄':14175*rON P 2≤D.rate*rON P 2:=mul_le_mul_of_nonneg_right (le_max_left _ _) h₃'
+ have h₂:1≤ sjR D P:=by norm_num at h₀;linarith only[h₀,h₁,h₄']
+ rcases Γ.eq_empty_or_nonempty with rfl|⟨z,hz'⟩
+ · exact le_trans (by simp) h₂
+ by_cases hv:gdy P 0
+ case neg=>exact(psJ hz hv pk hs).trans h₂
+ by_cases h₃:gdy P 3
+ case neg=>exact(psZ hz h₃).trans h₂
+ by_cases h₄:gdy P 4
+ case neg=>exact(pxR hz h₄).trans h₂
+ have hh₀:P≤bhv g w₀ z:=fun _ h=>hz z hz' _ h
+ have he:=pxO hp hv hh₀
+ have hj:=(psT hp).1.trans hd.le
+ by_cases hh:dQI P
+ · have hi:sjT P:=⟨h₃,h₄,ps6 hh⟩
+   have h₇:lWr P≠ ⊥ := fun h=>hb ⟨hp,hd,h,hv,hh⟩
+   have hf:geN∉P:=by
+    intro he
+    have hx:=(rSs (d:=1) hp hd h₃ he hh₀).trans (h₆ hi)
+    norm_num[bb9] at hx
+   have hu:=rSL (d:=1) hp hd h₇ hf hz
+   rw[sjR,if_pos hi,sjQ]
+   norm_num[bb9] at hu
+   linarith only[hu,ht',hs',h₄',h₃']
+ by_cases hf:dim (psN P)=2
+ · exact(sjS hp hd hh hf hz hs pk hn ht ha hc).trans h₁
+ have h₈:dim (psN P)=1:=by omega
+ by_cases hL:psy P
+ case neg=>
+  have hy:=qrw (n:=bb9) hp (by rw[hd,h₈]) (.inr ⟨rfl,hL⟩)
+  rw[hd] at hy
+  norm_num[bb9,f8Q.B] at hy
+  norm_num[f8Q.p] at hc
+  have ht':=mUk pk ht.high hs hp h₈ hz (by linarith only[ha,hc,hy])
+  linarith only[hy,ht',h₄',h₁,h₃']
+ have hi:sjT P:=⟨h₃,h₄,hL⟩
+ rw[sjR,if_pos hi,sjQ]
+ by_cases hI:dim (rPs 3 P)=2
+ · have hv':=rPT hp hd h₈ hI
+   have hu:=sjV pk ht.high hs hp h₈ hz (hv'.trans ((h₅ hi).trans (by norm_num)))
+   linarith only[hu,h₄',h₃',hv',ht',hs']
+ have hu:=rPJ pk ht.high hs hp hd h₈ hI hz (h₆ hi)
+ linarith only[hu,h₄',h₃']
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo baw.nUE
+open MvPolynomial (degreeOf pderiv)
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{G C M d b₁:ℕ}{E z b t:ℚ}{rows:aeP (value M)}
+variable{g:a5j}{w₀:K}{Γ Δ:Finset K}{cut:K→Ideal R}
+variable{A₀:Finset (Ideal R)}{φ:Ideal R→R}{P:Ideal R}
+variable{r:I→K}{B₁ V₁:Polynomial K}{a:ℕ}{F:R}
+local notation "unitC" => baw.avW.factor
+local notation "whole" => AlgHom.id Ω R
+variable{τ:ℚ}{z₀:K}{J:Ideal R}
+variable{ls:List Bin}{limit:ℕ}
+variable{i j:Bin}{k f h e:ℕ}{L:aeP (value M)}{I₀:Finset (Ideal R)}{box:Ideal R→Finset K}
+def f0B(I₀:Finset (Ideal R)):=I₀.filter sjT
+structure sjY(N:Net Ω (Fin 5)) (C:ℕ) (j:Bin) (I₀:Finset (Ideal R)):Prop where
+ pick:∀J∈I₀,puc N C (nUZ j) J
+ psC:∀J∈I₀,dim J=2
+ non:∀J∈I₀, ¬ hEX J
+namespace sjY
+variable(q₀:sjY N C j I₀)
+include q₀
+theorem left(h:J∈f0B I₀):Side N C j hHf J:=by
+ obtain⟨h,hs,hv,ht⟩:=mem_filter.mp h
+ exact rY4 (q₀.pick J h) (q₀.psC J h) hs ht
+theorem right(h:J∈f0B I₀):Side N C j idy J:=by
+ obtain⟨h,hs,hv,ht⟩:=mem_filter.mp h
+ exact rY5 (q₀.pick J h) (q₀.psC J h) hv ht
+theorem hLi(sd:median<nUZ j)(h:J∈I₀):pua N C (nUZ j) J 2 median:=by
+ have he:=(q₀.pick J h).hLi sd (q₀.psC J h).le
+ rwa[q₀.psC J h] at he
+theorem abe(s:idp N G C ((e:ℚ)/1000) L f ls i j)
+  (hd:(f8Q.nU6 M e i j).safe limit)(ok:nYe ls M e=true)
+  (pk:baE.gip.Agreement g w₀ Γ h)(ht:nku h)(hn:264940000000000000=Γ.card)
+  (hs:∀J∈I₀,box J⊆Γ)(hz:∀J∈I₀,On g w₀ J (box J)):
+  (∑J∈I₀,((box J).card:ℚ)) ≤
+   ((∑i'∈f0B I₀,rSE hHf ((e:ℚ)/1000) i') +
+    (f8Q.nU6 M e i j).qs0)*f8Q.scale:=by
+ let D:=f8Q.nU6 M e i j
+ have hc:=aDf s hd ok
+ have hdt:D.safe limit:=hd
+ have h₀:median=f8Q.mid:=by norm_num[median,value,rat,f8Q.mid]
+ have h₁:hHU=f8Q.start:=by norm_num[hHU,value,rat,f8Q.start]
+ have h₂:hHf.β=f8Q.B:=by norm_num[hHf,Projection.β,f8Q.B]
+ have h₃:idy.β=f8Q.A:=by norm_num[idy,Projection.β,f8Q.A]
+ have h₄:median<value i.stop:=lt_of_eq_of_lt h₀ hd.2.2.1
+ have h₅:median<nUZ j:=h₄.trans (f8Q.Frame.ordered hd).2.2.1
+ have hx:(∑i∈f0B I₀,rPM S i 1)≤D.left:=by
+  have hu:=rSG (A₀:=f0B I₀) (p₁:=hHf) s h₄ (Or.inl rfl)
+   s.hFy.left (fun _ h=>q₀.left h)
+  rw[h₀,h₁,h₂,←mul_assoc,←mul_assoc,←mul_assoc] at hu
+  exact hu
+ have hy:(∑i∈f0B I₀,rPM T i 1)≤D.right:=by
+  have hu:=rSG (A₀:=f0B I₀) (p₁:=idy) s h₄ (Or.inr rfl)
+   s.hFy.right (fun _ h=>q₀.right h)
+  rw[h₀,h₁,h₃,←mul_assoc,←mul_assoc,←mul_assoc] at hu
+  exact hu
+ have he:(∑J∈I₀,rON J 2)≤D.qs6:=
+  sjZ s.hFy hd (f8Q.Frame.rPZ hd) (fun _ h=>q₀.hLi h₅ h)
+ obtain⟨_,_,_,_,_,_,hl,hr,_⟩:=hdt
+ have hs' (J) (hJ:J∈I₀) (hi:sjT J):J∈f0B I₀:=mem_filter.mpr ⟨hJ,hi⟩
+ have hh:(∑J∈I₀,((box J).card:ℚ))≤ ∑J∈I₀,sjR D J:=by
+  apply sum_le_sum
+  intro a ha
+  apply bhu (q₀.pick a ha).prime (q₀.psC a ha) pk ht hn (hs a ha) (hz a ha) (q₀.non a ha)
+   ((single_le_sum (f:=fun J=>rON J 2) (fun _ _=>rYj ..) ha).trans he) hc
+  · exact fun h=>(single_le_sum (f:=fun J=>rPM S J 1)
+     (fun _ hj=>rPN geD (q₀.left hj).size) (hs' a ha h)).trans (hx.trans hl)
+  exact fun h=>(single_le_sum (f:=fun J=>rPM T J 1)
+    (fun _ hj=>rPN hGD (q₀.right hj).size) (hs' a ha h)).trans (hy.trans hr)
+ have hy':=mul_le_mul_of_nonneg_left he (show 0≤D.rate from
+  (show(0:ℚ)≤14175 by norm_num).trans (le_max_left ..))
+ let coeff:=(f8Q.mid-f8Q.start)*f8Q.scale/(4*f8Q.B*f8Q.V*D.slope^2)
+ have hpay:(∑a∈f0B I₀,rSE hHf D.slope a)*f8Q.scale =
+   coeff * ∑a∈f0B I₀,rPM S a 1:=by
+  simp only[rSE,rSD,←mul_sum,←sum_div,h₀,h₁,h₂]
+  change (f8Q.mid-f8Q.start)*((∑a∈f0B I₀,rPM S a 1)/
+   (4*f8Q.B*f8Q.V*D.slope^2))*f8Q.scale=_
+  unfold coeff;ring
+ have hnon:0≤ ∑a∈f0B I₀,rPM S a 1:=
+  sum_nonneg fun a ha=>rPN geD (q₀.left ha).size
+ have hex:(14860000000-coeff)*(∑a∈f0B I₀,rPM S a 1)≤D.extra:=
+  mul_le_mul (le_max_right ..) hx hnon (le_max_left ..)
+ simp only[sjR,sum_add_distrib,←sum_filter,sjQ,←mul_sum] at hh
+ change _≤((∑a∈f0B I₀,rSE hHf D.slope a)+D.qs0)*f8Q.scale
+ rw[add_mul,hpay,f8Q.Frame.qs0,div_mul_cancel₀ _ f8Q.Frame.gj8.ne']
+ unfold f0B at *
+ linarith only[hh,hy',hex,hy]
+end sjY
+def hLp(Γ:Finset K)(cut:K→Ideal R)(E:ℚ):=
+ ∑a∈f0B ((rYl Γ cut).image cut),rSE hHf E a
+theorem Assignment.qs0(sel:Assignment N C (nUZ j) g w₀ Γ cut):
+  sjY N C j ((rYl Γ cut).image cut):=by
+ have hh (P) (hP:P∈(rYl Γ cut).image cut):
+   puc N C (nUZ j) P∧dim P=2∧ ¬hEX P:=by
+  obtain⟨z,hz,rfl⟩:=mem_image.mp hP
+  obtain⟨hz,hd,hb⟩:=mem_filter.mp hz
+  exact⟨sel.has z hz,hd,hb⟩
+ exact⟨fun i h=>(hh i h).1,fun i h=>(hh i h).2.1,fun i h=>(hh i h).2.2⟩
+theorem Assignment.qs6(sel:Assignment N C (nUZ j) g w₀ Γ cut)
+  (s:idp N G C ((e:ℚ)/1000) L f ls i j)
+  (hd:(f8Q.nU6 M e i j).safe limit)(ok:nYe ls M e=true)
+  (pk:baE.gip.Agreement g w₀ Γ h)(ht:nku h)(hn:264940000000000000=Γ.card):
+  ((rYl Γ cut).card:ℚ) ≤
+   (hLp Γ cut (e/1000)+(f8Q.nU6 M e i j).qs0)*f8Q.scale:=by
+ let B₀:=rYl Γ cut
+ have hs:B₀⊆Γ:=Finset.filter_subset ..
+ rw[←pwY (I₀:=B₀.image cut) B₀ cut (fun i hi=>mem_image_of_mem _ hi)]
+ exact sel.qs0.abe s hd ok pk ht hn (fun _ _ _ hz=>hs (hGb.mp hz).1)
+  (fun _ _=>sel.hGc hs)
+theorem Regular.nYi(reg:Regular N C i j g w₀ Γ Δ cut)
+  (s:idp N G C E L f ls i j):
+  0≤hLp Γ cut E∧reg.children.due hHf E+hLp Γ cut E<rat 200 i.hi:=by
+ have h:=reg.toAssignment.qs0
+ exact⟨sum_nonneg (fun _ hx=>(h.left hx).rY3 s.hFy.scale.aaS),
+  reg.joined s (fun _ hx=>h.left hx) (fun a hx=>h.non a (mem_filter.mp hx).1)⟩
+end ahk.Certificate.a9e.Section
+end
+end
+section
+namespace ahk.Certificate.a9e.a9c
+set_option backward.isDefEq.respectTransparency false
+open Finset ahk.Geo ahk.Certificate.Data
+variable{ι:Type}{ayn:Finset ι}{w t:ι→ℚ}
+variable{M k:ℕ}{E:ℚ}{i:Bin}{L:aeP (value M)}
+variable{a:Interval.gio E}
+def rQZ(i:Bin)(T r p:ℕ):nXP:=
+ ⟨⟨0,fun _=>146000000000,fun b=>if b=0 then 215000 else i.stop+1⟩,
+  fun _=>T,fun _=>r,fun _=>p⟩
+def rQ0(M:ℕ)(i:Bin)(a:Interval.gio E)(r:nXP):Bool:=
+ decide (i.hi≤8100∧M≤100000000∧r.w r.last≤146000000000) &&
+  r.anE 1024 100000000 M 215000 i.stop i.gap a.gl hKg nXZ
+   (unbounded 1024 100000000) nXW nXX
+def Limits(M k:ℕ)(a:Interval.gio E):Prop:=
+ ∀i∈f8Q.aQ9 k, ∃r,rQ0 M i a r=true
+theorem Limits.dSc(h:Limits M k a)(hi:i∈f8Q.aQ9 k):rat 200 i.hi≤81/2:=by
+ obtain⟨_,h⟩:=h i hi
+ have u:=(of_decide_eq_true (Bool.and_eq_true_iff.mp h).1).1
+ exact((hKl (by decide:0<200)).mpr u).trans (by norm_num[rat])
+theorem Limits.bound(h:Limits M k a)(hi:i∈f8Q.aQ9 k)
+  (h₀:kBq L (value 215000) (value i.gap) (E*Dual.V) ayn w t)
+  (ht:∀P∈ayn,t P≤value i.stop):(∑P∈ayn,w P)≤1460:=by
+ obtain⟨r,hr⟩:=h i hi
+ obtain⟨hc,hh⟩:=Bool.and_eq_true_iff.mp hr
+ obtain⟨_,hm,hf⟩:=of_decide_eq_true hc
+ have he:a.g.E*a.g.V=E*Dual.V:=by rw[a.gc.agl,a.gc.volume]
+ rw[←he] at h₀
+ have hl:value M≤1:=(Dual.val_le.mpr hm).trans (by norm_num[Dual.val,Dual.unit,rat])
+ have hg:=nXP.nX9 (J:=r) h₀ (hJ7.free (by decide) (by decide) hl L) nXU a.gv hh
+ have hu:=(aAv.row hg r.last le_rfl).prefix h₀.nonneg (hG6 _ _) (aAv.last hg)
+ rw[filter_true_of_mem ht] at hu
+ exact hu.trans ((Dual.val_le.mpr hf).trans (by norm_num[Dual.val,Dual.unit,rat]))
+def rQU(i:Bin):nXP:=
+ if i.lo=0 then rQZ i 3843052 22405184 14194394869644370 else
+ if i.lo=1900 then rQZ i 3843052 21833753 14093261274725410 else
+ if i.lo=3000 then rQZ i 3843052 21525084 14060473494387714 else
+ if i.lo=3900 then rQZ i 3843052 21114508 13990900392901602 else
+ if i.lo=4500 then rQZ i 3843052 20773506 13933167442508738 else
+ if i.lo=4830 then rQZ i 3843052 20773506 13933167442508738 else
+ if i.lo=5080 then rQZ i 3843052 20489716 13883555201530786 else
+ if i.lo=5250 then rQZ i 3843052 20253020 13844039354923906 else
+ if i.lo=5380 then rQZ i 3843052 20253020 13844039354923906 else
+ if i.lo=5480 then rQZ i 3843052 20067924 13808193557871474 else
+ if i.lo=5570 then rQZ i 3843052 19918794 13780382570888034 else
+ if i.lo=5650 then rQZ i 3843052 19783121 13750637774879570 else
+ if i.lo=5720 then rQZ i 3843052 19729156 13744398261140290 else
+ if i.lo=5780 then rQZ i 3843052 19682854 13735170523904834 else
+ if i.lo=5830 then rQZ i 3843052 19599790 13717856436992818 else
+ if i.lo=5870 then rQZ i 3843052 19570701 13715633791417138 else
+ if i.lo=5910 then rQZ i 3843052 19478529 13695189747088162 else
+ if i.lo=5940 then rQZ i 3843052 19478529 13695189747088162 else
+ if i.lo=5970 then rQZ i 3843052 19439226 13689505357871906 else
+ if i.lo=5987 then rQZ i 3843052 19439226 13689505357871906 else
+ if i.lo=6004 then rQZ i 3843052 19337316 13665699427891986 else
+ if i.lo=6021 then rQZ i 3843052 19337316 13665699427891986 else
+ if i.lo=6038 then rQZ i 3843052 19337316 13665699427891986 else
+ if i.lo=6055 then rQZ i 3843052 19280416 13654050402843410 else
+ if i.lo=6072 then rQZ i 3843052 19280416 13654050402843410 else
+ if i.lo=6089 then rQZ i 3843052 19280416 13654050402843410 else
+ if i.lo=6106 then rQZ i 3843052 19224024 13648011678825218 else
+ if i.lo=6123 then rQZ i 3843052 19224024 13648011678825218 else
+ if i.lo=6140 then rQZ i 3843052 19224024 13648011678825218 else
+ if i.lo=6160 then rQZ i 3843052 19130323 13622641307007746 else
+ if i.lo=6190 then rQZ i 3843052 19130323 13622641307007746 else
+ if i.lo=6220 then rQZ i 3843052 19054698 13610028061801202 else
+ if i.lo=6250 then rQZ i 3843052 18978621 13597211879389922 else
+ if i.lo=6280 then rQZ i 3843052 18978621 13597211879389922 else
+ if i.lo=6300 then rQZ i 3843052 18889175 13579814040615634 else
+ if i.lo=6320 then rQZ i 3843052 18889175 13579814040615634 else
+ if i.lo=6340 then rQZ i 3843052 18889175 13579814040615634 else
+ if i.lo=6360 then rQZ i 3843052 18791812 13554280460040914 else
+ if i.lo=6380 then rQZ i 3843052 18791812 13554280460040914 else
+ if i.lo=6400 then rQZ i 3843052 18716297 13542749546592962 else
+ if i.lo=6420 then rQZ i 3843052 18716297 13542749546592962 else
+ if i.lo=6440 then rQZ i 3843052 18716297 13542749546592962 else
+ if i.lo=6460 then rQZ i 3843052 18625918 13526110843288242 else
+ if i.lo=6480 then rQZ i 3843052 18625918 13526110843288242 else
+ if i.lo=6500 then rQZ i 3843052 18525642 13506032944921250 else
+ if i.lo=6520 then rQZ i 3843052 18525642 13506032944921250 else
+ if i.lo=6545 then rQZ i 3843052 18525642 13506032944921250 else
+ if i.lo=6570 then rQZ i 3843052 18346554 13455244956646034 else
+ if i.lo=6600 then rQZ i 3843052 18070072 13376521427335778 else
+ if i.lo=6630 then rQZ i 3843052 18070072 13376521427335778 else
+ if i.lo=6660 then rQZ i 3843052 17789191 13295785705847346 else
+ if i.lo=6700 then rQZ i 3843052 17503830 13212985178831362 else
+ if i.lo=6760 then rQZ i 3843052 17503830 13212985178831362 else
+ if i.lo=6820 then rQZ i 3843052 16987908 13064834576923042 else
+ if i.lo=6880 then rQZ i 3843052 16987908 13064834576923042 else
+ if i.lo=6920 then rQZ i 3843052 16486589 12919891241843010 else
+ if i.lo=6960 then rQZ i 3843052 16486589 12919891241843010 else
+ if i.lo=7000 then rQZ i 3843052 16486589 12919891241843010 else
+ if i.lo=7100 then rQZ i 3843052 15748714 12708767829440674 else
+ if i.lo=7250 then rQZ i 3843052 14689447 12409920783759250 else
+ if i.lo=7500 then rQZ i 3843052 13161503 11991701564536210 else
+ if i.lo=7800 then rQZ i 3843052 10596270 11337662870958162 else
+ rQZ i 0 0 0
+theorem rQ1:Limits 11912438 0 Interval.h5H:=by
+ have h:(f8Q.aQ9 0).all (fun i=>rQ0 11912438 i Interval.h5H (rQU i))=true:=by decide+kernel
+ exact fun i hi=>⟨rQU i,List.all_eq_true.mp h i hi⟩
+def rQV(i:Bin):nXP:=
+ if i.lo=0 then rQZ i 3892699 26455599 0x1e62ed80059bacf800f661af0026ed03a005d85371801bd5d73e71f1578396 else
+ if i.lo=2500 then rQZ i 3892699 25727053 870561563593051453114816846419589506779810500 else
+ if i.lo=3700 then rQZ i 3892699 22969135 14834381503970418 else
+ if i.lo=4500 then rQZ i 3892699 20774470 14188555861605282 else
+ if i.lo=5000 then rQZ i 3892699 19306468 13758250604411634 else
+ if i.lo=5400 then rQZ i 3892699 18064918 13394888854977090 else
+ if i.lo=5700 then rQZ i 3892699 17073326 13109539817765266 else
+ if i.lo=6000 then rQZ i 3892699 16027096 12812775831222450 else
+ if i.lo=6300 then rQZ i 3892699 14898857 12496285059889042 else
+ if i.lo=6600 then rQZ i 3892699 13687392 12159052817741346 else
+ if i.lo=6900 then rQZ i 3892699 12255521 11783700593357762 else
+ if i.lo=7200 then rQZ i 3892699 10326162 11313447845343010 else
+ if i.lo=7500 then rQZ i 3892699 6365225 10685409810028834 else
+ rQZ i 0 0 0
+theorem rQ2:Limits 12176043 1 Interval.h5I:=by
+ have h:(f8Q.aQ9 1).all (fun i=>rQ0 12176043 i Interval.h5I (rQV i))=true:=by decide+kernel
+ exact fun i hi=>⟨rQV i,List.all_eq_true.mp h i hi⟩
+def rQW(i:Bin):nXP:=
+ if i.lo=0 then rQZ i 4022479 21996617 14598917438159826 else
+ if i.lo=2500 then rQZ i 4022479 18670195 13627271281752642 else
+ if i.lo=3700 then rQZ i 4022479 16750838 13079517996366050 else
+ if i.lo=4500 then rQZ i 4022479 15292935 12671207266695042 else
+ if i.lo=5000 then rQZ i 4022479 14251573 12387411933902402 else
+ if i.lo=5400 then rQZ i 4022479 13320483 12141529351173346 else
+ if i.lo=5700 then rQZ i 4022479 12523191 11935127181570946 else
+ if i.lo=6000 then rQZ i 4022479 11666457 11720036293128642 else
+ if i.lo=6300 then rQZ i 4022479 10641424 11481825595731730 else
+ if i.lo=6600 then rQZ i 4022479 9250723 11194225995655714 else
+ if i.lo=6900 then rQZ i 4022479 6293591 10837348573091442 else
+ rQZ i 0 0 0
+theorem rQ3:Limits 12559854 2 Interval.h5T:=by
+ have h:(f8Q.aQ9 2).all (fun i=>rQ0 12559854 i Interval.h5T (rQW i))=true:=by decide+kernel
+ exact fun i hi=>⟨rQW i,List.all_eq_true.mp h i hi⟩
+def rQX(i:Bin):nXP:=
+ if i.lo=0 then rQZ i 3859392 22555396 14470544086907986 else
+ if i.lo=2500 then rQZ i 3859392 21759065 14344121724550162 else
+ if i.lo=3700 then rQZ i 3859392 21230972 14266543877766114 else
+ if i.lo=4500 then rQZ i 3859392 20222973 14015645846977394 else
+ if i.lo=5000 then rQZ i 3859392 18810145 13600171111856834 else
+ if i.lo=5400 then rQZ i 3859392 17622104 13251820273121810 else
+ if i.lo=5700 then rQZ i 3859392 16670517 12977584463788386 else
+ if i.lo=6000 then rQZ i 3859392 15668294 12693279103629442 else
+ if i.lo=6300 then rQZ i 3859392 14578196 12387057599100770 else
+ if i.lo=6600 then rQZ i 3859392 13457887 12079690412045810 else
+ if i.lo=6900 then rQZ i 3859392 12302419 11772722656949266 else
+ if i.lo=7200 then rQZ i 3859392 10874203 11415223537873138 else
+ if i.lo=7500 then rQZ i 3859392 8572332 10927038227654834 else
+ rQZ i 0 0 0
+theorem rQ4:Limits 12113000 3 Interval.h55:=by
+ have h:(f8Q.aQ9 3).all (fun i=>rQ0 12113000 i Interval.h55 (rQX i))=true:=by decide+kernel
+ exact fun i hi=>⟨rQX i,List.all_eq_true.mp h i hi⟩
+def rQY(i:Bin):nXP:=
+ rQZ i 3154263 4428357 0x21f275d8018f92
+theorem rQ5:Limits 13706000 4 Interval.h6c:=by
+ have h:(f8Q.aQ9 4).all (fun i=>rQ0 13706000 i Interval.h6c (rQY i))=true:=by decide+kernel
+ exact fun i hi=>⟨rQY i,List.all_eq_true.mp h i hi⟩
+end ahk.Certificate.a9e.a9c
+end
+section
+set_option backward.isDefEq.respectTransparency false
+namespace ahk.Certificate.a9e.a9c
+set_option backward.isDefEq.respectTransparency false
+open Finset ahk.Geo ahk.Certificate.Data
+variable{ι:Type}{ayn:Finset ι}{w t:ι→ℚ}
+variable{M k:ℕ}{E:ℚ}{i:Bin}{L:aeP (value M)}
+variable{a:Interval.gio E}
+def vci(M:ℕ)(i:Bin)(a:Interval.gio E)(r:nXP):Bool:=
+ decide (i.hi≤8100∧M≤100000000∧r.w r.last≤149000000000) &&
+  r.anE 1024 100000000 M 215000 i.stop i.gap a.gl hKg nXZ
+   (unbounded 1024 100000000) nXW nXX
+def hGl(M:ℕ)(i:Bin)(a:Interval.gio E):Prop:=
+ ∃r,vci M i a r=true
+theorem hGl.dSc(h:hGl M i a):rat 200 i.hi≤81/2:=by
+ obtain⟨_,h⟩:=h
+ have u:=(of_decide_eq_true (Bool.and_eq_true_iff.mp h).1).1
+ exact((hKl (by decide:0<200)).mpr u).trans (by norm_num[rat])
+theorem hGl.bound(h:hGl M i a)
+  (h₀:kBq L (value 215000) (value i.gap) (E*Dual.V) ayn w t)
+  (ht:∀P∈ayn,t P≤value i.stop):(∑P∈ayn,w P)≤1490:=by
+ obtain⟨r,hr⟩:=h
+ obtain⟨hc,hh⟩:=Bool.and_eq_true_iff.mp hr
+ obtain⟨_,hm,hf⟩:=of_decide_eq_true hc
+ have he:a.g.E*a.g.V=E*Dual.V:=by rw[a.gc.agl,a.gc.volume]
+ rw[←he] at h₀
+ have hl:value M≤1:=(Dual.val_le.mpr hm).trans (by norm_num[Dual.val,Dual.unit,rat])
+ have hg:=nXP.nX9 (J:=r) h₀ (hJ7.free (by decide) (by decide) hl L) nXU a.gv hh
+ have hu:=(aAv.row hg r.last le_rfl).prefix h₀.nonneg (hG6 _ _) (aAv.last hg)
+ rw[filter_true_of_mem ht] at hu
+ exact hu.trans ((Dual.val_le.mpr hf).trans (by norm_num[Dual.val,Dual.unit,rat]))
+end ahk.Certificate.a9e.a9c
+end
+section
+namespace ahk.Certificate.Tangent
+open ahk.aeH
+section
+variable{n:ℕ}{a T g ρ X₀ k L:ℚ}
+def force(n:ℕ)(a T k:ℚ):ℚ:=
+ T*((n:ℚ)+1+((n:ℚ)-1)*k^2)-2*n*k*a
+theorem boundary(hn:n=2∨n=3)(hx:0<X₀)(hk:0<k)(hu:k≤1)
+  (ht:0≤T)(hρ:X₀*(X₀*(1-k^2))^n≤ρ)
+  (h₁:0≤force n a T k)(h₂:force n a T k≤((n:ℚ)+1)*(T*(X₀*(1-k^2))))
+  (hg:if n=2 then 4*g≤3*X₀+1 else g≤X₀)
+  (hp:a*(1-X₀)+T*X₀*k≤L):
+  ∃α β,Face n ρ a T g L X₀ 1 (X₀*(1-k^2)) k α β:=by
+ let m:=X₀*(1-k^2)
+ let w:ℚ:=2*n*k
+ have hn':0<(n:ℚ):=by rcases hn with rfl|rfl<;>norm_num
+ have hw:0<w:=by unfold w;positivity
+ have hm:0≤ m:=mul_nonneg hx.le (sub_nonneg.mpr (pow_le_one₀ hk.le hu))
+ let α:=force n a T k/w
+ let β:=T*m/w
+ have ha:0≤α:=div_nonneg h₁ hw.le
+ have hb:0≤β:=div_nonneg (mul_nonneg ht hm) hw.le
+ have hα:w*α=force n a T k:=mul_div_cancel₀ _ hw.ne'
+ have hβ:w*β=T*m:=mul_div_cancel₀ _ hw.ne'
+ have hab:α≤((n:ℚ)+1)*β:=by
+  apply le_of_mul_le_mul_left _ hw
+  rw[hα,mul_left_comm w,hβ]
+  exact h₂
+ have hc:(if n=2 then reo α β g else ren α β g)≤α*X₀+β:=by
+  rcases hn with rfl|rfl
+  · rw[if_pos rfl] at hg ⊢
+    norm_num at hab
+    unfold reo
+    apply le_trans (min_le_right ..)
+    apply le_trans (min_le_right ..)
+    rw[max_eq_right (by linarith only[hab]:0≤3*β-α)]
+    linarith only[mul_le_mul_of_nonneg_left hg ha]
+  rw[if_neg (by decide:¬(3:ℕ)=2)] at hg ⊢
+  norm_num at hab
+  unfold ren
+  rw[max_eq_left (by linarith only[hab]:α-4*β≤0),zero_mul]
+  linarith only[mul_le_mul_of_nonneg_left hg ha]
+ refine⟨α,β,hn,hx,by norm_num,hm,by rw[mul_one];exact hρ,hk,ha,hb,?_,?_,?_⟩
+ · change _≤w*α
+   rw[hα,force,ney]
+   field_simp
+   exact le_of_eq (by ring)
+ · rw[div_one]
+   exact hβ.ge
+ have hy:w*(a+ (α*X₀+β)-L)≤((n:ℚ)+2)*T*m:=by
+  rw[mul_sub,mul_add,mul_add,←mul_assoc w α,hα,hβ]
+  unfold w force m
+  linarith only[mul_le_mul_of_nonneg_left hp hw.le]
+ exact(mul_le_mul_of_nonneg_left (sub_le_sub (add_le_add le_rfl hc) le_rfl) hw.le).trans hy
+end
+section
+variable{n N i S a T g z x k:ℕ}
+def rPH(n N i S a T g z x k:ℕ):Bool:=
+ let h:=S^2-k^2
+ let d:=T*((n+1)*S^2+(n-1)*k^2)
+ let b:=2*n*k*a*S
+ decide (0<x∧x≤S∧0<k∧k≤S∧g≤S ∧
+  N*x*(x*h)^n≤ i*S*(S^3)^n∧b≤d∧d*S≤b*S+(n+1)*T*x*h ∧
+  (if n=2 then 4*g≤3*x+S else g≤x)∧a*(S-x)*S+T*x*k≤z*S*S)
+theorem rPH.sound(hn:n=2∨n=3)(hN:0<N)(hs:0<S)
+  (h:rPH n N i S a T g z x k=true):
+  rat S g≤1∧ ∃X₀ U m k α β,Face n (aha N i) (rat S a) (rat S T) (rat S g)
+   (rat S z) X₀ U m k α β:=by
+ simp only[rPH,decide_eq_true_eq] at h
+ obtain⟨hx,hx',hk,hk',hg,hr,hd,hu,hb,hp⟩:=h
+ have h₀:(0:ℚ)<S:=by exact_mod_cast hs
+ have h₁:(0:ℚ)<x:=by exact_mod_cast hx
+ have h₂:(0:ℚ)<k:=by exact_mod_cast hk
+ have h₃:(0:ℚ)<N:=by exact_mod_cast hN
+ have hw:k^2≤S^2:=Nat.pow_le_pow_left hk' _
+ have h₄:1≤n:=by omega
+ refine⟨(div_le_one h₀).mpr (by exact_mod_cast hg),rat S x,1,rat S x*(1-(rat S k)^2),rat S k,?_⟩
+ apply boundary hn (div_pos h₁ h₀) (div_pos h₂ h₀)
+  ((div_le_one h₀).mpr (by exact_mod_cast hk')) (hG6 _ _)
+ · have u:(N:ℚ)*x*(x*((S:ℚ)^2-(k:ℚ)^2))^n≤ i*(S:ℚ)*((S:ℚ)^3)^n:=by
+    exact_mod_cast show N*x*(x*(S^2-k^2))^n≤ i*S*(S^3)^n from hr
+   unfold aha
+   rw[show(x:ℚ)/S*(1-((k:ℚ)/S)^2)=x*((S:ℚ)^2-(k:ℚ)^2)/(S:ℚ)^3 by field_simp,div_pow]
+   field_simp
+   linarith only[u]
+ · have u:2*(n:ℚ)*k*a*S≤T*(((n:ℚ)+1)*S^2+((n:ℚ)-1)*k^2):=by
+    exact_mod_cast hd
+   unfold force rat
+   field_simp
+   linarith only[u]
+ · have u:T*(((n:ℚ)+1)*S^2+((n:ℚ)-1)*k^2)*S ≤
+     2*(n:ℚ)*k*a*S*S+((n:ℚ)+1)*T*x*((S:ℚ)^2-(k:ℚ)^2):=by
+    exact_mod_cast hu
+   unfold force rat
+   field_simp
+   linarith only[u]
+ · split<;>rename_i he
+   · rw[if_pos he] at hb
+     have u:4*(g:ℚ)≤3*x+S:=by exact_mod_cast hb
+     unfold rat
+     field_simp
+     linarith only[u]
+   rw[if_neg he] at hb
+   exact(hKl hs).mpr hb
+ have u:(a:ℚ)*((S:ℚ)-x)*S+T*x*k≤(z:ℚ)*S*S:=by exact_mod_cast hp
+ unfold rat
+ field_simp
+ linarith only[u]
+end
+section
+variable{n N i S a T g t s δ b v r z Z₀ X₀ U m k α β u p₂ p₃:ℕ}{Q:ℚ}
+/-- A zero U selects the analytic boundary, all other values use the full plane. -/
+def rPG(n N i S t s δ b v r a T z Z₀ g p₂ p₃ X₀ U m k α β u:ℕ):Bool:=
+ if U=0 then decide (z≤Z₀) && rrM N S t s δ b v r Z₀ g p₂ p₃ i &&
+  rPH n N i S a T g (Z₀-z) X₀ k
+ else rrj n N i S t s δ b v r a T z Z₀ g p₂ p₃ X₀ U m k α β u
+theorem rPG.sound(hn:n=2∨n=3)(hN:0<N)(hS:S=100000000)
+  (hs:0<s)(hδ:0<δ)(hδs:δ≤ s)(hb:0<b)(hr:0<r)(hQ:rat r v≤Q)
+  (h:rPG n N i S t s δ b v r a T z Z₀ g p₂ p₃ X₀ U m k α β u=true):
+  rq6 n (rat S t) (rat S s) (rat S δ) (rat S b) Q (aha N i) (rat S a) (rat S T) (rat S z) (rat S Z₀):=by
+ unfold rPG at h
+ by_cases hu:U=0
+ · rw[if_pos hu] at h
+   simp only[Bool.and_eq_true,decide_eq_true_eq] at h
+   obtain⟨⟨hz,hc⟩,hf⟩:=h
+   have hp:0<S:=by omega
+   obtain⟨hg,X₁,Y₁,m',k',α',β',f⟩:=rPH.sound hn hN hp hf
+   refine⟨hG6 _ _,rat S g,X₁,Y₁,m',k',α',β',hg,
+    fun hR hw P hP=>rrM.sound hN hS hs hδ hδs hb hr hc hP hQ hR hw,?_⟩
+   rwa[←rat_sub hz]
+ rw[if_neg hu] at h
+ exact rrj.sound hn hN hS hs hδ hδs hb hr hQ h
+end
+end ahk.Certificate.Tangent
+end
+section
+namespace ahk.Certificate.a9e.a9c
+set_option backward.isDefEq.respectTransparency false
+open ahk.Geo ahk.aeH Finset
+open baw baw.baA baw.avW abk.Geometry
+section
+/-- A strip uses a clock width directly, or a supporting plane. The clock is
+    tested after the proposed exit time only. -/
+structure skf where
+ x:ℕ
+ g:ℕ
+ y:ℕ
+ v:ℕ
+ «X» : ℕ
+ U:ℕ
+ m:ℕ
+ k:ℕ
+ α:ℕ
+ β:ℕ
+ u:ℕ
+def skf.test(r:skf)(d:ℕ)(i:Bin)(a T z j cap:ℕ):Bool:=
+ if cap≤r.x then true else
+  Tangent.rPG d 1024 j 100000000 215000 i.gap (i.stop-215000) 170000 i.lo 200
+   a T z r.x r.g r.y r.v r.«X» r.U r.m r.k r.α r.β r.u
+def skj (r : ℕ → skf) (d M : ℕ) (i : Bin) (a T z : ℕ) («X» : ℕ → ℕ) : Bool :=
+ decide (bbK 1024 (fun j=>(r j).x)<1024*M) &&
+ hJ8 1024 (fun j => (r j).test d i a T z j (cell «X» j))
+def skh (r : rcP) (d M limit : ℕ) (i : Bin) («X» : ℕ → ℕ) : Prop :=
+ ∀j≤r.last,r.w j≤limit→ ∃f:ℕ→skf,
+  skj f d M i (r.a j) (r.T j) (r.z (j+1)) «X» = true
+variable{M G C k:ℕ}{E:ℚ}{D:Interval.gio E}{L:aeP (value M)}{i j:Bin}
+variable {F : aeH} {mode d limit : ℕ} {«X» : ℕ → ℕ} {cut : ℚ} {r : rcP} {cfg : nfu}
+variable{ι:Type}{I:Finset ι}{w t N':ι→ℚ}
+theorem skh.ready
+  (H:F.kC6 cut mode L I w t N' (value 215000) (value i.gap) (value (i.stop-215000))
+   (value 170000) (rat 200 i.lo))
+  (hD:d=if mode=3 then 2 else 3)
+  (hX : hJ7 L 1024 100000000 «X»)
+  (hi:i.check=true)(hC:cfg.Valid F 100000000 cut)
+  (ok:r.checked i cfg=true)(cap:(∑l∈I,w l)≤value limit)
+  (paths : skh r d M limit i «X») : r.toRows.dcu 100000000 215000 i.stop I w t := by
+ have hs₀:0<100000000:=by decide
+ apply Rows.ready hs₀ ok
+ intro b hb hrate
+ by_cases hh:r.w b≤limit
+ · obtain⟨f,hf⟩:=paths b hb hh
+   simp only[skj,Bool.and_eq_true,decide_eq_true_eq,hJ9] at hf
+   have rate:=nfu.check.sound hs₀ hC hrate
+   obtain⟨hs,hδ,ht,hu⟩:=hFO hi
+   have hδ':0< i.stop-215000:=by
+    by_contra! h
+    rw[show i.stop-215000=0 by omega] at hδ
+    norm_num[value,rat] at hδ
+   have hs':0< i.gap:=by
+    by_contra! h
+    rw[show i.gap=0 by omega] at hs
+    norm_num[value,rat] at hs
+   intro J hJ hp hw
+   by_contra! hz
+   have hl:(1024:ℚ)*value M≤ ∑u∈range 1024,value (f u).x:=by
+    have main (u:ℕ) (hu':u<1024):
+      L.skg 1024 (aha 1024 u) (value (f u).x):=by
+     have hit:=hf.2 u hu'
+     unfold skf.test at hit
+     by_cases hu₀ : cell «X» u ≤ (f u).x
+     · have v:=hX.width.bound u hu'
+       have he : value (cell «X» u) ≤ value (f u).x := (hKl hs₀).mpr hu₀
+       exact⟨hG6 _ _,v.2.imp (fun z=>z.trans he) (fun z=>aeP.hHt.mono L z he)⟩
+     rw[if_neg hu₀] at hit
+     have hd:d=2∨d=3:=by rw[hD];split<;>simp
+     obtain⟨hv,g,x,y,m,v,α,β,hg,hc,hface⟩:=Tangent.rPG.sound hd (by decide) rfl
+      hs' hδ' (Dual.val_le.mp (ht.trans hu)) (by decide) (by decide) le_rfl hit
+     exact(H.width rate hJ hw hz.le (hKq _ _) hD hg hv hc hface).bld
+    exact_mod_cast L.ski (by decide:0<1024) main
+   have hsum:=nid hs₀ hf.1
+   rw[n4X] at hsum
+   apply hsum.not_ge
+   refine le_trans ?_ hl
+   unfold value rat
+   push_cast
+   exact le_of_eq (by ring)
+ intro J hJ _ hw
+ have hu:(∑l∈J,w l)≤ ∑l∈I,w l:=
+  sum_le_sum_of_subset_of_nonneg hJ (fun l hl _=>H.nonneg l hl)
+ exact(hh ((hKl hs₀).mp (hw.trans (hu.trans cap)))).elim
+end
+section
+variable{N:Net Ω (Fin 5)}{M G C k:ℕ}{E:ℚ}{D:Interval.gio E}{L:aeP (value M)}{i j:Bin}
+variable{ayn:Finset (Ideal R)}{row:Ideal R→Dual.Entry}{b:Ideal R→Bool}
+variable{cost:ℕ→ℕ→ Prop}{l:List Bin}{d:rcN}
+theorem oA5(A:Ideal R)(axis:Bool)(he:0<E)(hp:Parent A axis):
+  (akY axis E*a7k A)/2≤hHf.a9j E axis A:=by
+ change akY axis E*a7k A/2 ≤
+  akY axis E*(a7k A/2+hHf.I A/(4*hHf.β))
+ rw[mul_div_assoc]
+ apply mul_le_mul_of_nonneg_left _ (mult_pos he _).le
+ have hi:0≤hHf.I A:=div_nonneg
+  (gdM ((hDS hDM hHf.gu).cons hDM) hp.size.le) (by norm_num)
+ exact le_add_of_nonneg_right (div_nonneg hi (mul_pos (by norm_num) hHf.β_pos).le)
+theorem skk(cert:Limits M k D)(hi:i∈f8Q.aQ9 k)
+  (sv:baH N G C E L)(src:nXB D N C L i ayn row)
+  (reg:Register N C E i ayn b row):
+  (∑P∈ayn,(row P).g)≤value 292000000000 ∧
+  (∑P∈ayn,(row P).h)≤value 146000000000:=by
+ have base:=cert.bound hi src.B reg.stop
+ constructor
+ · have hg:∀P∈ayn,(row P).g≤2*(row P).H:=by
+    intro P hp
+    have h₀:0≤(row P).H:=src.B.nonneg P hp
+    unfold Dual.Entry.g
+    split
+    · rename_i h
+      by_cases he:P= ⊥
+      · rw[(reg.idle P hp he).1] at h
+        contradiction
+      have hhalf:=oA5 P _ sv.scale.aaS (reg.parent P hp he)
+      rw[reg.jet P hp he,reg.first P hp he]
+      linarith only[hhalf]
+    exact mul_nonneg (by norm_num) h₀
+   apply le_trans (sum_le_sum hg)
+   rw[←mul_sum]
+   norm_num[value,rat]
+   linarith only[base]
+ have hh:∀P∈ayn,(row P).h≤(row P).H:=by
+  intro P hp
+  unfold Dual.Entry.h
+  split
+  · exact le_rfl
+  exact src.B.nonneg P hp
+ exact(sum_le_sum hh).trans (base.trans_eq (by norm_num[value,rat]))
+def rcN.Complete(d:rcN)(k M:ℕ)(i:Bin):Prop:=
+ (rcN.rr7 k i 0=true→skh d.jet 2 M 292000000000 i (d.pRY.cap i)) ∧
+ (rcN.rr7 k i 1=true→skh d.front 3 M 146000000000 i (d.pRY.cap i))
+theorem rcN.Complete.dHd(h:d.Complete k M i)(ok:d.ok k M i D=true)
+  (cert:Limits M k D)(hi:i∈f8Q.aQ9 k)
+  (sv:baH N G C E L)(loc:nXC N C L cost l i j)
+  (src:nXB D N C L i ayn row)(reg:Register N C E i ayn b row)
+  (a:Lot)(ha:a∈(ajC k i).fE9)(hs:qs9.rqZ k i a.anp=false):
+  nh2 ayn row a:=by
+ simp only[rcN.ok,Bool.and_eq_true] at ok
+ obtain⟨⟨⟨hc,hg⟩,hh⟩,hfees⟩:=ok
+ have cap:=skk cert hi sv src reg
+ have aKV:=qs9.pay (p:=d.pRY) sv loc hc
+ have good:a.pgv (d.get a.anp).toRows=true:=by
+  have he:=List.all_eq_true.mp hfees a ha
+  simpa only[hs,Bool.false_eq_true,if_false] using he
+ have asW:rcN.rr7 k i a.anp=true:=by
+  unfold rcN.rr7
+  rw[hs,Bool.and_eq_true,List.any_eq_true]
+  exact⟨rfl,a,ha,by simp⟩
+ refine⟨(d.get a.anp).last,fun j=>value ((d.get a.anp).w j),
+  fun j=>value ((d.get a.anp).z j),value 215000,value i.stop,?_,?_,Lot.cost good⟩
+ · match he:a.anp with
+   | 0=>
+    rw[he] at asW
+    rw[ite_eq_left asW] at hg
+    exact skh.ready src.jet rfl aKV loc.valid D.gv hg cap.1 (h.1 asW)
+   | 1=>
+    rw[he] at asW
+    rw[ite_eq_left asW] at hh
+    exact skh.ready src.plane rfl aKV loc.valid D.hv hh cap.2 (h.2 asW)
+   | s+2=>
+    rw[he] at hs
+    contradiction
+ refine⟨?_,reg.time,reg.stop⟩
+ match a.anp with
+ | 0=>exact src.jet.nonneg
+ | 1=>exact src.plane.nonneg
+ | 2=>exact src.B.nonneg
+ | _+3=>exact src.J.nonneg
+end
+end ahk.Certificate.a9e.a9c
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo ahk.Dual
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{C:ℕ}{E:ℚ}
+variable{g:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}{i j:Bin}
+namespace Regular
+variable(q:Regular N C i j g w Γ Δ cut)(E:ℚ)(pick:Ideal R→Family)
+include q
+theorem register(gap:i.gap≤j.gap):
+  Register N C E i (hFt N C i Δ cut) hGo (h4y N C i E Δ cut pick) where
+ time:=by
+  intro P _
+  change value 215000≤hE5 i N C P
+  unfold hE5
+  split
+  · exact(show value 215000≤value 900000 by norm_num[value,rat]).trans q.time.le
+  exact le_max_left _ _
+ stop:=by
+  intro P hp
+  by_cases hn:P= ⊥
+  · change hE5 i N C P≤_
+    rw[hE5,ite_eq_left hn]
+  exact(q.hFr hp hn).2.2
+ afs:=by
+  intro P _
+  exact le_max_left ..
+ idle:=by
+  intro P _ he
+  simp only[h4y,ite_eq_left he,and_self]
+ parent:=fun P hp hn=>(q.hFr hp hn).1
+ start:=by
+  intro P hp hn
+  obtain⟨ht,ho⟩:=(q.hFr hp hn).2.1
+  exact⟨ht,fun A ha hP hd=>(add_le_add le_rfl (Dual.val_le.mpr gap)).trans (ho A ha hP hd)⟩
+ jet:=fun _ _ hn=>if_neg hn
+ first:=fun _ _ hn=>if_neg hn
+ second:=fun _ _ hn=>if_neg hn
+end Regular
+end ahk.Certificate.a9e.Section
+end
+end
+section
+noncomputable section
+namespace ahk.Certificate.a9e.Section
+set_option backward.isDefEq.respectTransparency false
+open baw baw.baA baw.avW abk.Geometry Finset Module
+open ProximityPrize.Benchmark abk.Protocol abk.a5m abk.a5m.Orbit
+open ahk.Geo ahk.Dual
+open scoped Classical
+variable{N:Net Ω (Fin 5)}{C:ℕ}{E:ℚ}
+variable{g:a5j}{w:K}{Γ Δ:Finset K}{cut:K→Ideal R}{i j:Bin}
+open a9c
+variable{τ:ℚ}{M G k f:ℕ}{L:aeP (value M)}{J P:Ideal R}
+variable{a:Certificate.Interval.gio E}
+theorem nYb(hp:hEX J)(he:0<E)(hm:E≤20)
+  (ht:value 900000<τ):
+  hF4 J≤50000000000*idy.cfa E (value 170000)
+   (τ-value 215000) J 1:=by
+ change hFx J+800000*hF3 J≤50000000000*((τ-value 215000)*
+  ((hF3 J+f8Q.A*hFx J)/(4*f8Q.A*Dual.V*E)))
+ have hv:0<f8Q.A:=by norm_num[f8Q.A]
+ have hw:=Dual.hHe
+ have h₂:=hF5 hp.size.le
+ have h₃:=rQR hp.size.le
+ have hz:685/100000≤τ-value 215000:=by norm_num[value,rat] at ht ⊢;linarith
+ rw[←mul_div_assoc,←mul_div_assoc,le_div_iff₀ (by positivity)]
+ apply le_trans (mul_le_mul_of_nonneg_left
+  (mul_le_mul_of_nonneg_left hm (show 0≤4*f8Q.A*Dual.V by positivity)) (by positivity))
+ apply le_trans _ (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hz
+  (add_nonneg h₃ (mul_nonneg hv.le h₂))) (by norm_num))
+ norm_num[f8Q.A,Dual.V]
+ linarith only[h₂,h₃]
+namespace Regular
+variable(q:Regular N C i j g w Γ Δ cut)
+include q
+theorem r5k(s:idp N G C E L f (f8Q.aQ9 k) i j)
+  (h:Limits M k a):
+  (∑P∈hFt N C i Δ cut,nX7 hHf E P)≤1460 ∧
+  (∑P∈hFt N C i Δ cut,nX7 idy E P)≤1460:=by
+ have reg:=q.register E (fun _=> .base) s.hFQ.gap
+ exact⟨h.bound s.hFQ.row (reg.outer s.hFy s.hFQ.valid hHf Entry.H
+   s.hFy.left reg.first (fun P hp he=>(reg.idle P hp he).2.1)) reg.stop,
+  h.bound s.hFQ.row (reg.outer s.hFy s.hFQ.valid idy Entry.J
+   s.hFy.right reg.second (fun P hp he=>(reg.idle P hp he).2.2)) reg.stop⟩
+theorem nXS(he:0<E)(P:Ideal R)(hP:P∈hFt N C i Δ cut):0≤nXT N C i E Δ cut P:=by
+ have hadj (A) (hA:A∈hGd Δ cut):0≤hF9 N C i A:=by
+  obtain⟨hp,h₁,h₂,hc⟩:=q.kid hA
+  have ht:=(hFo N C i A).low q.time hp h₂
+  unfold hF9
+  split
+  · exact hG1 h₂
+  next hf=>
+   have hd:dim A≤1:=by unfold nX8 at hf;omega
+   have hu:0≤hG2 (hE5 i N C (hFq N C i A)):=by
+    unfold hG2 hGU
+    norm_num[value,rat] at ht
+    linarith only[ht]
+   have hR:0≤hGL A:=gdM (l:=[T]) (by simpa[hEW] using hGD) hd
+   have hN:=ggN hd
+   have hH:=hGJ hd
+   unfold hGV
+   positivity
+ have hpost (p:Projection):0≤nX7 p E P:=by
+  unfold nX7
+  split
+  · exact le_rfl
+  next hn=>exact p.hF7 he (q.hFr hP hn).1
+ exact add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hpost _))
+  (mul_nonneg (by norm_num) (hpost _))) (sum_nonneg fun _ h=>hadj _ (mem_filter.mp h).1)
+theorem r5j(s:idp N G C E L f (f8Q.aQ9 k) i j)
+  (h:Limits M k a)(hm:E≤20):
+  (∑A∈hGd Δ cut,hF9 N C i A)≤2025000000000 +
+   nX0 (hGd Δ cut) (fun A=>hE5 i N C (hFq N C i A)):=by
+ let R:=hGd Δ cut
+ have hx:=(max_lt_iff.mp (q.children.both s)).2.le.trans (h.dSc s.hFQ.row)
+ have he:=s.hFy.scale.aaS
+ have ht (A) (ha:A∈R):=(hFo N C i A).low q.time (q.kid ha).1 (q.kid ha).2.2.1
+ unfold nX0 nXY
+ rw[sum_filter]
+ apply le_trans _ (add_le_add
+  (show 50000000000*q.children.due idy E≤2025000000000 by linarith only[hx]) le_rfl)
+ unfold Children.due
+ rw[mul_sum]
+ change (∑A∈R,hF9 N C i A) ≤
+  (∑A∈R,50000000000*idy.cfa E (value 170000)
+   (hE5 i N C (hFq N C i A)-value 215000) A (nX8 A))+_
+ rw[←sum_add_distrib]
+ apply sum_le_sum
+ intro A ha
+ have hc:=(q.kid ha).2.2.2
+ unfold hF9
+ by_cases hf:nX8 A=1
+ · rw[if_pos hf,if_neg (not_not.mpr hf),add_zero,hf]
+   exact nYb ((hc.resolve_left (fun z=>by have:=z.1;omega)).2) he hm (ht A ha)
+ rw[if_neg hf,if_pos hf]
+ exact le_add_of_nonneg_left (mul_nonneg (by norm_num)
+  (idy.hFR he (Dual.gcn _) (q.children.nonneg A ha) hc))
+theorem r5l(s:idp N G C E L f (f8Q.aQ9 k) i j)
+  (h:Limits M k a)(hm:E≤20):
+  (∑P∈hFt N C i Δ cut,nXT N C i E Δ cut P) ≤
+   nX0 (hGd Δ cut) (fun A=>hE5 i N C (hFq N C i A))+940/1000*f8Q.scale:=by
+ have kar:∀A∈hGd Δ cut,hFq N C i A∈hFt N C i Δ cut:=by
+  intro A ha
+  obtain⟨z,hz,rfl⟩:=mem_image.mp (mem_filter.mp ha).1
+  exact mem_insert_of_mem (mem_image_of_mem (aSG N C i cut) hz)
+ unfold nXT nYa hGf
+ rw[sum_add_distrib,sum_fiberwise_of_maps_to kar,sum_add_distrib,←mul_sum,←mul_sum]
+ obtain⟨h₁,h₂⟩:=q.r5k s h
+ unfold f8Q.scale
+ linarith only[h₁,h₂,q.r5j s h hm]
+theorem rYw(s:idp N G C E L f (f8Q.aQ9 k) i j)
+  (h:Limits M k a)(hm:E≤20)(pick:Ideal R→Family):
+  (Δ.card:ℚ) ≤
+   (∑P∈hFt N C i Δ cut,(h4y N C i E Δ cut pick P).N)*f8Q.scale +
+   (nX0 (hGd Δ cut) (fun A=>hE5 i N C (hFq N C i A))+940/1000*f8Q.scale):=by
+ apply le_trans _ (add_le_add le_rfl (q.r5l s h hm))
+ rw[←q.nXV,Finset.sum_mul,←sum_add_distrib]
+ exact sum_le_sum fun P hp=>nX1 _ (q.nXS s.hFy.scale.aaS P hp)
+end Regular
+end ahk.Certificate.a9e.Section
+end
+end
+end

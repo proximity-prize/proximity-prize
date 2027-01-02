@@ -37,12 +37,12 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace TameAbhyankar7000
+namespace ld3
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-open IsLocalRing HirzebruchJung7000
+open IsLocalRing k4Y
 section Helpers
-lemma isSeparable_of_finrank_lt_ringChar {K L:Type*} [Field K] [Field L] [Algebra K L]
+lemma leG {K L:Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L]
     (htame:ringChar K=0∨Module.finrank K L<ringChar K) :
     Algebra.IsSeparable K L:=by
@@ -85,7 +85,7 @@ lemma isSeparable_of_finrank_lt_ringChar {K L:Type*} [Field K] [Field L] [Algebr
     have hlt:=Polynomial.natDegree_derivative_lt (Nat.ne_of_gt hdeg_pos)
     omega
   exact hirr.isCoprime_or_dvd (Polynomial.derivative (minpoly K x)) |>.resolve_right hndvd
-theorem exists_isPrimitiveRoot_of_isAlgClosed (C:Type*) [Field C] [IsAlgClosed C]
+theorem ley (C:Type*) [Field C] [IsAlgClosed C]
     (e:ℕ) (he:0<e) (hne:(e:C)≠0) :
     ∃ ζ:C,IsPrimitiveRoot ζ e:=by
   have:NeZero e:=⟨Nat.ne_of_gt he⟩
@@ -138,15 +138,15 @@ theorem exists_isPrimitiveRoot_of_isAlgClosed (C:Type*) [Field C] [IsAlgClosed C
   have hhom:((g:Cˣ):C) =
       (Units.coeHom C).comp (rootsOfUnity e C).subtype g:=rfl
   rw [hhom,orderOf_injective _ hinj g,hord]
-theorem isLocalRing_of_finite_normal_domain_over_powerSeries
+theorem leC
     {C B:Type*} [Field C] [CommRing B] [IsDomain B] [IsIntegrallyClosed B]
     [Algebra (PowerSeries (PowerSeries C)) B]
     [Module.Finite (PowerSeries (PowerSeries C)) B]
     [Module.IsTorsionFree (PowerSeries (PowerSeries C)) B] :
     IsLocalRing B:=by
   let A:=PowerSeries (PowerSeries C)
-  have:LocalSurface2D7000.IsSmoothLocal2D A:=LocalSurface2D7000.IsSmoothLocal2D.isSmoothLocal2D_powerSeries C
-  have hfree:Module.Free A B:=LocalSurface2D7000.IsSmoothLocal2D.free_of_finite_normal_over_smoothLocal2D
+  have:k4t.k4s A:=k4t.k4s.k4D C
+  have hfree:Module.Free A B:=k4t.k4s.k4y
   let ι:=Module.Free.ChooseBasisIndex A B
   let:Fintype ι:=Fintype.ofFinite ι
   let r:ℕ:=Fintype.card ι
@@ -632,28 +632,28 @@ theorem isLocalRing_of_finite_normal_domain_over_powerSeries
   · exact he_ne1 (sub_eq_zero.mp h1)
 end Helpers
 section DiagonalGalois
-noncomputable def powNXY (C:Type*) [Field C] (k₁ k₂:ℕ) (hk₁:0<k₁) (hk₂:0<k₂) :
+noncomputable def leZ (C:Type*) [Field C] (k₁ k₂:ℕ) (hk₁:0<k₁) (hk₂:0<k₂) :
     PowerSeries (PowerSeries C) →+* PowerSeries (PowerSeries C) :=
-  (powN1 (PowerSeries C) k₂ hk₂).comp (PowerSeries.map (powN1 C k₁ hk₁))
-lemma coeff_powNXY (C:Type*) [Field C] (k₁ k₂:ℕ) (hk₁:0<k₁) (hk₂:0<k₂)
+  (k56 (PowerSeries C) k₂ hk₂).comp (PowerSeries.map (k56 C k₁ hk₁))
+lemma ld6 (C:Type*) [Field C] (k₁ k₂:ℕ) (hk₁:0<k₁) (hk₂:0<k₂)
     (f:PowerSeries (PowerSeries C)) (a b:ℕ) :
-    PowerSeries.coeff a (PowerSeries.coeff b (powNXY C k₁ k₂ hk₁ hk₂ f)) =
+    PowerSeries.coeff a (PowerSeries.coeff b (leZ C k₁ k₂ hk₁ hk₂ f)) =
       if k₂∣b then (if k₁∣a then PowerSeries.coeff (a/k₁) (PowerSeries.coeff (b/k₂) f) else 0)
       else 0:=by
-  simp only [powNXY,RingHom.comp_apply,coeff_powN1]
+  simp only [leZ,RingHom.comp_apply,k5a]
   split_ifs with hb ha
-  · simp [PowerSeries.coeff_map,coeff_powN1,ha]
-  · simp [PowerSeries.coeff_map,coeff_powN1,ha]
+  · simp [PowerSeries.coeff_map,k5a,ha]
+  · simp [PowerSeries.coeff_map,k5a,ha]
   · simp
-lemma powNXY_injective (C:Type*) [Field C] (k₁ k₂:ℕ) (hk₁:0<k₁) (hk₂:0<k₂) :
-    Function.Injective (powNXY C k₁ k₂ hk₁ hk₂):=by
+lemma le0 (C:Type*) [Field C] (k₁ k₂:ℕ) (hk₁:0<k₁) (hk₂:0<k₂) :
+    Function.Injective (leZ C k₁ k₂ hk₁ hk₂):=by
   intro f g hfg
   ext b a
   have h:=congr_arg (fun s => PowerSeries.coeff (k₁*a) (PowerSeries.coeff (k₂*b) s)) hfg
-  simp only [coeff_powNXY,dvd_mul_right, ↓reduceIte,
+  simp only [ld6,dvd_mul_right, ↓reduceIte,
     Nat.mul_div_cancel_left _ hk₁,Nat.mul_div_cancel_left _ hk₂] at h
   exact h
-lemma addSubgroup_zmod_iff_smul_eq_zero {e:ℕ} [NeZero e] (H:AddSubgroup (ZMod e)) :
+lemma ld4 {e:ℕ} [NeZero e] (H:AddSubgroup (ZMod e)) :
     let k:=Nat.card H
     0<k∧k∣e∧(∀ x:ZMod e,x∈H↔k•x=0):=by
   intro k
@@ -736,7 +736,7 @@ lemma addSubgroup_zmod_iff_smul_eq_zero {e:ℕ} [NeZero e] (H:AddSubgroup (ZMod 
     have hxT:x∈T:=Finset.mem_filter.mpr ⟨Finset.mem_univ _,hkx⟩
     rw [← heq_fin] at hxT
     exact (Finset.mem_filter.mp hxT).2
-theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
+theorem le7 {e:ℕ} [NeZero e]
     (H:AddSubgroup (ZMod e×ZMod e)) :
     ∃ (k₁ k₂ n q:ℕ),0<k₁∧0<k₂∧0<n∧q<n∧Nat.Coprime n q ∧
       ∀ i j:ℕ,
@@ -753,8 +753,8 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
       zero_mem':=H.zero_mem
       add_mem':=fun {b₁ b₂} h₁ h₂ => by simpa using H.add_mem h₁ h₂
       neg_mem':=fun {b} h => by simpa using H.neg_mem h }
-  obtain ⟨hk₁_pos,hk₁_dvd,hH₁_iff⟩:=addSubgroup_zmod_iff_smul_eq_zero H₁
-  obtain ⟨hk₂_pos,hk₂_dvd,hH₂_iff⟩:=addSubgroup_zmod_iff_smul_eq_zero H₂
+  obtain ⟨hk₁_pos,hk₁_dvd,hH₁_iff⟩:=ld4 H₁
+  obtain ⟨hk₂_pos,hk₂_dvd,hH₂_iff⟩:=ld4 H₂
   let k₁:ℕ:=Nat.card H₁
   let k₂:ℕ:=Nat.card H₂
   have horth₁ : ∀ i:ℕ,(∀ a∈H₁,a*(i:ZMod e)=0)↔k₁∣i:=by
@@ -827,7 +827,7 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
       simpa using hsub
     exact (hH₂_iff b).mp hb_H₂
   let P₁:AddSubgroup (ZMod e):=H'.map (AddMonoidHom.fst (ZMod e) (ZMod e))
-  obtain ⟨hn_pos,hn_dvd,hP₁_iff⟩:=addSubgroup_zmod_iff_smul_eq_zero P₁
+  obtain ⟨hn_pos,hn_dvd,hP₁_iff⟩:=ld4 P₁
   let n:ℕ:=Nat.card P₁
   obtain ⟨d,hd⟩:=hn_dvd
   have hd_pos:0<d:=by
@@ -838,10 +838,10 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
   have hd_P₁:(d:ZMod e)∈P₁:=by
     rw [hP₁_iff,nsmul_eq_mul, ← Nat.cast_mul,ZMod.natCast_eq_zero_iff]
     exact ⟨1,by rw [mul_one]; exact hd.symm⟩
-  obtain ⟨g,hg_mem,hg_fst_raw⟩:=hd_P₁
+  obtain ⟨g,k7q,hg_fst_raw⟩:=hd_P₁
   have hg_fst:g.1=(d:ZMod e):=hg_fst_raw
   have hng:n•g=0:=by
-    have hng_mem:n•g∈H':=H'.nsmul_mem hg_mem n
+    have hng_mem:n•g∈H':=H'.nsmul_mem k7q n
     have h1:(n•g).1=0:=by
       change n•g.1=0
       rw [hg_fst,nsmul_eq_mul, ← Nat.cast_mul,ZMod.natCast_eq_zero_iff]
@@ -867,7 +867,7 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
     have hcalc:d*q'=q*d+e*(q'/n):=by
       rw [hd]; dsimp only [q]; nlinarith
     rw [hcalc,Nat.cast_add,Nat.cast_mul,Nat.cast_mul,ZMod.natCast_self,zero_mul,add_zero]
-  have hg_gen : ∀ p∈H', ∃ m:ℕ,p=m•g:=by
+  have lez : ∀ p∈H', ∃ m:ℕ,p=m•g:=by
     intro p hp
     have hp1:p.1∈P₁:=⟨p,hp,rfl⟩
     have hnp1:n•p.1=0:=(hP₁_iff p.1).mp hp1
@@ -882,7 +882,7 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
         _=n*(d*t):=by rw [hd]; ring
     obtain ⟨m,hm⟩:=hd_dvd_p1
     refine ⟨m, ?_⟩
-    have hdiff_mem:p-m•g∈H':=H'.sub_mem hp (H'.nsmul_mem hg_mem m)
+    have hdiff_mem:p-m•g∈H':=H'.sub_mem hp (H'.nsmul_mem k7q m)
     have hdiff1:(p-m•g).1=0:=by
       change p.1-m•g.1=0
       rw [hg_fst,nsmul_eq_mul, ← Nat.cast_mul,mul_comm m d, ← hm,ZMod.natCast_zmod_val,sub_self]
@@ -896,7 +896,7 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
     have hc_q:c∣q:=Nat.gcd_dvd_right n q
     obtain ⟨m,hm⟩:=hc_n
     obtain ⟨s,hs⟩:=hc_q
-    have hmg_mem:m•g∈H':=H'.nsmul_mem hg_mem m
+    have hmg_mem:m•g∈H':=H'.nsmul_mem k7q m
     have hmg2:(m•g).2=0:=by
       change m•g.2=0
       rw [hg2_eq,nsmul_eq_mul, ← Nat.cast_mul,ZMod.natCast_eq_zero_iff]
@@ -929,7 +929,7 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
     obtain ⟨i',rfl⟩:=hk₁i
     obtain ⟨j',rfl⟩:=hk₂j
     rw [Nat.mul_div_cancel_left _ hk₁_pos,Nat.mul_div_cancel_left _ hk₂_pos]
-    obtain ⟨⟨a,b⟩,hab,hgab⟩:=hg_mem
+    obtain ⟨⟨a,b⟩,hab,hgab⟩:=k7q
     have h0:=hall (a,b) hab
     have h1:g.1*(i':ZMod e)+g.2*(j':ZMod e)=0:=by
       have hga:k₁•a=g.1:=congr_arg Prod.fst hgab
@@ -951,7 +951,7 @@ theorem subgroup_zmod_prod_cyclic_normal_form {e:ℕ} [NeZero e]
     obtain ⟨i',rfl⟩:=hk₁i
     obtain ⟨j',rfl⟩:=hk₂j
     rw [Nat.mul_div_cancel_left _ hk₁_pos,Nat.mul_div_cancel_left _ hk₂_pos] at hndvd
-    obtain ⟨m,hm⟩:=hg_gen (scale p) ⟨p,hp,rfl⟩
+    obtain ⟨m,hm⟩:=lez (scale p) ⟨p,hp,rfl⟩
     have hm1:k₁•p.1=m•g.1:=congr_arg Prod.fst hm
     have hm2:k₂•p.2=m•g.2:=congr_arg Prod.snd hm
     calc p.1*((k₁*i':ℕ):ZMod e)+p.2*((k₂*j':ℕ):ZMod e)
@@ -976,7 +976,7 @@ private lemma pow_eq_pow_of_modEq {C:Type*} [Field C] {e:ℕ} {ζ:C}
     conv_lhs => rw [← Nat.div_add_mod m e]
     rw [pow_add,pow_mul,hζ.pow_eq_one,one_pow,one_mul]
   rw [hred m₁,hred m₂,h]
-noncomputable def diagAutSeries (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+noncomputable def lef (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) :
     PowerSeries (PowerSeries C) ≃+* PowerSeries (PowerSeries C) :=
   let φ:(ZMod e×ZMod e)→(PowerSeries (PowerSeries C) →+* PowerSeries (PowerSeries C)) :=
@@ -1030,16 +1030,16 @@ noncomputable def diagAutSeries (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     right_inv:=fun f => by rw [hcomp,add_neg_cancel,hid]
     map_mul':=map_mul (φ ab)
     map_add':=map_add (φ ab) }
-lemma coeff_diagAutSeries (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+lemma ld5 (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) (f:PowerSeries (PowerSeries C)) (a b:ℕ) :
-    PowerSeries.coeff a (PowerSeries.coeff b (diagAutSeries C hζ ab f)) =
+    PowerSeries.coeff a (PowerSeries.coeff b (lef C hζ ab f)) =
       ζ^(ab.1.val*a+ab.2.val*b)*PowerSeries.coeff a (PowerSeries.coeff b f):=by
-  simp [diagAutSeries]
-lemma diagAutSeries_powN2 (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+  simp [lef]
+lemma leh (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) (g:PowerSeries (PowerSeries C)) :
-    diagAutSeries C hζ ab (powN2 C e (NeZero.pos e) g)=powN2 C e (NeZero.pos e) g:=by
+    lef C hζ ab (k57 C e (NeZero.pos e) g)=k57 C e (NeZero.pos e) g:=by
   ext b a
-  rw [coeff_diagAutSeries,coeff_powN2]
+  rw [ld5,k5b]
   split_ifs with hb ha
   · obtain ⟨a',rfl⟩:=ha
     obtain ⟨b',rfl⟩:=hb
@@ -1049,11 +1049,11 @@ lemma diagAutSeries_powN2 (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     rw [hpow,one_mul]
   · simp
   · simp
-lemma diagAutSeries_add (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+lemma leg (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (p q:ZMod e×ZMod e) (f:PowerSeries (PowerSeries C)) :
-    diagAutSeries C hζ p (diagAutSeries C hζ q f)=diagAutSeries C hζ (p+q) f:=by
+    lef C hζ p (lef C hζ q f)=lef C hζ (p+q) f:=by
   ext b a
-  simp only [coeff_diagAutSeries, ← mul_assoc, ← pow_add]
+  simp only [ld5, ← mul_assoc, ← pow_add]
   congr 1
   apply pow_eq_pow_of_modEq hζ
   have h1:(p.1+q.1).val≡p.1.val+q.1.val [MOD e]:=by
@@ -1064,19 +1064,19 @@ lemma diagAutSeries_add (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
       (p.1.val+q.1.val)*a+(p.2.val+q.2.val)*b:=by ring
   rw [hsum]
   exact (h1.symm.mul_right a).add (h2.symm.mul_right b)
-noncomputable def powN2FracMap (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+noncomputable def leN (C:Type*) [Field C] (e:ℕ) (he:0<e) :
     FractionRing (PowerSeries (PowerSeries C)) →+* FractionRing (PowerSeries (PowerSeries C)) :=
   IsLocalization.map (M:=nonZeroDivisors (PowerSeries (PowerSeries C)))
     (T:=nonZeroDivisors (PowerSeries (PowerSeries C)))
     (S:=FractionRing (PowerSeries (PowerSeries C)))
-    (FractionRing (PowerSeries (PowerSeries C))) (powN2 C e he)
+    (FractionRing (PowerSeries (PowerSeries C))) (k57 C e he)
     (fun _ hx => mem_nonZeroDivisors_of_ne_zero
-      ((map_ne_zero_iff (powN2 C e he) (powN2_injective C e he)).mpr (nonZeroDivisors.ne_zero hx)))
-noncomputable def powN2Subfield (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+      ((map_ne_zero_iff (k57 C e he) (k58 C e he)).mpr (nonZeroDivisors.ne_zero hx)))
+noncomputable def leQ (C:Type*) [Field C] (e:ℕ) (he:0<e) :
     Subfield (FractionRing (PowerSeries (PowerSeries C))) :=
-  (powN2FracMap C e he).fieldRange
-def powN2InterSubring {C:Type*} [Field C] {e:ℕ} {he:0<e}
-    (K_B:IntermediateField (powN2Subfield C e he) (FractionRing (PowerSeries (PowerSeries C)))) :
+  (leN C e he).fieldRange
+def leO {C:Type*} [Field C] {e:ℕ} {he:0<e}
+    (K_B:IntermediateField (leQ C e he) (FractionRing (PowerSeries (PowerSeries C)))) :
     Subring (PowerSeries (PowerSeries C)) where
   carrier:={ f | algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C))) f∈K_B }
   mul_mem':=fun {x y} hx hy => by
@@ -1089,135 +1089,135 @@ def powN2InterSubring {C:Type*} [Field C] {e:ℕ} {he:0<e}
     change algebraMap _ _ 0∈K_B; rw [map_zero]; exact K_B.zero_mem
   neg_mem':=fun {x} hx => by
     change algebraMap _ _ (-x)∈K_B; rw [map_neg]; exact K_B.neg_mem hx
-noncomputable def diagAutFrac (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+noncomputable def lea (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) :
     FractionRing (PowerSeries (PowerSeries C)) →+* FractionRing (PowerSeries (PowerSeries C)) :=
   IsLocalization.map
     (M:=nonZeroDivisors (PowerSeries (PowerSeries C)))
     (T:=nonZeroDivisors (PowerSeries (PowerSeries C)))
     (FractionRing (PowerSeries (PowerSeries C)))
-    (diagAutSeries C hζ ab).toRingHom
+    (lef C hζ ab).toRingHom
     (fun _ hx => mem_nonZeroDivisors_of_ne_zero fun h0 =>
-      nonZeroDivisors.ne_zero hx ((diagAutSeries C hζ ab).injective (by simpa using h0)))
-theorem diagAutFrac_algebraMap (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+      nonZeroDivisors.ne_zero hx ((lef C hζ ab).injective (by simpa using h0)))
+theorem leb (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) (f:PowerSeries (PowerSeries C)) :
-    diagAutFrac C hζ ab (algebraMap (PowerSeries (PowerSeries C)) _ f) =
-      algebraMap (PowerSeries (PowerSeries C)) _ (diagAutSeries C hζ ab f):=by
+    lea C hζ ab (algebraMap (PowerSeries (PowerSeries C)) _ f) =
+      algebraMap (PowerSeries (PowerSeries C)) _ (lef C hζ ab f):=by
   exact IsLocalization.map_eq _ f
-theorem diagAutFrac_comp (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+theorem lec (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (p q:ZMod e×ZMod e)
     (z:FractionRing (PowerSeries (PowerSeries C))) :
-    diagAutFrac C hζ p (diagAutFrac C hζ q z)=diagAutFrac C hζ (p+q) z:=by
+    lea C hζ p (lea C hζ q z)=lea C hζ (p+q) z:=by
   obtain ⟨⟨f,g⟩,hz⟩:=IsLocalization.surj (nonZeroDivisors (PowerSeries (PowerSeries C))) z
   have hg0:algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C)))
-      (diagAutSeries C hζ (p+q) g.1)≠0 :=
+      (lef C hζ (p+q) g.1)≠0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective (PowerSeries (PowerSeries C)) _)).mpr fun h0 =>
-      nonZeroDivisors.ne_zero g.2 ((diagAutSeries C hζ (p+q)).injective (by simp [h0]))
+      nonZeroDivisors.ne_zero g.2 ((lef C hζ (p+q)).injective (by simp [h0]))
   apply mul_right_cancel₀ hg0
-  have h1:=congr_arg (fun w => diagAutFrac C hζ p (diagAutFrac C hζ q w)) hz
-  simp only [map_mul,diagAutFrac_algebraMap,diagAutSeries_add] at h1
-  have h2:=congr_arg (diagAutFrac C hζ (p+q)) hz
-  simp only [map_mul,diagAutFrac_algebraMap] at h2
+  have h1:=congr_arg (fun w => lea C hζ p (lea C hζ q w)) hz
+  simp only [map_mul,leb,leg] at h1
+  have h2:=congr_arg (lea C hζ (p+q)) hz
+  simp only [map_mul,leb] at h2
   rw [h1, ← h2]
-theorem diagAutFrac_zero (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
+theorem lee (C:Type*) [Field C] {e:ℕ} [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (z:FractionRing (PowerSeries (PowerSeries C))) :
-    diagAutFrac C hζ 0 z=z:=by
+    lea C hζ 0 z=z:=by
   obtain ⟨⟨f,g⟩,hz⟩:=IsLocalization.surj (nonZeroDivisors (PowerSeries (PowerSeries C))) z
   have hg0:algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C))) g.1≠0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective (PowerSeries (PowerSeries C)) _)).mpr
       (nonZeroDivisors.ne_zero g.2)
-  have h0_ser : ∀ h:PowerSeries (PowerSeries C),diagAutSeries C hζ 0 h=h:=fun h => by
-    ext b a; simp [coeff_diagAutSeries]
+  have h0_ser : ∀ h:PowerSeries (PowerSeries C),lef C hζ 0 h=h:=fun h => by
+    ext b a; simp [ld5]
   apply mul_right_cancel₀ hg0
-  have h1:=congr_arg (diagAutFrac C hζ 0) hz
-  simp only [map_mul,diagAutFrac_algebraMap,h0_ser] at h1
+  have h1:=congr_arg (lea C hζ 0) hz
+  simp only [map_mul,leb,h0_ser] at h1
   rw [h1,hz]
-theorem diagAutFrac_fix_powN2Subfield (C:Type*) [Field C] {e:ℕ} (he:0<e) [NeZero e] {ζ:C}
-    (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) (x:powN2Subfield C e he) :
-    diagAutFrac C hζ ab x.1=x.1:=by
+theorem led (C:Type*) [Field C] {e:ℕ} (he:0<e) [NeZero e] {ζ:C}
+    (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) (x:leQ C e he) :
+    lea C hζ ab x.1=x.1:=by
   let A:=PowerSeries (PowerSeries C)
   let K':=FractionRing A
   obtain ⟨y,hy⟩:=x.2
   rw [← hy]
   obtain ⟨⟨f,g⟩,hyfg⟩:=IsLocalization.surj (nonZeroDivisors A) y
-  have hpow_eq : ∀ h:A,powN2FracMap C e he (algebraMap A K' h) =
-      algebraMap A K' (powN2 C e he h):=fun h => IsLocalization.map_eq _ h
-  have hg0:powN2FracMap C e he (algebraMap A K' g.1)≠0:=by
+  have hpow_eq : ∀ h:A,leN C e he (algebraMap A K' h) =
+      algebraMap A K' (k57 C e he h):=fun h => IsLocalization.map_eq _ h
+  have hg0:leN C e he (algebraMap A K' g.1)≠0:=by
     rw [hpow_eq]
     exact (map_ne_zero_iff _ (IsFractionRing.injective A K')).mpr
-      ((map_ne_zero_iff (powN2 C e he) (powN2_injective C e he)).mpr (nonZeroDivisors.ne_zero g.2))
+      ((map_ne_zero_iff (k57 C e he) (k58 C e he)).mpr (nonZeroDivisors.ne_zero g.2))
   apply mul_right_cancel₀ hg0
-  have hfixA : ∀ h:A,diagAutFrac C hζ ab (powN2FracMap C e he (algebraMap A K' h)) =
-      powN2FracMap C e he (algebraMap A K' h):=by
+  have hfixA : ∀ h:A,lea C hζ ab (leN C e he (algebraMap A K' h)) =
+      leN C e he (algebraMap A K' h):=by
     intro h
-    rw [hpow_eq,diagAutFrac_algebraMap,diagAutSeries_powN2]
-  have h1:=congr_arg (fun w => diagAutFrac C hζ ab (powN2FracMap C e he w)) hyfg
+    rw [hpow_eq,leb,leh]
+  have h1:=congr_arg (fun w => lea C hζ ab (leN C e he w)) hyfg
   rw [map_mul,map_mul,hfixA g.1,hfixA f] at h1
-  have h2:=congr_arg (powN2FracMap C e he) hyfg
+  have h2:=congr_arg (leN C e he) hyfg
   rw [map_mul] at h2
   rw [h1, ← h2]
-noncomputable def diagAutAlgEquiv (C:Type*) [Field C] {e:ℕ} (he:0<e) [NeZero e] {ζ:C}
+noncomputable def ld9 (C:Type*) [Field C] {e:ℕ} (he:0<e) [NeZero e] {ζ:C}
     (hζ:IsPrimitiveRoot ζ e) (ab:ZMod e×ZMod e) :
-    FractionRing (PowerSeries (PowerSeries C)) ≃ₐ[powN2Subfield C e he]
+    FractionRing (PowerSeries (PowerSeries C)) ≃ₐ[leQ C e he]
       FractionRing (PowerSeries (PowerSeries C)) where
-  toFun:=diagAutFrac C hζ ab
-  invFun:=diagAutFrac C hζ (-ab)
-  left_inv z:=by rw [diagAutFrac_comp,neg_add_cancel,diagAutFrac_zero]
-  right_inv z:=by rw [diagAutFrac_comp,add_neg_cancel,diagAutFrac_zero]
-  map_mul':=map_mul (diagAutFrac C hζ ab)
-  map_add':=map_add (diagAutFrac C hζ ab)
-  commutes' x:=diagAutFrac_fix_powN2Subfield C he hζ ab x
-theorem invariant_subring_of_intermediateField_powN2
+  toFun:=lea C hζ ab
+  invFun:=lea C hζ (-ab)
+  left_inv z:=by rw [lec,neg_add_cancel,lee]
+  right_inv z:=by rw [lec,add_neg_cancel,lee]
+  map_mul':=map_mul (lea C hζ ab)
+  map_add':=map_add (lea C hζ ab)
+  commutes' x:=led C he hζ ab x
+theorem leB
     (C:Type*) [Field C] [IsAlgClosed C]
     (e:ℕ) (he:0<e) (hne:(e:C)≠0)
-    (K_B:IntermediateField (powN2Subfield C e he) (FractionRing (PowerSeries (PowerSeries C)))) :
-    Nonempty (powN2InterSubring K_B ≃+* PowerSeries (PowerSeries C)) ∨
+    (K_B:IntermediateField (leQ C e he) (FractionRing (PowerSeries (PowerSeries C)))) :
+    Nonempty (leO K_B ≃+* PowerSeries (PowerSeries C)) ∨
       ∃ n q:ℕ,2≤n∧1≤q∧q<n∧Nat.Coprime n q ∧
-        Nonempty (powN2InterSubring K_B ≃+* CyclicQuotientRing C n q):=by
+        Nonempty (leO K_B ≃+* k4V C n q):=by
   classical
   let A:=PowerSeries (PowerSeries C)
   let K':=FractionRing A
-  let K_A:=powN2Subfield C e he
-  let R_B:=powN2InterSubring K_B
+  let K_A:=leQ C e he
+  let R_B:=leO K_B
   let embA:A→K_A:=fun h =>
-    ⟨algebraMap A K' (powN2 C e he h),⟨algebraMap A K' h,IsLocalization.map_eq _ h⟩⟩
+    ⟨algebraMap A K' (k57 C e he h),⟨algebraMap A K' h,IsLocalization.map_eq _ h⟩⟩
   have:NeZero e:=⟨Nat.ne_of_gt he⟩
-  obtain ⟨ζ,hζ⟩:=exists_isPrimitiveRoot_of_isAlgClosed C e he hne
+  obtain ⟨ζ,hζ⟩:=ley C e he hne
   have hfin_K':FiniteDimensional K_A K'∧Module.finrank K_A K'≤e*e:=by
     let gens:Finset K' :=
       (Finset.range e ×ˢ Finset.range e).image fun p:ℕ×ℕ =>
-        algebraMap A K' (mono2 C p.1 p.2)
+        algebraMap A K' (k5N C p.1 p.2)
     have hspan:Submodule.span K_A (gens:Set K') = ⊤ := by
       rw [eq_top_iff]
       intro z _
       obtain ⟨⟨f,g⟩,hz⟩:=IsLocalization.surj (nonZeroDivisors A) z
       have hmem_A' : ∀ h:A,algebraMap A K' h∈Submodule.span K_A (gens:Set K'):=by
         intro h
-        have hdecomp:=eq_sum_slice2 C e he h
+        have hdecomp:=k5j C e he h
         rw [hdecomp,map_sum]
         refine Submodule.sum_mem _ fun i hi => ?_
         rw [map_sum]
         refine Submodule.sum_mem _ fun j hj => ?_
         rw [map_mul]
-        have hpow_map:algebraMap A K' (powN2 C e he (slice2 C e h i j)) =
-            algebraMap K_A K' (embA (slice2 C e h i j)):=rfl
+        have hpow_map:algebraMap A K' (k57 C e he (k6k C e h i j)) =
+            algebraMap K_A K' (embA (k6k C e h i j)):=rfl
         rw [hpow_map,mul_comm, ← Algebra.smul_def]
         refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
         exact Finset.mem_coe.mpr (Finset.mem_image.mpr
           ⟨(i,j),Finset.mem_product.mpr ⟨hi,hj⟩,rfl⟩)
-      let g_norm:A := ∏ ab:ZMod e×ZMod e,diagAutSeries C hζ ab g
-      have hg_norm_inv : ∀ ab:ZMod e×ZMod e,diagAutSeries C hζ ab g_norm=g_norm:=by
+      let g_norm:A := ∏ ab:ZMod e×ZMod e,lef C hζ ab g
+      have hg_norm_inv : ∀ ab:ZMod e×ZMod e,lef C hζ ab g_norm=g_norm:=by
         intro ab
         simp only [g_norm,map_prod]
         refine Fintype.prod_equiv (Equiv.addLeft ab) _ _ fun p => ?_
-        exact diagAutSeries_add C hζ ab p g
+        exact leg C hζ ab p g
       have hfixed_range : ∀ h:A,
-          (∀ ab:ZMod e×ZMod e,diagAutSeries C hζ ab h=h) →
-          ∃ h₀:A,powN2 C e he h₀=h:=by
+          (∀ ab:ZMod e×ZMod e,lef C hζ ab h=h) →
+          ∃ h₀:A,k57 C e he h₀=h:=by
         intro h hfix
-        refine ⟨slice2 C e h 0 0, ?_⟩
+        refine ⟨k6k C e h 0 0, ?_⟩
         ext b a
-        rw [coeff_powN2,coeff_slice2]
+        rw [k5b,k5c]
         by_cases hb:e∣b
         · simp only [hb, ↓reduceIte]
           by_cases ha:e∣a
@@ -1229,7 +1229,7 @@ theorem invariant_subring_of_intermediateField_powN2
             by_contra hne0
             have h1:=congr_arg (fun s => PowerSeries.coeff a (PowerSeries.coeff b s))
               (hfix ((1:ZMod e),0))
-            rw [coeff_diagAutSeries] at h1
+            rw [ld5] at h1
             have hmul:(ζ^((1:ZMod e).val*a+(0:ZMod e).val*b)-1) *
                 PowerSeries.coeff a (PowerSeries.coeff b h)=0:=by
               linear_combination h1
@@ -1247,7 +1247,7 @@ theorem invariant_subring_of_intermediateField_powN2
           by_contra hne0
           have h1:=congr_arg (fun s => PowerSeries.coeff a (PowerSeries.coeff b s))
             (hfix (0,(1:ZMod e)))
-          rw [coeff_diagAutSeries] at h1
+          rw [ld5] at h1
           have hmul:(ζ^((0:ZMod e).val*a+(1:ZMod e).val*b)-1) *
               PowerSeries.coeff a (PowerSeries.coeff b h)=0:=by
             linear_combination h1
@@ -1262,36 +1262,36 @@ theorem invariant_subring_of_intermediateField_powN2
             exact hb hdvd
       obtain ⟨g₀,hg₀⟩:=hfixed_range g_norm hg_norm_inv
       let g_cof:A :=
-        ∏ ab∈Finset.univ.erase (0:ZMod e×ZMod e),diagAutSeries C hζ ab g
-      have hg_prod:g.1*g_cof=powN2 C e he g₀:=by
+        ∏ ab∈Finset.univ.erase (0:ZMod e×ZMod e),lef C hζ ab g
+      have hg_prod:g.1*g_cof=k57 C e he g₀:=by
         rw [hg₀]
         dsimp only [g_norm,g_cof]
-        have h0_eq:diagAutSeries C hζ 0 g.1=g.1:=by
-          ext b a; simp [coeff_diagAutSeries]
-        calc g.1 * ∏ ab∈Finset.univ.erase (0:ZMod e×ZMod e),diagAutSeries C hζ ab g.1
-            = diagAutSeries C hζ 0 g.1 *
-                ∏ ab∈Finset.univ.erase (0:ZMod e×ZMod e),diagAutSeries C hζ ab g.1:=by
+        have h0_eq:lef C hζ 0 g.1=g.1:=by
+          ext b a; simp [ld5]
+        calc g.1 * ∏ ab∈Finset.univ.erase (0:ZMod e×ZMod e),lef C hζ ab g.1
+            = lef C hζ 0 g.1 *
+                ∏ ab∈Finset.univ.erase (0:ZMod e×ZMod e),lef C hζ ab g.1:=by
               rw [h0_eq]
-          _ = ∏ ab:ZMod e×ZMod e,diagAutSeries C hζ ab g.1 :=
-              Finset.mul_prod_erase Finset.univ (fun ab => diagAutSeries C hζ ab g.1)
+          _ = ∏ ab:ZMod e×ZMod e,lef C hζ ab g.1 :=
+              Finset.mul_prod_erase Finset.univ (fun ab => lef C hζ ab g.1)
                 (Finset.mem_univ (0:ZMod e×ZMod e))
       have hg₀_ne0:g₀≠0:=by
         intro h0
         rw [h0,map_zero] at hg₀
-        have hne_all : ∀ ab:ZMod e×ZMod e,diagAutSeries C hζ ab g.1≠0:=fun ab h =>
+        have hne_all : ∀ ab:ZMod e×ZMod e,lef C hζ ab g.1≠0:=fun ab h =>
           nonZeroDivisors.ne_zero g.2
-            ((map_eq_zero_iff (diagAutSeries C hζ ab) (diagAutSeries C hζ ab).injective).mp h)
+            ((map_eq_zero_iff (lef C hζ ab) (lef C hζ ab).injective).mp h)
         exact Finset.prod_ne_zero_iff.mpr (fun ab _ => hne_all ab) hg₀.symm
       have hz_eq:z=(algebraMap K_A K' (embA g₀))⁻¹*algebraMap A K' (f*g_cof):=by
         have hg'_ne0:algebraMap A K' g.1≠0 :=
           (map_ne_zero_iff _ (IsFractionRing.injective A K')).mpr (nonZeroDivisors.ne_zero g.2)
         have hg₀'_ne0:algebraMap K_A K' (embA g₀)≠0 :=
           (map_ne_zero_iff (algebraMap A K') (IsFractionRing.injective A K')).mpr
-            ((map_ne_zero_iff (powN2 C e he) (powN2_injective C e he)).mpr hg₀_ne0)
+            ((map_ne_zero_iff (k57 C e he) (k58 C e he)).mpr hg₀_ne0)
         rw [eq_inv_mul_iff_mul_eq₀ hg₀'_ne0]
         apply mul_right_cancel₀ hg'_ne0
         have hmap_g₀:algebraMap K_A K' (embA g₀)=algebraMap A K' (g.1*g_cof):=by
-          change algebraMap A K' (powN2 C e he g₀)=_
+          change algebraMap A K' (k57 C e he g₀)=_
           rw [← hg_prod]
         rw [hmap_g₀,map_mul,map_mul]
         calc algebraMap A K' g.1*algebraMap A K' g_cof*z*algebraMap A K' g.1
@@ -1309,24 +1309,24 @@ theorem invariant_subring_of_intermediateField_powN2
       simpa using hcard_gens
     simpa [Nat.card_eq_fintype_card] using h1.trans h2
   have:FiniteDimensional K_A K':=hfin_K'.1
-  let liftAut:(ZMod e×ZMod e)→(K' ≃ₐ[K_A] K'):=diagAutAlgEquiv C he hζ
+  let liftAut:(ZMod e×ZMod e)→(K' ≃ₐ[K_A] K'):=ld9 C he hζ
   have hlift_apply : ∀ (ab:ZMod e×ZMod e) (f:A),
-      liftAut ab (algebraMap A K' f)=algebraMap A K' (diagAutSeries C hζ ab f) :=
-    fun ab f => diagAutFrac_algebraMap C hζ ab f
+      liftAut ab (algebraMap A K' f)=algebraMap A K' (lef C hζ ab f) :=
+    fun ab f => leb C hζ ab f
   have hlift_inj:Function.Injective liftAut:=by
     intro p q hpq
-    have hu:liftAut p (algebraMap A K' (mono2 C 1 0)) =
-        liftAut q (algebraMap A K' (mono2 C 1 0)) :=
-      congr_arg (fun σ:K' ≃ₐ[K_A] K' => σ (algebraMap A K' (mono2 C 1 0))) hpq
-    have hv:liftAut p (algebraMap A K' (mono2 C 0 1)) =
-        liftAut q (algebraMap A K' (mono2 C 0 1)) :=
-      congr_arg (fun σ:K' ≃ₐ[K_A] K' => σ (algebraMap A K' (mono2 C 0 1))) hpq
+    have hu:liftAut p (algebraMap A K' (k5N C 1 0)) =
+        liftAut q (algebraMap A K' (k5N C 1 0)) :=
+      congr_arg (fun σ:K' ≃ₐ[K_A] K' => σ (algebraMap A K' (k5N C 1 0))) hpq
+    have hv:liftAut p (algebraMap A K' (k5N C 0 1)) =
+        liftAut q (algebraMap A K' (k5N C 0 1)) :=
+      congr_arg (fun σ:K' ≃ₐ[K_A] K' => σ (algebraMap A K' (k5N C 0 1))) hpq
     rw [hlift_apply,hlift_apply] at hu hv
     have hu':=IsFractionRing.injective A K' hu
     have hv':=IsFractionRing.injective A K' hv
     have hcu:=congr_arg (fun s => PowerSeries.coeff 1 (PowerSeries.coeff 0 s)) hu'
     have hcv:=congr_arg (fun s => PowerSeries.coeff 0 (PowerSeries.coeff 1 s)) hv'
-    simp only [coeff_diagAutSeries,coeff_mono2_eq,and_self, ↓reduceIte,mul_one,mul_zero,
+    simp only [ld5,k48,and_self, ↓reduceIte,mul_one,mul_zero,
       add_zero,zero_add] at hcu hcv
     have hpow_eq : ∀ a b:ZMod e,ζ^a.val=ζ^b.val→a=b:=by
       intro a b h
@@ -1355,11 +1355,11 @@ theorem invariant_subring_of_intermediateField_powN2
   have hlift_add : ∀ p q:ZMod e×ZMod e,liftAut (p+q)=(liftAut p).trans (liftAut q):=by
     intro p q
     ext z
-    change diagAutFrac C hζ (p+q) z=diagAutFrac C hζ q (diagAutFrac C hζ p z)
-    rw [diagAutFrac_comp,add_comm]
+    change lea C hζ (p+q) z=lea C hζ q (lea C hζ p z)
+    rw [lec,add_comm]
   have hlift_zero:liftAut 0=AlgEquiv.refl:=by
     ext z
-    exact diagAutFrac_zero C hζ z
+    exact lee C hζ z
   let H:AddSubgroup (ZMod e×ZMod e) :=
     { carrier:={ ab | liftAut ab∈K_B.fixingSubgroup }
       zero_mem':=by change liftAut 0∈K_B.fixingSubgroup; rw [hlift_zero]; exact Subgroup.one_mem _
@@ -1380,7 +1380,7 @@ theorem invariant_subring_of_intermediateField_powN2
       ∀ a b:ℕ,PowerSeries.coeff a (PowerSeries.coeff b f)≠0 →
         ∀ p∈H,p.1*(a:ZMod e)+p.2*(b:ZMod e)=0:=by
     intro f
-    have hfix_iff:f∈R_B ↔ ∀ p∈H,diagAutSeries C hζ p f=f:=by
+    have hfix_iff:f∈R_B ↔ ∀ p∈H,lef C hζ p f=f:=by
       change algebraMap (PowerSeries (PowerSeries C)) K' f∈K_B↔_
       rw [← IsGalois.fixedField_fixingSubgroup K_B,IntermediateField.mem_fixedField_iff]
       constructor
@@ -1395,7 +1395,7 @@ theorem invariant_subring_of_intermediateField_powN2
     constructor
     · intro h a b hab p hp
       have h1:=congr_arg (fun s => PowerSeries.coeff a (PowerSeries.coeff b s)) (h p hp)
-      rw [coeff_diagAutSeries] at h1
+      rw [ld5] at h1
       have hmul:(ζ^(p.1.val*a+p.2.val*b)-1) *
           PowerSeries.coeff a (PowerSeries.coeff b f)=0:=by linear_combination h1
       have hz1:ζ^(p.1.val*a+p.2.val*b)=1 :=
@@ -1406,7 +1406,7 @@ theorem invariant_subring_of_intermediateField_powN2
       simpa [ZMod.natCast_zmod_val] using hzero
     · intro h p hp
       ext b a
-      rw [coeff_diagAutSeries]
+      rw [ld5]
       by_cases hab:PowerSeries.coeff a (PowerSeries.coeff b f)=0
       · rw [hab,mul_zero]
       · have hz0:=h a b hab p hp
@@ -1416,20 +1416,20 @@ theorem invariant_subring_of_intermediateField_powN2
         obtain ⟨t,ht⟩:=hdvd
         rw [ht,pow_mul,hζ.pow_eq_one,one_pow,one_mul]
   obtain ⟨k₁,k₂,n,q,hk₁,hk₂,hn_pos,hq_lt,hcop,hchar⟩ :=
-    subgroup_zmod_prod_cyclic_normal_form H
+    le7 H
   by_cases hn1:n=1
   · left
-    have hmem : ∀ g:PowerSeries (PowerSeries C),powNXY C k₁ k₂ hk₁ hk₂ g∈R_B:=by
+    have hmem : ∀ g:PowerSeries (PowerSeries C),leZ C k₁ k₂ hk₁ hk₂ g∈R_B:=by
       intro g
       rw [hRB_iff]
       intro a b hab
-      rw [coeff_powNXY] at hab
+      rw [ld6] at hab
       have hk₂b:k₂∣b:=by by_contra h; simp [h] at hab
       have hk₁a:k₁∣a:=by by_contra h; simp [hk₂b,h] at hab
       exact (hchar a b).mpr ⟨hk₁a,hk₂b,by rw [hn1]; exact one_dvd _⟩
-    let φ:PowerSeries (PowerSeries C) →+* R_B:=(powNXY C k₁ k₂ hk₁ hk₂).codRestrict R_B hmem
+    let φ:PowerSeries (PowerSeries C) →+* R_B:=(leZ C k₁ k₂ hk₁ hk₂).codRestrict R_B hmem
     have hφ_inj:Function.Injective φ:=fun g₁ g₂ h =>
-      powNXY_injective C k₁ k₂ hk₁ hk₂ (congr_arg Subtype.val h)
+      le0 C k₁ k₂ hk₁ hk₂ (congr_arg Subtype.val h)
     have hφ_surj:Function.Surjective φ:=by
       intro f
       let g:PowerSeries (PowerSeries C) :=
@@ -1437,8 +1437,8 @@ theorem invariant_subring_of_intermediateField_powN2
           PowerSeries.coeff (k₁*a) (PowerSeries.coeff (k₂*b) f.1)
       refine ⟨g,Subtype.ext ?_⟩
       ext b a
-      change PowerSeries.coeff a (PowerSeries.coeff b (powNXY C k₁ k₂ hk₁ hk₂ g))=_
-      rw [coeff_powNXY]
+      change PowerSeries.coeff a (PowerSeries.coeff b (leZ C k₁ k₂ hk₁ hk₂ g))=_
+      rw [ld6]
       by_cases hb:k₂∣b
       · by_cases ha:k₁∣a
         · simp only [hb,ha, ↓reduceIte,g,PowerSeries.coeff_mk]
@@ -1458,37 +1458,37 @@ theorem invariant_subring_of_intermediateField_powN2
       rw [hq0,Nat.coprime_zero_right] at hcop
       omega
     refine ⟨n,q,hn2,hq1,hq_lt,hcop, ?_⟩
-    have hmem : ∀ g:CyclicQuotientRing C n q,powNXY C k₁ k₂ hk₁ hk₂ g.1∈R_B:=by
+    have hmem : ∀ g:k4V C n q,leZ C k₁ k₂ hk₁ hk₂ g.1∈R_B:=by
       intro g
       rw [hRB_iff]
       intro a b hab
-      rw [coeff_powNXY] at hab
+      rw [ld6] at hab
       have hk₂b:k₂∣b:=by by_contra h; simp [h] at hab
       have hk₁a:k₁∣a:=by by_contra h; simp [hk₂b,h] at hab
       simp only [hk₂b,hk₁a, ↓reduceIte] at hab
       exact (hchar a b).mpr ⟨hk₁a,hk₂b,g.2 (a/k₁) (b/k₂) hab⟩
-    let φ:CyclicQuotientRing C n q →+* R_B :=
-      { toFun:=fun g => ⟨powNXY C k₁ k₂ hk₁ hk₂ g.1,hmem g⟩
+    let φ:k4V C n q →+* R_B :=
+      { toFun:=fun g => ⟨leZ C k₁ k₂ hk₁ hk₂ g.1,hmem g⟩
         map_one':=Subtype.ext (map_one _)
         map_mul':=fun g₁ g₂ => Subtype.ext (map_mul _ _ _)
         map_zero':=Subtype.ext (map_zero _)
         map_add':=fun g₁ g₂ => Subtype.ext (map_add _ _ _) }
     have hφ_inj:Function.Injective φ:=fun g₁ g₂ h =>
-      Subtype.ext (powNXY_injective C k₁ k₂ hk₁ hk₂ (congr_arg Subtype.val h))
+      Subtype.ext (le0 C k₁ k₂ hk₁ hk₂ (congr_arg Subtype.val h))
     have hφ_surj:Function.Surjective φ:=by
       intro f
       let g:PowerSeries (PowerSeries C) :=
         PowerSeries.mk fun b => PowerSeries.mk fun a =>
           PowerSeries.coeff (k₁*a) (PowerSeries.coeff (k₂*b) f.1)
-      have hg_mem:g∈CyclicQuotientRing C n q:=by
+      have k7q:g∈k4V C n q:=by
         intro a b hab
         simp only [g,PowerSeries.coeff_mk] at hab
         have h:=((hchar (k₁*a) (k₂*b)).mp ((hRB_iff f.1).mp f.2 (k₁*a) (k₂*b) hab)).2.2
         rwa [Nat.mul_div_cancel_left _ hk₁,Nat.mul_div_cancel_left _ hk₂] at h
-      refine ⟨⟨g,hg_mem⟩,Subtype.ext ?_⟩
+      refine ⟨⟨g,k7q⟩,Subtype.ext ?_⟩
       ext b a
-      change PowerSeries.coeff a (PowerSeries.coeff b (powNXY C k₁ k₂ hk₁ hk₂ g))=_
-      rw [coeff_powNXY]
+      change PowerSeries.coeff a (PowerSeries.coeff b (leZ C k₁ k₂ hk₁ hk₂ g))=_
+      rw [ld6]
       by_cases hb:k₂∣b
       · by_cases ha:k₁∣a
         · simp only [hb,ha, ↓reduceIte,g,PowerSeries.coeff_mk]
@@ -1504,7 +1504,7 @@ end DiagonalGalois
 section DVRUnramified
 open IsLocalRing
 @[instance_reducible]
-noncomputable def dvrQuotientAlg {V B:Type*} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
+noncomputable def lej {V B:Type*} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
     [CommRing B] [Algebra V B] {π:V} (hπ:Irreducible π)
     (Q:Ideal B) (hπQ:algebraMap V B π∈Q) :
     Algebra (V ⧸ maximalIdeal V) (B ⧸ Q) :=
@@ -1517,11 +1517,11 @@ noncomputable def dvrQuotientAlg {V B:Type*} [CommRing V] [IsDomain V] [IsDiscre
     rw [map_mul,Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.mul_mem_right _ Q hπQ).toAlgebra
 @[instance_reducible]
-noncomputable def quotMapAlg {V B:Type*} [CommRing V] [CommRing B] [Algebra V B] (m:Ideal V) :
+noncomputable def le2 {V B:Type*} [CommRing V] [CommRing B] [Algebra V B] (m:Ideal V) :
     Algebra (V ⧸ m) (B ⧸ Ideal.map (algebraMap V B) m) :=
   (Ideal.Quotient.lift m ((Ideal.Quotient.mk (Ideal.map (algebraMap V B) m)).comp (algebraMap V B))
     fun _ ha => Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem _ ha)).toAlgebra
-theorem subalgebra_adjoin_root_separable_of_isLocalRing
+theorem le6
     {k E:Type*} [Field k] [CommRing E] [IsLocalRing E] [Algebra k E]
     (α:E) (f:Polynomial k) (hf_sep:f.Separable) (hf_root:Polynomial.aeval α f=0) :
     ∃ (I:Ideal (Polynomial k)) (_:I.IsMaximal),
@@ -1544,7 +1544,7 @@ theorem subalgebra_adjoin_root_separable_of_isLocalRing
     refine ⟨u*h+v*Polynomial.derivative h,v*h, ?_⟩
     rw [Polynomial.derivative_mul] at huv
     linear_combination huv
-  have hg_ne0:g≠0:=by
+  have k8r:g≠0:=by
     intro h0
     rw [h0] at hg_sep
     obtain ⟨u,v,huv⟩:=hg_sep
@@ -1585,7 +1585,7 @@ theorem subalgebra_adjoin_root_separable_of_isLocalRing
         calc g₂*(1-g₁*q)=g₂-(g₁*g₂)*q:=by ring
           _=g₂-g*q:=by rw [← hmul]
           _=0:=sub_eq_zero.mpr hq
-      have hg₂_ne0:g₂≠0:=fun h => hg_ne0 (by rw [hmul,h,mul_zero])
+      have hg₂_ne0:g₂≠0:=fun h => k8r (by rw [hmul,h,mul_zero])
       have hq1:g₁*q=1:=sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left hg₂_ne0) |>.symm
       exact hnu₁ (isUnit_iff_exists_inv.mpr ⟨q,hq1⟩)
     · have hprod0:φ (v*g₂)*φ g₁=0:=by
@@ -1600,7 +1600,7 @@ theorem subalgebra_adjoin_root_separable_of_isLocalRing
         calc g₁*(1-g₂*q)=g₁-(g₁*g₂)*q:=by ring
           _=g₁-g*q:=by rw [← hmul]
           _=0:=sub_eq_zero.mpr hq
-      have hg₁_ne0:g₁≠0:=fun h => hg_ne0 (by rw [hmul,h,zero_mul])
+      have hg₁_ne0:g₁≠0:=fun h => k8r (by rw [hmul,h,zero_mul])
       have hq1:g₂*q=1:=sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left hg₁_ne0) |>.symm
       exact hnu₂ (isUnit_iff_exists_inv.mpr ⟨q,hq1⟩)
   have hI_max:I.IsMaximal:=by
@@ -1660,7 +1660,7 @@ theorem subalgebra_adjoin_root_separable_of_isLocalRing
         Subtype.val_injective (⟨y,hy⟩:IntermediateField.adjoin k ({x₀}:Set Q))).symm
     rwa [IsSeparable, ← hmp]
   exact ⟨I,hI_max,hsepQ,⟨e⟩⟩
-theorem linearMap_trace_eq_zero_of_comp_self_eq_zero
+theorem leH
     {κ E:Type*} [Field κ] [AddCommGroup E] [Module κ E] [FiniteDimensional κ E]
     (f:E →ₗ[κ] E) (hf2:f.comp f=0):LinearMap.trace κ E f=0:=by
   classical
@@ -1700,19 +1700,19 @@ theorem linearMap_trace_eq_zero_of_comp_self_eq_zero
     change (bK.prod bL).repr (eKL.symm (f (b (Sum.inr j)))) (Sum.inr j)=0
     rw [heq]
     simp [Module.Basis.prod_repr_inr]
-theorem trace_mul_eq_zero_of_sq_eq_zero
+theorem lfb
     {κ E:Type*} [Field κ] [CommRing E] [Algebra κ E] [FiniteDimensional κ E]
     {x:E} (hx2:x^2=0) (y:E):Algebra.trace κ E (x*y)=0:=by
   change LinearMap.trace κ E (Algebra.lmul κ E (x*y))=0
-  apply linearMap_trace_eq_zero_of_comp_self_eq_zero
+  apply leH
   ext z
   simp only [LinearMap.comp_apply,Algebra.coe_lmul_eq_mul,LinearMap.mul_apply',LinearMap.zero_apply]
   calc x*y*(x*y*z)=x^2*(y^2*z):=by ring
     _=0:=by rw [hx2,zero_mul]
-theorem mk_discr_eq_discr_quotient
+theorem leL
     {V B:Type*} [CommRing V] [CommRing B] [Algebra V B]
     (m:Ideal V) [m.IsMaximal] {r:ℕ} (b:Module.Basis (Fin r) V B) :
-    letI:Algebra (V ⧸ m) (B ⧸ Ideal.map (algebraMap V B) m):=quotMapAlg m
+    letI:Algebra (V ⧸ m) (B ⧸ Ideal.map (algebraMap V B) m):=le2 m
     ∃ bbar:Module.Basis (Fin r) (V ⧸ m) (B ⧸ Ideal.map (algebraMap V B) m),
       (∀ i,bbar i=Ideal.Quotient.mk (Ideal.map (algebraMap V B) m) (b i)) ∧
       Ideal.Quotient.mk m (Algebra.discr V b)=Algebra.discr (V ⧸ m) bbar:=by
@@ -1721,7 +1721,7 @@ theorem mk_discr_eq_discr_quotient
   let mB:Ideal B:=Ideal.map (algebraMap V B) m
   let E:=B ⧸ mB
   let:Field κ:=Ideal.Quotient.field m
-  let:Algebra κ E:=quotMapAlg m
+  let:Algebra κ E:=le2 m
   have hsmul_mk : ∀ (a:V) (z:B),
       (Ideal.Quotient.mk m a)•(Ideal.Quotient.mk mB z)=Ideal.Quotient.mk mB (a•z):=by
     intro a z
@@ -1813,7 +1813,7 @@ theorem mk_discr_eq_discr_quotient
   simp only [RingHom.mapMatrix_apply,Matrix.map_apply,Algebra.traceMatrix_apply,
     Algebra.traceForm_apply,hbbar_apply, ← map_mul]
   exact htrace_mk (b i*b j)
-theorem dedekind_maximalIdeal_loc_eq_span_iff_count_eq_one
+theorem ld8
     {B:Type*} [CommRing B] [IsDedekindDomain B]
     {x:B} (hx0:x≠0) (Q:Ideal B) [Q.IsMaximal] (hxQ:x∈Q) :
     let W:=Localization.AtPrime Q
@@ -1921,7 +1921,7 @@ theorem dedekind_maximalIdeal_loc_eq_span_iff_count_eq_one
         _=algebraMap B W x*((↑(hs_unit.unit⁻¹):W)*algebraMap B W b):=by ring
     · rw [← IsLocalization.AtPrime.map_eq_maximalIdeal Q W]
       exact Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (Ideal.mem_map_of_mem _ hxQ))
-theorem dvr_ramIdx_eq_one_of_discr_not_mem
+theorem les
     {V B:Type*} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
     [CommRing B] [IsDedekindDomain B] [Algebra V B] [Module.IsTorsionFree V B]
     {r:ℕ} (b:Module.Basis (Fin r) V B) (hdiscr:Algebra.discr V b∉maximalIdeal V)
@@ -1938,8 +1938,8 @@ theorem dvr_ramIdx_eq_one_of_discr_not_mem
   let:Field κ:=Ideal.Quotient.field m
   let mB:=Ideal.map (algebraMap V B) m
   let E:=B ⧸ mB
-  let:Algebra κ E:=quotMapAlg m
-  obtain ⟨bbar,_,hdiscr_eq⟩:=mk_discr_eq_discr_quotient m b
+  let:Algebra κ E:=le2 m
+  obtain ⟨bbar,_,hdiscr_eq⟩:=leL m b
   have:FiniteDimensional κ E:=Module.Finite.of_basis bbar
   have hdiscr_ne0:Algebra.discr κ bbar≠0:=by
     rw [← hdiscr_eq]
@@ -1961,7 +1961,7 @@ theorem dvr_ramIdx_eq_one_of_discr_not_mem
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [mul_smul_comm,map_smul,smul_eq_mul,mul_comm]
       rw [hsum,mul_comm]
-      exact trace_mul_eq_zero_of_sq_eq_zero hx2 (bbar i)
+      exact lfb hx2 (bbar i)
     have hdet0:(Algebra.traceMatrix κ bbar).det=0 :=
       Matrix.exists_mulVec_eq_zero_iff.mp ⟨v,hv0,hmul⟩
     exact hdiscr_ne0 hdet0
@@ -2020,14 +2020,14 @@ theorem dvr_ramIdx_eq_one_of_discr_not_mem
     rw [← map_pow]; exact Ideal.Quotient.eq_zero_iff_mem.mpr ha2
   have hmk0:Ideal.Quotient.mk mB a=0:=hred _ hmk_sq
   exact haF (hF_prod ▸ hmB_eq ▸ Ideal.Quotient.eq_zero_iff_mem.mp hmk0)
-theorem discr_not_mem_of_dvr_unramified_every_prime
+theorem lei
     {V B:Type*} [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
     [CommRing B] [IsDedekindDomain B] [Algebra V B] [Module.IsTorsionFree V B]
     {r:ℕ} (b:Module.Basis (Fin r) V B) {π:V} (hπ:Irreducible π)
     (hunram : ∀ (Q:Ideal B) [Q.IsMaximal] (hπQ:algebraMap V B π∈Q),
       Multiset.count Q (UniqueFactorizationMonoid.factors
         (Ideal.span ({algebraMap V B π}:Set B)))=1 ∧
-      letI:Algebra (V ⧸ maximalIdeal V) (B ⧸ Q):=dvrQuotientAlg hπ Q hπQ
+      letI:Algebra (V ⧸ maximalIdeal V) (B ⧸ Q):=lej hπ Q hπQ
       Algebra.IsSeparable (V ⧸ maximalIdeal V) (B ⧸ Q)) :
     Algebra.discr V b∉maximalIdeal V:=by
   classical
@@ -2040,8 +2040,8 @@ theorem discr_not_mem_of_dvr_unramified_every_prime
   let:Field κ:=Ideal.Quotient.field m
   let mB:=Ideal.map (algebraMap V B) m
   let E:=B ⧸ mB
-  let:Algebra κ E:=quotMapAlg m
-  obtain ⟨bbar,_,hdiscr_eq⟩:=mk_discr_eq_discr_quotient m b
+  let:Algebra κ E:=le2 m
+  obtain ⟨bbar,_,hdiscr_eq⟩:=leL m b
   have:FiniteDimensional κ E:=Module.Finite.of_basis bbar
   have hπB_ne0:algebraMap V B π≠0 :=
     (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective V B)).mpr hπ.ne_zero
@@ -2092,7 +2092,7 @@ theorem discr_not_mem_of_dvr_unramified_every_prime
     exact hgen S hS_max
   have : ∀ Q:S,Q.1.IsMaximal:=fun Q => hS_max Q.1 Q.2
   let : ∀ Q:S,Field (B ⧸ Q.1):=fun Q => Ideal.Quotient.field Q.1
-  let : ∀ Q:S,Algebra κ (B ⧸ Q.1):=fun Q => dvrQuotientAlg hπ Q.1 (hS_π Q.1 Q.2)
+  let : ∀ Q:S,Algebra κ (B ⧸ Q.1):=fun Q => lej hπ Q.1 (hS_π Q.1 Q.2)
   have hpair:Pairwise fun (P Q:S) => IsCoprime P.1 Q.1:=fun P Q hne =>
     Ideal.isCoprime_iff_sup_eq.mpr
       (Ideal.IsMaximal.coprime_of_ne (hS_max P.1 P.2) (hS_max Q.1 Q.2) (fun h => hne (Subtype.ext h)))
@@ -2213,7 +2213,7 @@ theorem discr_not_mem_of_dvr_unramified_every_prime
       · intro h; exact absurd (Finset.mem_univ Q₀) h
     rw [hsum_single]; exact hz_tr
   exact htr_nz (htr_eq ▸ htr_all (eAlg.symm y'))
-lemma dvr_extract_ram_relation
+lemma leo
     {V₀ B₀:Type*} [CommRing V₀] [IsDomain V₀] [IsDiscreteValuationRing V₀]
     [CommRing B₀] [IsDedekindDomain B₀] [Algebra V₀ B₀] [Module.IsTorsionFree V₀ B₀]
     {π₀:V₀} (hπ₀:Irreducible π₀) (Q₀:Ideal B₀) [Q₀.IsMaximal]
@@ -2329,7 +2329,7 @@ lemma dvr_extract_ram_relation
           rw [hw₀_eq]; ring
       _=algebraMap B₀ W₀ a*algebraMap B₀ W₀ p^e₀:=by rw [hs_eq]
   exact ⟨p,a,s.1,hp_Q₀,hp_ne0,ha_not_Q₀,s.2,he₀_pos,hmaxW₀,hrel_B₀⟩
-lemma dvr_adjoin_beta_finite
+lemma lek
     {V₀ V B₀ B':Type*} [CommRing V₀] [CommRing V] [Algebra V₀ V]
     [CommRing B₀] [Algebra V₀ B₀] [Module.Finite V₀ B₀]
     [CommRing B'] [Algebra V B']
@@ -2458,7 +2458,7 @@ lemma dvr_adjoin_beta_finite
       · intro x y hx hy h₁ h₂; exact hmul_T ⟨x,hx⟩ h₁ ⟨y,hy⟩ h₂
     exact hT_sub w hw
   exact Module.Finite.of_fg_top ⟨gens,hT_top⟩
-lemma local_ring_separable_of_adjoin_root_tower
+lemma leI
     {κ K₁ E:Type*} [Field κ] [Field K₁] [Algebra κ K₁] [Algebra.IsSeparable κ K₁]
     [CommRing E] [IsLocalRing E] [Algebra κ E] [Algebra K₁ E] [IsScalarTower κ K₁ E]
     (βbar:E) (cbar:K₁) (hcbar:cbar≠0) {e₀:ℕ} (he₀:1≤e₀) (he₀_ne:((e₀:ℕ):κ)≠0)
@@ -2491,7 +2491,7 @@ lemma local_ring_separable_of_adjoin_root_tower
   have hf₂_root:Polynomial.aeval βbar f₂=0:=by
     simp only [f₂,map_sub,map_pow,Polynomial.aeval_X,Polynomial.aeval_C,hβ_pow,sub_self]
   obtain ⟨I₂,hI₂_max,hQ₂_sep,⟨e₂⟩⟩ :=
-    subalgebra_adjoin_root_separable_of_isLocalRing (k:=K₁) (E:=E) βbar f₂ hf₂_sep hf₂_root
+    le6 (k:=K₁) (E:=E) βbar f₂ hf₂_sep hf₂_root
   let Q₂:=Polynomial K₁ ⧸ I₂
   let:Field Q₂:=Ideal.Quotient.field I₂
   have:Algebra.IsSeparable K₁ Q₂:=hQ₂_sep
@@ -2526,7 +2526,7 @@ lemma local_ring_separable_of_adjoin_root_tower
       exact h.symm
     rwa [IsSeparable, ← hmp]
   exact ⟨hE_field,hsep_E⟩
-lemma dvr_quotient_separable_of_ram_relation
+lemma leq
     {V₀ V B₀ B':Type*}
     [CommRing V₀] [IsDomain V₀] [IsDiscreteValuationRing V₀]
     [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
@@ -2540,7 +2540,7 @@ lemma dvr_quotient_separable_of_ram_relation
     (Q:Ideal B') [Q.IsPrime] (hπ_V_Q:algebraMap V B' π_V∈Q)
     (hQ₀_max:(Q.comap ιB).IsMaximal)
     (hπ₀_Q₀:algebraMap V₀ B₀ π₀∈Q.comap ιB)
-    (hsep_Q₀:letI:=dvrQuotientAlg hπ₀ (Q.comap ιB) hπ₀_Q₀
+    (hsep_Q₀:letI:=lej hπ₀ (Q.comap ιB) hπ₀_Q₀
       Algebra.IsSeparable (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q.comap ιB))
     {p a s:B₀} (ha_not_Q₀:a∉Q.comap ιB) (hs_not_Q₀:s∉Q.comap ιB)
     (hmaxW₀:maximalIdeal (Localization.AtPrime (Q.comap ιB)) =
@@ -2558,7 +2558,7 @@ lemma dvr_quotient_separable_of_ram_relation
     let I_π:Ideal R_loc:=Ideal.span ({algebraMap V R_loc π_V}:Set R_loc)
     maximalIdeal R_loc=I_π ∧
       letI:Algebra (V ⧸ maximalIdeal V) (R_loc ⧸ I_π) :=
-        dvrQuotientAlg hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
+        lej hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
       Algebra.IsSeparable (V ⧸ maximalIdeal V) (R_loc ⧸ I_π):=by
   classical
   let Q₀:Ideal B₀:=Q.comap ιB
@@ -2583,7 +2583,7 @@ lemma dvr_quotient_separable_of_ram_relation
   let:Field κ_V:=Ideal.Quotient.field (maximalIdeal V)
   have hmV_eq:maximalIdeal V=Ideal.span ({π_V}:Set V) :=
     (IsDiscreteValuationRing.irreducible_iff_uniformizer π_V).mp hπ_V
-  let:Algebra κ_V E_loc:=dvrQuotientAlg hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
+  let:Algebra κ_V E_loc:=lej hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
   let ι_B₀_Rfin:B₀ →+* R_fin :=
     { toFun:=fun x => ⟨ιB x,hR_fin.symm ▸ Algebra.subset_adjoin (Or.inl ⟨x,rfl⟩)⟩
       map_one':=Subtype.ext (map_one ιB)
@@ -2666,7 +2666,7 @@ lemma dvr_quotient_separable_of_ram_relation
   let:Field κ_Q₀:=Ideal.Quotient.field Q₀
   have hmV₀_eq:maximalIdeal V₀=Ideal.span ({π₀}:Set V₀) :=
     (IsDiscreteValuationRing.irreducible_iff_uniformizer π₀).mp hπ₀
-  let:Algebra κ_V₀ κ_Q₀:=dvrQuotientAlg hπ₀ Q₀ hπ₀_Q₀
+  let:Algebra κ_V₀ κ_Q₀:=lej hπ₀ Q₀ hπ₀_Q₀
   have:Algebra.IsSeparable κ_V₀ κ_Q₀:=hsep_Q₀
   have:FiniteDimensional κ_V₀ κ_Q₀:=by
     obtain ⟨S₀,hS₀⟩:=Module.Finite.fg_top (R:=V₀) (M:=B₀)
@@ -2728,7 +2728,7 @@ lemma dvr_quotient_separable_of_ram_relation
     rw [map_zero,Polynomial.aeval_def,Polynomial.hom_eval₂,hj₀_compat] at h2
     simpa [f₁,Polynomial.aeval_def,Polynomial.eval₂_map] using h2
   obtain ⟨I₁,hI₁_max,hQ₁_sep,⟨e₁⟩⟩ :=
-    subalgebra_adjoin_root_separable_of_isLocalRing (j₀ θ) f₁ hf₁_sep hf₁_root
+    le6 (j₀ θ) f₁ hf₁_sep hf₁_root
   let K₁:=Polynomial κ_V ⧸ I₁
   let:Field K₁:=Ideal.Quotient.field I₁
   have:Algebra.IsSeparable κ_V K₁:=hQ₁_sep
@@ -2840,11 +2840,11 @@ lemma dvr_quotient_separable_of_ram_relation
       (IsLocalization.map_units R_loc t).map (Ideal.Quotient.mk I_π), ?_⟩
     rw [← map_mul,hrt]
   obtain ⟨hE_field,hsep_E⟩ :=
-    local_ring_separable_of_adjoin_root_tower βbar cbar hcbar_ne0 he₀_pos he₀_ne0 hβbar_pow hcover
+    leI βbar cbar hcbar_ne0 he₀_pos he₀_ne0 hβbar_pow hcover
   have hI_max:I_π.IsMaximal:=Ideal.Quotient.maximal_ideal_iff_isField_quotient I_π |>.mpr hE_field
   have hmax_Rloc:maximalIdeal R_loc=I_π:=(IsLocalRing.eq_maximalIdeal hI_max).symm
   exact ⟨hmax_Rloc,hsep_E⟩
-lemma dvr_transfer_separable_from_loc
+lemma leu
     {V B' R_loc W:Type*}
     [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
     {π_V:V} (hπ_V:Irreducible π_V)
@@ -2857,15 +2857,15 @@ lemma dvr_transfer_separable_from_loc
     (hmax_Rloc:maximalIdeal R_loc=Ideal.span ({algebraMap V R_loc π_V}:Set R_loc))
     (hsep_E:let I_π:Ideal R_loc:=Ideal.span ({algebraMap V R_loc π_V}:Set R_loc)
       letI:Algebra (V ⧸ maximalIdeal V) (R_loc ⧸ I_π) :=
-        dvrQuotientAlg hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
+        lej hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
       Algebra.IsSeparable (V ⧸ maximalIdeal V) (R_loc ⧸ I_π)) :
-    letI:Algebra (V ⧸ maximalIdeal V) (B' ⧸ Q):=dvrQuotientAlg hπ_V Q hπ_V_Q
+    letI:Algebra (V ⧸ maximalIdeal V) (B' ⧸ Q):=lej hπ_V Q hπ_V_Q
     Algebra.IsSeparable (V ⧸ maximalIdeal V) (B' ⧸ Q):=by
   let I_π:Ideal R_loc:=Ideal.span ({algebraMap V R_loc π_V}:Set R_loc)
   let κ_V:=V ⧸ maximalIdeal V
   let:Field κ_V:=Ideal.Quotient.field (maximalIdeal V)
-  let:Algebra κ_V (R_loc ⧸ I_π):=dvrQuotientAlg hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
-  let:Algebra κ_V (B' ⧸ Q):=dvrQuotientAlg hπ_V Q hπ_V_Q
+  let:Algebra κ_V (R_loc ⧸ I_π):=lej hπ_V I_π (Ideal.subset_span (Set.mem_singleton _))
+  let:Algebra κ_V (B' ⧸ Q):=lej hπ_V Q hπ_V_Q
   have hker_Q:RingHom.ker (((Ideal.Quotient.mk I_π).comp eRW.symm.toRingHom).comp
       (algebraMap B' W))=Q:=by
     ext x
@@ -2936,7 +2936,7 @@ lemma dvr_transfer_separable_from_loc
   have hmp:minpoly κ_V y=minpoly κ_V (e_Q_E y) :=
     (minpoly.algHom_eq e_Q_E.toAlgHom e_Q_E.injective y).symm
   rwa [IsSeparable,hmp]
-lemma dvr_valuationRing_loc_equiv_dvr
+lemma lew
     {V L:Type*} [CommRing V] [IsDomain V] [Field L] [Algebra V L]
     (π_V:V)
     (B'_V:Subalgebra V L)
@@ -3071,7 +3071,7 @@ lemma dvr_valuationRing_loc_equiv_dvr
       apply mul_right_cancel₀ hbφ_ne0
       rw [hw_eq, ← hc,map_mul,mul_comm]
   exact ⟨AlgEquiv.ofBijective φ_loc ⟨hφ_inj,hφ_surj⟩⟩
-lemma dvr_finish_from_loc_pair
+lemma lep
     {V₀ V L:Type*}
     [CommRing V₀] [IsDomain V₀] [IsDiscreteValuationRing V₀]
     [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
@@ -3087,7 +3087,7 @@ lemma dvr_finish_from_loc_pair
     (Q:Ideal B'_V) [Q.IsMaximal] (hπ_V_Q:algebraMap V B'_V π_V∈Q)
     (hQ₀_max:(Q.comap ιB).IsMaximal)
     (hπ₀_Q₀:algebraMap V₀ B₀ π₀∈Q.comap ιB)
-    (hsep_Q₀:letI:=dvrQuotientAlg hπ₀ (Q.comap ιB) hπ₀_Q₀
+    (hsep_Q₀:letI:=lej hπ₀ (Q.comap ιB) hπ₀_Q₀
       Algebra.IsSeparable (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q.comap ιB))
     {p a s:B₀} (ha_not_Q₀:a∉Q.comap ιB) (hs_not_Q₀:s∉Q.comap ιB)
     (hmaxW₀:maximalIdeal (Localization.AtPrime (Q.comap ιB)) =
@@ -3108,12 +3108,12 @@ lemma dvr_finish_from_loc_pair
     [Algebra V W] [Algebra B'_V W] [IsScalarTower V B'_V W]
     [IsLocalization.AtPrime W Q] :
     maximalIdeal W=Ideal.span ({algebraMap V W π_V}:Set W) ∧
-      letI:Algebra (V ⧸ maximalIdeal V) (B'_V ⧸ Q):=dvrQuotientAlg hπ_V Q hπ_V_Q
+      letI:Algebra (V ⧸ maximalIdeal V) (B'_V ⧸ Q):=lej hπ_V Q hπ_V_Q
       Algebra.IsSeparable (V ⧸ maximalIdeal V) (B'_V ⧸ Q):=by
   let Q_fin:Ideal R_fin:=Q.comap R_fin.val.toRingHom
   have:Q_fin.IsPrime:=Ideal.IsPrime.comap R_fin.val.toRingHom
   obtain ⟨hmax_Rloc,hsep_E⟩ :=
-    dvr_quotient_separable_of_ram_relation hπ₀ hπ_V he_V hram_V ιB hιB_V₀ Q hπ_V_Q
+    leq hπ₀ hπ_V he_V hram_V ιB hιB_V₀ Q hπ_V_Q
       hQ₀_max hπ₀_Q₀ hsep_Q₀ ha_not_Q₀ hs_not_Q₀ hmaxW₀ he₀_pos hm_pos he₀_ne0 β hβ_mul_p hβ_pow_B
       R_fin hR_fin R_loc
   let π_loc:R_loc:=algebraMap V R_loc π_V
@@ -3132,15 +3132,15 @@ lemma dvr_finish_from_loc_pair
   have hpr_loc:(maximalIdeal R_loc).IsPrincipal:=⟨⟨π_loc,hmax_Rloc⟩⟩
   have hRloc_val:ValuationRing R_loc :=
     ((IsDiscreteValuationRing.TFAE R_loc hnot_field).out 5 2).mp hpr_loc
-  obtain ⟨eRW⟩:=dvr_valuationRing_loc_equiv_dvr π_V B'_V Q hπ_V_Q R_fin hF_Rfin_top R_loc W hmax_Rloc
+  obtain ⟨eRW⟩:=lew π_V B'_V Q hπ_V_Q R_fin hF_Rfin_top R_loc W hmax_Rloc
   have hmaxW:maximalIdeal W=Ideal.span ({algebraMap V W π_V}:Set W):=by
     have h1:maximalIdeal W=Ideal.map eRW.toRingHom (maximalIdeal R_loc) :=
       (IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv eRW.toRingEquiv)).symm
     rw [h1,hmax_Rloc,Ideal.map_span,Set.image_singleton]
     have:eRW.toRingHom π_loc=algebraMap V W π_V:=eRW.commutes π_V
     rw [this]
-  exact ⟨hmaxW,dvr_transfer_separable_from_loc hπ_V Q hπ_V_Q eRW hmax_Rloc hsep_E⟩
-theorem dvr_unramified_of_tame_div_ramIdx
+  exact ⟨hmaxW,leu hπ_V Q hπ_V_Q eRW hmax_Rloc hsep_E⟩
+theorem lev
     {V₀ V K_B L:Type*}
     [CommRing V₀] [IsDomain V₀] [IsDiscreteValuationRing V₀]
     [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
@@ -3165,14 +3165,14 @@ theorem dvr_unramified_of_tame_div_ramIdx
       e₀∣e_V ∧
       ((e₀:ℕ):V ⧸ maximalIdeal V)≠0 ∧
       letI:Algebra (V₀ ⧸ maximalIdeal V₀) (integralClosure V₀ K_B ⧸ Q₀) :=
-        dvrQuotientAlg hπ₀ Q₀ hπ₀Q₀
+        lej hπ₀ Q₀ hπ₀Q₀
       Algebra.IsSeparable (V₀ ⧸ maximalIdeal V₀) (integralClosure V₀ K_B ⧸ Q₀)) :
     ∀ (Q:Ideal (integralClosure V L)) [Q.IsMaximal]
       (hπVQ:algebraMap V (integralClosure V L) π_V∈Q),
       Multiset.count Q (UniqueFactorizationMonoid.factors
         (Ideal.span ({algebraMap V (integralClosure V L) π_V}:Set (integralClosure V L))))=1 ∧
       letI:Algebra (V ⧸ maximalIdeal V) (integralClosure V L ⧸ Q) :=
-        dvrQuotientAlg hπ_V Q hπVQ
+        lej hπ_V Q hπVQ
       Algebra.IsSeparable (V ⧸ maximalIdeal V) (integralClosure V L ⧸ Q):=by
   classical
   let B₀:=integralClosure V₀ K_B
@@ -3226,7 +3226,7 @@ theorem dvr_unramified_of_tame_div_ramIdx
     (Ideal.span ({algebraMap V₀ B₀ π₀}:Set B₀)))
   obtain ⟨he₀_dvd,he₀_ne0,hsep_Q₀⟩:=htame Q₀ hπ₀_Q₀
   obtain ⟨p,a,s,_,hp_ne0,ha_not_Q₀,hs_not_Q₀,he₀_pos,hmaxW₀,hrel_B₀⟩ :=
-    dvr_extract_ram_relation hπ₀ Q₀ hπ₀_Q₀
+    leo hπ₀ Q₀ hπ₀_Q₀
   obtain ⟨m_exp,hm_exp⟩:=he₀_dvd
   have hm_pos:1≤ m_exp:=by
     by_contra h0
@@ -3297,7 +3297,7 @@ theorem dvr_unramified_of_tame_div_ramIdx
     Subtype.ext hβ_pow
   let R_fin:Subalgebra V B'_V:=Algebra.adjoin V (Set.range ιB ∪ {β})
   have:Module.Finite V R_fin :=
-    dvr_adjoin_beta_finite ιB hιB_V₀ β he₀_pos (s^(e₀-1)*a) (↑(u_V⁻¹):V) hβ_pow_B
+    lek ιB hιB_V₀ β he₀_pos (s^(e₀-1)*a) (↑(u_V⁻¹):V) hβ_pow_B
   have:IsNoetherianRing R_fin :=
     isNoetherianRing_iff.mpr (isNoetherian_of_tower V (isNoetherian_of_isNoetherianRing_of_finite V R_fin))
   let Q_fin:Ideal R_fin:=Q.comap R_fin.val.toRingHom
@@ -3378,11 +3378,11 @@ theorem dvr_unramified_of_tame_div_ramIdx
     · intro c; exact hK'_le c
     · intro x y _ _ hx hy; exact F_Rfin.add_mem hx hy
     · intro x y _ _ hx hy; exact F_Rfin.mul_mem hx hy
-  obtain ⟨hmaxW,hsepQ⟩:=dvr_finish_from_loc_pair hπ₀ hπ_V he_V hram_V B'_V hπB'_ne0 ιB hιB_V₀ Q hπ_V_Q
+  obtain ⟨hmaxW,hsepQ⟩:=lep hπ₀ hπ_V he_V hram_V B'_V hπB'_ne0 ιB hιB_V₀ Q hπ_V_Q
     hQ₀_max hπ₀_Q₀ hsep_Q₀ ha_not_Q₀ hs_not_Q₀ hmaxW₀ he₀_pos hm_pos he₀_ne0 β hβ_mul_p hβ_pow_B
     R_fin rfl hF_Rfin_top R_loc W
-  exact ⟨(dedekind_maximalIdeal_loc_eq_span_iff_count_eq_one hπB'_ne0 Q hπ_V_Q).mp hmaxW,hsepQ⟩
-theorem dvr_discr_not_mem_of_tame_div_ramIdx
+  exact ⟨(ld8 hπB'_ne0 Q hπ_V_Q).mp hmaxW,hsepQ⟩
+theorem lel
     {V₀ V K_B L:Type*}
     [CommRing V₀] [IsDomain V₀] [IsDiscreteValuationRing V₀]
     [CommRing V] [IsDomain V] [IsDiscreteValuationRing V]
@@ -3407,25 +3407,25 @@ theorem dvr_discr_not_mem_of_tame_div_ramIdx
       e₀∣e_V ∧
       ((e₀:ℕ):V ⧸ maximalIdeal V)≠0 ∧
       letI:Algebra (V₀ ⧸ maximalIdeal V₀) (integralClosure V₀ K_B ⧸ Q₀) :=
-        dvrQuotientAlg hπ₀ Q₀ hπ₀Q₀
+        lej hπ₀ Q₀ hπ₀Q₀
       Algebra.IsSeparable (V₀ ⧸ maximalIdeal V₀) (integralClosure V₀ K_B ⧸ Q₀))
     {r:ℕ} (b:Module.Basis (Fin r) V (integralClosure V L)) :
     Algebra.discr V b∉maximalIdeal V:=by
   have:IsDedekindDomain (integralClosure V L):=integralClosure.isDedekindDomain_fractionRing V L
   have:Module.IsTorsionFree V L:=Module.IsTorsionFree.trans_faithfulSMul V (FractionRing V) L
   have:Module.IsTorsionFree V (integralClosure V L):=IsIntegralClosure.isTorsionFree V L
-  exact discr_not_mem_of_dvr_unramified_every_prime b hπ_V
-    (dvr_unramified_of_tame_div_ramIdx hπ₀ hπ_V he_V hram_V hgen_L htame)
+  exact lei b hπ_V
+    (lev hπ₀ hπ_V he_V hram_V hgen_L htame)
 end DVRUnramified
 section TameAbhyankarMain
-open IsLocalRing LocalSurface2D7000
-lemma naG8 (C:Type*) [Field C] (e:ℕ) (he:0<e) (a b:ℕ) :
-    powN2 C e he (mono2 C a b)=mono2 C (e*a) (e*b):=by
+open IsLocalRing k4t
+lemma leY (C:Type*) [Field C] (e:ℕ) (he:0<e) (a b:ℕ) :
+    k57 C e he (k5N C a b)=k5N C (e*a) (e*b):=by
   ext j i
-  rw [coeff_powN2,coeff_mono2_eq]
+  rw [k5b,k48]
   by_cases hj:e∣j
   · by_cases hi:e∣i
-    · simp only [hj,hi, ↓reduceIte,coeff_mono2_eq]
+    · simp only [hj,hi, ↓reduceIte,k48]
       obtain ⟨j',rfl⟩:=hj
       obtain ⟨i',rfl⟩:=hi
       rw [Nat.mul_div_cancel_left _ he,Nat.mul_div_cancel_left _ he]
@@ -3438,14 +3438,14 @@ lemma naG8 (C:Type*) [Field C] (e:ℕ) (he:0<e) (a b:ℕ) :
         simp [hia,h1]
     · simp only [hj,hi, ↓reduceIte]
       have hne : ¬ (i=e*a∧j=e*b):=fun h => hi ⟨a,h.1⟩
-      simp [coeff_mono2_eq,hne]
+      simp [k48,hne]
   · simp only [hj, ↓reduceIte]
     have hne : ¬ (i=e*a∧j=e*b):=fun h => hj ⟨b,h.2⟩
-    simp [coeff_mono2_eq,hne]
-lemma mono2_pow (C:Type*) [Field C] (a b k:ℕ) :
-    (mono2 C a b)^k=mono2 C (k*a) (k*b):=by
-  simp only [mono2,mul_pow, ← pow_mul,mul_comm a k,mul_comm b k]
-lemma minpoly_coeff_zero_ne_zero {R S:Type*} [CommRing R] [IsDomain R] [CommRing S] [IsDomain S]
+    simp [k48,hne]
+lemma leM (C:Type*) [Field C] (a b k:ℕ) :
+    (k5N C a b)^k=k5N C (k*a) (k*b):=by
+  simp only [k5N,mul_pow, ← pow_mul,mul_comm a k,mul_comm b k]
+lemma leK {R S:Type*} [CommRing R] [IsDomain R] [CommRing S] [IsDomain S]
     [Algebra R S] {x:S} (hx0:x≠0) (hx_int:IsIntegral R x) :
     (minpoly R x).coeff 0≠0:=by
   let g:=minpoly R x
@@ -3470,55 +3470,55 @@ lemma minpoly_coeff_zero_ne_zero {R S:Type*} [CommRing R] [IsDomain R] [CommRing
     have hq':g=Polynomial.X*q:=hq
     rw [hq',Polynomial.natDegree_X_mul hq_mon.ne_zero]
   omega
-noncomputable def powN2Subring (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+noncomputable def leR (C:Type*) [Field C] (e:ℕ) (he:0<e) :
     Subring (PowerSeries (PowerSeries C)) :=
-  (powN2 C e he).range
-noncomputable def powN2RingEquiv (C:Type*) [Field C] (e:ℕ) (he:0<e) :
-    PowerSeries (PowerSeries C) ≃+* powN2Subring C e he :=
-  RingEquiv.ofBijective (powN2 C e he).rangeRestrict
-    ⟨fun _ _ h => powN2_injective C e he (congr_arg Subtype.val h),
+  (k57 C e he).range
+noncomputable def leP (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+    PowerSeries (PowerSeries C) ≃+* leR C e he :=
+  RingEquiv.ofBijective (k57 C e he).rangeRestrict
+    ⟨fun _ _ h => k58 C e he (congr_arg Subtype.val h),
       fun ⟨_,x,hx⟩ => ⟨x,Subtype.ext hx⟩⟩
-lemma powN2Subring_module_finite (C:Type*) [Field C] (e:ℕ) (he:0<e) :
-    Module.Finite (powN2Subring C e he) (PowerSeries (PowerSeries C)):=by
+lemma leW (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+    Module.Finite (leR C e he) (PowerSeries (PowerSeries C)):=by
   classical
   let gens:Finset (PowerSeries (PowerSeries C)) :=
-    (Finset.range e ×ˢ Finset.range e).image fun pq => mono2 C pq.1 pq.2
+    (Finset.range e ×ˢ Finset.range e).image fun pq => k5N C pq.1 pq.2
   refine Module.Finite.of_fg_top ⟨gens, ?_⟩
   rw [eq_top_iff]
   intro f _
-  rw [eq_sum_slice2 C e he f]
+  rw [k5j C e he f]
   refine Submodule.sum_mem _ fun i hi => Submodule.sum_mem _ fun j hj => ?_
-  let c:powN2Subring C e he:=⟨powN2 C e he (slice2 C e f i j),⟨slice2 C e f i j,rfl⟩⟩
-  have hsmul:mono2 C i j*powN2 C e he (slice2 C e f i j)=c•mono2 C i j:=by
-    change _=powN2 C e he (slice2 C e f i j)*mono2 C i j
+  let c:leR C e he:=⟨k57 C e he (k6k C e f i j),⟨k6k C e f i j,rfl⟩⟩
+  have hsmul:k5N C i j*k57 C e he (k6k C e f i j)=c•k5N C i j:=by
+    change _=k57 C e he (k6k C e f i j)*k5N C i j
     ring
   rw [hsmul]
   exact Submodule.smul_mem _ c (Submodule.subset_span
     (Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨(i,j),Finset.mem_product.mpr ⟨hi,hj⟩,rfl⟩)))
-lemma powN2Subring_isIntegral (C:Type*) [Field C] (e:ℕ) (he:0<e) :
-    Algebra.IsIntegral (powN2Subring C e he) (PowerSeries (PowerSeries C)):=by
-  have:Module.Finite (powN2Subring C e he) (PowerSeries (PowerSeries C)) :=
-    powN2Subring_module_finite C e he
-  exact Algebra.IsIntegral.of_finite (powN2Subring C e he) (PowerSeries (PowerSeries C))
-noncomputable def powN2SubringToSubfield (C:Type*) [Field C] (e:ℕ) (he:0<e) :
-    powN2Subring C e he →+* powN2Subfield C e he where
+lemma leV (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+    Algebra.IsIntegral (leR C e he) (PowerSeries (PowerSeries C)):=by
+  have:Module.Finite (leR C e he) (PowerSeries (PowerSeries C)) :=
+    leW C e he
+  exact Algebra.IsIntegral.of_finite (leR C e he) (PowerSeries (PowerSeries C))
+noncomputable def leT (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+    leR C e he →+* leQ C e he where
   toFun:=fun x =>
     ⟨algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C))) x.1,by
       obtain ⟨y,hy⟩:=x.2
       refine ⟨algebraMap (PowerSeries (PowerSeries C)) _ y, ?_⟩
-      change powN2FracMap C e he (algebraMap _ _ y)=algebraMap _ _ x.1
+      change leN C e he (algebraMap _ _ y)=algebraMap _ _ x.1
       rw [← hy]
       exact IsLocalization.map_eq _ y⟩
   map_one':=Subtype.ext (map_one _)
   map_mul':=fun x y => Subtype.ext (map_mul _ _ _)
   map_zero':=Subtype.ext (map_zero _)
   map_add':=fun x y => Subtype.ext (map_add _ _ _)
-lemma powN2Subring_isFractionRing (C:Type*) [Field C] (e:ℕ) (he:0<e) :
-    letI:Algebra (powN2Subring C e he) (powN2Subfield C e he) :=
-      (powN2SubringToSubfield C e he).toAlgebra
-    IsFractionRing (powN2Subring C e he) (powN2Subfield C e he):=by
-  let:Algebra (powN2Subring C e he) (powN2Subfield C e he) :=
-    (powN2SubringToSubfield C e he).toAlgebra
+lemma leU (C:Type*) [Field C] (e:ℕ) (he:0<e) :
+    letI:Algebra (leR C e he) (leQ C e he) :=
+      (leT C e he).toAlgebra
+    IsFractionRing (leR C e he) (leQ C e he):=by
+  let:Algebra (leR C e he) (leQ C e he) :=
+    (leT C e he).toAlgebra
   refine ⟨⟨?_, ?_, ?_⟩⟩
   · intro s
     refine isUnit_iff_ne_zero.mpr fun h0 => nonZeroDivisors.ne_zero s.2 ?_
@@ -3528,20 +3528,20 @@ lemma powN2Subring_isFractionRing (C:Type*) [Field C] (e:ℕ) (he:0<e) :
   · rintro ⟨z,hz⟩
     obtain ⟨w,hw⟩:=hz
     obtain ⟨⟨a,s⟩,has⟩:=IsLocalization.surj (nonZeroDivisors (PowerSeries (PowerSeries C))) w
-    have hs_mem:(⟨powN2 C e he s.1,⟨s.1,rfl⟩⟩:powN2Subring C e he) ∈
-        nonZeroDivisors (powN2Subring C e he) :=
+    have hs_mem:(⟨k57 C e he s.1,⟨s.1,rfl⟩⟩:leR C e he) ∈
+        nonZeroDivisors (leR C e he) :=
       mem_nonZeroDivisors_of_ne_zero fun h0 =>
-        nonZeroDivisors.ne_zero s.2 (powN2_injective C e he
+        nonZeroDivisors.ne_zero s.2 (k58 C e he
           ((congr_arg Subtype.val h0).trans (map_zero _).symm))
-    refine ⟨(⟨powN2 C e he a,⟨a,rfl⟩⟩,⟨⟨powN2 C e he s.1,⟨s.1,rfl⟩⟩,hs_mem⟩), ?_⟩
+    refine ⟨(⟨k57 C e he a,⟨a,rfl⟩⟩,⟨⟨k57 C e he s.1,⟨s.1,rfl⟩⟩,hs_mem⟩), ?_⟩
     apply Subtype.ext
-    change z*algebraMap _ _ (powN2 C e he s.1)=algebraMap _ _ (powN2 C e he a)
-    have h1:=congr_arg (powN2FracMap C e he) has
+    change z*algebraMap _ _ (k57 C e he s.1)=algebraMap _ _ (k57 C e he a)
+    have h1:=congr_arg (leN C e he) has
     rw [map_mul] at h1
-    change powN2FracMap C e he w*powN2FracMap C e he (algebraMap _ _ s.1) =
-      powN2FracMap C e he (algebraMap _ _ a) at h1
+    change leN C e he w*leN C e he (algebraMap _ _ s.1) =
+      leN C e he (algebraMap _ _ a) at h1
     have hmap : ∀ u:PowerSeries (PowerSeries C),
-        powN2FracMap C e he (algebraMap _ _ u)=algebraMap _ _ (powN2 C e he u) :=
+        leN C e he (algebraMap _ _ u)=algebraMap _ _ (k57 C e he u) :=
       fun u => IsLocalization.map_eq _ u
     rw [hw,hmap,hmap] at h1
     exact h1
@@ -3550,13 +3550,13 @@ lemma powN2Subring_isFractionRing (C:Type*) [Field C] (e:ℕ) (he:0<e) :
         algebraMap (PowerSeries (PowerSeries C)) (FractionRing (PowerSeries (PowerSeries C))) y.1 :=
       congr_arg Subtype.val hxy
     exact ⟨1,by simp [Subtype.ext (IsFractionRing.injective (PowerSeries (PowerSeries C)) _ h1)]⟩
-lemma localization_at_height_one_prime_isDVR
-    {R:Type*} [CommRing R] [IsSmoothLocal2D R]
+lemma leJ
+    {R:Type*} [CommRing R] [k4s R]
     (P:Ideal R) [P.IsPrime] (hht:P.height=1) :
     IsDiscreteValuationRing (Localization.AtPrime P) ∧
       ∃ π:R,P=Ideal.span ({π}:Set R)∧Irreducible (algebraMap R (Localization.AtPrime P) π):=by
-  obtain ⟨hP_ne0,hP_ne_max⟩:=(IsSmoothLocal2D.height_eq_one_iff P).mp hht
-  obtain ⟨⟨π,hπP⟩⟩:=IsSmoothLocal2D.height_one_prime_principal P hP_ne0 hP_ne_max
+  obtain ⟨hP_ne0,hP_ne_max⟩:=(k4s.k4A P).mp hht
+  obtain ⟨⟨π,hπP⟩⟩:=k4s.k4B P hP_ne0 hP_ne_max
   have hπP':P=Ideal.span ({π}:Set R):=hπP
   have hπ0:π≠0:=fun h0 => hP_ne0 (by rw [hπP',h0,Ideal.span_singleton_zero])
   let V:=Localization.AtPrime P
@@ -3576,7 +3576,7 @@ lemma localization_at_height_one_prime_isDVR
   have hdvr:IsDiscreteValuationRing V:=((IsDiscreteValuationRing.TFAE V hnot_field).out 5 1).mp hprV
   have hirr:Irreducible (algebraMap R V π):=(IsDiscreteValuationRing.irreducible_iff_uniformizer _).mpr hmaxV
   exact ⟨hdvr,π,hπP,hirr⟩
-lemma dvr_ramIdx_and_resField_le_finrank
+lemma ler
     {V₀ B₀:Type*} [CommRing V₀] [IsDomain V₀] [IsDiscreteValuationRing V₀]
     [CommRing B₀] [IsDedekindDomain B₀] [Algebra V₀ B₀] [Module.IsTorsionFree V₀ B₀]
     {π₀:V₀} (hπ₀:Irreducible π₀)
@@ -3585,7 +3585,7 @@ lemma dvr_ramIdx_and_resField_le_finrank
     let e₀:=Multiset.count Q₀ (UniqueFactorizationMonoid.factors
       (Ideal.span ({algebraMap V₀ B₀ π₀}:Set B₀)))
     1≤e₀∧e₀≤d ∧
-      letI:Algebra (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=dvrQuotientAlg hπ₀ Q₀ hπ₀Q₀
+      letI:Algebra (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=lej hπ₀ Q₀ hπ₀Q₀
       Module.finrank (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀)≤d:=by
   classical
   let m₀:=maximalIdeal V₀
@@ -3600,7 +3600,7 @@ lemma dvr_ramIdx_and_resField_le_finrank
   have hI_le_Q₀:I≤Q₀:=Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hπ₀Q₀)
   let κ₀:=V₀ ⧸ m₀
   let:Field κ₀:=Ideal.Quotient.field m₀
-  let:Algebra κ₀ (B₀ ⧸ I):=dvrQuotientAlg hπ₀ I (Ideal.subset_span (Set.mem_singleton _))
+  let:Algebra κ₀ (B₀ ⧸ I):=lej hπ₀ I (Ideal.subset_span (Set.mem_singleton _))
   have hker_aux : ∀ x:B₀,(∀ i:Fin d,b.repr x i∈m₀)↔x∈I:=by
     intro x
     rw [hI_eq_map]
@@ -3667,7 +3667,7 @@ lemma dvr_ramIdx_and_resField_le_finrank
   have hfin_BI:Module.finrank κ₀ (B₀ ⧸ I)=d:=by
     rw [eBI.finrank_eq,Module.finrank_fin_fun]
   have:FiniteDimensional κ₀ (B₀ ⧸ I):=Module.Finite.equiv eBI.symm
-  let:Algebra κ₀ (B₀ ⧸ Q₀):=dvrQuotientAlg hπ₀ Q₀ hπ₀Q₀
+  let:Algebra κ₀ (B₀ ⧸ Q₀):=lej hπ₀ Q₀ hπ₀Q₀
   let projQ:(B₀ ⧸ I) →ₗ[κ₀] (B₀ ⧸ Q₀) :=
     { toFun:=Ideal.Quotient.factor hI_le_Q₀
       map_add':=map_add (Ideal.Quotient.factor hI_le_Q₀)
@@ -3764,18 +3764,18 @@ lemma dvr_ramIdx_and_resField_le_finrank
     rw [hfin_BI] at h2
     omega
   exact ⟨he₀_pos,he₀_le,hf_le⟩
-lemma powN2_height_one_comap
+lemma leX
     (C:Type*) [Field C] (e:ℕ) (he:0<e)
     (P:Ideal (PowerSeries (PowerSeries C))) [P.IsPrime] (hht:P.height=1) :
-    let P₀:Ideal (PowerSeries (PowerSeries C)):=P.comap (powN2 C e he)
+    let P₀:Ideal (PowerSeries (PowerSeries C)):=P.comap (k57 C e he)
     P₀.IsPrime∧P₀.height=1 ∧
-      (P₀=Ideal.span ({mono2 C 1 0}:Set _)↔P=Ideal.span ({mono2 C 1 0}:Set _)) ∧
-      (P₀=Ideal.span ({mono2 C 0 1}:Set _)↔P=Ideal.span ({mono2 C 0 1}:Set _)):=by
+      (P₀=Ideal.span ({k5N C 1 0}:Set _)↔P=Ideal.span ({k5N C 1 0}:Set _)) ∧
+      (P₀=Ideal.span ({k5N C 0 1}:Set _)↔P=Ideal.span ({k5N C 0 1}:Set _)):=by
   let A:=PowerSeries (PowerSeries C)
-  let P₀:Ideal A:=P.comap (powN2 C e he)
-  have hP₀_prime:P₀.IsPrime:=Ideal.IsPrime.comap (powN2 C e he)
-  have hP_ne0:P ≠ ⊥ := ((IsSmoothLocal2D.height_eq_one_iff P).mp hht).1
-  have hP_ne_max:P≠maximalIdeal A:=((IsSmoothLocal2D.height_eq_one_iff P).mp hht).2
+  let P₀:Ideal A:=P.comap (k57 C e he)
+  have hP₀_prime:P₀.IsPrime:=Ideal.IsPrime.comap (k57 C e he)
+  have hP_ne0:P ≠ ⊥ := ((k4s.k4A P).mp hht).1
+  have hP_ne_max:P≠maximalIdeal A:=((k4s.k4A P).mp hht).2
   have hP₀_ne0:P₀ ≠ ⊥ := by
     intro hbot
     have hne : ∃ p∈P,p≠0:=by
@@ -3783,11 +3783,11 @@ lemma powN2_height_one_comap
       push Not at h
       exact hP_ne0 (eq_bot_iff.mpr fun x hx => Ideal.mem_bot.mpr (h x hx))
     obtain ⟨p,hpP,hp0⟩:=hne
-    have:Algebra.IsIntegral (powN2Subring C e he) A:=powN2Subring_isIntegral C e he
-    have hp_int:IsIntegral (powN2Subring C e he) p:=Algebra.IsIntegral.isIntegral p
-    let f:=minpoly (powN2Subring C e he) p
+    have:Algebra.IsIntegral (leR C e he) A:=leV C e he
+    have hp_int:IsIntegral (leR C e he) p:=Algebra.IsIntegral.isIntegral p
+    let f:=minpoly (leR C e he) p
     have hf_eval:Polynomial.aeval p f=0:=minpoly.aeval _ p
-    have hc0_ne0:f.coeff 0≠0:=minpoly_coeff_zero_ne_zero hp0 hp_int
+    have hc0_ne0:f.coeff 0≠0:=leK hp0 hp_int
     have hc0_mem_P:(f.coeff 0:A)∈P:=by
       have hsum:(f.coeff 0:A) + ∑ i∈Finset.range f.natDegree,
           (f.coeff (i+1):A)*p^(i+1)=0:=by
@@ -3807,15 +3807,15 @@ lemma powN2_height_one_comap
       rw [this]; exact neg_mem hrest
     obtain ⟨a₀,ha₀⟩:=(f.coeff 0).2
     have ha₀_P₀:a₀∈P₀:=by
-      change powN2 C e he a₀∈P
+      change k57 C e he a₀∈P
       rwa [ha₀]
     rw [hbot,Ideal.mem_bot] at ha₀_P₀
     exact hc0_ne0 (Subtype.ext (by rw [← ha₀,ha₀_P₀,map_zero]; rfl))
-  have hpow_x:powN2 C e he (mono2 C 1 0)=(mono2 C 1 0)^e:=by
-    rw [naG8,mono2_pow]
-  have hpow_y:powN2 C e he (mono2 C 0 1)=(mono2 C 0 1)^e:=by
-    rw [naG8,mono2_pow]
-  have hmaxA:maximalIdeal A=Ideal.span ({mono2 C 1 0,mono2 C 0 1}:Set A):=by
+  have hpow_x:k57 C e he (k5N C 1 0)=(k5N C 1 0)^e:=by
+    rw [leY,leM]
+  have hpow_y:k57 C e he (k5N C 0 1)=(k5N C 0 1)^e:=by
+    rw [leY,leM]
+  have hmaxA:maximalIdeal A=Ideal.span ({k5N C 1 0,k5N C 0 1}:Set A):=by
     ext f
     rw [IsLocalRing.mem_maximalIdeal,mem_nonunits_iff,PowerSeries.isUnit_iff_constantCoeff,
       PowerSeries.isUnit_iff_constantCoeff,isUnit_iff_ne_zero,not_not]
@@ -3836,10 +3836,10 @@ lemma powN2_height_one_comap
       rw [hc0,map_zero,zero_add] at h2
       rw [h2,map_mul] at h1
       rw [h1]
-      have hm1:PowerSeries.C (PowerSeries.X:PowerSeries C)=mono2 C 1 0:=by
-        simp [mono2]
-      have hm2:(PowerSeries.X:A)=mono2 C 0 1:=by
-        simp [mono2]
+      have hm1:PowerSeries.C (PowerSeries.X:PowerSeries C)=k5N C 1 0:=by
+        simp [k5N]
+      have hm2:(PowerSeries.X:A)=k5N C 0 1:=by
+        simp [k5N]
       rw [hm1,hm2]
       exact add_mem
         (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
@@ -3850,26 +3850,26 @@ lemma powN2_height_one_comap
           rw [smul_eq_mul,map_mul,map_mul,hb,mul_zero]) hf
       rintro z (rfl | rfl)
       · rw [← PowerSeries.coeff_zero_eq_constantCoeff, ← PowerSeries.coeff_zero_eq_constantCoeff,
-          coeff_mono2_eq]; simp
+          k48]; simp
       · rw [← PowerSeries.coeff_zero_eq_constantCoeff, ← PowerSeries.coeff_zero_eq_constantCoeff,
-          coeff_mono2_eq]; simp
+          k48]; simp
   have hP₀_ne_max:P₀≠maximalIdeal A:=by
     intro hmax
-    have hx_P₀:mono2 C 1 0∈P₀:=by rw [hmax,hmaxA]; exact Ideal.subset_span (by simp)
-    have hy_P₀:mono2 C 0 1∈P₀:=by rw [hmax,hmaxA]; exact Ideal.subset_span (by simp)
-    have hx_P:mono2 C 1 0∈P:=by
-      have:(mono2 C 1 0)^e∈P:=hpow_x ▸ hx_P₀
+    have hx_P₀:k5N C 1 0∈P₀:=by rw [hmax,hmaxA]; exact Ideal.subset_span (by simp)
+    have hy_P₀:k5N C 0 1∈P₀:=by rw [hmax,hmaxA]; exact Ideal.subset_span (by simp)
+    have hx_P:k5N C 1 0∈P:=by
+      have:(k5N C 1 0)^e∈P:=hpow_x ▸ hx_P₀
       exact (‹P.IsPrime›).mem_of_pow_mem e this
-    have hy_P:mono2 C 0 1∈P:=by
-      have:(mono2 C 0 1)^e∈P:=hpow_y ▸ hy_P₀
+    have hy_P:k5N C 0 1∈P:=by
+      have:(k5N C 0 1)^e∈P:=hpow_y ▸ hy_P₀
       exact (‹P.IsPrime›).mem_of_pow_mem e this
     have hle:maximalIdeal A≤P:=by
       rw [hmaxA,Ideal.span_le]
       rintro z (rfl | rfl) <;> assumption
     exact hP_ne_max (le_antisymm (IsLocalRing.le_maximalIdeal (‹P.IsPrime›).ne_top) hle)
   have hP₀_ht:P₀.height=1 :=
-    (IsSmoothLocal2D.height_eq_one_iff P₀).mpr ⟨hP₀_ne0,hP₀_ne_max⟩
-  have hspan_eq : ∀ (m:A),powN2 C e he m=m^e →
+    (k4s.k4A P₀).mpr ⟨hP₀_ne0,hP₀_ne_max⟩
+  have hspan_eq : ∀ (m:A),k57 C e he m=m^e →
       (Ideal.span ({m}:Set A)).IsPrime→(Ideal.span ({m}:Set A)).height=1 →
       (P₀=Ideal.span ({m}:Set A)↔P=Ideal.span ({m}:Set A)):=by
     intro m hm_pow hm_pr hm_ht
@@ -3880,12 +3880,12 @@ lemma powN2_height_one_comap
       have hle:Ideal.span ({m}:Set A)≤P:=Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hm_P)
       have hlt_max:P< maximalIdeal A :=
         lt_of_le_of_ne (IsLocalRing.le_maximalIdeal (‹P.IsPrime›).ne_top) hP_ne_max
-      exact (IsSmoothLocal2D.eq_of_prime_lt_prime
-        ((IsSmoothLocal2D.height_eq_one_iff _).mp hm_ht).1 hlt_max hle).symm
+      exact (k4s.k4v
+        ((k4s.k4A _).mp hm_ht).1 hlt_max hle).symm
     · intro hPm
       have hm_P:m∈P:=by rw [hPm]; exact Ideal.subset_span (Set.mem_singleton m)
       have hm_P₀:m∈P₀:=by
-        change powN2 C e he m∈P
+        change k57 C e he m∈P
         rw [hm_pow]
         have:e=(e-1)+1:=by omega
         rw [this,pow_succ]
@@ -3893,32 +3893,32 @@ lemma powN2_height_one_comap
       have hle:Ideal.span ({m}:Set A)≤P₀:=Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hm_P₀)
       have hlt_max:P₀< maximalIdeal A :=
         lt_of_le_of_ne (IsLocalRing.le_maximalIdeal hP₀_prime.ne_top) hP₀_ne_max
-      exact (IsSmoothLocal2D.eq_of_prime_lt_prime
-        ((IsSmoothLocal2D.height_eq_one_iff _).mp hm_ht).1 hlt_max hle).symm
-  have hreg_xy:=IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair hmaxA
-  have hx_pr:(Ideal.span ({mono2 C 1 0}:Set A)).IsPrime :=
+      exact (k4s.k4v
+        ((k4s.k4A _).mp hm_ht).1 hlt_max hle).symm
+  have hreg_xy:=k4s.k4P hmaxA
+  have hx_pr:(Ideal.span ({k5N C 1 0}:Set A)).IsPrime :=
     (Ideal.span_singleton_prime hreg_xy.1).mpr hreg_xy.2.1
-  have hx_ht:(Ideal.span ({mono2 C 1 0}:Set A)).height=1 :=
-    (IsSmoothLocal2D.height_eq_one_iff _).mpr
+  have hx_ht:(Ideal.span ({k5N C 1 0}:Set A)).height=1 :=
+    (k4s.k4A _).mpr
       ⟨fun h => hreg_xy.1 (by simpa [Ideal.span_singleton_eq_bot] using h),
         fun h => hreg_xy.2.2.1 (h ▸ (by rw [hmaxA]; exact Ideal.subset_span (by simp)))⟩
-  have hmaxA':maximalIdeal A=Ideal.span ({mono2 C 0 1,mono2 C 1 0}:Set A):=by
+  have hmaxA':maximalIdeal A=Ideal.span ({k5N C 0 1,k5N C 1 0}:Set A):=by
     rw [hmaxA,Set.pair_comm]
-  have hreg_yx:=IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair hmaxA'
-  have hy_pr:(Ideal.span ({mono2 C 0 1}:Set A)).IsPrime :=
+  have hreg_yx:=k4s.k4P hmaxA'
+  have hy_pr:(Ideal.span ({k5N C 0 1}:Set A)).IsPrime :=
     (Ideal.span_singleton_prime hreg_yx.1).mpr hreg_yx.2.1
-  have hy_ht:(Ideal.span ({mono2 C 0 1}:Set A)).height=1 :=
-    (IsSmoothLocal2D.height_eq_one_iff _).mpr
+  have hy_ht:(Ideal.span ({k5N C 0 1}:Set A)).height=1 :=
+    (k4s.k4A _).mpr
       ⟨fun h => hreg_yx.1 (by simpa [Ideal.span_singleton_eq_bot] using h),
         fun h => hreg_yx.2.2.1 (h ▸ (by rw [hmaxA']; exact Ideal.subset_span (by simp)))⟩
   exact ⟨hP₀_prime,hP₀_ht,hspan_eq _ hpow_x hx_pr hx_ht,hspan_eq _ hpow_y hy_pr hy_ht⟩
-lemma ringChar_eq_of_ringHom {C K:Type*} [Field C] [Field K] (f:C →+* K) :
+lemma le3 {C K:Type*} [Field C] [Field K] (f:C →+* K) :
     ringChar K=ringChar C:=by
   apply ringChar.eq_iff.mpr
   refine ⟨fun n => ?_⟩
   rw [← ringChar.spec C n]
   exact ⟨fun h => f.injective (by simpa using h),fun h => by have h1:=congr_arg f h; simpa using h1⟩
-lemma isLocalization_fractionRing_of_finite_integral
+lemma leF
     {R B K:Type*} [CommRing R] [IsDomain R] [CommRing B] [IsDomain B]
     [Algebra R B] [Module.Finite R B] [Module.IsTorsionFree R B]
     [Field K] [Algebra R K] [Algebra B K] [IsScalarTower R B K] [IsFractionRing B K] :
@@ -3938,7 +3938,7 @@ lemma isLocalization_fractionRing_of_finite_integral
     have hs_int:IsIntegral R s.1:=Algebra.IsIntegral.isIntegral s.1
     let g:=minpoly R s.1
     have hg_eval:Polynomial.aeval s.1 g=0:=minpoly.aeval R s.1
-    have hc0_ne0:g.coeff 0≠0:=minpoly_coeff_zero_ne_zero (nonZeroDivisors.ne_zero s.2) hs_int
+    have hc0_ne0:g.coeff 0≠0:=leK (nonZeroDivisors.ne_zero s.2) hs_int
     let t:B := -(∑ i∈Finset.range g.natDegree,algebraMap R B (g.coeff (i+1))*s.1^i)
     have hst:s.1*t=algebraMap R B (g.coeff 0):=by
       have h1:Polynomial.aeval s.1 g =
@@ -3957,7 +3957,7 @@ lemma isLocalization_fractionRing_of_finite_integral
     rw [← hst,map_mul,map_mul, ← mul_assoc,hxs]
   · intro x₁ x₂ h
     exact ⟨1,by simp [IsFractionRing.injective B K h]⟩
-noncomputable def ringEquiv_fractionRing_localization_atPrime
+noncomputable def le4
     {A V:Type*} [CommRing A] [IsDomain A] [CommRing V] [IsDomain V]
     [Algebra A V] (P:Ideal A) [P.IsPrime] [IsLocalization.AtPrime V P] :
     FractionRing A ≃+* FractionRing V :=
@@ -4018,14 +4018,14 @@ noncomputable def ringEquiv_fractionRing_localization_atPrime
     right_inv:=fun z => RingHom.congr_fun hright z
     map_mul':=map_mul f₁
     map_add':=map_add f₁ }
-lemma ringEquiv_fractionRing_localization_atPrime_apply
+lemma le5
     {A V:Type*} [CommRing A] [IsDomain A] [CommRing V] [IsDomain V]
     [Algebra A V] (P:Ideal A) [P.IsPrime] [IsLocalization.AtPrime V P] (a:A) :
-    ringEquiv_fractionRing_localization_atPrime P (algebraMap A (FractionRing A) a) =
+    le4 P (algebraMap A (FractionRing A) a) =
       algebraMap V (FractionRing V) (algebraMap A V a) :=
   IsLocalization.lift_eq (M:=nonZeroDivisors A)
     (g:=(algebraMap V (FractionRing V)).comp (algebraMap A V)) _ a
-lemma isLocalization_atPrime_integralClosure_field
+lemma leE
     {A V L:Type*} [CommRing A] [IsDomain A] [CommRing V] [IsDomain V]
     [Algebra A V] (P:Ideal A) [P.IsPrime] [IsLocalization.AtPrime V P]
     [Field L] [Algebra A L] [Algebra V L] [IsScalarTower A V L] :
@@ -4060,7 +4060,7 @@ lemma isLocalization_atPrime_integralClosure_field
   · intro x₁ x₂ h
     have hval:x₁.1=x₂.1:=congr_arg (fun z:integralClosure V L => z.1) h
     exact ⟨1,by rw [Submonoid.coe_one,one_mul,one_mul]; exact Subtype.ext hval⟩
-lemma tame_abhyankar_codim1_discr_from_dvrs
+lemma le8
     {A₀ A V₀ V B L:Type*}
     [CommRing A₀] [IsDomain A₀] [CommRing A] [IsDomain A] [Algebra A₀ A]
     (P₀_sub:Ideal A₀) [P₀_sub.IsPrime] (P:Ideal A) [P.IsPrime]
@@ -4189,7 +4189,7 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
     change φ_V_L (algebraMap V₀ V v)*algebraMap A L (algebraMap A₀ A s.1) =
       ι_KB (φ_V₀_KB v)*algebraMap A L (algebraMap A₀ A s.1)
     rw [h2, ← h1]
-  let eFV:FractionRing A ≃+* FractionRing V:=ringEquiv_fractionRing_localization_atPrime P
+  let eFV:FractionRing A ≃+* FractionRing V:=le4 P
   have heFV_L : ∀ z:FractionRing A,algebraMap (FractionRing V) L (eFV z)=algebraMap (FractionRing A) L z:=by
     intro z
     obtain ⟨⟨a,s⟩,hz⟩:=IsLocalization.surj (nonZeroDivisors A) z
@@ -4203,7 +4203,7 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
       ← IsScalarTower.algebraMap_apply A (FractionRing A) L] at h2
     have heFV_a : ∀ x:A,algebraMap (FractionRing V) L (eFV (algebraMap A (FractionRing A) x)) =
         algebraMap A L x:=fun x => by
-      rw [ringEquiv_fractionRing_localization_atPrime_apply, ← IsScalarTower.algebraMap_apply V (FractionRing V) L]
+      rw [le5, ← IsScalarTower.algebraMap_apply V (FractionRing V) L]
       exact IsLocalization.lift_eq _ x
     rw [heFV_a,heFV_a] at h1
     rw [h1, ← h2]
@@ -4314,14 +4314,14 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
       exact ⟨(ι_B_B₀ x,⟨ι_B_B₀ s.1,hs_mem⟩),hxs⟩
     · intro x₁ x₂ h; exact ⟨1,by simp [Subtype.ext h]⟩
   have:IsLocalization (Algebra.algebraMapSubmonoid B₀ (nonZeroDivisors V₀)) K_B :=
-    isLocalization_fractionRing_of_finite_integral
+    leF
   let b_KB:Module.Basis (Fin d) (FractionRing V₀) K_B :=
     b₀.localizationLocalization (FractionRing V₀) (nonZeroDivisors V₀) K_B
   have:FiniteDimensional (FractionRing V₀) K_B:=Module.Finite.of_basis b_KB
   have hKB_finrank:Module.finrank (FractionRing V₀) K_B=d:=by
     rw [Module.finrank_eq_card_basis b_KB,Fintype.card_fin]
   have:Algebra.IsSeparable (FractionRing V₀) K_B:=by
-    refine isSeparable_of_finrank_lt_ringChar ?_
+    refine leG ?_
     rw [hchar_FV₀,hKB_finrank]; exact htame_d
   have:IsDedekindDomain B₀:=integralClosure.isDedekindDomain_fractionRing V₀ K_B
   have htame_dvr : ∀ (Q₀:Ideal B₀) [Q₀.IsMaximal]
@@ -4330,10 +4330,10 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
         (Ideal.span ({algebraMap V₀ B₀ π₀}:Set B₀)))
       e₀∣e_V ∧
       ((e₀:ℕ):V ⧸ maximalIdeal V)≠0 ∧
-      letI:Algebra (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=dvrQuotientAlg hπ₀_irr Q₀ hπ₀Q₀
+      letI:Algebra (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=lej hπ₀_irr Q₀ hπ₀Q₀
       Algebra.IsSeparable (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=by
     intro Q₀ hQ₀_max hπ₀Q₀
-    obtain ⟨he₀_pos,he₀_le,hf₀_le⟩:=dvr_ramIdx_and_resField_le_finrank hπ₀_irr b₀ Q₀ hπ₀Q₀
+    obtain ⟨he₀_pos,he₀_le,hf₀_le⟩:=ler hπ₀_irr b₀ Q₀ hπ₀Q₀
     set e₀:=Multiset.count Q₀ (UniqueFactorizationMonoid.factors
       (Ideal.span ({algebraMap V₀ B₀ π₀}:Set B₀)))
     refine ⟨?_, ?_, ?_⟩
@@ -4346,7 +4346,7 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
           exact (IsLocalRing.maximalIdeal.isMaximal V₀).ne_top
             (Ideal.eq_top_of_isUnit_mem _ hmem
               (IsLocalization.map_units V₀ (⟨Algebra.discr A₀ b_B,hdiscr_not_P₀⟩:P₀_sub.primeCompl)))
-        have he1:e₀=1:=dvr_ramIdx_eq_one_of_discr_not_mem b₀ hdiscr_not_mV₀ hπ₀_irr Q₀ hπ₀Q₀
+        have he1:e₀=1:=les b₀ hdiscr_not_mV₀ hπ₀_irr Q₀ hπ₀Q₀
         rw [he1]; exact one_dvd e_V
     · let:Field (V ⧸ maximalIdeal V):=Ideal.Quotient.field (maximalIdeal V)
       intro h0
@@ -4357,7 +4357,7 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
       · exact absurd (Nat.le_of_dvd (by omega) hdvd) (by omega)
     · let:Field (V₀ ⧸ maximalIdeal V₀):=Ideal.Quotient.field (maximalIdeal V₀)
       let:Field (B₀ ⧸ Q₀):=Ideal.Quotient.field Q₀
-      let:Algebra (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=dvrQuotientAlg hπ₀_irr Q₀ hπ₀Q₀
+      let:Algebra (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=lej hπ₀_irr Q₀ hπ₀Q₀
       have:FiniteDimensional (V₀ ⧸ maximalIdeal V₀) (B₀ ⧸ Q₀):=by
         obtain ⟨S₀,hS₀⟩:=Module.Finite.fg_top (R:=V₀) (M:=B₀)
         refine Module.Finite.of_fg_top ⟨S₀.image (Ideal.Quotient.mk Q₀), ?_⟩
@@ -4376,7 +4376,7 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
                 Ideal.Quotient.mk Q₀ (algebraMap V₀ B₀ c):=Ideal.Quotient.lift_mk (maximalIdeal V₀) _ _
             rw [hlift]
           rw [this]; exact Submodule.smul_mem _ _ hw
-      refine isSeparable_of_finrank_lt_ringChar ?_
+      refine leG ?_
       rw [hchar_V₀]
       rcases htame_d with hc0 | hlt
       · exact Or.inl hc0
@@ -4395,28 +4395,28 @@ lemma tame_abhyankar_codim1_discr_from_dvrs
   have:IsScalarTower A B' B'_V:=IsScalarTower.of_algebraMap_eq fun a =>
     Subtype.ext (IsScalarTower.algebraMap_apply A V L a).symm
   have:IsLocalization (Algebra.algebraMapSubmonoid B' P.primeCompl) B'_V :=
-    isLocalization_atPrime_integralClosure_field P
+    leE P
   let b_V:Module.Basis (Fin r) V B'_V:=b.localizationLocalization V P.primeCompl B'_V
   have hdiscr_V:Algebra.discr V b_V=algebraMap A V (Algebra.discr A b) :=
     Algebra.discr_localizationLocalization A P.primeCompl B'_V b
   have hnot_mV:Algebra.discr V b_V∉maximalIdeal V :=
-    dvr_discr_not_mem_of_tame_div_ramIdx hπ₀_irr hπ_irr he_V_pos hram_V hgen_L_V htame_dvr b_V
+    lel hπ₀_irr hπ_irr he_V_pos hram_V hgen_L_V htame_dvr b_V
   intro hmemP
   apply hnot_mV
   rw [hdiscr_V, ← IsLocalization.AtPrime.map_eq_maximalIdeal P V]
   exact Ideal.mem_map_of_mem _ hmemP
-lemma tame_abhyankar_codim1_discr_not_mem
+lemma le9
     {C B L:Type*} [Field C]
     {d:ℕ}
     (htame_d:ringChar C=0∨d<ringChar C)
     [CommRing B] [IsDomain B] [IsIntegrallyClosed B]
-    [Algebra (powN2Subring C d.factorial (Nat.factorial_pos d)) B]
-    (b_B:Module.Basis (Fin d) (powN2Subring C d.factorial (Nat.factorial_pos d)) B)
-    (hbranch₀ : ∀ (P₀:Ideal (powN2Subring C d.factorial (Nat.factorial_pos d))) [P₀.IsPrime],
+    [Algebra (leR C d.factorial (Nat.factorial_pos d)) B]
+    (b_B:Module.Basis (Fin d) (leR C d.factorial (Nat.factorial_pos d)) B)
+    (hbranch₀ : ∀ (P₀:Ideal (leR C d.factorial (Nat.factorial_pos d))) [P₀.IsPrime],
       P₀.height=1 →
-      P₀≠Ideal.span ({⟨mono2 C d.factorial 0,⟨mono2 C 1 0,by rw [naG8]; simp⟩⟩}:Set _) →
-      P₀≠Ideal.span ({⟨mono2 C 0 d.factorial,⟨mono2 C 0 1,by rw [naG8]; simp⟩⟩}:Set _) →
-      Algebra.discr (powN2Subring C d.factorial (Nat.factorial_pos d)) b_B∉P₀)
+      P₀≠Ideal.span ({⟨k5N C d.factorial 0,⟨k5N C 1 0,by rw [leY]; simp⟩⟩}:Set _) →
+      P₀≠Ideal.span ({⟨k5N C 0 d.factorial,⟨k5N C 0 1,by rw [leY]; simp⟩⟩}:Set _) →
+      Algebra.discr (leR C d.factorial (Nat.factorial_pos d)) b_B∉P₀)
     [Field L]
     [Algebra (PowerSeries (PowerSeries C)) L]
     [Algebra (FractionRing (PowerSeries (PowerSeries C))) L]
@@ -4424,7 +4424,7 @@ lemma tame_abhyankar_codim1_discr_not_mem
     [FiniteDimensional (FractionRing (PowerSeries (PowerSeries C))) L]
     [Algebra.IsSeparable (FractionRing (PowerSeries (PowerSeries C))) L]
     (ι_KB:FractionRing B →+* L)
-    (hι_KB_compat : ∀ a:powN2Subring C d.factorial (Nat.factorial_pos d),
+    (hι_KB_compat : ∀ a:leR C d.factorial (Nat.factorial_pos d),
       ι_KB (algebraMap B (FractionRing B) (algebraMap _ B a)) =
         algebraMap (PowerSeries (PowerSeries C)) L a.1)
     (hgen_L:Algebra.adjoin (FractionRing (PowerSeries (PowerSeries C))) (Set.range ι_KB) = ⊤)
@@ -4436,25 +4436,25 @@ lemma tame_abhyankar_codim1_discr_not_mem
   let e:=d.factorial
   have he:0<e:=Nat.factorial_pos d
   let A:=PowerSeries (PowerSeries C)
-  let A₀:=powN2Subring C e he
-  let eA:A ≃+* A₀:=powN2RingEquiv C e he
-  have:IsSmoothLocal2D A₀:=IsSmoothLocal2D.of_ringEquiv eA
-  let P₀:Ideal A:=P.comap (powN2 C e he)
-  obtain ⟨hP₀_pr,hP₀_ht,hP₀x_iff,hP₀y_iff⟩:=powN2_height_one_comap C e he P hP_ht
+  let A₀:=leR C e he
+  let eA:A ≃+* A₀:=leP C e he
+  have:k4s A₀:=k4s.of_ringEquiv eA
+  let P₀:Ideal A:=P.comap (k57 C e he)
+  obtain ⟨hP₀_pr,hP₀_ht,hP₀x_iff,hP₀y_iff⟩:=leX C e he P hP_ht
   let P₀_sub:Ideal A₀:=P.comap A₀.subtype
   have hP₀_sub_pr:P₀_sub.IsPrime:=Ideal.IsPrime.comap A₀.subtype
   have hP₀_sub_eq:P₀_sub=Ideal.map eA.toRingHom P₀:=by
     ext ⟨y,x,rfl⟩
-    change powN2 C e he x∈P↔_
+    change k57 C e he x∈P↔_
     rw [Ideal.mem_map_iff_of_surjective eA.toRingHom eA.surjective]
     constructor
     · intro h; exact ⟨x,h,Subtype.ext rfl⟩
     · rintro ⟨x',hx',hx'eq⟩
-      have:x'=x:=powN2_injective C e he (congr_arg Subtype.val hx'eq)
+      have:x'=x:=k58 C e he (congr_arg Subtype.val hx'eq)
       rwa [← this]
   have hP₀_sub_ht:P₀_sub.height=1:=by
     have h1:P₀_sub ≠ ⊥ := fun h0 => by
-      have hne0:=((IsSmoothLocal2D.height_eq_one_iff P₀).mp hP₀_ht).1
+      have hne0:=((k4s.k4A P₀).mp hP₀_ht).1
       apply hne0
       rw [eq_bot_iff]
       intro a ha
@@ -4462,7 +4462,7 @@ lemma tame_abhyankar_codim1_discr_not_mem
       rw [h0,Ideal.mem_bot] at this
       exact Ideal.mem_bot.mpr (eA.injective (this.trans (map_zero eA).symm))
     have h2:P₀_sub≠maximalIdeal A₀:=fun hmax => by
-      have hnemax:=((IsSmoothLocal2D.height_eq_one_iff P₀).mp hP₀_ht).2
+      have hnemax:=((k4s.k4A P₀).mp hP₀_ht).2
       apply hnemax
       have hm:Ideal.comap eA.toRingHom (maximalIdeal A₀)=maximalIdeal A :=
         IsLocalRing.eq_maximalIdeal (Ideal.comap_isMaximal_of_surjective _ eA.surjective)
@@ -4471,9 +4471,9 @@ lemma tame_abhyankar_codim1_discr_not_mem
       change eA.toRingHom a∈P₀_sub↔a∈P₀
       rw [hP₀_sub_eq,Ideal.mem_map_iff_of_surjective eA.toRingHom eA.surjective]
       exact ⟨fun ⟨a',ha',heq⟩ => (eA.injective heq) ▸ ha',fun h => ⟨a,h,rfl⟩⟩
-    exact (IsSmoothLocal2D.height_eq_one_iff P₀_sub).mpr ⟨h1,h2⟩
-  obtain ⟨hV₀_dvr,π₀_raw,hP₀_sub_span,hπ₀_irr⟩:=localization_at_height_one_prime_isDVR P₀_sub hP₀_sub_ht
-  obtain ⟨hV_dvr,π_raw,hP_span,hπ_irr⟩:=localization_at_height_one_prime_isDVR P hP_ht
+    exact (k4s.k4A P₀_sub).mpr ⟨h1,h2⟩
+  obtain ⟨hV₀_dvr,π₀_raw,hP₀_sub_span,hπ₀_irr⟩:=leJ P₀_sub hP₀_sub_ht
+  obtain ⟨hV_dvr,π_raw,hP_span,hπ_irr⟩:=leJ P hP_ht
   let V₀:=Localization.AtPrime P₀_sub
   let V:=Localization.AtPrime P
   let φ_V:V₀ →+* V :=
@@ -4527,29 +4527,29 @@ lemma tame_abhyankar_codim1_discr_not_mem
     exact (IsLocalRing.maximalIdeal.isMaximal V).ne_top
       (Ideal.eq_top_of_isUnit_mem _ hmem_mV u_V.isUnit)
   have hdiv_or_unram:e_V=e∨Algebra.discr A₀ b_B∉P₀_sub:=by
-    by_cases hcoord:P=Ideal.span ({mono2 C 1 0}:Set A)∨P=Ideal.span ({mono2 C 0 1}:Set A)
+    by_cases hcoord:P=Ideal.span ({k5N C 1 0}:Set A)∨P=Ideal.span ({k5N C 0 1}:Set A)
     · left
       have hcoord_gen : ∃ (m:A) (hm_mem:m^e∈A₀),m≠0∧P=Ideal.span ({m}:Set A) ∧
           P₀_sub=Ideal.span ({(⟨m^e,hm_mem⟩:A₀)}:Set A₀):=by
         rcases hcoord with hPx | hPy
-        · have hP₀x:P₀=Ideal.span ({mono2 C 1 0}:Set A):=hP₀x_iff.mpr hPx
-          have hmem_x:(mono2 C 1 0)^e∈A₀:=⟨mono2 C 1 0,by rw [naG8,mono2_pow]⟩
-          refine ⟨mono2 C 1 0,hmem_x,fun h0 => by
+        · have hP₀x:P₀=Ideal.span ({k5N C 1 0}:Set A):=hP₀x_iff.mpr hPx
+          have hmem_x:(k5N C 1 0)^e∈A₀:=⟨k5N C 1 0,by rw [leY,leM]⟩
+          refine ⟨k5N C 1 0,hmem_x,fun h0 => by
             have:=congr_arg (fun f => PowerSeries.coeff 1 (PowerSeries.coeff 0 f)) h0
-            rw [coeff_mono2_eq] at this; simp at this,hPx, ?_⟩
+            rw [k48] at this; simp at this,hPx, ?_⟩
           rw [hP₀_sub_eq,hP₀x,Ideal.map_span,Set.image_singleton]
           congr 1; apply Set.singleton_eq_singleton_iff.mpr; apply Subtype.ext
-          change powN2 C e he (mono2 C 1 0)=(mono2 C 1 0)^e
-          rw [naG8,mono2_pow]
-        · have hP₀y:P₀=Ideal.span ({mono2 C 0 1}:Set A):=hP₀y_iff.mpr hPy
-          have hmem_y:(mono2 C 0 1)^e∈A₀:=⟨mono2 C 0 1,by rw [naG8,mono2_pow]⟩
-          refine ⟨mono2 C 0 1,hmem_y,fun h0 => by
+          change k57 C e he (k5N C 1 0)=(k5N C 1 0)^e
+          rw [leY,leM]
+        · have hP₀y:P₀=Ideal.span ({k5N C 0 1}:Set A):=hP₀y_iff.mpr hPy
+          have hmem_y:(k5N C 0 1)^e∈A₀:=⟨k5N C 0 1,by rw [leY,leM]⟩
+          refine ⟨k5N C 0 1,hmem_y,fun h0 => by
             have:=congr_arg (fun f => PowerSeries.coeff 0 (PowerSeries.coeff 1 f)) h0
-            rw [coeff_mono2_eq] at this; simp at this,hPy, ?_⟩
+            rw [k48] at this; simp at this,hPy, ?_⟩
           rw [hP₀_sub_eq,hP₀y,Ideal.map_span,Set.image_singleton]
           congr 1; apply Set.singleton_eq_singleton_iff.mpr; apply Subtype.ext
-          change powN2 C e he (mono2 C 0 1)=(mono2 C 0 1)^e
-          rw [naG8,mono2_pow]
+          change k57 C e he (k5N C 0 1)=(k5N C 0 1)^e
+          rw [leY,leM]
       obtain ⟨m,hm_mem,hm0,hPm,hP₀m⟩:=hcoord_gen
       have hmaxV_m:maximalIdeal V=Ideal.span ({algebraMap A V m}:Set V):=by
         have h1:=congr_arg (Ideal.map (algebraMap A V)) hPm
@@ -4604,7 +4604,7 @@ lemma tame_abhyankar_codim1_discr_not_mem
       · exact hcontra e_V e hgt hpow_m.symm
     · right
       push Not at hcoord
-      have hP₀_ne_x:P₀_sub≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw [naG8]; simp⟩⟩}:Set A₀):=by
+      have hP₀_ne_x:P₀_sub≠Ideal.span ({⟨k5N C e 0,⟨k5N C 1 0,by rw [leY]; simp⟩⟩}:Set A₀):=by
         intro hEq
         apply hcoord.1
         apply hP₀x_iff.mp
@@ -4617,16 +4617,16 @@ lemma tame_abhyankar_codim1_discr_not_mem
         rw [← h1,hEq,Ideal.mem_span_singleton,Ideal.mem_span_singleton]
         constructor
         · rintro ⟨⟨y,x,rfl⟩,hy⟩
-          refine ⟨x,powN2_injective C e he ?_⟩
+          refine ⟨x,k58 C e he ?_⟩
           have hv:=congr_arg Subtype.val hy
-          change powN2 C e he a=mono2 C e 0*powN2 C e he x at hv
+          change k57 C e he a=k5N C e 0*k57 C e he x at hv
           rw [map_mul,hv]; congr 1
-          rw [naG8]; simp
+          rw [leY]; simp
         · rintro ⟨x,rfl⟩
           refine ⟨eA x,Subtype.ext ?_⟩
-          change powN2 C e he (mono2 C 1 0*x)=mono2 C e 0*powN2 C e he x
-          rw [map_mul,naG8]; simp
-      have hP₀_ne_y:P₀_sub≠Ideal.span ({⟨mono2 C 0 e,⟨mono2 C 0 1,by rw [naG8]; simp⟩⟩}:Set A₀):=by
+          change k57 C e he (k5N C 1 0*x)=k5N C e 0*k57 C e he x
+          rw [map_mul,leY]; simp
+      have hP₀_ne_y:P₀_sub≠Ideal.span ({⟨k5N C 0 e,⟨k5N C 0 1,by rw [leY]; simp⟩⟩}:Set A₀):=by
         intro hEq
         apply hcoord.2
         apply hP₀y_iff.mp
@@ -4639,40 +4639,40 @@ lemma tame_abhyankar_codim1_discr_not_mem
         rw [← h1,hEq,Ideal.mem_span_singleton,Ideal.mem_span_singleton]
         constructor
         · rintro ⟨⟨y,x,rfl⟩,hy⟩
-          refine ⟨x,powN2_injective C e he ?_⟩
+          refine ⟨x,k58 C e he ?_⟩
           have hv:=congr_arg Subtype.val hy
-          change powN2 C e he a=mono2 C 0 e*powN2 C e he x at hv
+          change k57 C e he a=k5N C 0 e*k57 C e he x at hv
           rw [map_mul,hv]; congr 1
-          rw [naG8]; simp
+          rw [leY]; simp
         · rintro ⟨x,rfl⟩
           refine ⟨eA x,Subtype.ext ?_⟩
-          change powN2 C e he (mono2 C 0 1*x)=mono2 C 0 e*powN2 C e he x
-          rw [map_mul,naG8]; simp
+          change k57 C e he (k5N C 0 1*x)=k5N C 0 e*k57 C e he x
+          rw [map_mul,leY]; simp
       exact hbranch₀ P₀_sub hP₀_sub_ht hP₀_ne_x hP₀_ne_y
   have hchar_FV₀:ringChar (FractionRing V₀)=ringChar C :=
-    ringChar_eq_of_ringHom (((algebraMap V₀ (FractionRing V₀)).comp (algebraMap A₀ V₀)).comp
+    le3 (((algebraMap V₀ (FractionRing V₀)).comp (algebraMap A₀ V₀)).comp
       (eA.toRingHom.comp (PowerSeries.C.comp PowerSeries.C)))
   have hchar_V₀:ringChar (V₀ ⧸ maximalIdeal V₀)=ringChar C:=by
     let:Field (V₀ ⧸ maximalIdeal V₀):=Ideal.Quotient.field (maximalIdeal V₀)
-    exact ringChar_eq_of_ringHom (((Ideal.Quotient.mk (maximalIdeal V₀)).comp (algebraMap A₀ V₀)).comp
+    exact le3 (((Ideal.Quotient.mk (maximalIdeal V₀)).comp (algebraMap A₀ V₀)).comp
       (eA.toRingHom.comp (PowerSeries.C.comp PowerSeries.C)))
   have hchar_V:ringChar (V ⧸ maximalIdeal V)=ringChar C:=by
     let:Field (V ⧸ maximalIdeal V):=Ideal.Quotient.field (maximalIdeal V)
-    exact ringChar_eq_of_ringHom (((Ideal.Quotient.mk (maximalIdeal V)).comp (algebraMap A V)).comp
+    exact le3 (((Ideal.Quotient.mk (maximalIdeal V)).comp (algebraMap A V)).comp
       (PowerSeries.C.comp PowerSeries.C))
-  exact tame_abhyankar_codim1_discr_from_dvrs P₀_sub P
+  exact le8 P₀_sub P
     (fun a => IsLocalization.map_eq _ a)
     hπ₀_irr hπ_irr he_V_pos hram_V htame_d b_B hdiv_or_unram ι_KB hι_KB_compat hgen_L
     (fun s hs => hs) hchar_FV₀ hchar_V₀ hchar_V b
-lemma prime_le_of_dvd_factorial {p:ℕ} (hp:Nat.Prime p) :
+lemma le1 {p:ℕ} (hp:Nat.Prime p) :
     ∀ {d:ℕ},p∣d.factorial→p≤d
   | 0,hdvd => absurd (Nat.le_of_dvd Nat.one_pos hdvd) (by have:=hp.two_le; omega)
   | d+1,hdvd => by
     rw [Nat.factorial_succ] at hdvd
     rcases hp.dvd_mul.mp hdvd with h1 | h2
     · exact Nat.le_of_dvd (Nat.succ_pos d) h1
-    · exact Nat.le_succ_of_le (prime_le_of_dvd_factorial hp h2)
-lemma compositum_of_finite_extension
+    · exact Nat.le_succ_of_le (le1 hp h2)
+lemma ld7
     {K₀ K_A K_B:Type*} [Field K₀] [Field K_A] [Field K_B]
     [Algebra K₀ K_A] [Algebra K₀ K_B]
     {d:ℕ} (b_KB:Module.Basis (Fin d) K₀ K_B) :
@@ -4777,7 +4777,7 @@ lemma compositum_of_finite_extension
     rw [LinearMap.range_eq_top.mpr hf_surj,finrank_top,Module.finrank_fin_fun] at h1
     omega
   exact ⟨ι_B,hcompat,hL_span,hL_fin,hL_finrank⟩
-theorem tame_abhyankar_cyclic_quotient
+theorem lfa
     {C B:Type*} [Field C] [IsAlgClosed C]
     [CommRing B] [IsDomain B] [IsIntegrallyClosed B]
     [Algebra (PowerSeries (PowerSeries C)) B]
@@ -4786,17 +4786,17 @@ theorem tame_abhyankar_cyclic_quotient
     (htame:ringChar C=0∨Module.finrank (PowerSeries (PowerSeries C)) B<ringChar C)
     (hbranch : ∀ (P₀:Ideal (PowerSeries (PowerSeries C))) [P₀.IsPrime],
       P₀.height=1 →
-      P₀≠Ideal.span ({mono2 C 1 0}:Set (PowerSeries (PowerSeries C))) →
-      P₀≠Ideal.span ({mono2 C 0 1}:Set (PowerSeries (PowerSeries C))) →
+      P₀≠Ideal.span ({k5N C 1 0}:Set (PowerSeries (PowerSeries C))) →
+      P₀≠Ideal.span ({k5N C 0 1}:Set (PowerSeries (PowerSeries C))) →
       ∀ {r:ℕ} (b:Module.Basis (Fin r) (PowerSeries (PowerSeries C)) B),
         Algebra.discr (PowerSeries (PowerSeries C)) b∉P₀) :
     Nonempty (B ≃+* PowerSeries (PowerSeries C)) ∨
     ∃ (n q:ℕ),2≤n∧1≤q∧q<n∧Nat.Coprime n q ∧
-      Nonempty (B ≃+* CyclicQuotientRing C n q):=by
+      Nonempty (B ≃+* k4V C n q):=by
   classical
   let A:=PowerSeries (PowerSeries C)
   let K_A:=FractionRing A
-  have:Module.Free A B:=IsSmoothLocal2D.free_of_finite_normal_over_smoothLocal2D
+  have:Module.Free A B:=k4s.k4y
   let ι_idx:=Module.Free.ChooseBasisIndex A B
   let:Fintype ι_idx:=Fintype.ofFinite ι_idx
   let d:ℕ:=Fintype.card ι_idx
@@ -4820,13 +4820,13 @@ theorem tame_abhyankar_cyclic_quotient
     · rw [hc0,zero_dvd_iff] at hdvd; omega
     · have hpr:Nat.Prime (ringChar C) :=
         (CharP.char_is_prime_or_zero C (ringChar C)).resolve_right (by omega)
-      have hle:ringChar C≤d:=prime_le_of_dvd_factorial hpr hdvd
+      have hle:ringChar C≤d:=le1 hpr hdvd
       omega
-  let A₀:=powN2Subring C e he
-  let eA:A ≃+* A₀:=powN2RingEquiv C e he
-  let K₀:=powN2Subfield C e he
-  let:Algebra A₀ K₀:=(powN2SubringToSubfield C e he).toAlgebra
-  have:IsFractionRing A₀ K₀:=powN2Subring_isFractionRing C e he
+  let A₀:=leR C e he
+  let eA:A ≃+* A₀:=leP C e he
+  let K₀:=leQ C e he
+  let:Algebra A₀ K₀:=(leT C e he).toAlgebra
+  have:IsFractionRing A₀ K₀:=leU C e he
   let:Algebra A₀ B:=((algebraMap A B).comp eA.symm.toRingHom).toAlgebra
   let b_B:Module.Basis (Fin d) A₀ B :=
     { repr :=
@@ -4880,16 +4880,16 @@ theorem tame_abhyankar_cyclic_quotient
   let:Algebra K₀ K_B:=φ_K₀_KB.toAlgebra
   have:IsScalarTower A₀ K₀ K_B:=IsScalarTower.of_algebraMap_eq fun a => (IsLocalization.lift_eq _ a).symm
   have:IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors A₀)) K_B :=
-    isLocalization_fractionRing_of_finite_integral
+    leF
   let b_KB:Module.Basis (Fin d) K₀ K_B:=b_B.localizationLocalization K₀ (nonZeroDivisors A₀) K_B
   obtain ⟨ι_B,hι_B_compat,hL_span,hL_fin,hL_finrank⟩ :=
-    compositum_of_finite_extension (K_A:=K_A) b_KB
+    ld7 (K_A:=K_A) b_KB
   let Ω:=AlgebraicClosure K_A
   let L_sub:IntermediateField K_A Ω:=IntermediateField.adjoin K_A (Set.range ι_B)
   have:Algebra.IsSeparable K_A L_sub:=by
     let φC:C →+* K_A:=(algebraMap A K_A).comp (PowerSeries.C.comp PowerSeries.C)
-    have hchar:=ringChar_eq_of_ringHom φC
-    refine isSeparable_of_finrank_lt_ringChar ?_
+    have hchar:=le3 φC
+    refine leG ?_
     rw [hchar]
     rcases htame_d with hc0 | hlt
     · exact Or.inl hc0
@@ -4897,7 +4897,7 @@ theorem tame_abhyankar_cyclic_quotient
   let:Algebra A L_sub:=((algebraMap K_A L_sub).comp (algebraMap A K_A)).toAlgebra
   have:IsScalarTower A K_A L_sub:=IsScalarTower.of_algebraMap_eq fun _ => rfl
   let B':=integralClosure A L_sub
-  have:UniqueFactorizationMonoid A:=IsSmoothLocal2D.ufd_of_smoothLocal2D
+  have:UniqueFactorizationMonoid A:=k4s.k4T
   have:Module.Finite A B':=IsIntegralClosure.finite A K_A L_sub B'
   have:IsFractionRing B' L_sub:=IsIntegralClosure.isFractionRing_of_finite_extension A K_A L_sub B'
   have hA_L_inj:Function.Injective (algebraMap A L_sub) :=
@@ -4912,7 +4912,7 @@ theorem tame_abhyankar_cyclic_quotient
   have:IsIntegrallyClosed B' :=
     (isIntegrallyClosed_iff_isIntegrallyClosedIn L_sub).mpr
       (IsIntegrallyClosedIn.of_isIntegralClosure (R:=A))
-  have:IsLocalRing B':=isLocalRing_of_finite_normal_domain_over_powerSeries (C:=C)
+  have:IsLocalRing B':=leC (C:=C)
   let ι_KB_L:K_B →+* L_sub :=
     { toFun:=fun x => ⟨ι_B x,IntermediateField.subset_adjoin K_A _ ⟨x,rfl⟩⟩
       map_one':=Subtype.ext (map_one ι_B)
@@ -4941,20 +4941,20 @@ theorem tame_abhyankar_cyclic_quotient
     exact Subalgebra.mul_mem _ (Subalgebra.algebraMap_mem _ (c i)) (Algebra.subset_adjoin ⟨b_KB i,rfl⟩)
   have hbranch₀ : ∀ (P₀:Ideal A₀) [P₀.IsPrime],
       P₀.height=1 →
-      P₀≠Ideal.span ({⟨mono2 C e 0,⟨mono2 C 1 0,by rw [naG8]; simp⟩⟩}:Set A₀) →
-      P₀≠Ideal.span ({⟨mono2 C 0 e,⟨mono2 C 0 1,by rw [naG8]; simp⟩⟩}:Set A₀) →
+      P₀≠Ideal.span ({⟨k5N C e 0,⟨k5N C 1 0,by rw [leY]; simp⟩⟩}:Set A₀) →
+      P₀≠Ideal.span ({⟨k5N C 0 e,⟨k5N C 0 1,by rw [leY]; simp⟩⟩}:Set A₀) →
       Algebra.discr A₀ b_B∉P₀:=by
     intro P₀ hP₀_pr hP₀_ht hnx hny hmem
-    have:IsSmoothLocal2D A₀:=IsSmoothLocal2D.of_ringEquiv eA
+    have:k4s A₀:=k4s.of_ringEquiv eA
     let P_raw:Ideal A:=P₀.comap eA.toRingHom
     have hP_raw_pr:P_raw.IsPrime:=Ideal.IsPrime.comap eA.toRingHom
     have hP_raw_ht:P_raw.height=1:=by
-      have hne0:P_raw ≠ ⊥ := fun h0 => ((IsSmoothLocal2D.height_eq_one_iff P₀).mp hP₀_ht).1 (by
+      have hne0:P_raw ≠ ⊥ := fun h0 => ((k4s.k4A P₀).mp hP₀_ht).1 (by
         rw [eq_bot_iff]; intro x hx
         have:eA.symm x∈P_raw:=by change eA (eA.symm x)∈P₀; simpa using hx
         rw [h0,Ideal.mem_bot] at this
         exact Ideal.mem_bot.mpr (eA.symm.injective (this.trans (map_zero eA.symm).symm)))
-      have hnemax:P_raw≠maximalIdeal A:=fun hmax => ((IsSmoothLocal2D.height_eq_one_iff P₀).mp hP₀_ht).2 (by
+      have hnemax:P_raw≠maximalIdeal A:=fun hmax => ((k4s.k4A P₀).mp hP₀_ht).2 (by
         have hm:Ideal.comap eA.toRingHom (maximalIdeal A₀)=maximalIdeal A :=
           IsLocalRing.eq_maximalIdeal (Ideal.comap_isMaximal_of_surjective _ eA.surjective)
         ext x
@@ -4963,8 +4963,8 @@ theorem tame_abhyankar_cyclic_quotient
         have h2:x∈maximalIdeal A₀↔eA.symm x∈maximalIdeal A:=by
           rw [← hm]; change x∈maximalIdeal A₀↔eA (eA.symm x)∈maximalIdeal A₀; simp
         rw [h1,h2,hmax])
-      exact (IsSmoothLocal2D.height_eq_one_iff P_raw).mpr ⟨hne0,hnemax⟩
-    have hraw_nx:P_raw≠Ideal.span ({mono2 C 1 0}:Set A):=fun hEq => hnx (by
+      exact (k4s.k4A P_raw).mpr ⟨hne0,hnemax⟩
+    have hraw_nx:P_raw≠Ideal.span ({k5N C 1 0}:Set A):=fun hEq => hnx (by
       ext x
       have h1:x∈P₀↔eA.symm x∈P_raw:=by
         change x∈P₀↔eA (eA.symm x)∈P₀; simp
@@ -4975,14 +4975,14 @@ theorem tame_abhyankar_cyclic_quotient
         have h2:=congr_arg eA ha
         rw [RingEquiv.apply_symm_apply,map_mul] at h2
         rw [h2]; congr 1
-        apply Subtype.ext; change powN2 C e he (mono2 C 1 0)=mono2 C e 0; rw [naG8]; simp
+        apply Subtype.ext; change k57 C e he (k5N C 1 0)=k5N C e 0; rw [leY]; simp
       · rintro ⟨a,ha⟩
         refine ⟨eA.symm a, ?_⟩
         have h2:=congr_arg eA.symm ha
         rw [map_mul] at h2; rw [h2]; congr 1
         apply eA.injective; rw [RingEquiv.apply_symm_apply]
-        apply Subtype.ext; change mono2 C e 0=powN2 C e he (mono2 C 1 0); rw [naG8]; simp)
-    have hraw_ny:P_raw≠Ideal.span ({mono2 C 0 1}:Set A):=fun hEq => hny (by
+        apply Subtype.ext; change k5N C e 0=k57 C e he (k5N C 1 0); rw [leY]; simp)
+    have hraw_ny:P_raw≠Ideal.span ({k5N C 0 1}:Set A):=fun hEq => hny (by
       ext x
       have h1:x∈P₀↔eA.symm x∈P_raw:=by
         change x∈P₀↔eA (eA.symm x)∈P₀; simp
@@ -4993,20 +4993,20 @@ theorem tame_abhyankar_cyclic_quotient
         have h2:=congr_arg eA ha
         rw [RingEquiv.apply_symm_apply,map_mul] at h2
         rw [h2]; congr 1
-        apply Subtype.ext; change powN2 C e he (mono2 C 0 1)=mono2 C 0 e; rw [naG8]; simp
+        apply Subtype.ext; change k57 C e he (k5N C 0 1)=k5N C 0 e; rw [leY]; simp
       · rintro ⟨a,ha⟩
         refine ⟨eA.symm a, ?_⟩
         have h2:=congr_arg eA.symm ha
         rw [map_mul] at h2; rw [h2]; congr 1
         apply eA.injective; rw [RingEquiv.apply_symm_apply]
-        apply Subtype.ext; change mono2 C 0 e=powN2 C e he (mono2 C 0 1); rw [naG8]; simp)
+        apply Subtype.ext; change k5N C 0 e=k57 C e he (k5N C 0 1); rw [leY]; simp)
     apply hbranch P_raw hP_raw_ht hraw_nx hraw_ny b_raw
     change eA (Algebra.discr A b_raw)∈P₀
     rwa [← hdiscr_B]
   have hunram : ∀ (P:Ideal A) [P.IsPrime],P.height=1 →
       ∀ {r:ℕ} (b:Module.Basis (Fin r) A B'),Algebra.discr A b∉P :=
     fun P _ hP_ht _ b =>
-      tame_abhyankar_codim1_discr_not_mem htame_d b_B hbranch₀ ι_KB_L hι_KB_compat hgen_L P hP_ht b
+      le9 htame_d b_B hbranch₀ ι_KB_L hι_KB_compat hgen_L P hP_ht b
   let:Algebra C A:=(PowerSeries.C.comp PowerSeries.C).toAlgebra
   let:Algebra C B':=((algebraMap A B').comp (algebraMap C A)).toAlgebra
   have:IsScalarTower C A B':=IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -5022,7 +5022,7 @@ theorem tame_abhyankar_cyclic_quotient
       map_sub,map_sub,PowerSeries.constantCoeff_C,PowerSeries.constantCoeff_C,sub_self]
     exact not_isUnit_zero
   have hAB'_bij:Function.Bijective (algebraMap A B') :=
-    finite_normal_unramified_codim1_eq_self hres_A hunram
+    k4x hres_A hunram
   have hKAL_bij:Function.Bijective (algebraMap K_A L_sub):=by
     refine ⟨(algebraMap K_A L_sub).injective,fun z => ?_⟩
     obtain ⟨⟨x,s⟩,hxs⟩:=IsLocalization.surj (nonZeroDivisors B') z
@@ -5067,7 +5067,7 @@ theorem tame_abhyankar_cyclic_quotient
       rw [hcomp, ← Polynomial.hom_eval₂, ← Polynomial.hom_eval₂,hf_eval,map_zero,map_zero]
     exact IsIntegrallyClosed.isIntegral_iff.mp hemb_int
   choose toA htoA using hB_to_A
-  let φB:B →+* powN2InterSubring K_B_img :=
+  let φB:B →+* leO K_B_img :=
     { toFun:=fun x => ⟨toA x,by
         change algebraMap A K_A (toA x)∈K_B_img
         rw [htoA x]
@@ -5091,7 +5091,7 @@ theorem tame_abhyankar_cyclic_quotient
   have hφB_surj:Function.Surjective φB:=by
     rintro ⟨a,ha⟩
     obtain ⟨z,hz⟩:=ha
-    have ha_int_A₀:IsIntegral A₀ a:=(powN2Subring_isIntegral C e he).isIntegral a
+    have ha_int_A₀:IsIntegral A₀ a:=(leV C e he).isIntegral a
     obtain ⟨f,hf_mon,hf_eval⟩:=ha_int_A₀
     have hz_int_B:IsIntegral B z:=by
       refine ⟨f.map (algebraMap A₀ B),hf_mon.map _, ?_⟩
@@ -5112,12 +5112,12 @@ theorem tame_abhyankar_cyclic_quotient
     refine ⟨x,Subtype.ext (IsFractionRing.injective A K_A ?_)⟩
     change algebraMap A K_A (toA x)=algebraMap A K_A a
     rw [htoA x,hx,hz]
-  let eB:B ≃+* powN2InterSubring K_B_img:=RingEquiv.ofBijective φB ⟨hφB_inj,hφB_surj⟩
-  rcases invariant_subring_of_intermediateField_powN2 C e he hne_e K_B_img with
+  let eB:B ≃+* leO K_B_img:=RingEquiv.ofBijective φB ⟨hφB_inj,hφB_surj⟩
+  rcases leB C e he hne_e K_B_img with
     hSmooth | ⟨n,q,hn2,hq1,hq_lt,hcop,hCyc⟩
   · obtain ⟨eSmooth⟩:=hSmooth
     exact Or.inl ⟨eB.trans eSmooth⟩
   · obtain ⟨eCyc⟩:=hCyc
     exact Or.inr ⟨n,q,hn2,hq1,hq_lt,hcop,⟨eB.trans eCyc⟩⟩
 end TameAbhyankarMain
-end TameAbhyankar7000
+end ld3

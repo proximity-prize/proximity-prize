@@ -7,30 +7,30 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace EmbeddedSNC7000
+namespace lc8
 set_option autoImplicit false
 open scoped Polynomial
 open IsLocalRing
-open LocalSurface2D7000
-open SurfaceAtlas7000
-open SurfaceBlowup7000
-open PointBlowup7000
-open SurfaceInter7000
-open SurfaceCanonical7000
-open SmoothAdjunction7000
+open k4t
+open gfm
+open gfn
+open k8T
+open gfq
+open gfo
+open lcD
 section AbstractDelta
 variable{C L:Type*} [Field C][Field L][Algebra C L]
-abbrev integralClosureC(A:Subalgebra C L):Subalgebra C L:=
+abbrev ldI(A:Subalgebra C L):Subalgebra C L:=
  (integralClosure A L).restrictScalars C
-abbrev subalgQuot(A B:Subalgebra C L) (h:A≤B):Type _:=
+abbrev ldU(A B:Subalgebra C L) (h:A≤B):Type _:=
  B ⧸ LinearMap.range (Subalgebra.inclusion h).toLinearMap
-lemma finrank_subalgQuot_lt_of_strict_between{A A' B:Subalgebra C L}
+lemma ldF{A A' B:Subalgebra C L}
   (hAA':A≤A')(hA'B:A'≤B)
-  (hfin:FiniteDimensional C (subalgQuot A B (hAA'.trans hA'B)))
+  (hfin:FiniteDimensional C (ldU A B (hAA'.trans hA'B)))
   (hne:∃t:L,t∈A'∧t∉A):
-  FiniteDimensional C (subalgQuot A' B hA'B) ∧
-   Module.finrank C (subalgQuot A' B hA'B) <
-    Module.finrank C (subalgQuot A B (hAA'.trans hA'B)):=by
+  FiniteDimensional C (ldU A' B hA'B) ∧
+   Module.finrank C (ldU A' B hA'B) <
+    Module.finrank C (ldU A B (hAA'.trans hA'B)):=by
  let S_A:Submodule C B:=LinearMap.range (Subalgebra.inclusion (hAA'.trans hA'B)).toLinearMap
  let S_A':Submodule C B:=LinearMap.range (Subalgebra.inclusion hA'B).toLinearMap
  have hle_S:S_A≤S_A':=by
@@ -61,11 +61,11 @@ lemma finrank_subalgQuot_lt_of_strict_between{A A' B:Subalgebra C L}
   exact Module.finrank_pos
  change Module.finrank C (B ⧸ S_A')<Module.finrank C (B ⧸ S_A)
  omega
-private noncomputable def subalgQuotEquivOfEq{A B₁ B₂:Subalgebra C L}
+private noncomputable def ldV{A B₁ B₂:Subalgebra C L}
   (h₁:A≤B₁)(h₂:A≤B₂)(hEq:B₁=B₂):
-  subalgQuot A B₁ h₁ ≃ₗ[C] subalgQuot A B₂ h₂:=by
+  ldU A B₁ h₁ ≃ₗ[C] ldU A B₂ h₂:=by
  subst hEq;exact LinearEquiv.refl C _
-private lemma isSimpleModule_quot_of_covBy_top{R N:Type*} [CommRing R][AddCommGroup N][Module R N]
+private lemma ldJ{R N:Type*} [CommRing R][AddCommGroup N][Module R N]
   {P:Submodule R N}(h:CovBy P ⊤):IsSimpleModule R (N ⧸ P):=by
  have hP_ne_top:P≠ ⊤ := h.ne
  have hnt_ex:∃x:N,x∉P:=by
@@ -94,7 +94,7 @@ private lemma isSimpleModule_quot_of_covBy_top{R N:Type*} [CommRing R][AddCommGr
        intro q _
        obtain⟨y,rfl⟩:=Submodule.mkQ_surjective P q
        exact(show y∈Q' from hEq.symm ▸ Submodule.mem_top) }
-private lemma ideal_isMaximal_of_isSimpleModule_quot{R:Type*} [CommRing R]{I:Ideal R}
+private lemma ldH{R:Type*} [CommRing R]{I:Ideal R}
   (h:IsSimpleModule R (R ⧸ I)):I.IsMaximal:=by
  have hne:(⊥ : Submodule R (R ⧸ I))≠ ⊤ := bot_ne_top
  refine Ideal.isMaximal_iff.mpr ⟨fun h1=>hne (eq_top_iff.mpr fun q _=> ?_),fun J x hIJ hxI hxJ=> ?_⟩
@@ -112,7 +112,7 @@ private lemma ideal_isMaximal_of_isSimpleModule_quot{R:Type*} [CommRing R]{I:Ide
       change I.mkQ (1-j)=0;rw[map_sub,hjeq,sub_self])
      have hEq:(1:R)=(1-j)+j:=by ring
      rw[hEq];exact J.add_mem (hIJ hsub) hjJ
-lemma finiteDimensional_of_length_ne_top{R M:Type*} [CommRing R][IsLocalRing R]
+lemma ldA{R M:Type*} [CommRing R][IsLocalRing R]
   [Algebra C R][AddCommGroup M][Module R M][Module C M][IsScalarTower C R M]
   (hsurj:Function.Surjective (algebraMap C (IsLocalRing.ResidueField R)))
   (hlen:Module.length R M≠ ⊤):
@@ -138,7 +138,7 @@ lemma finiteDimensional_of_length_ne_top{R M:Type*} [CommRing R][IsLocalRing R]
     have hidx:(⟨k+1,by omega⟩:Fin (s.length+1))=Fin.last s.length:=Fin.ext (by simp[hs_len])
     rw[hidx];exact hs₂
    exact hlast ▸ hstep
-  have hsimple:IsSimpleModule R (N ⧸ P):=isSimpleModule_quot_of_covBy_top hP_cov
+  have hsimple:IsSimpleModule R (N ⧸ P):=ldJ hP_cov
   have hlen_Q:Module.length R (N ⧸ P)=1:=Module.length_eq_one_iff.mpr hsimple
   have hlen_add:=Module.length_eq_add_of_exact P.subtype P.mkQ P.injective_subtype
    P.mkQ_surjective (LinearMap.exact_subtype_mkQ P)
@@ -218,8 +218,8 @@ lemma finiteDimensional_of_length_ne_top{R M:Type*} [CommRing R][IsLocalRing R]
    exact(Submodule.Quotient.eq P_C).mpr ((Submodule.Quotient.eq P).mp hEq)
   have:FiniteDimensional C (N ⧸ P_C):=Module.Finite.of_injective fQ hfQ_inj
   exact Module.Finite.of_submodule_quotient P_C
-lemma exists_notMem_mul_mem_integralClosure{A:Subalgebra C L}{n:Ideal A} [n.IsPrime]
-  {z:L}(hz:IsIntegral (locSubalgebra A n) z):
+lemma lds{A:Subalgebra C L}{n:Ideal A} [n.IsPrime]
+  {z:L}(hz:IsIntegral (k7A A n) z):
   ∃s:A,s∉n∧s.1*z∈integralClosure A L:=by
  classical
  obtain⟨p,hp_mon,hp_eval⟩:=hz
@@ -298,7 +298,7 @@ lemma exists_notMem_mul_mem_integralClosure{A:Subalgebra C L}{n:Ideal A} [n.IsPr
    _=s.1^d*((p.coeff i.1).1*z^i.1):=by rw[hpow]
  rw[hsum_eq,mul_pow]
  linear_combination hmul0
-private lemma exists_sub_one_mem_and_mul_pow_eq_zero_of_finDim
+private lemma ldw
   {R:Type*} [CommRing R][Algebra C R][FiniteDimensional C R](J:Ideal R):
   ∃r:R,r-1∈J∧ ∀x∈J^(Module.finrank C R),r*x=0:=by
  classical
@@ -355,11 +355,11 @@ private lemma exists_sub_one_mem_and_mul_pow_eq_zero_of_finDim
   rw[smul_eq_mul,mul_comm, ←pow_succ,hJN_eq]
  obtain⟨r,hr1,hr_kill⟩:=Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul J (J^N) hJN_fg hJN_le
  exact⟨r,hr1,fun x hx=>hr_kill x hx⟩
-lemma pow_maximalIdeal_mul_mem_locSubalgebra{A' Ã:Subalgebra C L}(hle:A'≤Ã)
-  (hfin:FiniteDimensional C (subalgQuot A' Ã hle)):
+lemma ldP{A' Ã:Subalgebra C L}(hle:A'≤Ã)
+  (hfin:FiniteDimensional C (ldU A' Ã hle)):
   ∃N:ℕ, ∀(n:Ideal A') [n.IsMaximal] (b:A'),b∈n^N →
-   ∀x:Ã,b.1*x.1∈locSubalgebra A' n:=by
- let M:=subalgQuot A' Ã hle
+   ∀x:Ã,b.1*x.1∈k7A A' n:=by
+ let M:=ldU A' Ã hle
  let S_A':Submodule C Ã:=LinearMap.range (Subalgebra.inclusion hle).toLinearMap
  let mulL:A' →ₐ[C] Module.End C M:=
   { toFun:=fun r=>
@@ -438,7 +438,7 @@ lemma pow_maximalIdeal_mul_mem_locSubalgebra{A' Ã:Subalgebra C L}(hle:A'≤Ã)
  by_cases hIn:I_M≤n
  · let qmk:=Ideal.Quotient.mk I_M
    let J:Ideal R:=n.map qmk
-   obtain⟨r,hr1,hr_kill⟩:=exists_sub_one_mem_and_mul_pow_eq_zero_of_finDim (C:=C) J
+   obtain⟨r,hr1,hr_kill⟩:=ldw (C:=C) J
    obtain⟨t,rfl⟩:=Ideal.Quotient.mk_surjective r
    have ht_not:t∉n:=by
     have hsub1:t-1∈n:=by
@@ -473,28 +473,28 @@ lemma pow_maximalIdeal_mul_mem_locSubalgebra{A' Ã:Subalgebra C L}(hle:A'≤Ã)
   exact⟨⟨(t*b).1*x.1,hmemA'⟩,t,ht_not,by
    change b.1*x.1=(t.1*b.1*x.1)/t.1
    field_simp [ht0]⟩
-lemma sum_finrank_loc_subalgQuot_le{A':Subalgebra C L}
-  (hle_int:A'≤ integralClosureC A')
-  (hfin:FiniteDimensional C (subalgQuot A' (integralClosureC A') hle_int))
+lemma ldW{A':Subalgebra C L}
+  (hle_int:A'≤ldI A')
+  (hfin:FiniteDimensional C (ldU A' (ldI A') hle_int))
   (S:Finset (Ideal A'))(hS_max:∀n∈S,n.IsMaximal):
   let hle_loc:∀n (hn:n∈S),
-    @locSubalgebra C L _ _ _ A' n (hS_max n hn).isPrime ≤
-     integralClosureC (@locSubalgebra C L _ _ _ A' n (hS_max n hn).isPrime):=
-   fun n hn x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩: @locSubalgebra C L _ _ _ A' n (hS_max n hn).isPrime))
+    @k7A C L _ _ _ A' n (hS_max n hn).isPrime ≤
+     ldI (@k7A C L _ _ _ A' n (hS_max n hn).isPrime):=
+   fun n hn x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩: @k7A C L _ _ _ A' n (hS_max n hn).isPrime))
   ∑n∈S.attach,
-   Module.finrank C (subalgQuot (@locSubalgebra C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime)
-    (integralClosureC (@locSubalgebra C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime))
+   Module.finrank C (ldU (@k7A C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime)
+    (ldI (@k7A C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime))
     (hle_loc n.1 n.2)) ≤
-   Module.finrank C (subalgQuot A' (integralClosureC A') hle_int):=by
+   Module.finrank C (ldU A' (ldI A') hle_int):=by
  classical
  dsimp only
- let Ã:Subalgebra C L:=integralClosureC A'
- obtain⟨N,hN⟩:=pow_maximalIdeal_mul_mem_locSubalgebra hle_int hfin
+ let Ã:Subalgebra C L:=ldI A'
+ obtain⟨N,hN⟩:=ldP hle_int hfin
  let O_of:∀n:{n // n∈S},Subalgebra C L:=
-  fun n=> @locSubalgebra C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime
- let Ã_of:∀n:{n // n∈S},Subalgebra C L:=fun n=>integralClosureC (O_of n)
+  fun n=> @k7A C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime
+ let Ã_of:∀n:{n // n∈S},Subalgebra C L:=fun n=>ldI (O_of n)
  have hA'_le_O:∀n:{n // n∈S},A'≤O_of n:=
-  fun n=> @le_locSubalgebra C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime
+  fun n=> @k7z C L _ _ _ A' n.1 (hS_max n.1 n.2).isPrime
  have hO_le_Ã:∀n:{n // n∈S},O_of n≤Ã_of n:=
   fun n x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩:O_of n))
  have hÃ_le_Ã:∀n:{n // n∈S},Ã≤Ã_of n:=fun n x hx=>by
@@ -504,7 +504,7 @@ lemma sum_finrank_loc_subalgQuot_le{A':Subalgebra C L}
   rw[Polynomial.eval₂_map]
   exact hp_eval
  let S_A':Submodule C Ã:=LinearMap.range (Subalgebra.inclusion hle_int).toLinearMap
- let ψ:∀n:{n // n∈S},subalgQuot A' Ã hle_int →ₗ[C] subalgQuot (O_of n) (Ã_of n) (hO_le_Ã n):=
+ let ψ:∀n:{n // n∈S},ldU A' Ã hle_int →ₗ[C] ldU (O_of n) (Ã_of n) (hO_le_Ã n):=
   fun n=>
    Submodule.liftQ S_A'
     ((Submodule.mkQ _).comp (Subalgebra.inclusion (hÃ_le_Ã n)).toLinearMap)
@@ -517,7 +517,7 @@ lemma sum_finrank_loc_subalgQuot_le{A':Subalgebra C L}
  have hψ_surj:∀n:{n // n∈S},Function.Surjective (ψ n):=fun n y=>by
   have:n.1.IsMaximal:=hS_max n.1 n.2
   obtain⟨z,rfl⟩:=Submodule.mkQ_surjective _ y
-  obtain⟨s,hs_not,hsz⟩:= @exists_notMem_mul_mem_integralClosure C L _ _ _ A' n.1
+  obtain⟨s,hs_not,hsz⟩:= @lds C L _ _ _ A' n.1
    (hS_max n.1 n.2).isPrime z.1 z.2
   have hcop_pow:IsCoprime (Ideal.span ({s}:Set A')) (n.1^N):=by
    refine IsCoprime.pow_right ?_
@@ -565,7 +565,7 @@ lemma sum_finrank_loc_subalgQuot_le{A':Subalgebra C L}
     rw[h1e];exact hu
   · have hmem:n'∈S.attach.erase n:=Finset.mem_erase.mpr ⟨hne,Finset.mem_attach _ _⟩
     exact(Finset.inf_le hmem:(S.attach.erase n).inf (fun n'=>n'.1^N)≤n'.1^N) (Ideal.prod_le_inf he)
- let Ψ:subalgQuot A' Ã hle_int →ₗ[C] ∀n:{n // n∈S},subalgQuot (O_of n) (Ã_of n) (hO_le_Ã n):=
+ let Ψ:ldU A' Ã hle_int →ₗ[C] ∀n:{n // n∈S},ldU (O_of n) (Ã_of n) (hO_le_Ã n):=
   LinearMap.pi ψ
  have hΨ_surj:Function.Surjective Ψ:=by
   intro y
@@ -604,22 +604,22 @@ lemma sum_finrank_loc_subalgQuot_le{A':Subalgebra C L}
     exact⟨⟨(e_fn n).1*(lift_x n).1, @hN n₀.1 (hS_max n₀.1 n₀.2) (e_fn n) (he0 n n₀ hne.symm) (lift_x n)⟩,
      Subtype.ext rfl⟩
   · intro hnot;exact absurd (Finset.mem_univ n₀) hnot
- have:∀n:{n // n∈S},FiniteDimensional C (subalgQuot (O_of n) (Ã_of n) (hO_le_Ã n)):=
+ have:∀n:{n // n∈S},FiniteDimensional C (ldU (O_of n) (Ã_of n) (hO_le_Ã n)):=
   fun n=>Module.Finite.of_surjective (ψ n) (hψ_surj n)
- have hle_pi:Module.finrank C (∀n:{n // n∈S},subalgQuot (O_of n) (Ã_of n) (hO_le_Ã n)) ≤
-   Module.finrank C (subalgQuot A' Ã hle_int):=by
+ have hle_pi:Module.finrank C (∀n:{n // n∈S},ldU (O_of n) (Ã_of n) (hO_le_Ã n)) ≤
+   Module.finrank C (ldU A' Ã hle_int):=by
   have h1:=LinearMap.finrank_range_le Ψ
   rwa[LinearMap.range_eq_top.mpr hΨ_surj,finrank_top] at h1
  rw[Module.finrank_pi_fintype] at hle_pi
  exact(by simpa only[Finset.univ_eq_attach] using hle_pi)
-private lemma finrank_subalgQuot_integralClosure_eq_of_algEquiv{L₁ L₂:Type*}
+private lemma ldE{L₁ L₂:Type*}
   [Field L₁][Field L₂][Algebra C L₁][Algebra C L₂]
   (eL:L₁ ≃ₐ[C] L₂)(A₁:Subalgebra C L₁)(A₂:Subalgebra C L₂)
   (hmap_A:A₁.map eL.toAlgHom=A₂)
-  (h₁:A₁≤ integralClosureC A₁)(h₂:A₂≤ integralClosureC A₂):
-  Module.finrank C (subalgQuot A₁ (integralClosureC A₁) h₁) =
-   Module.finrank C (subalgQuot A₂ (integralClosureC A₂) h₂):=by
- have hmap_Ã:(integralClosureC A₁).map eL.toAlgHom=integralClosureC A₂:=by
+  (h₁:A₁≤ldI A₁)(h₂:A₂≤ldI A₂):
+  Module.finrank C (ldU A₁ (ldI A₁) h₁) =
+   Module.finrank C (ldU A₂ (ldI A₂) h₂):=by
+ have hmap_Ã:(ldI A₁).map eL.toAlgHom=ldI A₂:=by
   ext y
   constructor
   · rintro ⟨z,hz,rfl⟩
@@ -653,10 +653,10 @@ private lemma finrank_subalgQuot_integralClosure_eq_of_algEquiv{L₁ L₂:Type*}
     have h1:=congr_arg eL.symm.toRingHom hp_eval
     rw[map_zero,Polynomial.hom_eval₂] at h1
     exact h1
- let eÃ:integralClosureC A₁ ≃ₗ[C] integralClosureC A₂:=
+ let eÃ:ldI A₁ ≃ₗ[C] ldI A₂:=
   { toFun:=fun x=>⟨eL x.1,hmap_Ã ▸ ⟨x.1,x.2,rfl⟩⟩
     invFun:=fun y=>⟨eL.symm y.1,by
-     have:y.1∈(integralClosureC A₁).map eL.toAlgHom:=hmap_Ã.symm ▸ y.2
+     have:y.1∈(ldI A₁).map eL.toAlgHom:=hmap_Ã.symm ▸ y.2
      obtain⟨x,hx,hxy⟩:=this
      change eL x=y.1 at hxy
      rw[←hxy,eL.symm_apply_apply];exact hx⟩
@@ -664,7 +664,7 @@ private lemma finrank_subalgQuot_integralClosure_eq_of_algEquiv{L₁ L₂:Type*}
     right_inv:=fun y=>Subtype.ext (eL.apply_symm_apply y.1)
     map_add':=fun _ _=>Subtype.ext (map_add eL _ _)
     map_smul':=fun _ _=>Subtype.ext (map_smul eL _ _) }
- let eQ:subalgQuot A₁ (integralClosureC A₁) h₁ ≃ₗ[C] subalgQuot A₂ (integralClosureC A₂) h₂:=
+ let eQ:ldU A₁ (ldI A₁) h₁ ≃ₗ[C] ldU A₂ (ldI A₂) h₂:=
   Submodule.Quotient.equiv _ _ eÃ (by
    ext y
    simp only[Submodule.mem_map,LinearMap.mem_range]
@@ -678,7 +678,7 @@ private lemma finrank_subalgQuot_integralClosure_eq_of_algEquiv{L₁ L₂:Type*}
      refine⟨⟨a,h₁ ha⟩,⟨⟨a,ha⟩,rfl⟩,
       Subtype.ext (by change eL a=y.1;rw[hab, ←congr_arg Subtype.val hb];rfl)⟩)
  exact LinearEquiv.finrank_eq eQ
-private lemma exists_conductor_of_finite_integralClosure(R:Subalgebra C L)
+private lemma ldq(R:Subalgebra C L)
   [IsFractionRing R L][Module.Finite R (integralClosure R (FractionRing R))]:
   Module.Finite R (integralClosure R L) ∧
    ∃d:R,d≠0∧ ∀z:integralClosure R L,d.1*z.1∈R:=by
@@ -736,79 +736,79 @@ private lemma exists_conductor_of_finite_integralClosure(R:Subalgebra C L)
 end AbstractDelta
 section CurveDelta
 variable{C K:Type*} [Field C][IsAlgClosed C][Field K][Algebra C K]
-private lemma linear_combo_notMem_sq{R:Type*} [CommRing R][IsSmoothLocal2D R]
+private lemma ldK{R:Type*} [CommRing R] [k4s R]
   {u v:R}(hmax:maximalIdeal R=Ideal.span ({u,v}:Set R))
   {a b:R}(hab:a∉maximalIdeal R∨b∉maximalIdeal R):
   a*u+b*v∉maximalIdeal R^2:=by
  intro hmem
  have hsum:(∑k:Fin 2,(if k.1=0 then a else b)*u^(1-k.1)*v^k.1)∈maximalIdeal R^2:=by
   convert hmem using 1;simp[Fin.sum_univ_two]
- have hcoeff:=coeff_mem_maximalIdeal_of_homog_mem_pow hmax 1 (fun k=>if k.1=0 then a else b) hsum
+ have hcoeff:=k9h hmax 1 (fun k=>if k.1=0 then a else b) hsum
  rcases hab with ha | hb
  · exact ha (by simpa using hcoeff ⟨0,by omega⟩)
  · exact hb (by simpa using hcoeff ⟨1,by omega⟩)
-private lemma param_left_multAt_one{R:Type*} [CommRing R][IsSmoothLocal2D R]
+private lemma ldO{R:Type*} [CommRing R] [k4s R]
   {u v:R}(hmax:maximalIdeal R=Ideal.span ({u,v}:Set R)):
-  u≠0∧multAt R u=1:=by
+  u≠0∧k9H R u=1:=by
  have h1_not_m:(1:R)∉maximalIdeal R:=fun h1=>
   (IsLocalRing.maximalIdeal.isMaximal R).ne_top (Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one)
  have hu_not2:u∉maximalIdeal R^2:=by
-  have h:=linear_combo_notMem_sq hmax (a:=1) (b:=0) (Or.inl h1_not_m)
+  have h:=ldK hmax (a:=1) (b:=0) (Or.inl h1_not_m)
   simpa using h
  have hu0:u≠0:=fun h0=>hu_not2 (h0 ▸ zero_mem _)
- have h1:1≤ multAt R u:=(multAt_pos_iff_mem_maximalIdeal hu0).mpr
+ have h1:1≤k9H R u:=(k9K hu0).mpr
   (hmax.symm ▸ Ideal.subset_span (Set.mem_insert _ _))
- have h2:multAt R u≤1:=by
+ have h2:k9H R u≤1:=by
   by_contra hgt
-  exact hu_not2 ((Ideal.pow_le_pow_right (by omega:2≤ multAt R u)) (mem_pow_multAt hu0))
+  exact hu_not2 ((Ideal.pow_le_pow_right (by omega:2≤k9H R u)) (k9C hu0))
  exact⟨hu0,by omega⟩
-noncomputable def curveLocalRing(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀):
+noncomputable def ldf(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀):
   Subalgebra C (IsLocalRing.ResidueField C₀.1):=
  ((Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hP)).range
-noncomputable def curveNormRing(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀):
+noncomputable def ldj(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀):
   Subalgebra C (IsLocalRing.ResidueField C₀.1):=
- integralClosureC (curveLocalRing S C₀ P hP)
+ ldI (ldf S C₀ P hP)
 omit [IsAlgClosed C] in
-lemma curveLocalRing_le_curveNormRing(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀):
-  curveLocalRing S C₀ P hP≤curveNormRing S C₀ P hP:=
- fun x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩:curveLocalRing S C₀ P hP))
-noncomputable def deltaLocal(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀):ℕ:=
- Module.finrank C (subalgQuot (curveLocalRing S C₀ P hP) (curveNormRing S C₀ P hP)
-  (curveLocalRing_le_curveNormRing S C₀ P hP))
+lemma ldh(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀):
+  ldf S C₀ P hP≤ldj S C₀ P hP:=
+ fun x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩:ldf S C₀ P hP))
+noncomputable def ldk(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀):ℕ:=
+ Module.finrank C (ldU (ldf S C₀ P hP) (ldj S C₀ P hP)
+  (ldh S C₀ P hP))
 omit [IsAlgClosed C] in
-private lemma deltaLocal_eq_finrank_of_range_eq
-  (S':SmoothProjSurface C K)(C_st:S'.toProjModel.PrimeDiv)(Q:S'.toProjModel.ClosedPt)
-  (hQC:Q.onDiv C_st){D₀:Subalgebra C K} [IsLocalRing D₀]
+private lemma ldn
+  (S':k6J C K)(C_st:S'.toProjModel.gfg)(Q:S'.toProjModel.k6E)
+  (hQC:Q.k7O C_st){D₀:Subalgebra C K} [IsLocalRing D₀]
   (hEq:C_st.1=D₀)(hQD₀:Q.1≤D₀)
   (O_Q:Subalgebra C (IsLocalRing.ResidueField D₀))
   (hO_Q:((Ideal.Quotient.mkₐ C (maximalIdeal D₀)).comp (Subalgebra.inclusion hQD₀)).range= O_Q):
-  deltaLocal S' C_st Q hQC =
-   Module.finrank C (subalgQuot O_Q (integralClosureC O_Q)
+  ldk S' C_st Q hQC =
+   Module.finrank C (ldU O_Q (ldI O_Q)
     (fun x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩:O_Q)))):=by
  subst hEq
- have hA_eq:curveLocalRing S' C_st Q hQC= O_Q:=hO_Q
- exact finrank_subalgQuot_integralClosure_eq_of_algEquiv AlgEquiv.refl
-  (curveLocalRing S' C_st Q hQC) O_Q (by simpa[Subalgebra.map_id] using hA_eq)
-  (curveLocalRing_le_curveNormRing S' C_st Q hQC)
+ have hA_eq:ldf S' C_st Q hQC= O_Q:=hO_Q
+ exact ldE AlgEquiv.refl
+  (ldf S' C_st Q hQC) O_Q (by simpa[Subalgebra.map_id] using hA_eq)
+  (ldh S' C_st Q hQC)
   (fun x hx=>isIntegral_algebraMap (x:=(⟨x,hx⟩:O_Q)))
 omit [IsAlgClosed C] in
-private lemma range_residue_eq_locSubalgebra_of_locSubalgebra
+private lemma ldQ
   {D₀ B O_Q:Subalgebra C K} [IsLocalRing D₀][IsLocalRing O_Q]
   (hB_D₀:B≤D₀)(hB_Q:B≤O_Q)(hQ_D₀:O_Q≤D₀)
   (ev_Q:O_Q →ₐ[C] C)
   (hev_ker:∀x:O_Q,ev_Q x=0↔x∈maximalIdeal O_Q)
-  (hQ_loc:O_Q= @locSubalgebra C K _ _ _ B
+  (hQ_loc:O_Q= @k7A C K _ _ _ B
    ((maximalIdeal O_Q).comap (Subalgebra.inclusion hB_Q).toRingHom) (Ideal.IsPrime.comap _)):
   let L:=IsLocalRing.ResidueField D₀
   let fB:B →ₐ[C] L:=(Ideal.Quotient.mkₐ C (maximalIdeal D₀)).comp (Subalgebra.inclusion hB_D₀)
   let A':Subalgebra C L:=fB.range
   ∃(n:Ideal A') (hn:n.IsMaximal),
    ((Ideal.Quotient.mkₐ C (maximalIdeal D₀)).comp (Subalgebra.inclusion hQ_D₀)).range =
-    @locSubalgebra C L _ _ _ A' n hn.isPrime ∧
+    @k7A C L _ _ _ A' n hn.isPrime ∧
    (∀b:B,(⟨fB b,⟨b,rfl⟩⟩:A')∈n↔(⟨b.1,hB_Q b.2⟩:O_Q)∈maximalIdeal O_Q):=by
  dsimp only
  let L:=IsLocalRing.ResidueField D₀
@@ -851,7 +851,7 @@ private lemma range_residue_eq_locSubalgebra_of_locSubalgebra
  ext z
  constructor
  · rintro ⟨x,rfl⟩
-   have hx_loc:x.1∈ @locSubalgebra C K _ _ _ B mQ (Ideal.IsPrime.comap _):=hQ_loc ▸ x.2
+   have hx_loc:x.1∈ @k7A C K _ _ _ B mQ (Ideal.IsPrime.comap _):=hQ_loc ▸ x.2
    obtain⟨a,s,hs,hxe⟩:=hx_loc
    have hs_not_n:(⟨fB s,⟨s,rfl⟩⟩:A')∉n:=fun h=>hs ((hiff s).mp h)
    refine⟨⟨fB a,⟨a,rfl⟩⟩,⟨fB s,⟨s,rfl⟩⟩,hs_not_n, ?_⟩
@@ -876,41 +876,41 @@ private lemma range_residue_eq_locSubalgebra_of_locSubalgebra
    rw[←map_mul];congr 1;apply Subtype.ext
    change (a.1/s.1)*s.1=a.1;exact div_mul_cancel₀ _ hs0
 omit [IsAlgClosed C] in
-lemma deltaLocal_congr_subalg{S₁ S₂:SmoothProjSurface C K}
-  {C₁:S₁.toProjModel.PrimeDiv}{C₂:S₂.toProjModel.PrimeDiv}
-  {P₁:S₁.toProjModel.ClosedPt}{P₂:S₂.toProjModel.ClosedPt}
-  (hP₁:P₁.onDiv C₁)(hP₂:P₂.onDiv C₂)
+lemma ldm{S₁ S₂:k6J C K}
+  {C₁:S₁.toProjModel.gfg}{C₂:S₂.toProjModel.gfg}
+  {P₁:S₁.toProjModel.k6E}{P₂:S₂.toProjModel.k6E}
+  (hP₁:P₁.k7O C₁)(hP₂:P₂.k7O C₂)
   (hC:C₁.1=C₂.1)(hP:P₁.1=P₂.1):
-  deltaLocal S₁ C₁ P₁ hP₁=deltaLocal S₂ C₂ P₂ hP₂:=by
+  ldk S₁ C₁ P₁ hP₁=ldk S₂ C₂ P₂ hP₂:=by
  have hP₁C₂:P₁.1≤C₂.1:=hC ▸ hP₁
  have hrange:((Ideal.Quotient.mkₐ C (maximalIdeal C₂.1)).comp (Subalgebra.inclusion hP₁C₂)).range =
-   curveLocalRing S₂ C₂ P₂ hP₂:=by
+   ldf S₂ C₂ P₂ hP₂:=by
   ext y
   constructor
   · rintro ⟨x,rfl⟩;exact⟨⟨x.1,hP ▸ x.2⟩,rfl⟩
   · rintro ⟨x,rfl⟩;exact⟨⟨x.1,hP.symm ▸ x.2⟩,rfl⟩
- exact(deltaLocal_eq_finrank_of_range_eq S₁ C₁ P₁ hP₁ hC hP₁C₂ (curveLocalRing S₂ C₂ P₂ hP₂) hrange).trans
-  (deltaLocal_eq_finrank_of_range_eq S₂ C₂ P₂ hP₂ rfl hP₂ (curveLocalRing S₂ C₂ P₂ hP₂) rfl).symm
-private noncomputable def curveChartRing(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (j:Fin (S.numCoords+1))(hj:S.affineChart j≤C₀.1):
+ exact(ldn S₁ C₁ P₁ hP₁ hC hP₁C₂ (ldf S₂ C₂ P₂ hP₂) hrange).trans
+  (ldn S₂ C₂ P₂ hP₂ rfl hP₂ (ldf S₂ C₂ P₂ hP₂) rfl).symm
+private noncomputable def ldd(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (j:Fin (S.k7N+1))(hj:S.k6K j≤C₀.1):
   Subalgebra C (IsLocalRing.ResidueField C₀.1):=
  ((Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hj)).range
-private lemma curveChartRing_exists_conductor(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (j:Fin (S.numCoords+1))(hj:S.affineChart j≤C₀.1):
-  let R_j:=curveChartRing S C₀ j hj
+private lemma lde(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (j:Fin (S.k7N+1))(hj:S.k6K j≤C₀.1):
+  let R_j:=ldd S C₀ j hj
   let L:=IsLocalRing.ResidueField C₀.1
   Module.Finite R_j (integralClosure R_j L) ∧
    ∃d:R_j,d≠0∧ ∀z:integralClosure R_j L,d.1*z.1∈R_j:=by
  dsimp only
  let L:=IsLocalRing.ResidueField C₀.1
- let R_j:=curveChartRing S C₀ j hj
- obtain⟨hp,_,hp_nmax,hC₀_loc⟩:=C₀.eq_locSubalgebra_of_le j hj
+ let R_j:=ldd S C₀ j hj
+ obtain⟨hp,_,hp_nmax,hC₀_loc⟩:=C₀.k7a j hj
  set p:=(maximalIdeal C₀.1).comap (Subalgebra.inclusion hj).toRingHom
  have:p.IsPrime:=hp
- let f_alg:S.affineChart j →ₐ[C] L:=
+ let f_alg:S.k6K j →ₐ[C] L:=
   (Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hj)
  have hker:RingHom.ker f_alg.toRingHom=p:=by ext a;exact Ideal.Quotient.eq_zero_iff_mem
- let e_quot:(S.affineChart j ⧸ p) ≃ₐ[C] R_j:=
+ let e_quot:(S.k6K j ⧸ p) ≃ₐ[C] R_j:=
   AlgEquiv.ofBijective
    (Ideal.Quotient.liftₐ p f_alg.rangeRestrict (fun a ha=>Subtype.ext (RingHom.mem_ker.mp (hker.symm ▸ ha))))
    ⟨fun x y hxy=>by
@@ -919,15 +919,15 @@ private lemma curveChartRing_exists_conductor(S:SmoothProjSurface C K)(C₀:S.to
     have hsub:f_alg (a-b)=0:=by rw[map_sub,sub_eq_zero];exact congr_arg Subtype.val hxy
     exact Ideal.Quotient.eq.mpr (hker ▸ RingHom.mem_ker.mp hsub),
     fun ⟨y,a,ha⟩=>⟨Ideal.Quotient.mk p a,Subtype.ext ha⟩⟩
- have:Algebra.FiniteType C (S.affineChart j):=S.affineChart_finiteType j
- have:Algebra.FiniteType C (S.affineChart j ⧸ p):=
+ have:Algebra.FiniteType C (S.k6K j):=S.k6L j
+ have:Algebra.FiniteType C (S.k6K j ⧸ p):=
   Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ C p) Ideal.Quotient.mk_surjective
  have:Algebra.FiniteType C R_j:=Algebra.FiniteType.of_surjective e_quot.toAlgHom e_quot.surjective
  have hR_not_field:∃m:Ideal R_j,m.IsPrime∧m≠ ⊥ := by
   obtain⟨m,hm,hpm⟩:=Ideal.exists_le_maximal p hp.ne_top
   have hlt:p< m:=lt_of_le_of_ne hpm (fun h=>hp_nmax (h ▸ hm))
   have hker_q:RingHom.ker (Ideal.Quotient.mk p)≤ m:=by simpa[Ideal.mk_ker] using hpm
-  let mq:Ideal (S.affineChart j ⧸ p):=m.map (Ideal.Quotient.mk p)
+  let mq:Ideal (S.k6K j ⧸ p):=m.map (Ideal.Quotient.mk p)
   have hmq_prime:mq.IsPrime:=Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker_q
   have hmq_ne0:mq≠ ⊥ := by
    intro hbot
@@ -948,7 +948,7 @@ private lemma curveChartRing_exists_conductor(S:SmoothProjSurface C K)(C₀:S.to
    have h0:e_quot.symm y=0:=Ideal.mem_bot.mp (hbot ▸ (by
     change e_quot (e_quot.symm y)∈q;rw[e_quot.apply_symm_apply];exact hy))
    exact Ideal.mem_bot.mpr (by rw[←e_quot.apply_symm_apply y,h0,map_zero])
-  have hq'_max:q'.IsMaximal:=SmoothProjSurface.PrimeDiv.quotient_dim1 S C₀ j hj q' hq'_prime hq'_ne0
+  have hq'_max:q'.IsMaximal:=k6J.gfg.k7V S C₀ j hj q' hq'_prime hq'_ne0
   have hEq:q=q'.map e_quot.toRingHom:=by
    ext y;constructor
    · intro hy;rw[←e_quot.apply_symm_apply y];exact Ideal.mem_map_of_mem _ (by
@@ -962,7 +962,7 @@ private lemma curveChartRing_exists_conductor(S:SmoothProjSurface C K)(C₀:S.to
   refine⟨⟨fun s=>isUnit_iff_ne_zero.mpr (fun h0=>nonZeroDivisors.ne_zero s.2 (Subtype.ext h0)),
    fun z=> ?_,fun h=>⟨1,by simp[Subtype.ext h]⟩⟩⟩
   obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective z
-  have hx_loc:x.1∈locSubalgebra (S.affineChart j) p:=hC₀_loc ▸ x.2
+  have hx_loc:x.1∈k7A (S.k6K j) p:=hC₀_loc ▸ x.2
   obtain⟨a,s,hs,hxe⟩:=hx_loc
   have hs_ne:f_alg s≠0:=fun h0=>hs (hker ▸ RingHom.mem_ker.mpr h0)
   refine⟨(⟨f_alg a,⟨a,rfl⟩⟩,⟨⟨f_alg s,⟨s,rfl⟩⟩,mem_nonZeroDivisors_of_ne_zero (fun h0=>hs_ne (congr_arg Subtype.val h0))⟩), ?_⟩
@@ -972,24 +972,24 @@ private lemma curveChartRing_exists_conductor(S:SmoothProjSurface C K)(C₀:S.to
   have hs0:s.1≠0:=fun h0=>hs (by have:s=0:=Subtype.ext h0;rw[this];exact p.zero_mem)
   change x.1*s.1=a.1;rw[hxe,div_mul_cancel₀ _ hs0]
  have:Module.Finite R_j (integralClosure R_j (FractionRing R_j)):=
-  SurfaceAtlas7000.finite_integralClosure_1D (C:=C) (R:=R_j) hR_not_field hR_dim1
- exact exists_conductor_of_finite_integralClosure R_j
-private lemma curveLocalRing_eq_locSubalgebra(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
-  (j:Fin (S.numCoords+1))(hj:S.affineChart j≤P.1):
-  let R_j:=curveChartRing S C₀ j (hj.trans hP)
-  let f_alg:S.affineChart j →ₐ[C] IsLocalRing.ResidueField C₀.1:=
+  gfm.k7m (C:=C) (R:=R_j) hR_not_field hR_dim1
+ exact ldq R_j
+private lemma ldg(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀)
+  (j:Fin (S.k7N+1))(hj:S.k6K j≤P.1):
+  let R_j:=ldd S C₀ j (hj.trans hP)
+  let f_alg:S.k6K j →ₐ[C] IsLocalRing.ResidueField C₀.1:=
    (Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion (hj.trans hP))
   ∃(n:Ideal R_j) (hn:n.IsMaximal),
-   curveLocalRing S C₀ P hP= @locSubalgebra C (IsLocalRing.ResidueField C₀.1) _ _ _ R_j n hn.isPrime ∧
-   ∀a:S.affineChart j,
+   ldf S C₀ P hP= @k7A C (IsLocalRing.ResidueField C₀.1) _ _ _ R_j n hn.isPrime ∧
+   ∀a:S.k6K j,
     (⟨f_alg a,⟨a,rfl⟩⟩:R_j)∈n↔(⟨a.1,hj a.2⟩:P.1)∈maximalIdeal P.1:=by
  dsimp only
  let L:=IsLocalRing.ResidueField C₀.1
- let R_j:=curveChartRing S C₀ j (hj.trans hP)
- let f_alg:S.affineChart j →ₐ[C] L:=
+ let R_j:=ldd S C₀ j (hj.trans hP)
+ let f_alg:S.k6K j →ₐ[C] L:=
   (Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion (hj.trans hP))
- obtain⟨hm,hP_loc⟩:=P.eq_locSubalgebra_of_le j hj
+ obtain⟨hm,hP_loc⟩:=P.k7a j hj
  set m:=(maximalIdeal P.1).comap (Subalgebra.inclusion hj).toRingHom
  have:m.IsMaximal:=hm
  have hp_le_m:RingHom.ker f_alg.toRingHom≤ m:=by
@@ -1000,10 +1000,10 @@ private lemma curveLocalRing_eq_locSubalgebra(S:SmoothProjSurface C K)(C₀:S.to
   have hau:IsUnit (⟨a.1,hj a.2⟩:P.1):=by
    by_contra hnu;exact hna ((IsLocalRing.mem_maximalIdeal _).mpr hnu)
   exact(IsLocalRing.mem_maximalIdeal _).mp ha_mC (hau.map (Subalgebra.inclusion hP).toRingHom)
- let ev_A:S.affineChart j →ₐ[C] C:=P.ev.comp (Subalgebra.inclusion hj)
+ let ev_A:S.k6K j →ₐ[C] C:=P.ev.comp (Subalgebra.inclusion hj)
  have hker_evA:RingHom.ker ev_A.toRingHom=m:=by
-  ext a;exact ProjModel.ClosedPt.ev_eq_zero_iff P ⟨a.1,hj a.2⟩
- let e_quot:(S.affineChart j ⧸ RingHom.ker f_alg.toRingHom) ≃ₐ[C] R_j:=
+  ext a;exact ProjModel.k6E.k7c P ⟨a.1,hj a.2⟩
+ let e_quot:(S.k6K j ⧸ RingHom.ker f_alg.toRingHom) ≃ₐ[C] R_j:=
   AlgEquiv.ofBijective
    (Ideal.Quotient.liftₐ _ f_alg.rangeRestrict (fun a ha=>Subtype.ext (RingHom.mem_ker.mp ha)))
    ⟨fun x y hxy=>by
@@ -1012,11 +1012,11 @@ private lemma curveLocalRing_eq_locSubalgebra(S:SmoothProjSurface C K)(C₀:S.to
     exact Ideal.Quotient.eq.mpr (RingHom.mem_ker.mpr (by
      rw[map_sub,sub_eq_zero];exact congr_arg Subtype.val hxy)),
     fun ⟨y,a,ha⟩=>⟨Ideal.Quotient.mk _ a,Subtype.ext ha⟩⟩
- let ev_lift:(S.affineChart j ⧸ RingHom.ker f_alg.toRingHom) →ₐ[C] C:=
+ let ev_lift:(S.k6K j ⧸ RingHom.ker f_alg.toRingHom) →ₐ[C] C:=
   Ideal.Quotient.liftₐ (RingHom.ker f_alg.toRingHom) ev_A
    (fun a ha=>RingHom.mem_ker.mp (hker_evA.symm ▸ hp_le_m ha))
  let ev_R:R_j →ₐ[C] C:=ev_lift.comp e_quot.symm.toAlgHom
- have hev_R_eq:∀a:S.affineChart j,ev_R ⟨f_alg a,⟨a,rfl⟩⟩=P.ev ⟨a.1,hj a.2⟩:=fun a=>by
+ have hev_R_eq:∀a:S.k6K j,ev_R ⟨f_alg a,⟨a,rfl⟩⟩=P.ev ⟨a.1,hj a.2⟩:=fun a=>by
   have h1:e_quot.symm ⟨f_alg a,⟨a,rfl⟩⟩=Ideal.Quotient.mk _ a:=
    e_quot.injective (by rw[e_quot.apply_symm_apply];exact Subtype.ext rfl)
   change ev_lift (e_quot.symm ⟨f_alg a,⟨a,rfl⟩⟩)=P.ev ⟨a.1,hj a.2⟩
@@ -1025,15 +1025,15 @@ private lemma curveLocalRing_eq_locSubalgebra(S:SmoothProjSurface C K)(C₀:S.to
  have hn_surj:Function.Surjective ev_R.toRingHom:=fun c=>
   ⟨algebraMap C R_j c,ev_R.commutes c⟩
  have hn_max:n.IsMaximal:=RingHom.ker_isMaximal_of_surjective ev_R.toRingHom hn_surj
- have hiff:∀a:S.affineChart j,
+ have hiff:∀a:S.k6K j,
    (⟨f_alg a,⟨a,rfl⟩⟩:R_j)∈n↔(⟨a.1,hj a.2⟩:P.1)∈maximalIdeal P.1:=fun a=>by
   change ev_R ⟨f_alg a,⟨a,rfl⟩⟩=0↔_
-  rw[hev_R_eq a,ProjModel.ClosedPt.ev_eq_zero_iff]
+  rw[hev_R_eq a,ProjModel.k6E.k7c]
  refine⟨n,hn_max, ?_,hiff⟩
  ext z
  constructor
  · rintro ⟨x,rfl⟩
-   have hx_loc:x.1∈locSubalgebra (S.affineChart j) m:=hP_loc ▸ x.2
+   have hx_loc:x.1∈k7A (S.k6K j) m:=hP_loc ▸ x.2
    obtain⟨a,s,hs,hxe⟩:=hx_loc
    have hs_not_n:(⟨f_alg s,⟨s,rfl⟩⟩:R_j)∉n:=fun h=>hs ((hiff s).mp h)
    refine⟨⟨f_alg a,⟨a,rfl⟩⟩,⟨f_alg s,⟨s,rfl⟩⟩,hs_not_n, ?_⟩
@@ -1057,20 +1057,20 @@ private lemma curveLocalRing_eq_locSubalgebra(S:SmoothProjSurface C K)(C₀:S.to
     IsLocalRing.residue C₀.1 ⟨a.1,(hj.trans hP) a.2⟩
    rw[←map_mul];congr 1;apply Subtype.ext
    change (a.1/s.1)*s.1=a.1;exact div_mul_cancel₀ _ hs0
-private lemma residue_mul_mem_of_mem_span_localEq(S:SmoothProjSurface C K)
-  (C₀:S.toProjModel.PrimeDiv)(P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
+private lemma ldR(S:k6J C K)
+  (C₀:S.toProjModel.gfg)(P:S.toProjModel.k6E)(hP:P.k7O C₀)
   (d_P:P.1)(g:IsLocalRing.ResidueField C₀.1)
-  (hdg:IsLocalRing.residue C₀.1 ⟨d_P.1,hP d_P.2⟩*g∈curveLocalRing S C₀ P hP)
-  (r:P.1)(hr:r∈Ideal.span ({localEq S P C₀,d_P}:Set P.1)):
-  IsLocalRing.residue C₀.1 ⟨r.1,hP r.2⟩*g∈curveLocalRing S C₀ P hP:=by
+  (hdg:IsLocalRing.residue C₀.1 ⟨d_P.1,hP d_P.2⟩*g∈ldf S C₀ P hP)
+  (r:P.1)(hr:r∈Ideal.span ({kZy S P C₀,d_P}:Set P.1)):
+  IsLocalRing.residue C₀.1 ⟨r.1,hP r.2⟩*g∈ldf S C₀ P hP:=by
  rw[Ideal.mem_span_pair] at hr
  obtain⟨c₁,c₂,hcr⟩:=hr
- have hu_mem:localEq S P C₀∈(maximalIdeal C₀.1).comap (Subalgebra.inclusion hP).toRingHom:=
-  (localEq_span_of_onDiv S P C₀ hP).symm ▸ Ideal.subset_span rfl
- have hu0:IsLocalRing.residue C₀.1 ⟨(localEq S P C₀).1,hP (localEq S P C₀).2⟩=0:=
-  Ideal.Quotient.eq_zero_iff_mem.mpr hu_mem
+ have k8s:kZy S P C₀∈(maximalIdeal C₀.1).comap (Subalgebra.inclusion hP).toRingHom:=
+  (k8z S P C₀ hP).symm ▸ Ideal.subset_span rfl
+ have hu0:IsLocalRing.residue C₀.1 ⟨(kZy S P C₀).1,hP (kZy S P C₀).2⟩=0:=
+  Ideal.Quotient.eq_zero_iff_mem.mpr k8s
  have hr_eq:(⟨r.1,hP r.2⟩:C₀.1) =
-   ⟨c₁.1,hP c₁.2⟩*⟨(localEq S P C₀).1,hP (localEq S P C₀).2⟩ +
+   ⟨c₁.1,hP c₁.2⟩*⟨(kZy S P C₀).1,hP (kZy S P C₀).2⟩ +
    ⟨c₂.1,hP c₂.2⟩*⟨d_P.1,hP d_P.2⟩:=
   Subtype.ext (congr_arg (fun w:P.1=>w.1) hcr.symm)
  have hr_res:IsLocalRing.residue C₀.1 ⟨r.1,hP r.2⟩ =
@@ -1078,12 +1078,12 @@ private lemma residue_mul_mem_of_mem_span_localEq(S:SmoothProjSurface C K)
   rw[hr_eq,(IsLocalRing.residue C₀.1).map_add,(IsLocalRing.residue C₀.1).map_mul,
    (IsLocalRing.residue C₀.1).map_mul,hu0,mul_zero,zero_add]
  rw[hr_res,mul_assoc]
- exact(curveLocalRing S C₀ P hP).mul_mem ⟨c₂,rfl⟩ hdg
-private noncomputable def curveNormMulMap(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
+ exact(ldf S C₀ P hP).mul_mem ⟨c₂,rfl⟩ hdg
+private noncomputable def ldi(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀)
   {A_P Ã_P:Subalgebra C (IsLocalRing.ResidueField C₀.1)}
-  (hle:A_P≤Ã_P)(hA:A_P=curveLocalRing S C₀ P hP)(g:Ã_P):
-  P.1 →ₗ[C] subalgQuot A_P Ã_P hle:=
+  (hle:A_P≤Ã_P)(hA:A_P=ldf S C₀ P hP)(g:Ã_P):
+  P.1 →ₗ[C] ldU A_P Ã_P hle:=
  let f:P.1 →ₗ[C] Ã_P:=
   { toFun:=fun r=>⟨IsLocalRing.residue C₀.1 ⟨r.1,hP r.2⟩*g.1,
      Ã_P.mul_mem (hle (hA.symm ▸ ⟨r,rfl⟩)) g.2⟩
@@ -1101,58 +1101,58 @@ private noncomputable def curveNormMulMap(S:SmoothProjSurface C K)(C₀:S.toProj
       c•(IsLocalRing.residue C₀.1 ⟨r.1,hP r.2⟩*g.1)
      rw[←Algebra.smul_def,smul_mul_assoc]) }
  (Submodule.mkQ _).comp f
-private lemma finiteDimensional_quot_localEq_pair(S:SmoothProjSurface C K)
-  (C₀:S.toProjModel.PrimeDiv)(P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
+private lemma ldB(S:k6J C K)
+  (C₀:S.toProjModel.gfg)(P:S.toProjModel.k6E)(hP:P.k7O C₀)
   (d_P:P.1)(hd_ne0:IsLocalRing.residue C₀.1 ⟨d_P.1,hP d_P.2⟩≠0):
-  FiniteDimensional C (P.1 ⧸ Ideal.span ({localEq S P C₀,d_P}:Set P.1)):=by
- have hcop:∀(q:Ideal P.1) [q.IsPrime],q.height=1→ ¬ (localEq S P C₀∈q∧d_P∈q):=by
+  FiniteDimensional C (P.1 ⧸ Ideal.span ({kZy S P C₀,d_P}:Set P.1)):=by
+ have hcop:∀(q:Ideal P.1) [q.IsPrime],q.height=1→ ¬ (kZy S P C₀∈q∧d_P∈q):=by
   intro q hq hht ⟨hu_q,hd_q⟩
   let p_C₀:=(maximalIdeal C₀.1).comap (Subalgebra.inclusion hP).toRingHom
-  have hp_C₀_eq:p_C₀=Ideal.span ({localEq S P C₀}:Set P.1):=localEq_span_of_onDiv S P C₀ hP
-  have hp_C₀_prime:p_C₀.IsPrime:=(primeDiv_comap_height_one S P C₀ hP).1
-  have hp_C₀_ne:p_C₀≠ ⊥ := (primeDiv_comap_height_one S P C₀ hP).2.1
+  have hp_C₀_eq:p_C₀=Ideal.span ({kZy S P C₀}:Set P.1):=k8z S P C₀ hP
+  have hp_C₀_prime:p_C₀.IsPrime:=(k8H S P C₀ hP).1
+  have hp_C₀_ne:p_C₀≠ ⊥ := (k8H S P C₀ hP).2.1
   have hle_q:p_C₀≤q:=hp_C₀_eq ▸ (Ideal.span_singleton_le_iff_mem q).mpr hu_q
-  have hq_ne_max:q≠maximalIdeal P.1:=((IsSmoothLocal2D.height_eq_one_iff (R:=P.1) q).mp hht).2
+  have hq_ne_max:q≠maximalIdeal P.1:=((k4s.k4A (R:=P.1) q).mp hht).2
   have hq_lt_max:q< maximalIdeal P.1:=lt_of_le_of_ne (IsLocalRing.le_maximalIdeal hq.ne_top) hq_ne_max
-  have hq_C₀:q=Ideal.span ({localEq S P C₀}:Set P.1):=
-   (IsSmoothLocal2D.eq_of_prime_lt_prime (R:=P.1) hp_C₀_ne hq_lt_max hle_q).symm.trans hp_C₀_eq
-  have hd_span:d_P∈Ideal.span ({localEq S P C₀}:Set P.1):=hq_C₀ ▸ hd_q
-  rw[←localEq_span_of_onDiv S P C₀ hP] at hd_span
+  have hq_C₀:q=Ideal.span ({kZy S P C₀}:Set P.1):=
+   (k4s.k4v (R:=P.1) hp_C₀_ne hq_lt_max hle_q).symm.trans hp_C₀_eq
+  have hd_span:d_P∈Ideal.span ({kZy S P C₀}:Set P.1):=hq_C₀ ▸ hd_q
+  rw[←k8z S P C₀ hP] at hd_span
   exact hd_ne0 (Ideal.Quotient.eq_zero_iff_mem.mpr hd_span)
- have hlen_ne_top:Module.length P.1 (P.1 ⧸ Ideal.span ({localEq S P C₀,d_P}:Set P.1))≠ ⊤ :=
-  LocalSurface2D7000.length_quotient_span_pair_ne_top (localEq_ne_zero S P C₀) hcop
+ have hlen_ne_top:Module.length P.1 (P.1 ⧸ Ideal.span ({kZy S P C₀,d_P}:Set P.1))≠ ⊤ :=
+  k4t.k4G (k8x S P C₀) hcop
  have hsurj_P:Function.Surjective (algebraMap C (IsLocalRing.ResidueField P.1)):=by
   intro y
   obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective y
   refine⟨P.ev x, ?_⟩
   apply Ideal.Quotient.eq.mpr
-  have hsub:=ProjModel.ClosedPt.sub_ev_mem_maximalIdeal P x
+  have hsub:=ProjModel.k6E.k72 P x
   have hneg:algebraMap C P.1 (P.ev x)-x= - (x-algebraMap C P.1 (P.ev x)):=by ring
   rw[hneg];exact neg_mem hsub
- exact finiteDimensional_of_length_ne_top hsurj_P hlen_ne_top
-private lemma finiteDimensional_subalgQuot_of_span_and_conductor
-  (S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
+ exact ldA hsurj_P hlen_ne_top
+private lemma ldC
+  (S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀)
   {A_P Ã_P:Subalgebra C (IsLocalRing.ResidueField C₀.1)}
-  (hle:A_P≤Ã_P)(hA:A_P=curveLocalRing S C₀ P hP)
+  (hle:A_P≤Ã_P)(hA:A_P=ldf S C₀ P hP)
   {ι:Type*} [Fintype ι](g:ι→Ã_P)
   (hspan:∀z:Ã_P, ∃c:ι→ A_P,z.1= ∑i,(c i).1*(g i).1)
   (d_P:P.1)(hd_ne0:IsLocalRing.residue C₀.1 ⟨d_P.1,hP d_P.2⟩≠0)
   (hcond:∀i,IsLocalRing.residue C₀.1 ⟨d_P.1,hP d_P.2⟩*(g i).1∈A_P):
-  FiniteDimensional C (subalgQuot A_P Ã_P hle):=by
- have:FiniteDimensional C (P.1 ⧸ Ideal.span ({localEq S P C₀,d_P}:Set P.1)):=
-  finiteDimensional_quot_localEq_pair S C₀ P hP d_P hd_ne0
- let J_P:Ideal P.1:=Ideal.span ({localEq S P C₀,d_P}:Set P.1)
+  FiniteDimensional C (ldU A_P Ã_P hle):=by
+ have:FiniteDimensional C (P.1 ⧸ Ideal.span ({kZy S P C₀,d_P}:Set P.1)):=
+  ldB S C₀ P hP d_P hd_ne0
+ let J_P:Ideal P.1:=Ideal.span ({kZy S P C₀,d_P}:Set P.1)
  let Q_P:=P.1 ⧸ J_P
  let S_AP:Submodule C Ã_P:=LinearMap.range (Subalgebra.inclusion hle).toLinearMap
  have hJ_kill:∀(i:ι) (r:P.1),r∈J_P →
    IsLocalRing.residue C₀.1 ⟨r.1,hP r.2⟩*(g i).1∈A_P:=fun i r hr=>
-  hA.symm ▸ residue_mul_mem_of_mem_span_localEq S C₀ P hP d_P (g i).1 (hA ▸ hcond i) r hr
- let mul_g:ι→ P.1 →ₗ[C] subalgQuot A_P Ã_P hle:=fun i=>curveNormMulMap S C₀ P hP hle hA (g i)
- let comp_g:ι→Q_P →ₗ[C] subalgQuot A_P Ã_P hle:=fun i=>
+  hA.symm ▸ ldR S C₀ P hP d_P (g i).1 (hA ▸ hcond i) r hr
+ let mul_g:ι→ P.1 →ₗ[C] ldU A_P Ã_P hle:=fun i=>ldi S C₀ P hP hle hA (g i)
+ let comp_g:ι→Q_P →ₗ[C] ldU A_P Ã_P hle:=fun i=>
   Submodule.liftQ (J_P.restrictScalars C) (mul_g i) (fun r hr=>
    LinearMap.mem_ker.mpr ((Submodule.Quotient.mk_eq_zero S_AP).mpr ⟨⟨_,hJ_kill i r hr⟩,Subtype.ext rfl⟩))
- let Φ:(ι→Q_P) →ₗ[C] subalgQuot A_P Ã_P hle:=
+ let Φ:(ι→Q_P) →ₗ[C] ldU A_P Ã_P hle:=
   { toFun:=fun v=> ∑i,comp_g i (v i)
     map_add':=fun v₁ v₂=>by simp only[Pi.add_apply,map_add,Finset.sum_add_distrib]
     map_smul':=fun c v=>by simp only[Pi.smul_apply,map_smul,RingHom.id_apply,Finset.smul_sum] }
@@ -1177,31 +1177,31 @@ private lemma finiteDimensional_subalgQuot_of_span_and_conductor
   rw[show(∑i:ι,(⟨(c i).1*(g i).1,_⟩:Ã_P)).1= ∑i:ι,(c i).1*(g i).1 from
    map_sum Ã_P.val _ _,hc]
  exact Module.Finite.of_surjective Φ hΦ_surj
-lemma finiteDimensional_curveNorm_quot(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀):
-  FiniteDimensional C (subalgQuot (curveLocalRing S C₀ P hP) (curveNormRing S C₀ P hP)
-   (curveLocalRing_le_curveNormRing S C₀ P hP)):=by
+lemma ldz(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀):
+  FiniteDimensional C (ldU (ldf S C₀ P hP) (ldj S C₀ P hP)
+   (ldh S C₀ P hP)):=by
  classical
  let L:=IsLocalRing.ResidueField C₀.1
- let A_P:=curveLocalRing S C₀ P hP
- let Ã_P:=curveNormRing S C₀ P hP
+ let A_P:=ldf S C₀ P hP
+ let Ã_P:=ldj S C₀ P hP
  obtain⟨j,m_raw,hm_raw,hP_raw⟩:=P.2
- have hj:S.affineChart j≤P.1:=
-  hP_raw.symm ▸ @le_locSubalgebra C K _ _ _ (S.affineChart j) m_raw hm_raw.isPrime
- let R_j:=curveChartRing S C₀ j (hj.trans hP)
- obtain⟨hfin_Rj,d_R,hd_ne0,hd_cond⟩:=curveChartRing_exists_conductor S C₀ j (hj.trans hP)
- obtain⟨n,hn_max,hAP_eq,_⟩:=curveLocalRing_eq_locSubalgebra S C₀ P hP j hj
+ have hj:S.k6K j≤P.1:=
+  hP_raw.symm ▸ @k7z C K _ _ _ (S.k6K j) m_raw hm_raw.isPrime
+ let R_j:=ldd S C₀ j (hj.trans hP)
+ obtain⟨hfin_Rj,d_R,hd_ne0,hd_cond⟩:=lde S C₀ j (hj.trans hP)
+ obtain⟨n,hn_max,hAP_eq,_⟩:=ldg S C₀ P hP j hj
  have hRj_le_AP:R_j≤A_P:=by
-  rw[show A_P= @locSubalgebra C L _ _ _ R_j n hn_max.isPrime from hAP_eq]
-  exact @le_locSubalgebra C L _ _ _ R_j n hn_max.isPrime
+  rw[show A_P= @k7A C L _ _ _ R_j n hn_max.isPrime from hAP_eq]
+  exact @k7z C L _ _ _ R_j n hn_max.isPrime
  obtain⟨G,hG⟩:=Module.Finite.fg_top (R:=R_j) (M:=integralClosure R_j L)
  have hG_le:∀g:integralClosure R_j L,g.1∈Ã_P:=fun g=>by
   obtain⟨p,hp_mon,hp_eval⟩:=g.2
   let ι:R_j →+* A_P:=(Subalgebra.inclusion hRj_le_AP).toRingHom
   exact⟨p.map ι,hp_mon.map ι,by rw[Polynomial.eval₂_map];exact hp_eval⟩
  have hÃ_span:∀z:Ã_P, ∃c:G→ A_P,z.1= ∑g∈G.attach,(c g).1*g.1.1:=fun z=>by
-  have hz_loc:IsIntegral (@locSubalgebra C L _ _ _ R_j n hn_max.isPrime) z.1:=hAP_eq ▸ z.2
-  obtain⟨s,hs_not,hsz⟩:= @exists_notMem_mul_mem_integralClosure C L _ _ _ R_j n hn_max.isPrime z.1 hz_loc
+  have hz_loc:IsIntegral (@k7A C L _ _ _ R_j n hn_max.isPrime) z.1:=hAP_eq ▸ z.2
+  obtain⟨s,hs_not,hsz⟩:= @lds C L _ _ _ R_j n hn_max.isPrime z.1 hz_loc
   have hmem:(⟨s.1*z.1,hsz⟩:integralClosure R_j L)∈Submodule.span R_j (G:Set (integralClosure R_j L)):=
    hG.symm ▸ Submodule.mem_top
   have hsz_span:∃f:G→R_j,(⟨s.1*z.1,hsz⟩:integralClosure R_j L).1 =
@@ -1227,7 +1227,7 @@ lemma finiteDimensional_curveNorm_quot(S:SmoothProjSurface C K)(C₀:S.toProjMod
      refine Finset.sum_congr rfl fun g _=>by change _=(r.1*(fx g).1)*g.1.1;ring
   obtain⟨f,hval⟩:=hsz_span
   have hs_inv_AP:s.1⁻¹∈A_P:=by
-   rw[show A_P= @locSubalgebra C L _ _ _ R_j n hn_max.isPrime from hAP_eq]
+   rw[show A_P= @k7A C L _ _ _ R_j n hn_max.isPrime from hAP_eq]
    exact⟨1,s,hs_not,by simp[one_div]⟩
   have hs0:s.1≠0:=fun h0=>hs_not (by have:s=0:=Subtype.ext h0;rw[this];exact n.zero_mem)
   refine⟨fun g=>⟨(f g).1*s.1⁻¹,A_P.mul_mem (hRj_le_AP (f g).2) hs_inv_AP⟩, ?_⟩
@@ -1245,35 +1245,35 @@ lemma finiteDimensional_curveNorm_quot(S:SmoothProjSurface C K)(C₀:S.toProjMod
  obtain⟨d_chart,hd_chart⟩:=d_R.2
  let d_P:P.1:=⟨d_chart.1,hj d_chart.2⟩
  have hdP_res:IsLocalRing.residue C₀.1 ⟨d_P.1,hP d_P.2⟩=d_R.1:=hd_chart
- exact finiteDimensional_subalgQuot_of_span_and_conductor S C₀ P hP
-  (curveLocalRing_le_curveNormRing S C₀ P hP) rfl
+ exact ldC S C₀ P hP
+  (ldh S C₀ P hP) rfl
   (fun g:G=>(⟨g.1.1,hG_le g.1⟩:Ã_P))
   (fun z=>by
    obtain⟨c,hc⟩:=hÃ_span z
    exact⟨c,hc.trans (by rw[Finset.sum_coe_sort_eq_attach])⟩)
   d_P (by rw[hdP_res];exact fun h0=>hd_ne0 (Subtype.ext h0))
   (fun g=>by rw[hdP_res];exact hRj_le_AP (hd_cond g.1))
-lemma deltaLocal_eq_zero_of_multAt_one(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
-  (hm1:multAt P.1 (localEq S P C₀)=1):
-  deltaLocal S C₀ P hP=0:=by
+lemma ldo(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀)
+  (hm1:k9H P.1 (kZy S P C₀)=1):
+  ldk S C₀ P hP=0:=by
  let L:=IsLocalRing.ResidueField C₀.1
- let A_P:=curveLocalRing S C₀ P hP
- let Ã_P:=curveNormRing S C₀ P hP
- obtain⟨v_p,hmax⟩:=exists_regular_params_of_multAt_one hm1
- let I_P:Ideal P.1:=Ideal.span ({localEq S P C₀}:Set P.1)
+ let A_P:=ldf S C₀ P hP
+ let Ã_P:=ldj S C₀ P hP
+ obtain⟨v_p,hmax⟩:=lcJ hm1
+ let I_P:Ideal P.1:=Ideal.span ({kZy S P C₀}:Set P.1)
  let f_alg:P.1 →ₐ[C] L:=(Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hP)
  have hker:RingHom.ker f_alg.toRingHom=I_P:=by
   ext x
-  change Ideal.Quotient.mk (maximalIdeal C₀.1) ⟨x.1,hP x.2⟩=0↔x∈Ideal.span ({localEq S P C₀}:Set P.1)
+  change Ideal.Quotient.mk (maximalIdeal C₀.1) ⟨x.1,hP x.2⟩=0↔x∈Ideal.span ({kZy S P C₀}:Set P.1)
   rw[Ideal.Quotient.eq_zero_iff_mem]
   change x∈(maximalIdeal C₀.1).comap (Subalgebra.inclusion hP).toRingHom↔_
-  rw[localEq_span_of_onDiv S P C₀ hP]
+  rw[k8z S P C₀ hP]
  have hdom_Q:IsDomain (P.1 ⧸ I_P):=by
   have:I_P.IsPrime:=by
-   change (Ideal.span ({localEq S P C₀}:Set P.1)).IsPrime
-   rw[←localEq_span_of_onDiv S P C₀ hP]
-   exact(primeDiv_comap_height_one S P C₀ hP).1
+   change (Ideal.span ({kZy S P C₀}:Set P.1)).IsPrime
+   rw[←k8z S P C₀ hP]
+   exact(k8H S P C₀ hP).1
   exact Ideal.Quotient.isDomain I_P
  let eA:(P.1 ⧸ I_P) ≃ₐ[C] A_P:=
   AlgEquiv.ofBijective
@@ -1285,17 +1285,17 @@ lemma deltaLocal_eq_zero_of_multAt_one(S:SmoothProjSurface C K)(C₀:S.toProjMod
      rw[map_sub,sub_eq_zero];exact congr_arg Subtype.val hxy)),
     fun ⟨y,a,ha⟩=>⟨Ideal.Quotient.mk I_P a,Subtype.ext ha⟩⟩
  have hdvr_Q:IsDiscreteValuationRing (P.1 ⧸ I_P):=
-  (IsSmoothLocal2D.regular_params_of_maximalIdeal_eq_span_pair hmax).2.2.2.2
- have:IsDiscreteValuationRing A_P:=IsSmoothLocal2D.dvr_of_ringEquiv eA.toRingEquiv
+  (k4s.k4P hmax).2.2.2.2
+ have:IsDiscreteValuationRing A_P:=k4s.k4u eA.toRingEquiv
  have:IsFractionRing A_P L:=by
   refine⟨⟨fun s=>isUnit_iff_ne_zero.mpr (fun h0=>nonZeroDivisors.ne_zero s.2 (Subtype.ext h0)),
    fun z=> ?_,fun h=>⟨1,by simp[Subtype.ext h]⟩⟩⟩
   obtain⟨x,rfl⟩:=Ideal.Quotient.mk_surjective z
   obtain⟨j,m,hm,hP_loc⟩:=P.2
-  have hj:S.affineChart j≤P.1:=hP_loc.symm ▸ @le_locSubalgebra C K _ _ _ (S.affineChart j) m hm.isPrime
-  obtain⟨_,_,_,hC₀_loc⟩:=C₀.eq_locSubalgebra_of_le j (hj.trans hP)
+  have hj:S.k6K j≤P.1:=hP_loc.symm ▸ @k7z C K _ _ _ (S.k6K j) m hm.isPrime
+  obtain⟨_,_,_,hC₀_loc⟩:=C₀.k7a j (hj.trans hP)
   set p_j:=(maximalIdeal C₀.1).comap (Subalgebra.inclusion (hj.trans hP)).toRingHom
-  have hx_loc:x.1∈locSubalgebra (S.affineChart j) p_j:=hC₀_loc ▸ x.2
+  have hx_loc:x.1∈k7A (S.k6K j) p_j:=hC₀_loc ▸ x.2
   obtain⟨a,s,hs,hxe⟩:=hx_loc
   have hs_ne0:IsLocalRing.residue C₀.1 ⟨s.1,(hj.trans hP) s.2⟩≠0:=
    fun h0=>hs (show(⟨s.1,(hj.trans hP) s.2⟩:C₀.1)∈maximalIdeal C₀.1 from Ideal.Quotient.eq_zero_iff_mem.mp h0)
@@ -1308,75 +1308,75 @@ lemma deltaLocal_eq_zero_of_multAt_one(S:SmoothProjSurface C K)(C₀:S.toProjMod
   have hs0:s.1≠0:=fun h0=>hs (by have:s=0:=Subtype.ext h0;rw[this];exact p_j.zero_mem)
   change x.1*s.1=a.1;rw[hxe,div_mul_cancel₀ _ hs0]
  have hÃ_eq:Ã_P=A_P:=by
-  apply le_antisymm _ (curveLocalRing_le_curveNormRing S C₀ P hP)
+  apply le_antisymm _ (ldh S C₀ P hP)
   intro z hz
   obtain⟨a,ha⟩:=(IsIntegrallyClosed.isIntegral_iff (R:=A_P) (K:=L)).mp hz
   have ha1:a.1=z:=ha
   exact ha1 ▸ a.2
- have:Subsingleton (subalgQuot A_P Ã_P (curveLocalRing_le_curveNormRing S C₀ P hP)):=by
+ have:Subsingleton (ldU A_P Ã_P (ldh S C₀ P hP)):=by
   rw[Submodule.Quotient.subsingleton_iff]
   rw[eq_top_iff];intro x _
   exact⟨⟨x.1,hÃ_eq ▸ x.2⟩,Subtype.ext rfl⟩
  exact Module.finrank_zero_of_subsingleton
-theorem finite_singular_pts(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv):
-  Set.Finite { P:S.toProjModel.ClosedPt | ∃hP:P.onDiv C₀,deltaLocal S C₀ P hP≠0 }:=by
+theorem ldD(S:k6J C K)(C₀:S.toProjModel.gfg):
+  Set.Finite { P:S.toProjModel.k6E | ∃hP:P.k7O C₀,ldk S C₀ P hP≠0 }:=by
  classical
- let charts:Finset (Fin (S.numCoords+1)):=Finset.univ.filter fun j=>S.affineChart j≤C₀.1
- have hchart_fin:∀j:Fin (S.numCoords+1),S.affineChart j≤C₀.1 →
-   Set.Finite { P:S.toProjModel.ClosedPt |
-    S.affineChart j≤P.1∧ ∃hP:P.onDiv C₀,deltaLocal S C₀ P hP≠0 }:=fun j hj=>by
-  obtain⟨_,d_R,hd_ne0,hd_cond⟩:=curveChartRing_exists_conductor S C₀ j hj
+ let fEf:Finset (Fin (S.k7N+1)):=Finset.univ.filter fun j=>S.k6K j≤C₀.1
+ have hchart_fin:∀j:Fin (S.k7N+1),S.k6K j≤C₀.1 →
+   Set.Finite { P:S.toProjModel.k6E |
+    S.k6K j≤P.1∧ ∃hP:P.k7O C₀,ldk S C₀ P hP≠0 }:=fun j hj=>by
+  obtain⟨_,d_R,hd_ne0,hd_cond⟩:=lde S C₀ j hj
   obtain⟨f_j,hfj⟩:=d_R.2
   have hfj_ne0:f_j.1≠0:=fun h0=>hd_ne0 (Subtype.ext (by
    have h1:f_j=0:=Subtype.ext h0
    rw[←hfj,h1,map_zero];rfl))
-  have hfj_ord_C₀:S.ordVal C₀ f_j.1=0:=by
-   refine(dvrOrd_eq_zero_iff_unit C₀.1 hfj_ne0).mpr ⟨hj f_j.2, ?_⟩
+  have hfj_ord_C₀:S.k7P C₀ f_j.1=0:=by
+   refine(k61 C₀.1 hfj_ne0).mpr ⟨hj f_j.2, ?_⟩
    by_contra hnu
    exact hd_ne0 (Subtype.ext (hfj.symm.trans (Ideal.Quotient.eq_zero_iff_mem.mpr
     ((IsLocalRing.mem_maximalIdeal _).mpr hnu))))
-  let S_bad:Set S.toProjModel.ClosedPt:=
-   ⋃ D∈(S.principalDiv f_j.1).support,{ P:S.toProjModel.ClosedPt | P.onDiv D∧P.onDiv C₀ }
+  let S_bad:Set S.toProjModel.k6E:=
+   ⋃ D∈(S.k3D f_j.1).support,{ P:S.toProjModel.k6E | P.k7O D∧P.k7O C₀ }
   have hS_bad_fin:S_bad.Finite:=
-   (S.principalDiv f_j.1).support.finite_toSet.biUnion fun D hD=>by
+   (S.k3D f_j.1).support.finite_toSet.biUnion fun D hD=>by
     have hDC₀:D≠C₀:=fun hEq=>by
-     have h0:S.principalDiv f_j.1 D≠0:=Finsupp.mem_support_iff.mp hD
-     rw[S.principalDiv_apply hfj_ne0,hEq,hfj_ord_C₀] at h0;exact h0 rfl
-    exact finite_common_closedPt S hDC₀
+     have h0:S.k3D f_j.1 D≠0:=Finsupp.mem_support_iff.mp hD
+     rw[S.k3E hfj_ne0,hEq,hfj_ord_C₀] at h0;exact h0 rfl
+    exact lap S hDC₀
   refine hS_bad_fin.subset ?_
   rintro P ⟨hjP,hP,hdelta_ne0⟩
   have hfj_mP:(⟨f_j.1,hjP f_j.2⟩:P.1)∈maximalIdeal P.1:=by
    by_contra hnot
-   obtain⟨n,hn_max,hAP_eq,hiff⟩:=curveLocalRing_eq_locSubalgebra S C₀ P hP j hjP
+   obtain⟨n,hn_max,hAP_eq,hiff⟩:=ldg S C₀ P hP j hjP
    have hd_not_n:d_R∉n:=by
     intro hdn
     have h1:d_R=⟨(Ideal.Quotient.mkₐ C (maximalIdeal C₀.1) ⟨f_j.1,hj f_j.2⟩),⟨f_j,rfl⟩⟩:=
      Subtype.ext hfj.symm
     rw[h1] at hdn
     exact hnot ((hiff f_j).mp hdn)
-   have hÃ_eq:curveNormRing S C₀ P hP=curveLocalRing S C₀ P hP:=by
-    apply le_antisymm _ (curveLocalRing_le_curveNormRing S C₀ P hP)
+   have hÃ_eq:ldj S C₀ P hP=ldf S C₀ P hP:=by
+    apply le_antisymm _ (ldh S C₀ P hP)
     intro z hz
-    have hz_loc:IsIntegral (@locSubalgebra C (IsLocalRing.ResidueField C₀.1) _ _ _
-      (curveChartRing S C₀ j hj) n hn_max.isPrime) z:=hAP_eq ▸ hz
-    obtain⟨s,hs_not,hsz⟩:= @exists_notMem_mul_mem_integralClosure C
-     (IsLocalRing.ResidueField C₀.1) _ _ _ (curveChartRing S C₀ j hj) n hn_max.isPrime z hz_loc
-    have hdsz:d_R.1*(s.1*z)∈curveChartRing S C₀ j hj:=hd_cond ⟨s.1*z,hsz⟩
+    have hz_loc:IsIntegral (@k7A C (IsLocalRing.ResidueField C₀.1) _ _ _
+      (ldd S C₀ j hj) n hn_max.isPrime) z:=hAP_eq ▸ hz
+    obtain⟨s,hs_not,hsz⟩:= @lds C
+     (IsLocalRing.ResidueField C₀.1) _ _ _ (ldd S C₀ j hj) n hn_max.isPrime z hz_loc
+    have hdsz:d_R.1*(s.1*z)∈ldd S C₀ j hj:=hd_cond ⟨s.1*z,hsz⟩
     have hds_not_n:d_R*s∉n:=fun h=>
      (hn_max.isPrime.mem_or_mem h).elim hd_not_n hs_not
     have hd0:d_R.1≠0:=fun h0=>hd_ne0 (Subtype.ext h0)
     have hs0:s.1≠0:=fun h0=>hs_not (by have:s=0:=Subtype.ext h0;rw[this];exact n.zero_mem)
     exact hAP_eq.symm ▸ ⟨⟨d_R.1*(s.1*z),hdsz⟩,d_R*s,hds_not_n,by
      change z=(d_R.1*(s.1*z))/(d_R.1*s.1);field_simp [hd0,hs0]⟩
-   have:Subsingleton (subalgQuot (curveLocalRing S C₀ P hP) (curveNormRing S C₀ P hP)
-     (curveLocalRing_le_curveNormRing S C₀ P hP)):=by
+   have:Subsingleton (ldU (ldf S C₀ P hP) (ldj S C₀ P hP)
+     (ldh S C₀ P hP)):=by
     rw[Submodule.Quotient.subsingleton_iff,eq_top_iff]
     intro x _;exact⟨⟨x.1,hÃ_eq ▸ x.2⟩,Subtype.ext rfl⟩
    exact hdelta_ne0 Module.finrank_zero_of_subsingleton
   have hnu:¬ IsUnit (⟨f_j.1,hjP f_j.2⟩:P.1):=(IsLocalRing.mem_maximalIdeal _).mp hfj_mP
   have hne0_P:(⟨f_j.1,hjP f_j.2⟩:P.1)≠0:=fun h0=>hfj_ne0 (congr_arg Subtype.val h0)
-  obtain⟨D,hPD,hordD⟩:∃D:S.toProjModel.PrimeDiv,P.onDiv D∧0<S.ordVal D f_j.1:=by
-   have:UniqueFactorizationMonoid P.1:=IsSmoothLocal2D.ufd_of_smoothLocal2D
+  obtain⟨D,hPD,hordD⟩:∃D:S.toProjModel.gfg,P.k7O D∧0<S.k7P D f_j.1:=by
+   have:UniqueFactorizationMonoid P.1:=k4s.k4T
    obtain⟨g,hg_irr,hg_dvd⟩:=WfDvdMonoid.exists_irreducible_factor hnu hne0_P
    have hg_prime:Prime g:=UniqueFactorizationMonoid.irreducible_iff_prime.mp hg_irr
    let q:Ideal P.1:=Ideal.span ({g}:Set P.1)
@@ -1384,12 +1384,12 @@ theorem finite_singular_pts(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv
    have hq_ne0:q≠ ⊥ := fun hbot=>hg_prime.ne_zero (Ideal.span_singleton_eq_bot.mp hbot)
    have hq_ne_max:q≠maximalIdeal P.1:=by
     intro hEq
-    obtain⟨u,v,_,hmax_uv,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=P.1)
-    have hu_mem:u∈Ideal.span ({g}:Set P.1):=
+    obtain⟨u,v,_,hmax_uv,_,_⟩:=k4s.k4w (R:=P.1)
+    have k8s:u∈Ideal.span ({g}:Set P.1):=
      show u∈q from hEq.symm ▸ (hmax_uv.symm ▸ Ideal.subset_span (Set.mem_insert _ _))
     have hv_mem:v∈Ideal.span ({g}:Set P.1):=
      show v∈q from hEq.symm ▸ (hmax_uv.symm ▸ Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
-    obtain⟨a,ha⟩:=Ideal.mem_span_singleton.mp hu_mem
+    obtain⟨a,ha⟩:=Ideal.mem_span_singleton.mp k8s
     obtain⟨b,hb⟩:=Ideal.mem_span_singleton.mp hv_mem
     have hg_m:g∈maximalIdeal P.1:=hEq ▸ Ideal.subset_span rfl
     have hdeg1:g∈Ideal.span ({u,v}:Set P.1):=hmax_uv ▸ hg_m
@@ -1412,13 +1412,13 @@ theorem finite_singular_pts(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv
     · have hv_u:(b*(ua⁻¹:P.1ˣ).1)*u+(-1)*v=0:=by
        have hgu:g=u*(ua⁻¹:P.1ˣ).1:=by rw[ha, ←hua,mul_assoc,Units.mul_inv,mul_one]
        rw[hb,hgu];ring
-      exact linear_combo_notMem_sq hmax_uv (Or.inr fun h=>h1_not_m (by simpa using neg_mem h))
+      exact ldK hmax_uv (Or.inr fun h=>h1_not_m (by simpa using neg_mem h))
        (hv_u ▸ zero_mem _)
     · have hu_v:1*u+(-(a*(ub⁻¹:P.1ˣ).1))*v=0:=by
        have hgv:g=v*(ub⁻¹:P.1ˣ).1:=by rw[hb, ←hub,mul_assoc,Units.mul_inv,mul_one]
        rw[ha,hgv];ring
-      exact linear_combo_notMem_sq hmax_uv (Or.inl h1_not_m) (hu_v ▸ zero_mem _)
-   obtain⟨D,hPD,hD_loc⟩:= @primeDiv_of_height_one_prime_at_closedPt C K _ _ _ _ S P q hq_prime hq_ne0 hq_ne_max
+      exact ldK hmax_uv (Or.inl h1_not_m) (hu_v ▸ zero_mem _)
+   obtain⟨D,hPD,hD_loc⟩:= @k8I C K _ _ _ _ S P q hq_prime hq_ne0 hq_ne_max
    have hfj_q:(⟨f_j.1,hjP f_j.2⟩:P.1)∈q:=Ideal.mem_span_singleton.mpr hg_dvd
    have hfj_mD:(⟨f_j.1,hPD (hjP f_j.2)⟩:D.1)∈maximalIdeal D.1:=by
     rw[IsLocalRing.mem_maximalIdeal,mem_nonunits_iff]
@@ -1431,7 +1431,7 @@ theorem finite_singular_pts(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv
      have h2:f_j.1⁻¹=(uD⁻¹:D.1ˣ).1.1:=by
       apply mul_left_cancel₀ hfj_ne0;rw[mul_inv_cancel₀ hfj_ne0,h1]
      exact h2 ▸ (uD⁻¹:D.1ˣ).1.2
-    have hinv_loc:f_j.1⁻¹∈ @locSubalgebra C K _ _ _ P.1 q hq_prime:=hD_loc ▸ hinv_D
+    have hinv_loc:f_j.1⁻¹∈ @k7A C K _ _ _ P.1 q hq_prime:=hD_loc ▸ hinv_D
     obtain⟨a,s,hs,heq⟩:=hinv_loc
     have hs0:s.1≠0:=fun h0=>hs (by have:s=0:=Subtype.ext h0;rw[this];exact q.zero_mem)
     have hmul:s=⟨f_j.1,hjP f_j.2⟩*a:=Subtype.ext (by
@@ -1442,37 +1442,37 @@ theorem finite_singular_pts(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv
      rw[mul_assoc,div_mul_cancel₀ _ hs0,one_mul] at h2
      exact h2.symm)
     exact hs (hmul ▸ q.mul_mem_right a hfj_q)
-   exact⟨D,hPD,(dvrOrd_pos_iff D.1 hfj_ne0).mpr ⟨hPD (hjP f_j.2),hfj_mD⟩⟩
+   exact⟨D,hPD,(k67 D.1 hfj_ne0).mpr ⟨hPD (hjP f_j.2),hfj_mD⟩⟩
   refine Set.mem_iUnion₂.mpr ⟨D, ?_,hPD,hP⟩
-  rw[Finsupp.mem_support_iff,S.principalDiv_apply hfj_ne0]
+  rw[Finsupp.mem_support_iff,S.k3E hfj_ne0]
   omega
- have hunion:{ P:S.toProjModel.ClosedPt | ∃hP:P.onDiv C₀,deltaLocal S C₀ P hP≠0 } ⊆
-   ⋃ j∈charts,{ P:S.toProjModel.ClosedPt | S.affineChart j≤P.1∧ ∃hP:P.onDiv C₀,deltaLocal S C₀ P hP≠0 }:=by
+ have hunion:{ P:S.toProjModel.k6E | ∃hP:P.k7O C₀,ldk S C₀ P hP≠0 } ⊆
+   ⋃ j∈fEf,{ P:S.toProjModel.k6E | S.k6K j≤P.1∧ ∃hP:P.k7O C₀,ldk S C₀ P hP≠0 }:=by
   rintro P ⟨hP,hdelta⟩
   obtain⟨j,m,hm,hP_loc⟩:=P.2
-  have hjP:S.affineChart j≤P.1:=hP_loc.symm ▸ @le_locSubalgebra C K _ _ _ (S.affineChart j) m hm.isPrime
+  have hjP:S.k6K j≤P.1:=hP_loc.symm ▸ @k7z C K _ _ _ (S.k6K j) m hm.isPrime
   exact Set.mem_iUnion₂.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ j,hjP.trans hP⟩,hjP,hP,hdelta⟩
- exact(charts.finite_toSet.biUnion fun j hj=>hchart_fin j (Finset.mem_filter.mp hj).2).subset hunion
-noncomputable def totalDelta(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv):ℕ:=by
+ exact(fEf.finite_toSet.biUnion fun j hj=>hchart_fin j (Finset.mem_filter.mp hj).2).subset hunion
+noncomputable def ldZ(S:k6J C K)(C₀:S.toProjModel.gfg):ℕ:=by
  classical
- exact ∑P∈(finite_singular_pts S C₀).toFinset,
-  if hP:P.onDiv C₀ then deltaLocal S C₀ P hP else 0
-lemma totalDelta_eq_sum_of_subset(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (T:Finset S.toProjModel.ClosedPt)
-  (hT:∀P:S.toProjModel.ClosedPt,(hP:P.onDiv C₀)→deltaLocal S C₀ P hP≠0→ P∈T):
-  letI:=Classical.decPred fun P:S.toProjModel.ClosedPt=>P.onDiv C₀
-  totalDelta S C₀= ∑P∈T,if hP:P.onDiv C₀ then deltaLocal S C₀ P hP else 0:=by
+ exact ∑P∈(ldD S C₀).toFinset,
+  if hP:P.k7O C₀ then ldk S C₀ P hP else 0
+lemma ld1(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (T:Finset S.toProjModel.k6E)
+  (hT:∀P:S.toProjModel.k6E,(hP:P.k7O C₀)→ldk S C₀ P hP≠0→ P∈T):
+  letI:=Classical.decPred fun P:S.toProjModel.k6E=>P.k7O C₀
+  ldZ S C₀= ∑P∈T,if hP:P.k7O C₀ then ldk S C₀ P hP else 0:=by
  classical
- unfold totalDelta
- have hsub:(finite_singular_pts S C₀).toFinset⊆T:=fun P hP=>by
-  obtain⟨hPon,hd⟩:=(finite_singular_pts S C₀).mem_toFinset.mp hP
+ unfold ldZ
+ have hsub:(ldD S C₀).toFinset⊆T:=fun P hP=>by
+  obtain⟨hPon,hd⟩:=(ldD S C₀).mem_toFinset.mp hP
   exact hT P hPon hd
  refine Finset.sum_subset hsub fun P _ hnot=> ?_
  split_ifs with hPon
  · by_contra hne0
-   exact hnot ((finite_singular_pts S C₀).mem_toFinset.mpr ⟨hPon,hne0⟩)
+   exact hnot ((ldD S C₀).mem_toFinset.mpr ⟨hPon,hne0⟩)
  · rfl
-private lemma exists_eval_ne_zero_of_isAlgClosed{G:Polynomial C}(hG:G≠0):
+private lemma ldr{G:Polynomial C}(hG:G≠0):
   ∃α:C,G.eval α≠0:=by
  classical
  let R:Finset C:=G.roots.toFinset
@@ -1505,31 +1505,31 @@ private lemma exists_eval_ne_zero_of_isAlgClosed{G:Polynomial C}(hG:G≠0):
     rw[Polynomial.eval_add,Polynomial.eval_one,Polynomial.eval_prod,
      Finset.prod_eq_zero hαR (by simp),add_zero]
    exact one_ne_zero (hQα.symm.trans hα)
-private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
-  (P:S.toProjModel.ClosedPt){u:P.1}(hu:u≠0)(hm:1≤ multAt P.1 u):
-  let m:=multAt P.1 u
+private lemma ldx(S:k6J C K)
+  (P:S.toProjModel.k6E){u:P.1}(hu:u≠0)(hm:1≤k9H P.1 u):
+  let m:=k9H P.1 u
   ∃(x' y:P.1) (a₀:P.1) (g:Fin m→ P.1),
    maximalIdeal P.1=Ideal.span ({x',y}:Set P.1) ∧
    IsUnit a₀ ∧
    u=a₀*y^m + ∑j:Fin m,g j*x'^(j.1+1)*y^(m-1-j.1):=by
  dsimp only
- set m:=multAt P.1 u
- obtain⟨x,y,_,hmax,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=P.1)
+ set m:=k9H P.1 u
+ obtain⟨x,y,_,hmax,_,_⟩:=k4s.k4w (R:=P.1)
  have hmax_yx:maximalIdeal P.1=Ideal.span ({y,x}:Set P.1):=by rw[hmax,Set.pair_comm]
- have hu_mem:u∈Ideal.span ({y,x}:Set P.1)^m:=hmax_yx ▸ mem_pow_multAt hu
- obtain⟨f,hf_eq⟩:=(mem_pow_span_pair_iff_exists_homog y x m u).mp hu_mem
+ have k8s:u∈Ideal.span ({y,x}:Set P.1)^m:=hmax_yx ▸ k9C hu
+ obtain⟨f,hf_eq⟩:=(k9F y x m u).mp k8s
  have hex_i:∃i₀:Fin (m+1),P.ev (f i₀)≠0:=by
   by_contra hall
   push Not at hall
   have hfm:∀i:Fin (m+1),f i∈maximalIdeal P.1:=fun i=>
-   (ProjModel.ClosedPt.ev_eq_zero_iff P (f i)).mp (hall i)
+   (ProjModel.k6E.k7c P (f i)).mp (hall i)
   have hu_m1:u∈maximalIdeal P.1^(m+1):=by
    rw[hf_eq]
    refine Ideal.sum_mem _ fun i _=> ?_
    rw[pow_succ']
    have hterm:y^(m-i.1)*x^i.1∈maximalIdeal P.1^m:=by
     rw[hmax_yx]
-    exact(mem_pow_span_pair_iff_exists_homog y x m _).mpr
+    exact(k9F y x m _).mpr
      ⟨fun j=>if j=i then 1 else 0,by
       rw[Finset.sum_eq_single i]
       · simp
@@ -1537,7 +1537,7 @@ private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
       · intro h;exact absurd (Finset.mem_univ i) h⟩
    rw[mul_assoc]
    exact Ideal.mul_mem_mul (hfm i) hterm
-  exact notMem_pow_multAt_succ hu hu_m1
+  exact k9M hu hu_m1
  obtain⟨i₀,hi₀⟩:=hex_i
  let G:Polynomial C:= ∑i:Fin (m+1),Polynomial.C (P.ev (f i))*Polynomial.X^i.1
  have hG_ne0:G≠0:=fun h0=>hi₀ (by
@@ -1549,7 +1549,7 @@ private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
     change (Polynomial.C (P.ev (f j))*Polynomial.X^j.1).coeff i₀.1=0
     rw[Polynomial.coeff_C_mul_X_pow,ite_eq_right (fun h=>hji (Fin.ext h.symm))]
   · intro h;exact absurd (Finset.mem_univ i₀) h)
- obtain⟨α,hα⟩:=exists_eval_ne_zero_of_isAlgClosed hG_ne0
+ obtain⟨α,hα⟩:=ldr hG_ne0
  let x':P.1:=x-algebraMap C P.1 α*y
  have hmax':maximalIdeal P.1=Ideal.span ({x',y}:Set P.1):=by
   rw[hmax]
@@ -1567,7 +1567,7 @@ private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
  let a₀:P.1:= ∑i:Fin (m+1),f i*(algebraMap C P.1 α)^i.1
  have ha₀_unit:IsUnit a₀:=by
   by_contra hnu
-  have h0:P.ev a₀=0:=(ProjModel.ClosedPt.ev_eq_zero_iff P a₀).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hnu)
+  have h0:P.ev a₀=0:=(ProjModel.k6E.k7c P a₀).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hnu)
   have hev_eq:P.ev a₀=G.eval α:=by
    have hGeval:G.eval α=Polynomial.evalRingHom α G:=rfl
    rw[hGeval]
@@ -1611,7 +1611,7 @@ private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
     by_cases hi0:i.1=0
     · have hr0:r_fn i=0:=by
        have h1:=hr_eq i;rw[hi0,pow_zero,pow_zero] at h1
-       have hx'_ne0:x'≠0:=(param_left_multAt_one hmax').1
+       have hx'_ne0:x'≠0:=(ldO hmax').1
        have h2:x'*r_fn i=0:=by linear_combination -h1
        exact(mul_eq_zero.mp h2).resolve_left hx'_ne0
       rw[hr0,mul_zero,zero_mul];exact zero_mem _
@@ -1632,7 +1632,7 @@ private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
      _=f i*(algebraMap C P.1 α)^i.1*y^m+x'*(f i*r_fn i*y^(m-i.1)):=by
        rw[hpowy]
  obtain⟨w,hw_mem,hw_eq⟩:=hw_ex
- obtain⟨g_raw,hg_eq⟩:=(mem_pow_span_pair_iff_exists_homog y x' (m-1) w).mp hw_mem
+ obtain⟨g_raw,hg_eq⟩:=(k9F y x' (m-1) w).mp hw_mem
  let eFin:Fin m ≃ Fin (m-1+1):=finCongr (by omega)
  refine⟨x',y,a₀,fun j=>g_raw (eFin j),hmax',ha₀_unit, ?_⟩
  rw[hw_eq,hg_eq,Finset.mul_sum]
@@ -1641,68 +1641,68 @@ private lemma exists_transverse_regular_params(S:SmoothProjSurface C K)
  have hi_val:(eFin.symm i).1=i.1:=rfl
  simp only[Equiv.apply_symm_apply,hi_val,pow_succ]
  ring
-theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjModel.PrimeDiv)
-    (P : S.toProjModel.ClosedPt) (hP : P.onDiv C₀)
-    (hm2 : 2 ≤ multAt P.1 (localEq S P C₀)) :
-    let S' := blowupPoint S P
-    let C_st := strictTransform S' S (blowupPoint_dominates S P) C₀
-    let overP := (finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).toFinset
+theorem ldl (S : k6J C K) (C₀ : S.toProjModel.gfg)
+    (P : S.toProjModel.k6E) (hP : P.k7O C₀)
+    (hm2 : 2 ≤ k9H P.1 (kZy S P C₀)) :
+    let S' := k89 S P
+    let C_st := laa S' S (k9e S P) C₀
+    let overP := (lap S' (lbe S P C₀)).toFinset
     ∑ Q ∈ overP.attach,
-      deltaLocal S' C_st Q.1 ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1 <
-      deltaLocal S C₀ P hP := by
+      ldk S' C_st Q.1 ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1 <
+      ldk S C₀ P hP := by
   classical
   dsimp only
-  let S' := blowupPoint S P
-  let hdom := blowupPoint_dominates S P
-  let C_st := strictTransform S' S hdom C₀
-  let E := excDiv S P
+  let S' := k89 S P
+  let hdom := k9e S P
+  let C_st := laa S' S hdom C₀
+  let E := k9n S P
   let L := IsLocalRing.ResidueField C₀.1
-  let u : P.1 := localEq S P C₀
-  set m := multAt P.1 u
-  have hu_ne0 : u ≠ 0 := localEq_ne_zero S P C₀
-  have hu_val_ne0 : u.1 ≠ 0 := localEq_val_ne_zero S P C₀
-  have hu_ord : S.ordVal C₀ u.1 = 1 := ordVal_localEq_self S P C₀ hP
+  let u : P.1 := kZy S P C₀
+  set m := k9H P.1 u
+  have hu_ne0 : u ≠ 0 := k8x S P C₀
+  have hu_val_ne0 : u.1 ≠ 0 := k8A S P C₀
+  have hu_ord : S.k7P C₀ u.1 = 1 := k8G S P C₀ hP
   obtain ⟨x', y, a₀, g, hmax', ha₀_unit, hu_eq⟩ :=
-    exists_transverse_regular_params S P hu_ne0 (by omega)
+    ldx S P hu_ne0 (by omega)
   have h1_not_m : (1 : P.1) ∉ maximalIdeal P.1 := fun h1 =>
     (IsLocalRing.maximalIdeal.isMaximal P.1).ne_top (Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one)
-  have hx'_ne0 : x' ≠ 0 := (param_left_multAt_one hmax').1
+  have hx'_ne0 : x' ≠ 0 := (ldO hmax').1
   have hx'1_ne0 : x'.1 ≠ 0 := fun h => hx'_ne0 (Subtype.ext h)
-  have hy_ne0 : y ≠ 0 := (param_left_multAt_one (by rw [hmax', Set.pair_comm])).1
+  have hy_ne0 : y ≠ 0 := (ldO (by rw [hmax', Set.pair_comm])).1
   have hy1_ne0 : y.1 ≠ 0 := fun h => hy_ne0 (Subtype.ext h)
   have hx'_not_mC : (⟨x'.1, hP x'.2⟩ : C₀.1) ∉ maximalIdeal C₀.1 := by
     intro hx_mC
-    have hx_span : x' ∈ Ideal.span ({u} : Set P.1) := (localEq_span_of_onDiv S P C₀ hP).symm ▸ hx_mC
+    have hx_span : x' ∈ Ideal.span ({u} : Set P.1) := (k8z S P C₀ hP).symm ▸ hx_mC
     obtain ⟨r, hr⟩ := Ideal.mem_span_singleton.mp hx_span
     have hx_m2 : x' ∈ maximalIdeal P.1 ^ 2 := by
       have hu_m2 : u ∈ maximalIdeal P.1 ^ 2 :=
-        (Ideal.pow_le_pow_right hm2) (mem_pow_multAt hu_ne0)
+        (Ideal.pow_le_pow_right hm2) (k9C hu_ne0)
       rw [hr]; exact Ideal.mul_mem_right r _ hu_m2
-    exact linear_combo_notMem_sq hmax' (a := 1) (b := 0) (Or.inl h1_not_m) (by simpa using hx_m2)
+    exact ldK hmax' (a := 1) (b := 0) (Or.inl h1_not_m) (by simpa using hx_m2)
   have hx'_unit_C₀ : IsUnit (⟨x'.1, hP x'.2⟩ : C₀.1) := by
     by_contra hnu; exact hx'_not_mC ((IsLocalRing.mem_maximalIdeal _).mpr hnu)
-  have hx'_ord_C₀ : S.ordVal C₀ x'.1 = 0 :=
-    (dvrOrd_eq_zero_iff_unit C₀.1 hx'1_ne0).mpr ⟨hP x'.2, hx'_unit_C₀⟩
-  have hB_le_C₀ : blowupChartSubalg P x' y ≤ C₀.1 := by
-    unfold blowupChartSubalg
+  have hx'_ord_C₀ : S.k7P C₀ x'.1 = 0 :=
+    (k61 C₀.1 hx'1_ne0).mpr ⟨hP x'.2, hx'_unit_C₀⟩
+  have hB_le_C₀ : k84 P x' y ≤ C₀.1 := by
+    unfold k84
     rw [Algebra.adjoin_le_iff]
     rintro z (hzP | rfl)
     · exact hP hzP
-    · have hinv : x'.1⁻¹ ∈ C₀.1 := ((dvrOrd_eq_zero_iff_unit C₀.1 (inv_ne_zero hx'1_ne0)).mp
-        (by change S.ordVal C₀ x'.1⁻¹ = 0; rw [ordVal_inv S C₀ hx'1_ne0, hx'_ord_C₀, neg_zero])).1
+    · have hinv : x'.1⁻¹ ∈ C₀.1 := ((k61 C₀.1 (inv_ne_zero hx'1_ne0)).mp
+        (by change S.k7P C₀ x'.1⁻¹ = 0; rw [lcj S C₀ hx'1_ne0, hx'_ord_C₀, neg_zero])).1
       rw [div_eq_mul_inv]; exact C₀.1.mul_mem (hP y.2) hinv
-  let B := blowupChartSubalg P x' y
+  let B := k84 P x' y
   let t : K := y.1 / x'.1
-  have ht_B : t ∈ B := div_mem_blowupChartSubalg P x' y
+  have ht_B : t ∈ B := k9i P x' y
   have ht_C₀ : t ∈ C₀.1 := hB_le_C₀ ht_B
   let t_bar : L := IsLocalRing.residue C₀.1 ⟨t, ht_C₀⟩
-  let A_P := curveLocalRing S C₀ P hP
-  let Ã_P := curveNormRing S C₀ P hP
+  let A_P := ldf S C₀ P hP
+  let Ã_P := ldj S C₀ P hP
   let A' : Subalgebra C L :=
     ((Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hB_le_C₀)).range
   have hAP_le_A' : A_P ≤ A' := by
     rintro _ ⟨r, rfl⟩
-    exact ⟨⟨r.1, le_blowupChartSubalg P x' y r.2⟩, rfl⟩
+    exact ⟨⟨r.1, k9z P x' y r.2⟩, rfl⟩
   have ht_bar_int : t_bar ∈ Ã_P := by
     obtain ⟨ua₀, hua₀⟩ := ha₀_unit
     let c_AP : Fin m → A_P := fun j =>
@@ -1721,9 +1721,9 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
           (by exact_mod_cast (show m - 1 - j.1 < m by have := j.2; omega))
       exact (Polynomial.monic_X_pow m).add_of_left hdeg_sum
     refine ⟨q, hq_mon, ?_⟩
-    have hinv_xm : (x'.1 ^ m)⁻¹ ∈ C₀.1 := ((dvrOrd_eq_zero_iff_unit C₀.1 (inv_ne_zero (pow_ne_zero m hx'1_ne0))).mp
-      (by change S.ordVal C₀ (x'.1 ^ m)⁻¹ = 0
-          rw [ordVal_inv S C₀ (pow_ne_zero m hx'1_ne0), ordVal_pow S C₀ hx'1_ne0 m, hx'_ord_C₀]; simp)).1
+    have hinv_xm : (x'.1 ^ m)⁻¹ ∈ C₀.1 := ((k61 C₀.1 (inv_ne_zero (pow_ne_zero m hx'1_ne0))).mp
+      (by change S.k7P C₀ (x'.1 ^ m)⁻¹ = 0
+          rw [lcj S C₀ (pow_ne_zero m hx'1_ne0), lcr S C₀ hx'1_ne0 m, hx'_ord_C₀]; simp)).1
     have hdiv_eq : (⟨(ua₀⁻¹ : P.1ˣ).1.1 * (u.1 / x'.1 ^ m), by
         rw [div_eq_mul_inv]
         exact C₀.1.mul_mem (hP (ua₀⁻¹ : P.1ˣ).1.2) (C₀.1.mul_mem (hP u.2) hinv_xm)⟩ : C₀.1) =
@@ -1758,7 +1758,7 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
         exact C₀.1.mul_mem (hP (ua₀⁻¹ : P.1ˣ).1.2) (C₀.1.mul_mem (hP u.2) hinv_xm)⟩ = 0 := by
       apply Ideal.Quotient.eq_zero_iff_mem.mpr
       have hu_mC : (⟨u.1, hP u.2⟩ : C₀.1) ∈ maximalIdeal C₀.1 :=
-        ((dvrOrd_pos_iff C₀.1 hu_val_ne0).mp (by change 0 < S.ordVal C₀ u.1; rw [hu_ord]; omega)).2
+        ((k67 C₀.1 hu_val_ne0).mp (by change 0 < S.k7P C₀ u.1; rw [hu_ord]; omega)).2
       have hprod : (⟨(ua₀⁻¹ : P.1ˣ).1.1 * (u.1 / x'.1 ^ m), by
             rw [div_eq_mul_inv]
             exact C₀.1.mul_mem (hP (ua₀⁻¹ : P.1ˣ).1.2) (C₀.1.mul_mem (hP u.2) hinv_xm)⟩ : C₀.1) =
@@ -1784,20 +1784,20 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
     exact heval_eq.symm
   have hA'_le_ÃP : A' ≤ Ã_P := by
     rintro _ ⟨b, rfl⟩
-    obtain ⟨F, rfl⟩ := blowupChartPolyHom_surjective P x' y b
-    have hsum_C₀ : (⟨(blowupChartPolyHom P x' y F).1, hB_le_C₀ (blowupChartPolyHom P x' y F).2⟩ : C₀.1) =
+    obtain ⟨F, rfl⟩ := k8W P x' y b
+    have hsum_C₀ : (⟨(k8U P x' y F).1, hB_le_C₀ (k8U P x' y F).2⟩ : C₀.1) =
         ∑ i ∈ Finset.range (F.natDegree + 1), ⟨(F.coeff i).1, hP (F.coeff i).2⟩ * ⟨t, ht_C₀⟩ ^ i := by
       apply Subtype.ext
-      change B.val (Polynomial.eval₂ (Subalgebra.inclusion (le_blowupChartSubalg P x' y)).toRingHom ⟨t, ht_B⟩ F) =
+      change B.val (Polynomial.eval₂ (Subalgebra.inclusion (k9z P x' y)).toRingHom ⟨t, ht_B⟩ F) =
         C₀.1.val (∑ i ∈ Finset.range (F.natDegree + 1), ⟨(F.coeff i).1, hP (F.coeff i).2⟩ * ⟨t, ht_C₀⟩ ^ i)
       rw [Polynomial.eval₂_eq_sum_range, map_sum, map_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
       simp only [Subalgebra.coe_val, Subalgebra.coe_mul, Subalgebra.coe_pow]; rfl
-    change IsLocalRing.residue C₀.1 ⟨(blowupChartPolyHom P x' y F).1, hB_le_C₀ (blowupChartPolyHom P x' y F).2⟩ ∈ Ã_P
+    change IsLocalRing.residue C₀.1 ⟨(k8U P x' y F).1, hB_le_C₀ (k8U P x' y F).2⟩ ∈ Ã_P
     rw [hsum_C₀, map_sum]
     refine Ã_P.sum_mem fun i _ => ?_
     rw [map_mul, map_pow]
-    exact Ã_P.mul_mem (curveLocalRing_le_curveNormRing S C₀ P hP ⟨F.coeff i, rfl⟩)
+    exact Ã_P.mul_mem (ldh S C₀ P hP ⟨F.coeff i, rfl⟩)
       (Ã_P.pow_mem ht_bar_int i)
   have ht_bar_not_AP : t_bar ∉ A_P := by
     rintro ⟨r, hr⟩
@@ -1810,27 +1810,27 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
         field_simp [hx'1_ne0]
       rw [hEq]; exact (maximalIdeal C₀.1).mul_mem_left _ hdiff_mC
     have hy_rx_span : y - r * x' ∈ Ideal.span ({u} : Set P.1) :=
-      (localEq_span_of_onDiv S P C₀ hP).symm ▸ hmul_mC
+      (k8z S P C₀ hP).symm ▸ hmul_mC
     obtain ⟨s, hs⟩ := Ideal.mem_span_singleton.mp hy_rx_span
     have hy_rx_m2 : y - r * x' ∈ maximalIdeal P.1 ^ 2 := by
       have hu_m2 : u ∈ maximalIdeal P.1 ^ 2 :=
-        (Ideal.pow_le_pow_right hm2) (mem_pow_multAt hu_ne0)
+        (Ideal.pow_le_pow_right hm2) (k9C hu_ne0)
       rw [hs]; exact Ideal.mul_mem_right s _ hu_m2
     have hrx_m2 : (r - algebraMap C P.1 (P.ev r)) * x' ∈ maximalIdeal P.1 ^ 2 := by
       rw [sq]
-      exact Ideal.mul_mem_mul (ProjModel.ClosedPt.sub_ev_mem_maximalIdeal P r)
+      exact Ideal.mul_mem_mul (ProjModel.k6E.k72 P r)
         (hmax'.symm ▸ Ideal.subset_span (Set.mem_insert _ _))
     have hlin_m2 : (- algebraMap C P.1 (P.ev r)) * x' + 1 * y ∈ maximalIdeal P.1 ^ 2 := by
       have hEq : (- algebraMap C P.1 (P.ev r)) * x' + 1 * y =
           (y - r * x') + (r - algebraMap C P.1 (P.ev r)) * x' := by ring
       rw [hEq]; exact Ideal.add_mem _ hy_rx_m2 hrx_m2
-    exact linear_combo_notMem_sq hmax' (a := - algebraMap C P.1 (P.ev r)) (b := 1) (Or.inr h1_not_m) hlin_m2
-  have hfin_AP : FiniteDimensional C (subalgQuot A_P Ã_P (curveLocalRing_le_curveNormRing S C₀ P hP)) :=
-    finiteDimensional_curveNorm_quot S C₀ P hP
-  have hstrict_A' : FiniteDimensional C (subalgQuot A' Ã_P hA'_le_ÃP) ∧
-      Module.finrank C (subalgQuot A' Ã_P hA'_le_ÃP) < deltaLocal S C₀ P hP :=
-    finrank_subalgQuot_lt_of_strict_between hAP_le_A' hA'_le_ÃP hfin_AP ⟨t_bar, ⟨⟨t, ht_B⟩, rfl⟩, ht_bar_not_AP⟩
-  have hÃP_eq_intA' : Ã_P = integralClosureC A' := by
+    exact ldK hmax' (a := - algebraMap C P.1 (P.ev r)) (b := 1) (Or.inr h1_not_m) hlin_m2
+  have hfin_AP : FiniteDimensional C (ldU A_P Ã_P (ldh S C₀ P hP)) :=
+    ldz S C₀ P hP
+  have hstrict_A' : FiniteDimensional C (ldU A' Ã_P hA'_le_ÃP) ∧
+      Module.finrank C (ldU A' Ã_P hA'_le_ÃP) < ldk S C₀ P hP :=
+    ldF hAP_le_A' hA'_le_ÃP hfin_AP ⟨t_bar, ⟨⟨t, ht_B⟩, rfl⟩, ht_bar_not_AP⟩
+  have hÃP_eq_intA' : Ã_P = ldI A' := by
     apply le_antisymm
     · intro z hz
       obtain ⟨p, hp_mon, hp_eval⟩ := hz
@@ -1848,27 +1848,27 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
           rw [Polynomial.hom_eval₂]; rfl
         exact h1.trans hp_eval⟩
       exact isIntegral_trans (R := A_P) (A := A') z hz
-  let overP := (finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).toFinset
+  let overP := (lap S' (lbe S P C₀)).toFinset
   have hQ_chart : ∀ Q ∈ overP,
       ∃ (hleB : B ≤ Q.1),
-        Q.1 = @locSubalgebra C K _ _ _ B ((maximalIdeal Q.1).comap (Subalgebra.inclusion hleB).toRingHom)
+        Q.1 = @k7A C K _ _ _ B ((maximalIdeal Q.1).comap (Subalgebra.inclusion hleB).toRingHom)
           (Ideal.IsPrime.comap _) := fun Q hQ => by
-    have ⟨hQC_st, hQE⟩ := (finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp hQ
-    have hmapP : mapClosedPt hdom Q = P := mapClosedPt_eq_of_onDiv_excDiv S P Q hQE
+    have ⟨hQC_st, hQE⟩ := (lap S' (lbe S P C₀)).mem_toFinset.mp hQ
+    have hmapP : k8B hdom Q = P := k9B S P Q hQE
     have hP_le_Q : P.1 ≤ Q.1 := by
-      have h := mapClosedPt_le hdom Q; rwa [congr_arg Subtype.val hmapP] at h
-    have hdomPQ : ProjModel.IsDominatedBy P.1 Q.1 := ProjModel.ClosedPt.isDominatedBy_of_closedPt P Q hP_le_Q
+      have h := k8D hdom Q; rwa [congr_arg Subtype.val hmapP] at h
+    have hdomPQ : ProjModel.k6G P.1 Q.1 := ProjModel.k6E.k7t P Q hP_le_Q
     obtain ⟨k, m', hm', hQ_eq⟩ := Q.2
-    have hk_le : (blowupPointModel S P).affineChart k ≤ Q.1 :=
-      hQ_eq.symm ▸ @le_locSubalgebra C K _ _ _ ((blowupPointModel S P).affineChart k) m' hm'.isPrime
-    obtain ⟨_, hQ_loc⟩ := Q.eq_locSubalgebra_of_le k hk_le
-    rcases blowupPointModel_over_P_eq_chart_loc S P hmax' Q.1 hdomPQ k hk_le hQ_loc with
+    have hk_le : (k9a S P).k6K k ≤ Q.1 :=
+      hQ_eq.symm ▸ @k7z C K _ _ _ ((k9a S P).k6K k) m' hm'.isPrime
+    obtain ⟨_, hQ_loc⟩ := Q.k7a k hk_le
+    rcases k9c S P hmax' Q.1 hdomPQ k hk_le hQ_loc with
       ⟨hleB, _, hEq⟩ | ⟨hleB', hy_in, hEq'⟩
     · exact ⟨hleB, hEq⟩
     ·
-      let B' := blowupChartSubalg P y x'
+      let B' := k84 P y x'
       let s' : K := x'.1 / y.1
-      have hs'_Q : s' ∈ Q.1 := hleB' (div_mem_blowupChartSubalg P y x')
+      have hs'_Q : s' ∈ Q.1 := hleB' (k9i P y x')
       have hs'_not_mQ : (⟨s', hs'_Q⟩ : Q.1) ∉ maximalIdeal Q.1 := by
         intro hs'_mQ
         have hu_ym_Q : u.1 / y.1 ^ m ∈ Q.1 := by
@@ -1918,19 +1918,19 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
             exact (maximalIdeal Q.1).sub_mem ((IsLocalRing.mem_maximalIdeal _).mpr hnu)
               ((maximalIdeal Q.1).mul_mem_right _ hs'_mQ)
           exact (IsLocalRing.mem_maximalIdeal _).mp ha₀_mQ (ha₀_unit.map (Subalgebra.inclusion hP_le_Q).toRingHom)
-        have hord_ym : S'.ordVal C_st (u.1 / y.1 ^ m) = 0 :=
-          (dvrOrd_eq_zero_iff_unit C_st.1 (div_ne_zero hu_val_ne0 (pow_ne_zero m hy1_ne0))).mpr
+        have hord_ym : S'.k7P C_st (u.1 / y.1 ^ m) = 0 :=
+          (k61 C_st.1 (div_ne_zero hu_val_ne0 (pow_ne_zero m hy1_ne0))).mpr
             ⟨hQC_st hu_ym_Q, hu_ym_unit.map (Subalgebra.inclusion hQC_st).toRingHom⟩
-        have hord_u_C_st : S'.ordVal C_st u.1 = 1 := by
-          rw [ordVal_congr_subalg (strictTransform_val S' S hdom C₀), hu_ord]
-        rw [ordVal_div S' C_st hu_val_ne0 (pow_ne_zero m hy1_ne0), hord_u_C_st,
-          ordVal_pow S' C_st hy1_ne0 m] at hord_ym
-        have hnn : 0 ≤ S'.ordVal C_st y.1 := (dvrOrd_nonneg_iff C_st.1 hy1_ne0).mpr (hQC_st (hP_le_Q y.2))
-        have hprod1 : (m : ℤ) * S'.ordVal C_st y.1 = 1 := by omega
+        have hord_u_C_st : S'.k7P C_st u.1 = 1 := by
+          rw [laW (lad S' S hdom C₀), hu_ord]
+        rw [lci S' C_st hu_val_ne0 (pow_ne_zero m hy1_ne0), hord_u_C_st,
+          lcr S' C_st hy1_ne0 m] at hord_ym
+        have hnn : 0 ≤ S'.k7P C_st y.1 := (k64 C_st.1 hy1_ne0).mpr (hQC_st (hP_le_Q y.2))
+        have hprod1 : (m : ℤ) * S'.k7P C_st y.1 = 1 := by omega
         have hge2 : (2 : ℤ) ≤ (m : ℤ) := by exact_mod_cast hm2
-        have hy_ge1 : 1 ≤ S'.ordVal C_st y.1 := by
+        have hy_ge1 : 1 ≤ S'.k7P C_st y.1 := by
           by_contra h0
-          have hy0 : S'.ordVal C_st y.1 = 0 := by omega
+          have hy0 : S'.k7P C_st y.1 = 0 := by omega
           rw [hy0, mul_zero] at hprod1; omega
         nlinarith
       have ht_Q : t ∈ Q.1 := by
@@ -1945,7 +1945,7 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
           rw [h1]; dsimp only [s', t]; field_simp [hx'1_ne0, hy1_ne0]
         exact ht_eq ▸ (us⁻¹ : Q.1ˣ).1.2
       have hleB : B ≤ Q.1 := by
-        unfold B blowupChartSubalg
+        unfold B k84
         rw [Algebra.adjoin_le_iff]
         rintro z (hzP | rfl)
         · exact hP_le_Q hzP
@@ -1954,16 +1954,16 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
       let q := (maximalIdeal Q.1).comap (Subalgebra.inclusion hleB).toRingHom
       apply le_antisymm
       · intro z hzQ
-        have hz_loc : z ∈ @locSubalgebra C K _ _ _ B'
+        have hz_loc : z ∈ @k7A C K _ _ _ B'
             ((maximalIdeal Q.1).comap (Subalgebra.inclusion hleB').toRingHom) (Ideal.IsPrime.comap _) := hEq' ▸ hzQ
         obtain ⟨a', b', hb', hze⟩ := hz_loc
-        obtain ⟨Fa, hFa⟩ := blowupChartPolyHom_surjective P y x' a'
-        obtain ⟨Fb, hFb⟩ := blowupChartPolyHom_surjective P y x' b'
+        obtain ⟨Fa, hFa⟩ := k8W P y x' a'
+        obtain ⟨Fb, hFb⟩ := k8W P y x' b'
         let Ndeg := max Fa.natDegree Fb.natDegree
         have hpow_mem : ∀ (F : Polynomial P.1) (k : ℕ), F.natDegree ≤ k →
-            t ^ k * (blowupChartPolyHom P y x' F).1 ∈ B := fun F k hk => by
-          change t ^ k * B'.val (Polynomial.eval₂ (Subalgebra.inclusion (le_blowupChartSubalg P y x')).toRingHom
-            ⟨s', div_mem_blowupChartSubalg P y x'⟩ F) ∈ B
+            t ^ k * (k8U P y x' F).1 ∈ B := fun F k hk => by
+          change t ^ k * B'.val (Polynomial.eval₂ (Subalgebra.inclusion (k9z P y x')).toRingHom
+            ⟨s', k9i P y x'⟩ F) ∈ B
           rw [Polynomial.eval₂_eq_sum_range, map_sum, Finset.mul_sum]
           refine B.sum_mem fun i hi => ?_
           have hik : i ≤ k := Nat.le_trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) hk
@@ -1976,7 +1976,7 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
             calc t ^ k * ((F.coeff i).1 * s' ^ i) = (F.coeff i).1 * (t ^ k * s' ^ i) := by ring
               _ = (F.coeff i).1 * t ^ (k - i) := by rw [h2]
           rw [hts]
-          exact B.mul_mem (le_blowupChartSubalg P x' y (F.coeff i).2) (B.pow_mem ht_B (k - i))
+          exact B.mul_mem (k9z P x' y (F.coeff i).2) (B.pow_mem ht_B (k - i))
         have hnum_B : t ^ Ndeg * a'.1 ∈ B := hFa ▸ hpow_mem Fa Ndeg (le_max_left _ _)
         have hden_B : t ^ Ndeg * b'.1 ∈ B := hFb ▸ hpow_mem Fb Ndeg (le_max_right _ _)
         have hden_not_q : (⟨t ^ Ndeg * b'.1, hden_B⟩ : B) ∉ q := by
@@ -2009,21 +2009,21 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
   have hQ_ideal : ∀ Q : {Q // Q ∈ overP},
       ∃ (n : Ideal A') (hn : n.IsMaximal),
         let hQ_C₀ : Q.1.1 ≤ C₀.1 :=
-          strictTransform_val S' S hdom C₀ ▸ ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1
+          lad S' S hdom C₀ ▸ ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1
         ((Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hQ_C₀)).range =
-          @locSubalgebra C L _ _ _ A' n hn.isPrime ∧
+          @k7A C L _ _ _ A' n hn.isPrime ∧
         (∀ b : B, (⟨fB b, ⟨b, rfl⟩⟩ : A') ∈ n ↔
           (⟨b.1, (hQ_chart Q.1 Q.2).choose b.2⟩ : Q.1.1) ∈ maximalIdeal Q.1.1) := fun Q =>
-    range_residue_eq_locSubalgebra_of_locSubalgebra hB_le_C₀ (hQ_chart Q.1 Q.2).choose
-      (strictTransform_val S' S hdom C₀ ▸ ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1)
-      Q.1.ev (ProjModel.ClosedPt.ev_eq_zero_iff Q.1) (hQ_chart Q.1 Q.2).choose_spec
+    ldQ hB_le_C₀ (hQ_chart Q.1 Q.2).choose
+      (lad S' S hdom C₀ ▸ ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1)
+      Q.1.ev (ProjModel.k6E.k7c Q.1) (hQ_chart Q.1 Q.2).choose_spec
   let n_fn : {Q // Q ∈ overP} → Ideal A' := fun Q => (hQ_ideal Q).choose
   have hn_max : ∀ Q : {Q // Q ∈ overP}, (n_fn Q).IsMaximal := fun Q => (hQ_ideal Q).choose_spec.1
   have hn_loc : ∀ Q : {Q // Q ∈ overP},
       let hQ_C₀ : Q.1.1 ≤ C₀.1 :=
-        strictTransform_val S' S hdom C₀ ▸ ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1
+        lad S' S hdom C₀ ▸ ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1
       ((Ideal.Quotient.mkₐ C (maximalIdeal C₀.1)).comp (Subalgebra.inclusion hQ_C₀)).range =
-        @locSubalgebra C L _ _ _ A' (n_fn Q) (hn_max Q).isPrime := fun Q => (hQ_ideal Q).choose_spec.2.1
+        @k7A C L _ _ _ A' (n_fn Q) (hn_max Q).isPrime := fun Q => (hQ_ideal Q).choose_spec.2.1
   have hn_iff : ∀ (Q : {Q // Q ∈ overP}) (b : B), (⟨fB b, ⟨b, rfl⟩⟩ : A') ∈ n_fn Q ↔
       (⟨b.1, (hQ_chart Q.1 Q.2).choose b.2⟩ : Q.1.1) ∈ maximalIdeal Q.1.1 := fun Q => (hQ_ideal Q).choose_spec.2.2
   have hn_inj : Function.Injective n_fn := fun Q₁ Q₂ hEq => by
@@ -2037,800 +2037,800 @@ theorem deltaLocal_blowup_sum_lt (S : SmoothProjSurface C K) (C₀ : S.toProjMod
         (⟨b.1, (hQ_chart Q₂.1 Q₂.2).choose b.2⟩ : Q₂.1.1) ∈ maximalIdeal Q₂.1.1
       rw [← hn_iff Q₁ b, ← hn_iff Q₂ b, hEq]
     rw [h1, h2]
-    exact locSubalgebra_congr hm_eq
+    exact k7D hm_eq
   let S_n : Finset (Ideal A') := overP.attach.image n_fn
   have hSn_max : ∀ n ∈ S_n, n.IsMaximal := fun n hn => by
     obtain ⟨Q, _, rfl⟩ := Finset.mem_image.mp hn; exact hn_max Q
-  have hle_intA' : A' ≤ integralClosureC A' := hÃP_eq_intA' ▸ hA'_le_ÃP
-  have hfin_intA' : FiniteDimensional C (subalgQuot A' (integralClosureC A') hle_intA') := by
+  have hle_intA' : A' ≤ ldI A' := hÃP_eq_intA' ▸ hA'_le_ÃP
+  have hfin_intA' : FiniteDimensional C (ldU A' (ldI A') hle_intA') := by
     have := hstrict_A'.1
-    exact Module.Finite.equiv (subalgQuotEquivOfEq hA'_le_ÃP hle_intA' hÃP_eq_intA')
-  have hCRT := sum_finrank_loc_subalgQuot_le hle_intA' hfin_intA' S_n hSn_max
-  have hfinrank_eq : Module.finrank C (subalgQuot A' (integralClosureC A') hle_intA') =
-      Module.finrank C (subalgQuot A' Ã_P hA'_le_ÃP) :=
-    LinearEquiv.finrank_eq (subalgQuotEquivOfEq hle_intA' hA'_le_ÃP hÃP_eq_intA'.symm)
+    exact Module.Finite.equiv (ldV hA'_le_ÃP hle_intA' hÃP_eq_intA')
+  have hCRT := ldW hle_intA' hfin_intA' S_n hSn_max
+  have hfinrank_eq : Module.finrank C (ldU A' (ldI A') hle_intA') =
+      Module.finrank C (ldU A' Ã_P hA'_le_ÃP) :=
+    LinearEquiv.finrank_eq (ldV hle_intA' hA'_le_ÃP hÃP_eq_intA'.symm)
   rw [hfinrank_eq] at hCRT
   have hsum_match : ∑ Q ∈ overP.attach,
-      deltaLocal S' C_st Q.1 ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1 =
+      ldk S' C_st Q.1 ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1 =
       ∑ n ∈ S_n.attach,
-        Module.finrank C (subalgQuot (@locSubalgebra C L _ _ _ A' n.1 (hSn_max n.1 n.2).isPrime)
-          (integralClosureC (@locSubalgebra C L _ _ _ A' n.1 (hSn_max n.1 n.2).isPrime))
-          (fun x hx => isIntegral_algebraMap (x := (⟨x, hx⟩ : @locSubalgebra C L _ _ _ A' n.1 (hSn_max n.1 n.2).isPrime)))) := by
+        Module.finrank C (ldU (@k7A C L _ _ _ A' n.1 (hSn_max n.1 n.2).isPrime)
+          (ldI (@k7A C L _ _ _ A' n.1 (hSn_max n.1 n.2).isPrime))
+          (fun x hx => isIntegral_algebraMap (x := (⟨x, hx⟩ : @k7A C L _ _ _ A' n.1 (hSn_max n.1 n.2).isPrime)))) := by
     refine Finset.sum_bij (fun Q _ => ⟨n_fn Q, Finset.mem_image_of_mem n_fn (Finset.mem_attach _ _)⟩)
       (fun _ _ => Finset.mem_attach _ _)
       (fun Q₁ _ Q₂ _ hEq => hn_inj (congr_arg Subtype.val hEq))
       (fun n _ => by
         obtain ⟨Q, hQ, hQeq⟩ := Finset.mem_image.mp n.2
         exact ⟨Q, hQ, Subtype.ext hQeq⟩)
-      (fun Q _ => deltaLocal_eq_finrank_of_range_eq S' C_st Q.1 _ (strictTransform_val S' S hdom C₀) _ _ (hn_loc Q))
+      (fun Q _ => ldn S' C_st Q.1 _ (lad S' S hdom C₀) _ _ (hn_loc Q))
   rw [hsum_match]
   exact lt_of_le_of_lt hCRT hstrict_A'.2
-lemma multAt_eq_one_of_deltaLocal_eq_zero(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)(hd0:deltaLocal S C₀ P hP=0):
-  multAt P.1 (localEq S P C₀)=1:=by
- have hpos:1≤ multAt P.1 (localEq S P C₀):=by
-  have hm:localEq S P C₀∈maximalIdeal P.1:=
-   IsLocalRing.le_maximalIdeal (localEq_span_of_onDiv S P C₀ hP ▸ (primeDiv_comap_height_one S P C₀ hP).1).ne_top
+lemma ldM(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀)(hd0:ldk S C₀ P hP=0):
+  k9H P.1 (kZy S P C₀)=1:=by
+ have hpos:1≤k9H P.1 (kZy S P C₀):=by
+  have hm:kZy S P C₀∈maximalIdeal P.1:=
+   IsLocalRing.le_maximalIdeal (k8z S P C₀ hP ▸ (k8H S P C₀ hP).1).ne_top
     (Ideal.subset_span rfl)
-  exact(multAt_pos_iff_mem_maximalIdeal (localEq_ne_zero S P C₀)).mpr hm
+  exact(k9K (k8x S P C₀)).mpr hm
  by_contra hne1
- have hm2:2≤ multAt P.1 (localEq S P C₀):=by omega
- have hlt:=deltaLocal_blowup_sum_lt S C₀ P hP hm2
+ have hm2:2≤k9H P.1 (kZy S P C₀):=by omega
+ have hlt:=ldl S C₀ P hP hm2
  rw[hd0] at hlt
  exact Nat.not_lt_zero _ hlt
-private lemma blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv(S:SmoothProjSurface C K)
-  (P:S.toProjModel.ClosedPt)(Q:(blowupPoint S P).toProjModel.ClosedPt)
-  (hnot:¬ Q.onDiv (excDiv S P)):
-  mapClosedPt (blowupPoint_dominates S P) Q≠P:=fun hmap=>by
+private lemma lda(S:k6J C K)
+  (P:S.toProjModel.k6E)(Q:(k89 S P).toProjModel.k6E)
+  (hnot:¬ Q.k7O (k9n S P)):
+  k8B (k9e S P) Q≠P:=fun hmap=>by
  have hP_le:P.1≤Q.1:=by
-  have h:=mapClosedPt_le (blowupPoint_dominates S P) Q;rwa[congr_arg Subtype.val hmap] at h
- have hdomPQ:ProjModel.IsDominatedBy P.1 Q.1:=ProjModel.ClosedPt.isDominatedBy_of_closedPt P Q hP_le
- obtain⟨u,v,_,hmax,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=P.1)
+  have h:=k8D (k9e S P) Q;rwa[congr_arg Subtype.val hmap] at h
+ have hdomPQ:ProjModel.k6G P.1 Q.1:=ProjModel.k6E.k7t P Q hP_le
+ obtain⟨u,v,_,hmax,_,_⟩:=k4s.k4w (R:=P.1)
  obtain⟨k,m',hm',hQ_eq⟩:=Q.2
- have hk_le:(blowupPointModel S P).affineChart k≤Q.1:=
-  hQ_eq.symm ▸ @le_locSubalgebra C K _ _ _ ((blowupPointModel S P).affineChart k) m' hm'.isPrime
- obtain⟨_,hQ_loc⟩:=Q.eq_locSubalgebra_of_le k hk_le
- rcases blowupPointModel_over_P_eq_chart_loc S P hmax Q.1 hdomPQ k hk_le hQ_loc with
+ have hk_le:(k9a S P).k6K k≤Q.1:=
+  hQ_eq.symm ▸ @k7z C K _ _ _ ((k9a S P).k6K k) m' hm'.isPrime
+ obtain⟨_,hQ_loc⟩:=Q.k7a k hk_le
+ rcases k9c S P hmax Q.1 hdomPQ k hk_le hQ_loc with
   ⟨_,hu_in,hEq⟩ | ⟨_,hv_in,hEq⟩
- · apply hnot;change Q.1≤(excDiv S P).1;rw[excDiv_val_eq_excDVR S P hmax,hEq]
+ · apply hnot;change Q.1≤(k9n S P).1;rw[k9r S P hmax,hEq]
    rintro x ⟨a,s,hs,rfl⟩;exact⟨a,s,fun h=>hs ((Ideal.span_singleton_le_iff_mem _).mpr hu_in h),rfl⟩
  · apply hnot;have hmax':maximalIdeal P.1=Ideal.span ({v,u}:Set P.1):=by rw[hmax,Set.pair_comm]
-   change Q.1≤(excDiv S P).1;rw[excDiv_val_eq_excDVR S P hmax',hEq]
+   change Q.1≤(k9n S P).1;rw[k9r S P hmax',hEq]
    rintro x ⟨a,s,hs,rfl⟩;exact⟨a,s,fun h=>hs ((Ideal.span_singleton_le_iff_mem _).mpr hv_in h),rfl⟩
-private lemma blowupPoint_off_pt_eq(S:SmoothProjSurface C K)(P:S.toProjModel.ClosedPt)
-  (Q:(blowupPoint S P).toProjModel.ClosedPt)
-  (hne:mapClosedPt (blowupPoint_dominates S P) Q≠P):
-  Q.1=(mapClosedPt (blowupPoint_dominates S P) Q).1:=
- (blowupPoint_iso_off_pt S P (mapClosedPt (blowupPoint_dominates S P) Q) hne).1 Q
-  (mapClosedPt_le (blowupPoint_dominates S P) Q)
-private lemma blowupPoint_off_pt_exists(S:SmoothProjSurface C K)(P R:S.toProjModel.ClosedPt)
+private lemma ldb(S:k6J C K)(P:S.toProjModel.k6E)
+  (Q:(k89 S P).toProjModel.k6E)
+  (hne:k8B (k9e S P) Q≠P):
+  Q.1=(k8B (k9e S P) Q).1:=
+ (k9f S P (k8B (k9e S P) Q) hne).1 Q
+  (k8D (k9e S P) Q)
+private lemma ldc(S:k6J C K)(P R:S.toProjModel.k6E)
   (hne:R≠P):
-  ∃Q:(blowupPoint S P).toProjModel.ClosedPt,
-   mapClosedPt (blowupPoint_dominates S P) Q=R∧Q.1=R.1:=by
- obtain⟨Q,hQ1⟩:=(blowupPoint_iso_off_pt S P R hne).2
- exact⟨Q,mapClosedPt_eq_of_le (blowupPoint_dominates S P) (hQ1 ▸ le_rfl),hQ1⟩
-theorem totalDelta_blowup_lt(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt)(hP:P.onDiv C₀)
-  (hm2:2≤ multAt P.1 (localEq S P C₀)):
-  totalDelta (blowupPoint S P) (strictTransform (blowupPoint S P) S (blowupPoint_dominates S P) C₀) <
-   totalDelta S C₀:=by
+  ∃Q:(k89 S P).toProjModel.k6E,
+   k8B (k9e S P) Q=R∧Q.1=R.1:=by
+ obtain⟨Q,hQ1⟩:=(k9f S P R hne).2
+ exact⟨Q,k8C (k9e S P) (hQ1 ▸ le_rfl),hQ1⟩
+theorem ld0(S:k6J C K)(C₀:S.toProjModel.gfg)
+  (P:S.toProjModel.k6E)(hP:P.k7O C₀)
+  (hm2:2≤k9H P.1 (kZy S P C₀)):
+  ldZ (k89 S P) (laa (k89 S P) S (k9e S P) C₀) <
+   ldZ S C₀:=by
  classical
- let S':=blowupPoint S P
- let hdom:=blowupPoint_dominates S P
- let C_st:=strictTransform S' S hdom C₀
- let E:=excDiv S P
- let overP:=(finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).toFinset
- let singS:=insert P (finite_singular_pts S C₀).toFinset
- let singS':=(finite_singular_pts S' C_st).toFinset
- let offP_lift:Finset S'.toProjModel.ClosedPt:=
+ let S':=k89 S P
+ let hdom:=k9e S P
+ let C_st:=laa S' S hdom C₀
+ let E:=k9n S P
+ let overP:=(lap S' (lbe S P C₀)).toFinset
+ let singS:=insert P (ldD S C₀).toFinset
+ let singS':=(ldD S' C_st).toFinset
+ let offP_lift:Finset S'.toProjModel.k6E:=
   (singS.erase P).attach.image fun R=>
-   (blowupPoint_off_pt_exists S P R.1 (Finset.mem_erase.mp R.2).1).choose
- let T':Finset S'.toProjModel.ClosedPt:=singS' ∪ overP ∪ offP_lift
- have hT'_sub:∀Q:S'.toProjModel.ClosedPt,(hQ:Q.onDiv C_st)→deltaLocal S' C_st Q hQ≠0→Q∈T':=
+   (ldc S P R.1 (Finset.mem_erase.mp R.2).1).choose
+ let T':Finset S'.toProjModel.k6E:=singS' ∪ overP ∪ offP_lift
+ have hT'_sub:∀Q:S'.toProjModel.k6E,(hQ:Q.k7O C_st)→ldk S' C_st Q hQ≠0→Q∈T':=
   fun Q hQ hd=>Finset.mem_union_left _ (Finset.mem_union_left _
-   ((finite_singular_pts S' C_st).mem_toFinset.mpr ⟨hQ,hd⟩))
- rw[totalDelta_eq_sum_of_subset S' C_st T' hT'_sub]
- rw[totalDelta_eq_sum_of_subset S C₀ singS (fun R hR hd=>
-  Finset.mem_insert_of_mem ((finite_singular_pts S C₀).mem_toFinset.mpr ⟨hR,hd⟩))]
- rw[←Finset.sum_filter_add_sum_filter_not T' (fun Q:S'.toProjModel.ClosedPt=>Q.onDiv E)]
+   ((ldD S' C_st).mem_toFinset.mpr ⟨hQ,hd⟩))
+ rw[ld1 S' C_st T' hT'_sub]
+ rw[ld1 S C₀ singS (fun R hR hd=>
+  Finset.mem_insert_of_mem ((ldD S C₀).mem_toFinset.mpr ⟨hR,hd⟩))]
+ rw[←Finset.sum_filter_add_sum_filter_not T' (fun Q:S'.toProjModel.k6E=>Q.k7O E)]
  rw[←Finset.add_sum_erase singS _ (Finset.mem_insert_self P _),dite_eq_left hP]
- have hpart1:(∑Q∈T'.filter (fun Q:S'.toProjModel.ClosedPt=>Q.onDiv E),
-   if hQ:Q.onDiv C_st then deltaLocal S' C_st Q hQ else 0)<deltaLocal S C₀ P hP:=by
-  have hEq1:(∑Q∈T'.filter (fun Q:S'.toProjModel.ClosedPt=>Q.onDiv E),
-    if hQ:Q.onDiv C_st then deltaLocal S' C_st Q hQ else 0) =
+ have hpart1:(∑Q∈T'.filter (fun Q:S'.toProjModel.k6E=>Q.k7O E),
+   if hQ:Q.k7O C_st then ldk S' C_st Q hQ else 0)<ldk S C₀ P hP:=by
+  have hEq1:(∑Q∈T'.filter (fun Q:S'.toProjModel.k6E=>Q.k7O E),
+    if hQ:Q.k7O C_st then ldk S' C_st Q hQ else 0) =
     ∑Q∈overP.attach,
-     deltaLocal S' C_st Q.1 ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1:=by
-   rw[←Finset.sum_subset (show overP⊆T'.filter (fun Q=>Q.onDiv E) from fun Q hQ=>
+     ldk S' C_st Q.1 ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1:=by
+   rw[←Finset.sum_subset (show overP⊆T'.filter (fun Q=>Q.k7O E) from fun Q hQ=>
     Finset.mem_filter.mpr ⟨Finset.mem_union_left _ (Finset.mem_union_right _ hQ),
-     ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp hQ).2⟩)
+     ((lap S' (lbe S P C₀)).mem_toFinset.mp hQ).2⟩)
     (fun Q hQ hnot=>by
      split_ifs with hQC_st
-     · exact absurd ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mpr
+     · exact absurd ((lap S' (lbe S P C₀)).mem_toFinset.mpr
         ⟨hQC_st,(Finset.mem_filter.mp hQ).2⟩) hnot
      · rfl)]
    rw[←Finset.sum_attach overP]
    refine Finset.sum_congr rfl fun Q _=> ?_
-   rw[dite_eq_left ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mp Q.2).1]
+   rw[dite_eq_left ((lap S' (lbe S P C₀)).mem_toFinset.mp Q.2).1]
   rw[hEq1]
-  exact deltaLocal_blowup_sum_lt S C₀ P hP hm2
- have hpart2:(∑Q∈T'.filter (fun Q:S'.toProjModel.ClosedPt=> ¬ Q.onDiv E),
-   if hQ:Q.onDiv C_st then deltaLocal S' C_st Q hQ else 0) =
-   ∑R∈singS.erase P,if hR:R.onDiv C₀ then deltaLocal S C₀ R hR else 0:=by
-  have hbi:(∑Q∈(T'.filter (fun Q=> ¬ Q.onDiv E)).filter (fun Q=>mapClosedPt hdom Q∈singS.erase P),
-    if hQ:Q.onDiv C_st then deltaLocal S' C_st Q hQ else 0) =
-    ∑R∈singS.erase P,if hR:R.onDiv C₀ then deltaLocal S C₀ R hR else 0:=by
-   refine Finset.sum_bij (fun Q _=>mapClosedPt hdom Q)
+  exact ldl S C₀ P hP hm2
+ have hpart2:(∑Q∈T'.filter (fun Q:S'.toProjModel.k6E=> ¬ Q.k7O E),
+   if hQ:Q.k7O C_st then ldk S' C_st Q hQ else 0) =
+   ∑R∈singS.erase P,if hR:R.k7O C₀ then ldk S C₀ R hR else 0:=by
+  have hbi:(∑Q∈(T'.filter (fun Q=> ¬ Q.k7O E)).filter (fun Q=>k8B hdom Q∈singS.erase P),
+    if hQ:Q.k7O C_st then ldk S' C_st Q hQ else 0) =
+    ∑R∈singS.erase P,if hR:R.k7O C₀ then ldk S C₀ R hR else 0:=by
+   refine Finset.sum_bij (fun Q _=>k8B hdom Q)
     (fun Q hQ=>(Finset.mem_filter.mp hQ).2)
     (fun Q₁ hQ₁ Q₂ hQ₂ hEq=>by
-     have hne:mapClosedPt hdom Q₁≠P:=(Finset.mem_erase.mp (Finset.mem_filter.mp hQ₁).2).1
-     exact Subtype.ext ((blowupPoint_off_pt_eq S P Q₁ hne).trans
-      (by rw[hEq];exact(blowupPoint_off_pt_eq S P Q₂ (hEq ▸ hne)).symm)))
+     have hne:k8B hdom Q₁≠P:=(Finset.mem_erase.mp (Finset.mem_filter.mp hQ₁).2).1
+     exact Subtype.ext ((ldb S P Q₁ hne).trans
+      (by rw[hEq];exact(ldb S P Q₂ (hEq ▸ hne)).symm)))
     (fun R hR=>by
      have hne:R≠P:=(Finset.mem_erase.mp hR).1
-     let Q:=(blowupPoint_off_pt_exists S P R hne).choose
-     have hQ_map:mapClosedPt hdom Q=R:=(blowupPoint_off_pt_exists S P R hne).choose_spec.1
-     have hQ_notE:¬ Q.onDiv E:=fun hQE=>hne (hQ_map.symm.trans (mapClosedPt_eq_of_onDiv_excDiv S P Q hQE))
+     let Q:=(ldc S P R hne).choose
+     have hQ_map:k8B hdom Q=R:=(ldc S P R hne).choose_spec.1
+     have hQ_notE:¬ Q.k7O E:=fun hQE=>hne (hQ_map.symm.trans (k9B S P Q hQE))
      have hQ_mem:Q∈offP_lift:=Finset.mem_image.mpr ⟨⟨R,hR⟩,Finset.mem_attach _ _,rfl⟩
      exact⟨Q,Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_union_right _ hQ_mem,hQ_notE⟩,
       hQ_map ▸ hR⟩,hQ_map⟩)
     (fun Q hQ=>by
-     have hne:mapClosedPt hdom Q≠P:=(Finset.mem_erase.mp (Finset.mem_filter.mp hQ).2).1
-     have hQ1:Q.1=(mapClosedPt hdom Q).1:=blowupPoint_off_pt_eq S P Q hne
-     have hC_st1:C_st.1=C₀.1:=strictTransform_val S' S hdom C₀
-     have hiff_on:Q.onDiv C_st↔(mapClosedPt hdom Q).onDiv C₀:=by
-      change Q.1≤C_st.1↔(mapClosedPt hdom Q).1≤C₀.1;rw[hQ1,hC_st1]
-     by_cases hQC_st:Q.onDiv C_st
+     have hne:k8B hdom Q≠P:=(Finset.mem_erase.mp (Finset.mem_filter.mp hQ).2).1
+     have hQ1:Q.1=(k8B hdom Q).1:=ldb S P Q hne
+     have hC_st1:C_st.1=C₀.1:=lad S' S hdom C₀
+     have hiff_on:Q.k7O C_st↔(k8B hdom Q).k7O C₀:=by
+      change Q.1≤C_st.1↔(k8B hdom Q).1≤C₀.1;rw[hQ1,hC_st1]
+     by_cases hQC_st:Q.k7O C_st
      · rw[dite_eq_left hQC_st,dite_eq_left (hiff_on.mp hQC_st)]
-       exact deltaLocal_congr_subalg hQC_st (hiff_on.mp hQC_st) hC_st1 hQ1
+       exact ldm hQC_st (hiff_on.mp hQC_st) hC_st1 hQ1
      · rw[dite_eq_right hQC_st,dite_eq_right (fun h=>hQC_st (hiff_on.mpr h))])
   rw[←hbi]
   symm
   refine Finset.sum_subset (Finset.filter_subset _ _) fun Q hQ hnot=> ?_
-  have hnotE:¬ Q.onDiv E:=(Finset.mem_filter.mp hQ).2
+  have hnotE:¬ Q.k7O E:=(Finset.mem_filter.mp hQ).2
   split_ifs with hQC_st
   · by_contra hd_ne0
-    have hne:mapClosedPt hdom Q≠P:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q hnotE
-    have hQ1:Q.1=(mapClosedPt hdom Q).1:=blowupPoint_off_pt_eq S P Q hne
-    have hC_st1:C_st.1=C₀.1:=strictTransform_val S' S hdom C₀
-    have hRon:(mapClosedPt hdom Q).onDiv C₀:=by change (mapClosedPt hdom Q).1≤C₀.1;rw[←hQ1, ←hC_st1];exact hQC_st
-    have hdR_ne0:deltaLocal S C₀ (mapClosedPt hdom Q) hRon≠0:=by
-     rw[←deltaLocal_congr_subalg hQC_st hRon hC_st1 hQ1];exact hd_ne0
-    have hR_in:mapClosedPt hdom Q∈singS.erase P:=
-     Finset.mem_erase.mpr ⟨hne,Finset.mem_insert_of_mem ((finite_singular_pts S C₀).mem_toFinset.mpr ⟨hRon,hdR_ne0⟩)⟩
+    have hne:k8B hdom Q≠P:=lda S P Q hnotE
+    have hQ1:Q.1=(k8B hdom Q).1:=ldb S P Q hne
+    have hC_st1:C_st.1=C₀.1:=lad S' S hdom C₀
+    have hRon:(k8B hdom Q).k7O C₀:=by change (k8B hdom Q).1≤C₀.1;rw[←hQ1, ←hC_st1];exact hQC_st
+    have hdR_ne0:ldk S C₀ (k8B hdom Q) hRon≠0:=by
+     rw[←ldm hQC_st hRon hC_st1 hQ1];exact hd_ne0
+    have hR_in:k8B hdom Q∈singS.erase P:=
+     Finset.mem_erase.mpr ⟨hne,Finset.mem_insert_of_mem ((ldD S C₀).mem_toFinset.mpr ⟨hRon,hdR_ne0⟩)⟩
     exact hnot (Finset.mem_filter.mpr ⟨hQ,hR_in⟩)
   · rfl
  omega
 end CurveDelta
 section EmbeddedSmoothness
 variable{C K:Type*} [Field C][IsAlgClosed C][Field K][Algebra C K]
-private lemma multAt_eq_one_of_ordVal_param(S':SmoothProjSurface C K)
-  (E:S'.toProjModel.PrimeDiv)(Q:S'.toProjModel.ClosedPt)(hQE:Q.onDiv E)
+private lemma ldN(S':k6J C K)
+  (E:S'.toProjModel.gfg)(Q:S'.toProjModel.k6E)(hQE:Q.k7O E)
   (w' t:Q.1)(hmaxQ:maximalIdeal Q.1=Ideal.span ({w',t}:Set Q.1))
-  (hw'_ne0:w'.1≠0)(hord_w:S'.ordVal E w'.1=1):
-  multAt Q.1 (localEq S' Q E)=1:=by
- have hw_E:w'∈Ideal.span ({localEq S' Q E}:Set Q.1):=by
-  rw[←localEq_span_of_onDiv S' Q E hQE]
-  exact((dvrOrd_pos_iff E.1 hw'_ne0).mp (by change 0<S'.ordVal E w'.1;rw[hord_w];omega)).2
+  (hw'_ne0:w'.1≠0)(hord_w:S'.k7P E w'.1=1):
+  k9H Q.1 (kZy S' Q E)=1:=by
+ have hw_E:w'∈Ideal.span ({kZy S' Q E}:Set Q.1):=by
+  rw[←k8z S' Q E hQE]
+  exact((k67 E.1 hw'_ne0).mp (by change 0<S'.k7P E w'.1;rw[hord_w];omega)).2
  obtain⟨r,hr⟩:=Ideal.mem_span_singleton.mp hw_E
- have hu_pos:1≤ multAt Q.1 (localEq S' Q E):=
-  (multAt_pos_iff_mem_maximalIdeal (localEq_ne_zero S' Q E)).mpr
-   (IsLocalRing.le_maximalIdeal (localEq_span_of_onDiv S' Q E hQE ▸ (primeDiv_comap_height_one S' Q E hQE).1).ne_top
+ have hu_pos:1≤k9H Q.1 (kZy S' Q E):=
+  (k9K (k8x S' Q E)).mpr
+   (IsLocalRing.le_maximalIdeal (k8z S' Q E hQE ▸ (k8H S' Q E hQE).1).ne_top
     (Ideal.subset_span rfl))
- have hu_le1:multAt Q.1 (localEq S' Q E)≤1:=by
+ have hu_le1:k9H Q.1 (kZy S' Q E)≤1:=by
   by_contra hgt
-  have hge2:2≤ multAt Q.1 (localEq S' Q E):=by omega
-  have hu_m2:localEq S' Q E∈maximalIdeal Q.1^2:=
-   (Ideal.pow_le_pow_right hge2) (mem_pow_multAt (localEq_ne_zero S' Q E))
+  have hge2:2≤k9H Q.1 (kZy S' Q E):=by omega
+  have hu_m2:kZy S' Q E∈maximalIdeal Q.1^2:=
+   (Ideal.pow_le_pow_right hge2) (k9C (k8x S' Q E))
   have hw_m2:w'∈maximalIdeal Q.1^2:=by
    rw[hr];exact Ideal.mul_mem_right r _ hu_m2
   have h1Q:(1:Q.1)∉maximalIdeal Q.1:=fun h1=>
    (IsLocalRing.maximalIdeal.isMaximal Q.1).ne_top (Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one)
-  exact linear_combo_notMem_sq hmaxQ (a:=1) (b:=0) (Or.inl h1Q) (by simpa using hw_m2)
+  exact ldK hmaxQ (a:=1) (b:=0) (Or.inl h1Q) (by simpa using hw_m2)
  omega
-theorem excDiv_isSmoothCurve(S:SmoothProjSurface C K)(P:S.toProjModel.ClosedPt):
-  IsSmoothCurve (blowupPoint S P) (excDiv S P):=by
+theorem ldp(S:k6J C K)(P:S.toProjModel.k6E):
+  lcC (k89 S P) (k9n S P):=by
  intro Q hQE
- have hmapP:mapClosedPt (blowupPoint_dominates S P) Q=P:=mapClosedPt_eq_of_onDiv_excDiv S P Q hQE
- obtain⟨u,v,_,hmax,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=P.1)
- have hu_ne0:u≠0:=(param_left_multAt_one hmax).1
- have hv_ne0:v≠0:=(param_left_multAt_one (by rw[hmax,Set.pair_comm])).1
- have hord_u:(blowupPoint S P).ordVal (excDiv S P) u.1=1:=by
-  rw[ordVal_excDiv_eq_multAt S P hu_ne0,(param_left_multAt_one hmax).2];norm_cast
- have hord_v:(blowupPoint S P).ordVal (excDiv S P) v.1=1:=by
-  rw[ordVal_excDiv_eq_multAt S P hv_ne0,(param_left_multAt_one (by rw[hmax,Set.pair_comm])).2];norm_cast
- rcases blowupPoint_closedPt_over_params S P hmax Q hmapP with
+ have hmapP:k8B (k9e S P) Q=P:=k9B S P Q hQE
+ obtain⟨u,v,_,hmax,_,_⟩:=k4s.k4w (R:=P.1)
+ have hu_ne0:u≠0:=(ldO hmax).1
+ have hv_ne0:v≠0:=(ldO (by rw[hmax,Set.pair_comm])).1
+ have hord_u:(k89 S P).k7P (k9n S P) u.1=1:=by
+  rw[k9O S P hu_ne0,(ldO hmax).2];norm_cast
+ have hord_v:(k89 S P).k7P (k9n S P) v.1=1:=by
+  rw[k9O S P hv_ne0,(ldO (by rw[hmax,Set.pair_comm])).2];norm_cast
+ rcases k9d S P hmax Q hmapP with
   ⟨c,hP_Q,ht,hmaxQ⟩ | ⟨c,hP_Q,ht,hmaxQ⟩
- · have h1:=multAt_eq_one_of_ordVal_param (blowupPoint S P) (excDiv S P) Q hQE
+ · have h1:=ldN (k89 S P) (k9n S P) Q hQE
     ⟨u.1,hP_Q u.2⟩ (⟨v.1/u.1,ht⟩-algebraMap C Q.1 c)
    exact h1 hmaxQ (fun h0=>hu_ne0 (Subtype.ext h0)) hord_u
- · have h1:=multAt_eq_one_of_ordVal_param (blowupPoint S P) (excDiv S P) Q hQE
+ · have h1:=ldN (k89 S P) (k9n S P) Q hQE
     ⟨v.1,hP_Q v.2⟩ (⟨u.1/v.1,ht⟩-algebraMap C Q.1 c)
    exact h1 hmaxQ (fun h0=>hv_ne0 (Subtype.ext h0)) hord_v
-theorem strictTransform_isSmoothCurve_of_isSmoothCurve(S:SmoothProjSurface C K)
-  (P:S.toProjModel.ClosedPt)(C₀:S.toProjModel.PrimeDiv)
-  (hsmooth:IsSmoothCurve S C₀):
-  IsSmoothCurve (blowupPoint S P)
-   (strictTransform (blowupPoint S P) S (blowupPoint_dominates S P) C₀):=by
- let S':=blowupPoint S P
- let hdom:=blowupPoint_dominates S P
- let C_st:=strictTransform S' S hdom C₀
- let E:=excDiv S P
+theorem ldT(S:k6J C K)
+  (P:S.toProjModel.k6E)(C₀:S.toProjModel.gfg)
+  (hsmooth:lcC S C₀):
+  lcC (k89 S P)
+   (laa (k89 S P) S (k9e S P) C₀):=by
+ let S':=k89 S P
+ let hdom:=k9e S P
+ let C_st:=laa S' S hdom C₀
+ let E:=k9n S P
  intro Q hQC_st
- by_cases hQE:Q.onDiv E
+ by_cases hQE:Q.k7O E
  ·
-  have hP_on:P.onDiv C₀:=by
+  have hP_on:P.k7O C₀:=by
    by_contra hnot
-   exact strictTransform_disjoint_excDiv_of_not_onDiv S P hnot Q ⟨hQC_st,hQE⟩
-  have hm1:multAt P.1 (localEq S P C₀)=1:=hsmooth P hP_on
-  have hinter1:primeInterDistinct S' C_st E=1:=by
-   have h:=inter_strictTransform_excDiv S P C₀
-   rw[inter_single_single S' C_st E,one_mul,one_mul,
-    primeInter_of_ne S' (strictTransform_ne_excDiv S P C₀),hm1] at h
+   exact lbd S P hnot Q ⟨hQC_st,hQE⟩
+  have hm1:k9H P.1 (kZy S P C₀)=1:=hsmooth P hP_on
+  have hinter1:la1 S' C_st E=1:=by
+   have h:=laG S P C₀
+   rw[laE S' C_st E,one_mul,one_mul,
+    la8 S' (lbe S P C₀),hm1] at h
    exact_mod_cast h
-  have hloc_le:localInter S' Q C_st E≤1:=by
+  have hloc_le:laJ S' Q C_st E≤1:=by
    rw[←hinter1]
-   unfold primeInterDistinct
-   rw[dite_eq_right (strictTransform_ne_excDiv S P C₀)]
-   exact Finset.single_le_sum (f:=fun R=>localInter S' R C_st E) (fun _ _=>Nat.zero_le _)
-    ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C₀)).mem_toFinset.mpr ⟨hQC_st,hQE⟩)
-  have hloc_pos:1≤localInter S' Q C_st E:=
-   (localInter_pos_iff S' Q (strictTransform_ne_excDiv S P C₀)).mpr ⟨hQC_st,hQE⟩
-  have hloc_eq1:localInter S' Q C_st E=1:=by omega
-  have hspan_max:maximalIdeal Q.1=Ideal.span ({localEq S' Q C_st,localEq S' Q E}:Set Q.1):=by
-   let I:=Ideal.span ({localEq S' Q C_st,localEq S' Q E}:Set Q.1)
+   unfold la1
+   rw[dite_eq_right (lbe S P C₀)]
+   exact Finset.single_le_sum (f:=fun R=>laJ S' R C_st E) (fun _ _=>Nat.zero_le _)
+    ((lap S' (lbe S P C₀)).mem_toFinset.mpr ⟨hQC_st,hQE⟩)
+  have hloc_pos:1≤laJ S' Q C_st E:=
+   (laR S' Q (lbe S P C₀)).mpr ⟨hQC_st,hQE⟩
+  have hloc_eq1:laJ S' Q C_st E=1:=by omega
+  have hspan_max:maximalIdeal Q.1=Ideal.span ({kZy S' Q C_st,kZy S' Q E}:Set Q.1):=by
+   let I:=Ideal.span ({kZy S' Q C_st,kZy S' Q E}:Set Q.1)
    have hlen_ne:Module.length Q.1 (Q.1 ⧸ I)≠ ⊤ :=
-    LocalSurface2D7000.length_quotient_span_pair_ne_top (localEq_ne_zero S' Q C_st)
-     (localEq_coprime_of_ne S' Q (strictTransform_ne_excDiv S P C₀))
+    k4t.k4G (k8x S' Q C_st)
+     (laI S' Q (lbe S P C₀))
    have hlen1:Module.length Q.1 (Q.1 ⧸ I)=1:=by
     have h1:(Module.length Q.1 (Q.1 ⧸ I)).toNat=1:=hloc_eq1
     rw[←ENat.natCast_toNat hlen_ne,h1];rfl
    have hsimple:IsSimpleModule Q.1 (Q.1 ⧸ I):=Module.length_eq_one_iff.mp hlen1
-   have hI_max:I.IsMaximal:=ideal_isMaximal_of_isSimpleModule_quot hsimple
+   have hI_max:I.IsMaximal:=ldH hsimple
    exact(IsLocalRing.eq_maximalIdeal hI_max).symm
-  exact(param_left_multAt_one hspan_max).2
+  exact(ldO hspan_max).2
  ·
-  have hne:mapClosedPt hdom Q≠P:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q hQE
-  have hQ1:Q.1=(mapClosedPt hdom Q).1:=blowupPoint_off_pt_eq S P Q hne
-  have hC_st1:C_st.1=C₀.1:=strictTransform_val S' S hdom C₀
-  have hRon:(mapClosedPt hdom Q).onDiv C₀:=by
-   change (mapClosedPt hdom Q).1≤C₀.1;rw[←hQ1, ←hC_st1];exact hQC_st
-  have hd0:deltaLocal S' C_st Q hQC_st=0:=by
-   rw[deltaLocal_congr_subalg hQC_st hRon hC_st1 hQ1]
-   exact deltaLocal_eq_zero_of_multAt_one S C₀ _ hRon (hsmooth _ hRon)
-  exact multAt_eq_one_of_deltaLocal_eq_zero S' C_st Q hQC_st hd0
-theorem exists_smooth_curve_resolution(S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv):
-  ∃(S':SmoothProjSurface C K) (hdom:Dominates S'.toProjModel S.toProjModel)
-   (E_all:Finset S'.toProjModel.PrimeDiv),
-   IsSmoothCurve S' (strictTransform S' S hdom C₀) ∧
-   (∀E∈E_all,IsSmoothCurve S' E) ∧
-   (∀D:S'.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈E_all) ∧
-   (∀C:S.toProjModel.PrimeDiv,IsSmoothCurve S C→IsSmoothCurve S' (strictTransform S' S hdom C)):=by
+  have hne:k8B hdom Q≠P:=lda S P Q hQE
+  have hQ1:Q.1=(k8B hdom Q).1:=ldb S P Q hne
+  have hC_st1:C_st.1=C₀.1:=lad S' S hdom C₀
+  have hRon:(k8B hdom Q).k7O C₀:=by
+   change (k8B hdom Q).1≤C₀.1;rw[←hQ1, ←hC_st1];exact hQC_st
+  have hd0:ldk S' C_st Q hQC_st=0:=by
+   rw[ldm hQC_st hRon hC_st1 hQ1]
+   exact ldo S C₀ _ hRon (hsmooth _ hRon)
+  exact ldM S' C_st Q hQC_st hd0
+theorem ldt(S:k6J C K)(C₀:S.toProjModel.gfg):
+  ∃(S':k6J C K) (hdom:k73 S'.toProjModel S.toProjModel)
+   (E_all:Finset S'.toProjModel.gfg),
+   lcC S' (laa S' S hdom C₀) ∧
+   (∀E∈E_all,lcC S' E) ∧
+   (∀D:S'.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈E_all) ∧
+   (∀C:S.toProjModel.gfg,lcC S C→lcC S' (laa S' S hdom C)):=by
  classical
- suffices ∀(n:ℕ) (S:SmoothProjSurface C K) (C₀:S.toProjModel.PrimeDiv),
-   totalDelta S C₀≤n →
-   ∃(S':SmoothProjSurface C K) (hdom:Dominates S'.toProjModel S.toProjModel)
-    (E_all:Finset S'.toProjModel.PrimeDiv),
-    IsSmoothCurve S' (strictTransform S' S hdom C₀) ∧
-    (∀E∈E_all,IsSmoothCurve S' E) ∧
-    (∀D:S'.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈E_all) ∧
-    (∀C:S.toProjModel.PrimeDiv,IsSmoothCurve S C→IsSmoothCurve S' (strictTransform S' S hdom C)) by
-  exact this (totalDelta S C₀) S C₀ le_rfl
+ suffices ∀(n:ℕ) (S:k6J C K) (C₀:S.toProjModel.gfg),
+   ldZ S C₀≤n →
+   ∃(S':k6J C K) (hdom:k73 S'.toProjModel S.toProjModel)
+    (E_all:Finset S'.toProjModel.gfg),
+    lcC S' (laa S' S hdom C₀) ∧
+    (∀E∈E_all,lcC S' E) ∧
+    (∀D:S'.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈E_all) ∧
+    (∀C:S.toProjModel.gfg,lcC S C→lcC S' (laa S' S hdom C)) by
+  exact this (ldZ S C₀) S C₀ le_rfl
  intro n
  induction n with
  | zero=>
   intro S C₀ h0
-  refine⟨S,Dominates.refl S.toProjModel, ∅, ?_,fun _ h=>absurd h (Finset.notMem_empty _),
+  refine⟨S,k73.refl S.toProjModel, ∅, ?_,fun _ h=>absurd h (Finset.notMem_empty _),
    fun D hD=>absurd rfl (hD D),fun C hsm=>by
-    have hEq:strictTransform S S (Dominates.refl S.toProjModel) C=C:=
-     Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C)
+    have hEq:laa S S (k73.refl S.toProjModel) C=C:=
+     Subtype.ext (lad S S (k73.refl S.toProjModel) C)
     rwa[hEq]⟩
-  have hEq:strictTransform S S (Dominates.refl S.toProjModel) C₀=C₀:=
-   Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C₀)
+  have hEq:laa S S (k73.refl S.toProjModel) C₀=C₀:=
+   Subtype.ext (lad S S (k73.refl S.toProjModel) C₀)
   rw[hEq]
   intro P hP
-  apply multAt_eq_one_of_deltaLocal_eq_zero S C₀ P hP
+  apply ldM S C₀ P hP
   by_contra hd_ne0
-  have hmem:P∈(finite_singular_pts S C₀).toFinset:=
-   (finite_singular_pts S C₀).mem_toFinset.mpr ⟨hP,hd_ne0⟩
-  have hle:deltaLocal S C₀ P hP≤totalDelta S C₀:=by
-   unfold totalDelta
+  have hmem:P∈(ldD S C₀).toFinset:=
+   (ldD S C₀).mem_toFinset.mpr ⟨hP,hd_ne0⟩
+  have hle:ldk S C₀ P hP≤ldZ S C₀:=by
+   unfold ldZ
    have hterm:=Finset.single_le_sum
-    (f:=fun Q:S.toProjModel.ClosedPt=>if hQ:Q.onDiv C₀ then deltaLocal S C₀ Q hQ else 0)
+    (f:=fun Q:S.toProjModel.k6E=>if hQ:Q.k7O C₀ then ldk S C₀ Q hQ else 0)
     (fun _ _=>Nat.zero_le _) hmem
    rwa[dite_eq_left hP] at hterm
   omega
  | succ k ih=>
   intro S C₀ hle
-  by_cases hsm:IsSmoothCurve S C₀
-  · refine⟨S,Dominates.refl S.toProjModel, ∅, ?_,fun _ h=>absurd h (Finset.notMem_empty _),
+  by_cases hsm:lcC S C₀
+  · refine⟨S,k73.refl S.toProjModel, ∅, ?_,fun _ h=>absurd h (Finset.notMem_empty _),
      fun D hD=>absurd rfl (hD D),fun C hC=>by
-      have hEq:strictTransform S S (Dominates.refl S.toProjModel) C=C:=
-       Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C)
+      have hEq:laa S S (k73.refl S.toProjModel) C=C:=
+       Subtype.ext (lad S S (k73.refl S.toProjModel) C)
       rwa[hEq]⟩
-    have hEq:strictTransform S S (Dominates.refl S.toProjModel) C₀=C₀:=
-     Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C₀)
+    have hEq:laa S S (k73.refl S.toProjModel) C₀=C₀:=
+     Subtype.ext (lad S S (k73.refl S.toProjModel) C₀)
     rwa[hEq]
   ·
-   have hex_sing:∃(P:S.toProjModel.ClosedPt) (hP:P.onDiv C₀),2≤ multAt P.1 (localEq S P C₀):=by
-    unfold IsSmoothCurve at hsm
+   have hex_sing:∃(P:S.toProjModel.k6E) (hP:P.k7O C₀),2≤k9H P.1 (kZy S P C₀):=by
+    unfold lcC at hsm
     push Not at hsm
     obtain⟨P,hP,hne1⟩:=hsm
-    have hpos:1≤ multAt P.1 (localEq S P C₀):=
-     (multAt_pos_iff_mem_maximalIdeal (localEq_ne_zero S P C₀)).mpr
-      (IsLocalRing.le_maximalIdeal (localEq_span_of_onDiv S P C₀ hP ▸ (primeDiv_comap_height_one S P C₀ hP).1).ne_top
+    have hpos:1≤k9H P.1 (kZy S P C₀):=
+     (k9K (k8x S P C₀)).mpr
+      (IsLocalRing.le_maximalIdeal (k8z S P C₀ hP ▸ (k8H S P C₀ hP).1).ne_top
        (Ideal.subset_span rfl))
     exact⟨P,hP,by omega⟩
    obtain⟨P,hP,hm2⟩:=hex_sing
-   let S₁:=blowupPoint S P
-   let hdom₁:=blowupPoint_dominates S P
-   let C₁:=strictTransform S₁ S hdom₁ C₀
-   have hdrop:totalDelta S₁ C₁≤k:=by
-    have hlt:=totalDelta_blowup_lt S C₀ P hP hm2
+   let S₁:=k89 S P
+   let hdom₁:=k9e S P
+   let C₁:=laa S₁ S hdom₁ C₀
+   have hdrop:ldZ S₁ C₁≤k:=by
+    have hlt:=ld0 S C₀ P hP hm2
     dsimp only[S₁,C₁]
     omega
    obtain⟨S',hdom₂,E₂,hsmC',hsmE₂,hcontr₂,hpres₂⟩:=ih S₁ C₁ hdrop
-   let hdom:Dominates S'.toProjModel S.toProjModel:=Dominates.trans hdom₂ hdom₁
-   let E₁':=strictTransform S' S₁ hdom₂ (excDiv S P)
+   let hdom:k73 S'.toProjModel S.toProjModel:=k73.trans hdom₂ hdom₁
+   let E₁':=laa S' S₁ hdom₂ (k9n S P)
    refine⟨S',hdom,insert E₁' E₂, ?_, ?_, ?_, ?_⟩
-   · have hEq:strictTransform S' S hdom C₀=strictTransform S' S₁ hdom₂ C₁:=
-      Subtype.ext ((strictTransform_val S' S hdom C₀).trans
-       ((strictTransform_val S₁ S hdom₁ C₀).symm.trans (strictTransform_val S' S₁ hdom₂ C₁).symm))
+   · have hEq:laa S' S hdom C₀=laa S' S₁ hdom₂ C₁:=
+      Subtype.ext ((lad S' S hdom C₀).trans
+       ((lad S₁ S hdom₁ C₀).symm.trans (lad S' S₁ hdom₂ C₁).symm))
      rwa[hEq]
    · intro E hE
      rcases Finset.mem_insert.mp hE with rfl | hE₂
-     · exact hpres₂ (excDiv S P) (excDiv_isSmoothCurve S P)
+     · exact hpres₂ (k9n S P) (ldp S P)
      · exact hsmE₂ E hE₂
    · intro D hD
-     by_cases hex1:∃C₁':S₁.toProjModel.PrimeDiv,D.1=C₁'.1
+     by_cases hex1:∃C₁':S₁.toProjModel.gfg,D.1=C₁'.1
      · obtain⟨C₁',hDC₁⟩:=hex1
-       have hC₁_eq:C₁'=excDiv S P:=by
+       have hC₁_eq:C₁'=k9n S P:=by
         by_contra hneE
-        obtain⟨C,hC⟩:=exists_strictTransform_preimage_of_ne_excDiv S P hneE
-        exact hD C (hDC₁.trans (by rw[←hC];exact strictTransform_val S₁ S hdom₁ C))
-       have hDE:D=E₁':=Subtype.ext (hDC₁.trans (by rw[hC₁_eq];exact(strictTransform_val S' S₁ hdom₂ _).symm))
+        obtain⟨C,hC⟩:=laj S P hneE
+        exact hD C (hDC₁.trans (by rw[←hC];exact lad S₁ S hdom₁ C))
+       have hDE:D=E₁':=Subtype.ext (hDC₁.trans (by rw[hC₁_eq];exact(lad S' S₁ hdom₂ _).symm))
        rw[hDE];exact Finset.mem_insert_self _ _
      · push Not at hex1
        exact Finset.mem_insert_of_mem (hcontr₂ D hex1)
    · intro C hsmC
-     have hEq:strictTransform S' S hdom C=strictTransform S' S₁ hdom₂ (strictTransform S₁ S hdom₁ C):=
-      Subtype.ext ((strictTransform_val S' S hdom C).trans
-       ((strictTransform_val S₁ S hdom₁ C).symm.trans (strictTransform_val S' S₁ hdom₂ _).symm))
+     have hEq:laa S' S hdom C=laa S' S₁ hdom₂ (laa S₁ S hdom₁ C):=
+      Subtype.ext ((lad S' S hdom C).trans
+       ((lad S₁ S hdom₁ C).symm.trans (lad S' S₁ hdom₂ _).symm))
      rw[hEq]
-     exact hpres₂ _ (strictTransform_isSmoothCurve_of_isSmoothCurve S P C hsmC)
-theorem general_adjunction_ge_neg_two
-  [Algebra (K0Field C) K][IsScalarTower C (K0Field C) K]
-  [FiniteDimensional (K0Field C) K][Algebra.IsSeparable (K0Field C) K]
-  (S:SmoothProjSurface C K)(C₀:S.toProjModel.PrimeDiv):
-  -2≤ inter S (canonicalDiv S+Finsupp.single C₀ 1) (Finsupp.single C₀ 1):=by
+     exact hpres₂ _ (ldT S P C hsmC)
+theorem ldG
+  [Algebra (k74 C) K][IsScalarTower C (k74 C) K]
+  [FiniteDimensional (k74 C) K][Algebra.IsSeparable (k74 C) K]
+  (S:k6J C K)(C₀:S.toProjModel.gfg):
+  -2≤ inter S (k1G S+Finsupp.single C₀ 1) (Finsupp.single C₀ 1):=by
  classical
- suffices ∀(n:ℕ) (S:SmoothProjSurface C K) (C₀:S.toProjModel.PrimeDiv),
-   totalDelta S C₀≤n →
-   -2≤ inter S (canonicalDiv S+Finsupp.single C₀ 1) (Finsupp.single C₀ 1) by
-  exact this (totalDelta S C₀) S C₀ le_rfl
+ suffices ∀(n:ℕ) (S:k6J C K) (C₀:S.toProjModel.gfg),
+   ldZ S C₀≤n →
+   -2≤ inter S (k1G S+Finsupp.single C₀ 1) (Finsupp.single C₀ 1) by
+  exact this (ldZ S C₀) S C₀ le_rfl
  intro n
  induction n with
  | zero=>
   intro S C₀ h0
-  have hsm:IsSmoothCurve S C₀:=fun P hP=>by
-   apply multAt_eq_one_of_deltaLocal_eq_zero S C₀ P hP
+  have hsm:lcC S C₀:=fun P hP=>by
+   apply ldM S C₀ P hP
    by_contra hd_ne0
-   have hmem:P∈(finite_singular_pts S C₀).toFinset:=
-    (finite_singular_pts S C₀).mem_toFinset.mpr ⟨hP,hd_ne0⟩
-   have hle:deltaLocal S C₀ P hP≤totalDelta S C₀:=by
-    unfold totalDelta
+   have hmem:P∈(ldD S C₀).toFinset:=
+    (ldD S C₀).mem_toFinset.mpr ⟨hP,hd_ne0⟩
+   have hle:ldk S C₀ P hP≤ldZ S C₀:=by
+    unfold ldZ
     have hterm:=Finset.single_le_sum
-     (f:=fun Q:S.toProjModel.ClosedPt=>if hQ:Q.onDiv C₀ then deltaLocal S C₀ Q hQ else 0)
+     (f:=fun Q:S.toProjModel.k6E=>if hQ:Q.k7O C₀ then ldk S C₀ Q hQ else 0)
      (fun _ _=>Nat.zero_le _) hmem
     rwa[dite_eq_left hP] at hterm
    omega
-  exact smooth_adjunction_ge_neg_two S C₀ hsm
+  exact lc0 S C₀ hsm
  | succ k ih=>
   intro S C₀ hle
-  by_cases hsm:IsSmoothCurve S C₀
-  · exact smooth_adjunction_ge_neg_two S C₀ hsm
-  · unfold IsSmoothCurve at hsm;push Not at hsm
+  by_cases hsm:lcC S C₀
+  · exact lc0 S C₀ hsm
+  · unfold lcC at hsm;push Not at hsm
     obtain⟨P,hP,hne1⟩:=hsm
-    have hpos:1≤ multAt P.1 (localEq S P C₀):=
-     (multAt_pos_iff_mem_maximalIdeal (localEq_ne_zero S P C₀)).mpr
-      (IsLocalRing.le_maximalIdeal (localEq_span_of_onDiv S P C₀ hP ▸ (primeDiv_comap_height_one S P C₀ hP).1).ne_top
+    have hpos:1≤k9H P.1 (kZy S P C₀):=
+     (k9K (k8x S P C₀)).mpr
+      (IsLocalRing.le_maximalIdeal (k8z S P C₀ hP ▸ (k8H S P C₀ hP).1).ne_top
        (Ideal.subset_span rfl))
-    have hm2:2≤ multAt P.1 (localEq S P C₀):=by omega
-    have hdrop_delta:totalDelta (blowupPoint S P)
-      (strictTransform (blowupPoint S P) S (blowupPoint_dominates S P) C₀)≤k:=by
-     have:=totalDelta_blowup_lt S C₀ P hP hm2;omega
-    have hih:=ih (blowupPoint S P) _ hdrop_delta
-    have hdrop_adj:=blowup_adjunction_drop S P C₀
-    have hm_nn:(0:ℤ)≤(multAt P.1 (localEq S P C₀):ℤ)*((multAt P.1 (localEq S P C₀):ℤ)-1):=by
-     have:(1:ℤ)≤(multAt P.1 (localEq S P C₀):ℤ):=by exact_mod_cast hpos
+    have hm2:2≤k9H P.1 (kZy S P C₀):=by omega
+    have hdrop_delta:ldZ (k89 S P)
+      (laa (k89 S P) S (k9e S P) C₀)≤k:=by
+     have:=ld0 S C₀ P hP hm2;omega
+    have hih:=ih (k89 S P) _ hdrop_delta
+    have hdrop_adj:=lbi S P C₀
+    have hm_nn:(0:ℤ)≤(k9H P.1 (kZy S P C₀):ℤ)*((k9H P.1 (kZy S P C₀):ℤ)-1):=by
+     have:(1:ℤ)≤(k9H P.1 (kZy S P C₀):ℤ):=by exact_mod_cast hpos
      nlinarith
     linarith
-theorem exists_smooth_system_resolution(S:SmoothProjSurface C K)
-  (Γ:Finset S.toProjModel.PrimeDiv):
-  ∃(S₁:SmoothProjSurface C K) (hdom:Dominates S₁.toProjModel S.toProjModel)
-   (Γ₁:Finset S₁.toProjModel.PrimeDiv),
-   (∀C∈Γ,strictTransform S₁ S hdom C∈Γ₁) ∧
-   (∀D:S₁.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈Γ₁) ∧
-   (∀C∈Γ₁,IsSmoothCurve S₁ C):=by
+theorem ldu(S:k6J C K)
+  (Γ:Finset S.toProjModel.gfg):
+  ∃(S₁:k6J C K) (hdom:k73 S₁.toProjModel S.toProjModel)
+   (Γ₁:Finset S₁.toProjModel.gfg),
+   (∀C∈Γ,laa S₁ S hdom C∈Γ₁) ∧
+   (∀D:S₁.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈Γ₁) ∧
+   (∀C∈Γ₁,lcC S₁ C):=by
  classical
- suffices ∀(n:ℕ) (S:SmoothProjSurface C K) (Γ:Finset S.toProjModel.PrimeDiv),
-   (Γ.filter fun C=> ¬ IsSmoothCurve S C).card≤n →
-   ∃(S₁:SmoothProjSurface C K) (hdom:Dominates S₁.toProjModel S.toProjModel)
-    (Γ₁:Finset S₁.toProjModel.PrimeDiv),
-    (∀C∈Γ,strictTransform S₁ S hdom C∈Γ₁) ∧
-    (∀D:S₁.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈Γ₁) ∧
-    (∀C∈Γ₁,IsSmoothCurve S₁ C) by
+ suffices ∀(n:ℕ) (S:k6J C K) (Γ:Finset S.toProjModel.gfg),
+   (Γ.filter fun C=> ¬ lcC S C).card≤n →
+   ∃(S₁:k6J C K) (hdom:k73 S₁.toProjModel S.toProjModel)
+    (Γ₁:Finset S₁.toProjModel.gfg),
+    (∀C∈Γ,laa S₁ S hdom C∈Γ₁) ∧
+    (∀D:S₁.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈Γ₁) ∧
+    (∀C∈Γ₁,lcC S₁ C) by
   exact this _ S Γ le_rfl
  intro n
  induction n with
  | zero=>
   intro S Γ h0
-  have hsm:∀C∈Γ,IsSmoothCurve S C:=fun C hC=>by
+  have hsm:∀C∈Γ,lcC S C:=fun C hC=>by
    by_contra hnsm
-   have hpos:0<(Γ.filter fun C=> ¬ IsSmoothCurve S C).card:=
+   have hpos:0<(Γ.filter fun C=> ¬ lcC S C).card:=
     Finset.card_pos.mpr ⟨C,Finset.mem_filter.mpr ⟨hC,hnsm⟩⟩
    omega
-  refine⟨S,Dominates.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm⟩
+  refine⟨S,k73.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm⟩
   intro C hC
-  have hEq:strictTransform S S (Dominates.refl S.toProjModel) C=C:=
-   Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C)
+  have hEq:laa S S (k73.refl S.toProjModel) C=C:=
+   Subtype.ext (lad S S (k73.refl S.toProjModel) C)
   rwa[hEq]
  | succ k ih=>
   intro S Γ hle
-  by_cases hbad:(Γ.filter fun C=> ¬ IsSmoothCurve S C).Nonempty
+  by_cases hbad:(Γ.filter fun C=> ¬ lcC S C).Nonempty
   · obtain⟨C₀,hC₀_filt⟩:=hbad
     have hC₀_Γ:C₀∈Γ:=(Finset.mem_filter.mp hC₀_filt).1
-    have hC₀_nsm:¬ IsSmoothCurve S C₀:=(Finset.mem_filter.mp hC₀_filt).2
-    obtain⟨S',hdom',E_all,hsmC₀',hsmE',hcontr',hpres'⟩:=exists_smooth_curve_resolution S C₀
-    let Γ':Finset S'.toProjModel.PrimeDiv:=Γ.image (strictTransform S' S hdom') ∪ E_all
-    have hcard_le:(Γ'.filter fun C=> ¬ IsSmoothCurve S' C).card≤k:=by
-     have hsub:(Γ'.filter fun C=> ¬ IsSmoothCurve S' C) ⊆
-       ((Γ.filter fun C=> ¬ IsSmoothCurve S C).erase C₀).image (strictTransform S' S hdom'):=by
+    have hC₀_nsm:¬ lcC S C₀:=(Finset.mem_filter.mp hC₀_filt).2
+    obtain⟨S',hdom',E_all,hsmC₀',hsmE',hcontr',hpres'⟩:=ldt S C₀
+    let Γ':Finset S'.toProjModel.gfg:=Γ.image (laa S' S hdom') ∪ E_all
+    have hcard_le:(Γ'.filter fun C=> ¬ lcC S' C).card≤k:=by
+     have hsub:(Γ'.filter fun C=> ¬ lcC S' C) ⊆
+       ((Γ.filter fun C=> ¬ lcC S C).erase C₀).image (laa S' S hdom'):=by
       intro D hD
       obtain⟨hD_Γ',hD_nsm⟩:=Finset.mem_filter.mp hD
       rcases Finset.mem_union.mp hD_Γ' with hD_im | hD_E
       · obtain⟨C,hC_Γ,rfl⟩:=Finset.mem_image.mp hD_im
         have hC_ne:C≠C₀:=fun hEq=>hD_nsm (hEq ▸ hsmC₀')
-        have hC_nsm:¬ IsSmoothCurve S C:=fun hsmC=>hD_nsm (hpres' C hsmC)
+        have hC_nsm:¬ lcC S C:=fun hsmC=>hD_nsm (hpres' C hsmC)
         exact Finset.mem_image_of_mem _ (Finset.mem_erase.mpr ⟨hC_ne,Finset.mem_filter.mpr ⟨hC_Γ,hC_nsm⟩⟩)
       · exact absurd (hsmE' D hD_E) hD_nsm
      have h1:=Finset.card_le_card hsub
-     have h2:=Finset.card_image_le (s:=(Γ.filter fun C=> ¬ IsSmoothCurve S C).erase C₀)
-      (f:=strictTransform S' S hdom')
+     have h2:=Finset.card_image_le (s:=(Γ.filter fun C=> ¬ lcC S C).erase C₀)
+      (f:=laa S' S hdom')
      have h3:=Finset.card_erase_of_mem hC₀_filt
      omega
     obtain⟨S₁,hdom₂,Γ₁,hst₂,hcontr₂,hsm₁⟩:=ih S' Γ' hcard_le
-    let hdom:Dominates S₁.toProjModel S.toProjModel:=Dominates.trans hdom₂ hdom'
+    let hdom:k73 S₁.toProjModel S.toProjModel:=k73.trans hdom₂ hdom'
     refine⟨S₁,hdom,Γ₁, ?_, ?_,hsm₁⟩
     · intro C hC
-      have hEq:strictTransform S₁ S hdom C=strictTransform S₁ S' hdom₂ (strictTransform S' S hdom' C):=
-       Subtype.ext ((strictTransform_val S₁ S hdom C).trans
-        ((strictTransform_val S' S hdom' C).symm.trans (strictTransform_val S₁ S' hdom₂ _).symm))
+      have hEq:laa S₁ S hdom C=laa S₁ S' hdom₂ (laa S' S hdom' C):=
+       Subtype.ext ((lad S₁ S hdom C).trans
+        ((lad S' S hdom' C).symm.trans (lad S₁ S' hdom₂ _).symm))
       rw[hEq]
       exact hst₂ _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hC))
     · intro D hD
-      by_cases hex':∃C':S'.toProjModel.PrimeDiv,D.1=C'.1
+      by_cases hex':∃C':S'.toProjModel.gfg,D.1=C'.1
       · obtain⟨C',hDC'⟩:=hex'
         have hC'_E:C'∈E_all:=hcontr' C' fun C hEq=>hD C (hDC'.trans hEq)
-        have hDE:D=strictTransform S₁ S' hdom₂ C':=
-         Subtype.ext (hDC'.trans (strictTransform_val S₁ S' hdom₂ C').symm)
+        have hDE:D=laa S₁ S' hdom₂ C':=
+         Subtype.ext (hDC'.trans (lad S₁ S' hdom₂ C').symm)
         rw[hDE]
         exact hst₂ C' (Finset.mem_union_right _ hC'_E)
       · push Not at hex'
         exact hcontr₂ D hex'
   · rw[Finset.not_nonempty_iff_eq_empty] at hbad
-    have hsm:∀C∈Γ,IsSmoothCurve S C:=fun C hC=>by
+    have hsm:∀C∈Γ,lcC S C:=fun C hC=>by
      by_contra hnsm
-     have hmem:C∈Γ.filter fun C=> ¬ IsSmoothCurve S C:=Finset.mem_filter.mpr ⟨hC,hnsm⟩
+     have hmem:C∈Γ.filter fun C=> ¬ lcC S C:=Finset.mem_filter.mpr ⟨hC,hnsm⟩
      rw[hbad] at hmem;exact Finset.notMem_empty C hmem
-    refine⟨S,Dominates.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm⟩
+    refine⟨S,k73.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm⟩
     intro C hC
-    have hEq:strictTransform S S (Dominates.refl S.toProjModel) C=C:=
-     Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C)
+    have hEq:laa S S (k73.refl S.toProjModel) C=C:=
+     Subtype.ext (lad S S (k73.refl S.toProjModel) C)
     rwa[hEq]
 end EmbeddedSmoothness
 section TransverseAndSNC
 variable{C K:Type*} [Field C][IsAlgClosed C][Field K][Algebra C K]
-private noncomputable def tangencyExcess(S:SmoothProjSurface C K)
-  (Γ:Finset S.toProjModel.PrimeDiv):ℕ:=by
+private noncomputable def ldY(S:k6J C K)
+  (Γ:Finset S.toProjModel.gfg):ℕ:=by
  classical
  exact ∑C₁∈Γ, ∑C₂∈Γ,
   if h:C₁=C₂ then 0
-  else ∑P∈(finite_common_closedPt S h).toFinset,(localInter S P C₁ C₂-1)
-private lemma sum_localInter_strictTransform_over_pt(S:SmoothProjSurface C K)
-  (P:S.toProjModel.ClosedPt){C₁ C₂:S.toProjModel.PrimeDiv}(hne:C₁≠C₂):
-  letI:=Classical.decPred fun Q:(blowupPoint S P).toProjModel.ClosedPt=>Q.onDiv (excDiv S P)
-  let S':=blowupPoint S P
-  let hdom:=blowupPoint_dominates S P
-  let C_st₁:=strictTransform S' S hdom C₁
-  let C_st₂:=strictTransform S' S hdom C₂
-  let E:=excDiv S P
-  let hne':C_st₁≠C_st₂:=fun h=>hne (strictTransform_injective S' S hdom h)
-  ∑Q∈((finite_common_closedPt S' hne').toFinset).filter (fun Q=>Q.onDiv E),
-   localInter S' Q C_st₁ C_st₂+multAt P.1 (localEq S P C₁)*multAt P.1 (localEq S P C₂) =
-   localInter S P C₁ C₂:=by
+  else ∑P∈(lap S h).toFinset,(laJ S P C₁ C₂-1)
+private lemma ldX(S:k6J C K)
+  (P:S.toProjModel.k6E){C₁ C₂:S.toProjModel.gfg}(hne:C₁≠C₂):
+  letI:=Classical.decPred fun Q:(k89 S P).toProjModel.k6E=>Q.k7O (k9n S P)
+  let S':=k89 S P
+  let hdom:=k9e S P
+  let C_st₁:=laa S' S hdom C₁
+  let C_st₂:=laa S' S hdom C₂
+  let E:=k9n S P
+  let hne':C_st₁≠C_st₂:=fun h=>hne (lab S' S hdom h)
+  ∑Q∈((lap S' hne').toFinset).filter (fun Q=>Q.k7O E),
+   laJ S' Q C_st₁ C_st₂+k9H P.1 (kZy S P C₁)*k9H P.1 (kZy S P C₂) =
+   laJ S P C₁ C₂:=by
  classical
  dsimp only
- let S':=blowupPoint S P
- let hdom:=blowupPoint_dominates S P
- let C_st₁:=strictTransform S' S hdom C₁
- let C_st₂:=strictTransform S' S hdom C₂
- let E:=excDiv S P
- have hne':C_st₁≠C_st₂:=fun h=>hne (strictTransform_injective S' S hdom h)
- have hglob:(primeInterDistinct S' C_st₁ C_st₂:ℤ) =
-   (primeInterDistinct S C₁ C₂:ℤ) -
-    (multAt P.1 (localEq S P C₁):ℤ)*(multAt P.1 (localEq S P C₂):ℤ):=by
-  have h:=inter_strictTransform S P C₁ C₂
+ let S':=k89 S P
+ let hdom:=k9e S P
+ let C_st₁:=laa S' S hdom C₁
+ let C_st₂:=laa S' S hdom C₂
+ let E:=k9n S P
+ have hne':C_st₁≠C_st₂:=fun h=>hne (lab S' S hdom h)
+ have hglob:(la1 S' C_st₁ C_st₂:ℤ) =
+   (la1 S C₁ C₂:ℤ) -
+    (k9H P.1 (kZy S P C₁):ℤ)*(k9H P.1 (kZy S P C₂):ℤ):=by
+  have h:=laF S P C₁ C₂
   dsimp only at h
-  rw[inter_single_single S' C_st₁ C_st₂,one_mul,one_mul,primeInter_of_ne S' hne',
-   inter_single_single S C₁ C₂,one_mul,one_mul,primeInter_of_ne S hne] at h
+  rw[laE S' C_st₁ C_st₂,one_mul,one_mul,la8 S' hne',
+   laE S C₁ C₂,one_mul,one_mul,la8 S hne] at h
   exact h
- have hglob_nat:primeInterDistinct S' C_st₁ C_st₂ +
-   multAt P.1 (localEq S P C₁)*multAt P.1 (localEq S P C₂)=primeInterDistinct S C₁ C₂:=by
+ have hglob_nat:la1 S' C_st₁ C_st₂ +
+   k9H P.1 (kZy S P C₁)*k9H P.1 (kZy S P C₂)=la1 S C₁ C₂:=by
   omega
- let T':=(finite_common_closedPt S' hne').toFinset
- let T:=insert P (finite_common_closedPt S hne).toFinset
- have hS'_sum:primeInterDistinct S' C_st₁ C_st₂ =
-   (∑Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂) +
-   (∑Q∈T'.filter (fun Q=> ¬ Q.onDiv E),localInter S' Q C_st₁ C_st₂):=by
+ let T':=(lap S' hne').toFinset
+ let T:=insert P (lap S hne).toFinset
+ have hS'_sum:la1 S' C_st₁ C_st₂ =
+   (∑Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂) +
+   (∑Q∈T'.filter (fun Q=> ¬ Q.k7O E),laJ S' Q C_st₁ C_st₂):=by
   rw[Finset.sum_filter_add_sum_filter_not]
-  unfold primeInterDistinct;rw[dite_eq_right hne']
- have hS_sum:primeInterDistinct S C₁ C₂ =
-   localInter S P C₁ C₂ + ∑R∈T.erase P,localInter S R C₁ C₂:=by
-  rw[primeInterDistinct_eq_sum_of_subset S hne T (fun R h₁ h₂=>
-   Finset.mem_insert_of_mem ((finite_common_closedPt S hne).mem_toFinset.mpr ⟨h₁,h₂⟩))]
+  unfold la1;rw[dite_eq_right hne']
+ have hS_sum:la1 S C₁ C₂ =
+   laJ S P C₁ C₂ + ∑R∈T.erase P,laJ S R C₁ C₂:=by
+  rw[la3 S hne T (fun R h₁ h₂=>
+   Finset.mem_insert_of_mem ((lap S hne).mem_toFinset.mpr ⟨h₁,h₂⟩))]
   rw[←Finset.add_sum_erase T _ (Finset.mem_insert_self P _)]
- have hoff_eq: ∑Q∈T'.filter (fun Q=> ¬ Q.onDiv E),localInter S' Q C_st₁ C_st₂ =
-   ∑R∈T.erase P,localInter S R C₁ C₂:=by
-  refine Finset.sum_bij (fun Q _=>mapClosedPt hdom Q)
+ have hoff_eq: ∑Q∈T'.filter (fun Q=> ¬ Q.k7O E),laJ S' Q C_st₁ C_st₂ =
+   ∑R∈T.erase P,laJ S R C₁ C₂:=by
+  refine Finset.sum_bij (fun Q _=>k8B hdom Q)
    (fun Q hQ=>by
     have hmem:=Finset.mem_filter.mp hQ
-    have hneP:mapClosedPt hdom Q≠P:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q hmem.2
-    have hQ1:Q.1=(mapClosedPt hdom Q).1:=blowupPoint_off_pt_eq S P Q hneP
-    have⟨h₁,h₂⟩:=(finite_common_closedPt S' hne').mem_toFinset.mp hmem.1
-    have hR₁:(mapClosedPt hdom Q).onDiv C₁:=by
-     change (mapClosedPt hdom Q).1≤C₁.1;rw[←hQ1, ←strictTransform_val S' S hdom C₁];exact h₁
-    have hR₂:(mapClosedPt hdom Q).onDiv C₂:=by
-     change (mapClosedPt hdom Q).1≤C₂.1;rw[←hQ1, ←strictTransform_val S' S hdom C₂];exact h₂
+    have hneP:k8B hdom Q≠P:=lda S P Q hmem.2
+    have hQ1:Q.1=(k8B hdom Q).1:=ldb S P Q hneP
+    have⟨h₁,h₂⟩:=(lap S' hne').mem_toFinset.mp hmem.1
+    have hR₁:(k8B hdom Q).k7O C₁:=by
+     change (k8B hdom Q).1≤C₁.1;rw[←hQ1, ←lad S' S hdom C₁];exact h₁
+    have hR₂:(k8B hdom Q).k7O C₂:=by
+     change (k8B hdom Q).1≤C₂.1;rw[←hQ1, ←lad S' S hdom C₂];exact h₂
     exact Finset.mem_erase.mpr ⟨hneP,Finset.mem_insert_of_mem
-     ((finite_common_closedPt S hne).mem_toFinset.mpr ⟨hR₁,hR₂⟩)⟩)
+     ((lap S hne).mem_toFinset.mpr ⟨hR₁,hR₂⟩)⟩)
    (fun Q₁ hQ₁ Q₂ hQ₂ hEq=>by
-    have hne1:mapClosedPt hdom Q₁≠P:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q₁ (Finset.mem_filter.mp hQ₁).2
-    have h1:=blowupPoint_off_pt_eq S P Q₁ hne1
-    have h2:=blowupPoint_off_pt_eq S P Q₂ (hEq ▸ hne1)
+    have hne1:k8B hdom Q₁≠P:=lda S P Q₁ (Finset.mem_filter.mp hQ₁).2
+    have h1:=ldb S P Q₁ hne1
+    have h2:=ldb S P Q₂ (hEq ▸ hne1)
     exact Subtype.ext (h1.trans (by rw[hEq];exact h2.symm)))
    (fun R hR=>by
     have hneR:R≠P:=(Finset.mem_erase.mp hR).1
     have hR_in:=(Finset.mem_erase.mp hR).2
-    have hR_comm:R.onDiv C₁∧R.onDiv C₂:=
-     (finite_common_closedPt S hne).mem_toFinset.mp ((Finset.mem_insert.mp hR_in).resolve_left hneR)
-    obtain⟨Q,hQ_map,hQ1⟩:=blowupPoint_off_pt_exists S P R hneR
-    have hQ_notE:¬ Q.onDiv E:=fun hQE=>hneR (hQ_map.symm.trans (mapClosedPt_eq_of_onDiv_excDiv S P Q hQE))
-    have hQ_comm:Q.onDiv C_st₁∧Q.onDiv C_st₂:=
-     ⟨by change Q.1≤C_st₁.1;rw[hQ1,strictTransform_val S' S hdom C₁];exact hR_comm.1,
-      by change Q.1≤C_st₂.1;rw[hQ1,strictTransform_val S' S hdom C₂];exact hR_comm.2⟩
-    exact⟨Q,Finset.mem_filter.mpr ⟨(finite_common_closedPt S' hne').mem_toFinset.mpr hQ_comm,hQ_notE⟩,hQ_map⟩)
+    have hR_comm:R.k7O C₁∧R.k7O C₂:=
+     (lap S hne).mem_toFinset.mp ((Finset.mem_insert.mp hR_in).resolve_left hneR)
+    obtain⟨Q,hQ_map,hQ1⟩:=ldc S P R hneR
+    have hQ_notE:¬ Q.k7O E:=fun hQE=>hneR (hQ_map.symm.trans (k9B S P Q hQE))
+    have hQ_comm:Q.k7O C_st₁∧Q.k7O C_st₂:=
+     ⟨by change Q.1≤C_st₁.1;rw[hQ1,lad S' S hdom C₁];exact hR_comm.1,
+      by change Q.1≤C_st₂.1;rw[hQ1,lad S' S hdom C₂];exact hR_comm.2⟩
+    exact⟨Q,Finset.mem_filter.mpr ⟨(lap S' hne').mem_toFinset.mpr hQ_comm,hQ_notE⟩,hQ_map⟩)
    (fun Q hQ=>by
-    have hneP:mapClosedPt hdom Q≠P:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q (Finset.mem_filter.mp hQ).2
-    have hQ1:Q.1=(mapClosedPt hdom Q).1:=blowupPoint_off_pt_eq S P Q hneP
-    exact localInter_congr_subalg hQ1 (strictTransform_val S' S hdom C₁) (strictTransform_val S' S hdom C₂))
+    have hneP:k8B hdom Q≠P:=lda S P Q (Finset.mem_filter.mp hQ).2
+    have hQ1:Q.1=(k8B hdom Q).1:=ldb S P Q hneP
+    exact laN hQ1 (lad S' S hdom C₁) (lad S' S hdom C₂))
  dsimp only[S',C_st₁,C_st₂,E,T'] at hglob_nat hS'_sum hS_sum hoff_eq ⊢
  omega
-theorem exists_transverse_smooth_resolution(S:SmoothProjSurface C K)
-  (Γ:Finset S.toProjModel.PrimeDiv)(hsm:∀C∈Γ,IsSmoothCurve S C):
-  ∃(S₂:SmoothProjSurface C K) (hdom:Dominates S₂.toProjModel S.toProjModel)
-   (Γ₂:Finset S₂.toProjModel.PrimeDiv),
-   (∀C∈Γ,strictTransform S₂ S hdom C∈Γ₂) ∧
-   (∀D:S₂.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈Γ₂) ∧
-   (∀C∈Γ₂,IsSmoothCurve S₂ C) ∧
-   (∀C₁∈Γ₂, ∀C₂∈Γ₂,C₁≠C₂→ ∀P:S₂.toProjModel.ClosedPt,localInter S₂ P C₁ C₂≤1):=by
+theorem ldy(S:k6J C K)
+  (Γ:Finset S.toProjModel.gfg)(hsm:∀C∈Γ,lcC S C):
+  ∃(S₂:k6J C K) (hdom:k73 S₂.toProjModel S.toProjModel)
+   (Γ₂:Finset S₂.toProjModel.gfg),
+   (∀C∈Γ,laa S₂ S hdom C∈Γ₂) ∧
+   (∀D:S₂.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈Γ₂) ∧
+   (∀C∈Γ₂,lcC S₂ C) ∧
+   (∀C₁∈Γ₂, ∀C₂∈Γ₂,C₁≠C₂→ ∀P:S₂.toProjModel.k6E,laJ S₂ P C₁ C₂≤1):=by
  classical
- suffices ∀(n:ℕ) (S:SmoothProjSurface C K) (Γ:Finset S.toProjModel.PrimeDiv),
-   (∀C∈Γ,IsSmoothCurve S C)→tangencyExcess S Γ≤n →
-   ∃(S₂:SmoothProjSurface C K) (hdom:Dominates S₂.toProjModel S.toProjModel)
-    (Γ₂:Finset S₂.toProjModel.PrimeDiv),
-    (∀C∈Γ,strictTransform S₂ S hdom C∈Γ₂) ∧
-    (∀D:S₂.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈Γ₂) ∧
-    (∀C∈Γ₂,IsSmoothCurve S₂ C) ∧
-    (∀C₁∈Γ₂, ∀C₂∈Γ₂,C₁≠C₂→ ∀P:S₂.toProjModel.ClosedPt,localInter S₂ P C₁ C₂≤1) by
-  exact this (tangencyExcess S Γ) S Γ hsm le_rfl
+ suffices ∀(n:ℕ) (S:k6J C K) (Γ:Finset S.toProjModel.gfg),
+   (∀C∈Γ,lcC S C)→ldY S Γ≤n →
+   ∃(S₂:k6J C K) (hdom:k73 S₂.toProjModel S.toProjModel)
+    (Γ₂:Finset S₂.toProjModel.gfg),
+    (∀C∈Γ,laa S₂ S hdom C∈Γ₂) ∧
+    (∀D:S₂.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈Γ₂) ∧
+    (∀C∈Γ₂,lcC S₂ C) ∧
+    (∀C₁∈Γ₂, ∀C₂∈Γ₂,C₁≠C₂→ ∀P:S₂.toProjModel.k6E,laJ S₂ P C₁ C₂≤1) by
+  exact this (ldY S Γ) S Γ hsm le_rfl
  intro n
  induction n with
  | zero=>
   intro S Γ hsm h0
-  refine⟨S,Dominates.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm, ?_⟩
+  refine⟨S,k73.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm, ?_⟩
   · intro C hC
-    have hEq:strictTransform S S (Dominates.refl S.toProjModel) C=C:=
-     Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C)
+    have hEq:laa S S (k73.refl S.toProjModel) C=C:=
+     Subtype.ext (lad S S (k73.refl S.toProjModel) C)
     rwa[hEq]
   · intro C₁ hC₁ C₂ hC₂ hne P
     by_contra hgt
     push Not at hgt
-    have hpos:0<localInter S P C₁ C₂:=by omega
-    have hcomm:=(localInter_pos_iff S P hne).mp hpos
-    have hP_in:P∈(finite_common_closedPt S hne).toFinset:=
-     (finite_common_closedPt S hne).mem_toFinset.mpr hcomm
-    have hle1:localInter S P C₁ C₂-1 ≤
-      ∑Q∈(finite_common_closedPt S hne).toFinset,(localInter S Q C₁ C₂-1):=
-     Finset.single_le_sum (f:=fun Q=>localInter S Q C₁ C₂-1) (fun _ _=>Nat.zero_le _) hP_in
-    have hle2:(∑Q∈(finite_common_closedPt S hne).toFinset,(localInter S Q C₁ C₂-1)) ≤
-      tangencyExcess S Γ:=by
-     unfold tangencyExcess
+    have hpos:0<laJ S P C₁ C₂:=by omega
+    have hcomm:=(laR S P hne).mp hpos
+    have hP_in:P∈(lap S hne).toFinset:=
+     (lap S hne).mem_toFinset.mpr hcomm
+    have hle1:laJ S P C₁ C₂-1 ≤
+      ∑Q∈(lap S hne).toFinset,(laJ S Q C₁ C₂-1):=
+     Finset.single_le_sum (f:=fun Q=>laJ S Q C₁ C₂-1) (fun _ _=>Nat.zero_le _) hP_in
+    have hle2:(∑Q∈(lap S hne).toFinset,(laJ S Q C₁ C₂-1)) ≤
+      ldY S Γ:=by
+     unfold ldY
      have hinner:=Finset.single_le_sum
-      (f:=fun D₂=>if h:C₁=D₂ then 0 else ∑Q∈(finite_common_closedPt S h).toFinset,(localInter S Q C₁ D₂-1))
+      (f:=fun D₂=>if h:C₁=D₂ then 0 else ∑Q∈(lap S h).toFinset,(laJ S Q C₁ D₂-1))
       (fun _ _=>Nat.zero_le _) hC₂
      rw[dite_eq_right hne] at hinner
      exact hinner.trans (Finset.single_le_sum
-      (f:=fun D₁=> ∑D₂∈Γ,if h:D₁=D₂ then 0 else ∑Q∈(finite_common_closedPt S h).toFinset,(localInter S Q D₁ D₂-1))
+      (f:=fun D₁=> ∑D₂∈Γ,if h:D₁=D₂ then 0 else ∑Q∈(lap S h).toFinset,(laJ S Q D₁ D₂-1))
       (fun _ _=>Nat.zero_le _) hC₁)
     omega
  | succ k ih=>
   intro S Γ hsm hle
-  by_cases htrans:∀C₁∈Γ, ∀C₂∈Γ,C₁≠C₂→ ∀P:S.toProjModel.ClosedPt,localInter S P C₁ C₂≤1
-  · refine⟨S,Dominates.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm,htrans⟩
+  by_cases htrans:∀C₁∈Γ, ∀C₂∈Γ,C₁≠C₂→ ∀P:S.toProjModel.k6E,laJ S P C₁ C₂≤1
+  · refine⟨S,k73.refl S.toProjModel,Γ, ?_,fun D hD=>absurd rfl (hD D),hsm,htrans⟩
     intro C hC
-    have hEq:strictTransform S S (Dominates.refl S.toProjModel) C=C:=
-     Subtype.ext (strictTransform_val S S (Dominates.refl S.toProjModel) C)
+    have hEq:laa S S (k73.refl S.toProjModel) C=C:=
+     Subtype.ext (lad S S (k73.refl S.toProjModel) C)
     rwa[hEq]
   · push Not at htrans
     obtain⟨C₀₁,hC₀₁,C₀₂,hC₀₂,hne₀,P,hgt₁⟩:=htrans
-    let S':=blowupPoint S P
-    let hdom':=blowupPoint_dominates S P
-    let E:=excDiv S P
-    let Γ':Finset S'.toProjModel.PrimeDiv:=insert E (Γ.image (strictTransform S' S hdom'))
-    have hsm':∀D∈Γ',IsSmoothCurve S' D:=fun D hD=>by
+    let S':=k89 S P
+    let hdom':=k9e S P
+    let E:=k9n S P
+    let Γ':Finset S'.toProjModel.gfg:=insert E (Γ.image (laa S' S hdom'))
+    have hsm':∀D∈Γ',lcC S' D:=fun D hD=>by
      rcases Finset.mem_insert.mp hD with rfl | hDim
-     · exact excDiv_isSmoothCurve S P
+     · exact ldp S P
      · obtain⟨C,hC,rfl⟩:=Finset.mem_image.mp hDim
-       exact strictTransform_isSmoothCurve_of_isSmoothCurve S P C (hsm C hC)
-    have hE_zero:∀C∈Γ, ∀Q:S'.toProjModel.ClosedPt,
-      localInter S' Q (strictTransform S' S hdom' C) E≤1:=fun C hC Q=>by
-     have hm_le:multAt P.1 (localEq S P C)≤1:=by
-      by_cases hPC:P.onDiv C
+       exact ldT S P C (hsm C hC)
+    have hE_zero:∀C∈Γ, ∀Q:S'.toProjModel.k6E,
+      laJ S' Q (laa S' S hdom' C) E≤1:=fun C hC Q=>by
+     have hm_le:k9H P.1 (kZy S P C)≤1:=by
+      by_cases hPC:P.k7O C
       · exact(hsm C hC P hPC).le
-      · rw[localEq_of_not_onDiv S P C hPC,multAt_eq_zero_iff_isUnit (one_ne_zero) |>.mpr isUnit_one];omega
-     have hinter:primeInterDistinct S' (strictTransform S' S hdom' C) E=multAt P.1 (localEq S P C):=by
-      have h:=inter_strictTransform_excDiv S P C
-      rw[inter_single_single S' _ E,one_mul,one_mul,primeInter_of_ne S' (strictTransform_ne_excDiv S P C)] at h
+      · rw[k8y S P C hPC,k9I (one_ne_zero) |>.mpr isUnit_one];omega
+     have hinter:la1 S' (laa S' S hdom' C) E=k9H P.1 (kZy S P C):=by
+      have h:=laG S P C
+      rw[laE S' _ E,one_mul,one_mul,la8 S' (lbe S P C)] at h
       exact_mod_cast h
-     by_cases hQ:Q.onDiv (strictTransform S' S hdom' C)∧Q.onDiv E
-     · have hle_sum:localInter S' Q (strictTransform S' S hdom' C) E ≤
-         primeInterDistinct S' (strictTransform S' S hdom' C) E:=by
-        unfold primeInterDistinct
-        rw[dite_eq_right (strictTransform_ne_excDiv S P C)]
-        exact Finset.single_le_sum (f:=fun R=>localInter S' R (strictTransform S' S hdom' C) E)
+     by_cases hQ:Q.k7O (laa S' S hdom' C)∧Q.k7O E
+     · have hle_sum:laJ S' Q (laa S' S hdom' C) E ≤
+         la1 S' (laa S' S hdom' C) E:=by
+        unfold la1
+        rw[dite_eq_right (lbe S P C)]
+        exact Finset.single_le_sum (f:=fun R=>laJ S' R (laa S' S hdom' C) E)
          (fun _ _=>Nat.zero_le _)
-         ((finite_common_closedPt S' (strictTransform_ne_excDiv S P C)).mem_toFinset.mpr hQ)
+         ((lap S' (lbe S P C)).mem_toFinset.mpr hQ)
        omega
-     · have h0:localInter S' Q (strictTransform S' S hdom' C) E=0:=by
+     · have h0:laJ S' Q (laa S' S hdom' C) E=0:=by
         by_contra hpos
-        exact hQ ((localInter_pos_iff S' Q (strictTransform_ne_excDiv S P C)).mp (Nat.pos_of_ne_zero hpos))
+        exact hQ ((laR S' Q (lbe S P C)).mp (Nat.pos_of_ne_zero hpos))
        omega
     have hpair_le:∀C₁∈Γ, ∀C₂∈Γ,(hne:C₁≠C₂) →
-      let hne':strictTransform S' S hdom' C₁≠strictTransform S' S hdom' C₂:=
-       fun h=>hne (strictTransform_injective S' S hdom' h)
-      (∑Q∈(finite_common_closedPt S' hne').toFinset,
-        (localInter S' Q (strictTransform S' S hdom' C₁) (strictTransform S' S hdom' C₂)-1)) ≤
-       (∑R∈(finite_common_closedPt S hne).toFinset,(localInter S R C₁ C₂-1)) ∧
-      (2≤localInter S P C₁ C₂ →
-       (∑Q∈(finite_common_closedPt S' hne').toFinset,
-         (localInter S' Q (strictTransform S' S hdom' C₁) (strictTransform S' S hdom' C₂)-1)) <
-        (∑R∈(finite_common_closedPt S hne).toFinset,(localInter S R C₁ C₂-1))):=by
+      let hne':laa S' S hdom' C₁≠laa S' S hdom' C₂:=
+       fun h=>hne (lab S' S hdom' h)
+      (∑Q∈(lap S' hne').toFinset,
+        (laJ S' Q (laa S' S hdom' C₁) (laa S' S hdom' C₂)-1)) ≤
+       (∑R∈(lap S hne).toFinset,(laJ S R C₁ C₂-1)) ∧
+      (2≤laJ S P C₁ C₂ →
+       (∑Q∈(lap S' hne').toFinset,
+         (laJ S' Q (laa S' S hdom' C₁) (laa S' S hdom' C₂)-1)) <
+        (∑R∈(lap S hne).toFinset,(laJ S R C₁ C₂-1))):=by
      intro C₁ hC₁ C₂ hC₂ hne
      dsimp only
-     let C_st₁:=strictTransform S' S hdom' C₁
-     let C_st₂:=strictTransform S' S hdom' C₂
-     have hne':C_st₁≠C_st₂:=fun h=>hne (strictTransform_injective S' S hdom' h)
-     let T':=(finite_common_closedPt S' hne').toFinset
-     let T:=insert P (finite_common_closedPt S hne).toFinset
-     have hT'_split:=(Finset.sum_filter_add_sum_filter_not T' (fun Q:S'.toProjModel.ClosedPt=>Q.onDiv E)
-      (fun Q=>localInter S' Q C_st₁ C_st₂-1)).symm
-     have hT_eq: ∑R∈(finite_common_closedPt S hne).toFinset,(localInter S R C₁ C₂-1) =
-       (localInter S P C₁ C₂-1) + ∑R∈T.erase P,(localInter S R C₁ C₂-1):=by
-      have hsub:(finite_common_closedPt S hne).toFinset⊆T:=Finset.subset_insert P _
+     let C_st₁:=laa S' S hdom' C₁
+     let C_st₂:=laa S' S hdom' C₂
+     have hne':C_st₁≠C_st₂:=fun h=>hne (lab S' S hdom' h)
+     let T':=(lap S' hne').toFinset
+     let T:=insert P (lap S hne).toFinset
+     have hT'_split:=(Finset.sum_filter_add_sum_filter_not T' (fun Q:S'.toProjModel.k6E=>Q.k7O E)
+      (fun Q=>laJ S' Q C_st₁ C_st₂-1)).symm
+     have hT_eq: ∑R∈(lap S hne).toFinset,(laJ S R C₁ C₂-1) =
+       (laJ S P C₁ C₂-1) + ∑R∈T.erase P,(laJ S R C₁ C₂-1):=by
+      have hsub:(lap S hne).toFinset⊆T:=Finset.subset_insert P _
       rw[Finset.sum_subset hsub (fun R hR hnot=>by
-       have h0:localInter S R C₁ C₂=0:=by
+       have h0:laJ S R C₁ C₂=0:=by
         by_contra hpos
-        exact hnot ((finite_common_closedPt S hne).mem_toFinset.mpr
-         ((localInter_pos_iff S R hne).mp (Nat.pos_of_ne_zero hpos)))
+        exact hnot ((lap S hne).mem_toFinset.mpr
+         ((laR S R hne).mp (Nat.pos_of_ne_zero hpos)))
        omega)]
       rw[←Finset.add_sum_erase T _ (Finset.mem_insert_self P _)]
-     have hoff_eq: ∑Q∈T'.filter (fun Q=> ¬ Q.onDiv E),(localInter S' Q C_st₁ C_st₂-1) =
-       ∑R∈T.erase P,(localInter S R C₁ C₂-1):=by
-      refine Finset.sum_bij (fun Q _=>mapClosedPt hdom' Q)
+     have hoff_eq: ∑Q∈T'.filter (fun Q=> ¬ Q.k7O E),(laJ S' Q C_st₁ C_st₂-1) =
+       ∑R∈T.erase P,(laJ S R C₁ C₂-1):=by
+      refine Finset.sum_bij (fun Q _=>k8B hdom' Q)
        (fun Q hQ=>by
         have hmem:=Finset.mem_filter.mp hQ
-        have hneP:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q hmem.2
-        have hQ1:=blowupPoint_off_pt_eq S P Q hneP
-        have⟨h₁,h₂⟩:=(finite_common_closedPt S' hne').mem_toFinset.mp hmem.1
-        exact Finset.mem_erase.mpr ⟨hneP,Finset.mem_insert_of_mem ((finite_common_closedPt S hne).mem_toFinset.mpr
-         ⟨by change (mapClosedPt hdom' Q).1≤C₁.1;rw[←hQ1, ←strictTransform_val S' S hdom' C₁];exact h₁,
-         by change (mapClosedPt hdom' Q).1≤C₂.1;rw[←hQ1, ←strictTransform_val S' S hdom' C₂];exact h₂⟩)⟩)
+        have hneP:=lda S P Q hmem.2
+        have hQ1:=ldb S P Q hneP
+        have⟨h₁,h₂⟩:=(lap S' hne').mem_toFinset.mp hmem.1
+        exact Finset.mem_erase.mpr ⟨hneP,Finset.mem_insert_of_mem ((lap S hne).mem_toFinset.mpr
+         ⟨by change (k8B hdom' Q).1≤C₁.1;rw[←hQ1, ←lad S' S hdom' C₁];exact h₁,
+         by change (k8B hdom' Q).1≤C₂.1;rw[←hQ1, ←lad S' S hdom' C₂];exact h₂⟩)⟩)
        (fun Q₁ hQ₁ Q₂ hQ₂ hEq=>by
-        have hne1:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q₁ (Finset.mem_filter.mp hQ₁).2
-        exact Subtype.ext ((blowupPoint_off_pt_eq S P Q₁ hne1).trans
-         (by rw[hEq];exact(blowupPoint_off_pt_eq S P Q₂ (hEq ▸ hne1)).symm)))
+        have hne1:=lda S P Q₁ (Finset.mem_filter.mp hQ₁).2
+        exact Subtype.ext ((ldb S P Q₁ hne1).trans
+         (by rw[hEq];exact(ldb S P Q₂ (hEq ▸ hne1)).symm)))
        (fun R hR=>by
         have hneR:=(Finset.mem_erase.mp hR).1
-        have hR_comm:=(finite_common_closedPt S hne).mem_toFinset.mp
+        have hR_comm:=(lap S hne).mem_toFinset.mp
          ((Finset.mem_insert.mp (Finset.mem_erase.mp hR).2).resolve_left hneR)
-        obtain⟨Q,hQ_map,hQ1⟩:=blowupPoint_off_pt_exists S P R hneR
-        have hQ_notE:¬ Q.onDiv E:=fun hQE=>hneR (hQ_map.symm.trans (mapClosedPt_eq_of_onDiv_excDiv S P Q hQE))
-        exact⟨Q,Finset.mem_filter.mpr ⟨(finite_common_closedPt S' hne').mem_toFinset.mpr
-         ⟨by change Q.1≤C_st₁.1;rw[hQ1,strictTransform_val S' S hdom' C₁];exact hR_comm.1,
-         by change Q.1≤C_st₂.1;rw[hQ1,strictTransform_val S' S hdom' C₂];exact hR_comm.2⟩,hQ_notE⟩,hQ_map⟩)
+        obtain⟨Q,hQ_map,hQ1⟩:=ldc S P R hneR
+        have hQ_notE:¬ Q.k7O E:=fun hQE=>hneR (hQ_map.symm.trans (k9B S P Q hQE))
+        exact⟨Q,Finset.mem_filter.mpr ⟨(lap S' hne').mem_toFinset.mpr
+         ⟨by change Q.1≤C_st₁.1;rw[hQ1,lad S' S hdom' C₁];exact hR_comm.1,
+         by change Q.1≤C_st₂.1;rw[hQ1,lad S' S hdom' C₂];exact hR_comm.2⟩,hQ_notE⟩,hQ_map⟩)
        (fun Q hQ=>by
-        have hneP:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S P Q (Finset.mem_filter.mp hQ).2
-        rw[localInter_congr_subalg (blowupPoint_off_pt_eq S P Q hneP)
-         (strictTransform_val S' S hdom' C₁) (strictTransform_val S' S hdom' C₂)])
-     have hover_eq: ∑Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂ +
-       multAt P.1 (localEq S P C₁)*multAt P.1 (localEq S P C₂)=localInter S P C₁ C₂:=by
-      convert sum_localInter_strictTransform_over_pt S P hne
-     have hover_le: ∑Q∈T'.filter (fun Q=>Q.onDiv E),(localInter S' Q C_st₁ C_st₂-1) ≤
-       localInter S P C₁ C₂-1:=by
-      by_cases hP_both:P.onDiv C₁∧P.onDiv C₂
-      · have hm1:multAt P.1 (localEq S P C₁)=1:=hsm C₁ hC₁ P hP_both.1
-        have hm2:multAt P.1 (localEq S P C₂)=1:=hsm C₂ hC₂ P hP_both.2
+        have hneP:=lda S P Q (Finset.mem_filter.mp hQ).2
+        rw[laN (ldb S P Q hneP)
+         (lad S' S hdom' C₁) (lad S' S hdom' C₂)])
+     have hover_eq: ∑Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂ +
+       k9H P.1 (kZy S P C₁)*k9H P.1 (kZy S P C₂)=laJ S P C₁ C₂:=by
+      convert ldX S P hne
+     have hover_le: ∑Q∈T'.filter (fun Q=>Q.k7O E),(laJ S' Q C_st₁ C_st₂-1) ≤
+       laJ S P C₁ C₂-1:=by
+      by_cases hP_both:P.k7O C₁∧P.k7O C₂
+      · have hm1:k9H P.1 (kZy S P C₁)=1:=hsm C₁ hC₁ P hP_both.1
+        have hm2:k9H P.1 (kZy S P C₂)=1:=hsm C₂ hC₂ P hP_both.2
         rw[hm1,hm2,mul_one] at hover_eq
-        have hle_raw: ∑Q∈T'.filter (fun Q=>Q.onDiv E),(localInter S' Q C_st₁ C_st₂-1) ≤
-          ∑Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂:=
+        have hle_raw: ∑Q∈T'.filter (fun Q=>Q.k7O E),(laJ S' Q C_st₁ C_st₂-1) ≤
+          ∑Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂:=
          Finset.sum_le_sum fun _ _=>Nat.sub_le _ 1
         omega
-      · have h0:localInter S P C₁ C₂=0:=by
-         by_contra hpos;exact hP_both ((localInter_pos_iff S P hne).mp (Nat.pos_of_ne_zero hpos))
-        have hsum0: ∑Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂=0:=by omega
-        have hall0:∀Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂-1=0:=fun Q hQ=>by
-         have:=Finset.single_le_sum (f:=fun Q=>localInter S' Q C_st₁ C_st₂) (fun _ _=>Nat.zero_le _) hQ
+      · have h0:laJ S P C₁ C₂=0:=by
+         by_contra hpos;exact hP_both ((laR S P hne).mp (Nat.pos_of_ne_zero hpos))
+        have hsum0: ∑Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂=0:=by omega
+        have hall0:∀Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂-1=0:=fun Q hQ=>by
+         have:=Finset.single_le_sum (f:=fun Q=>laJ S' Q C_st₁ C_st₂) (fun _ _=>Nat.zero_le _) hQ
          omega
         rw[Finset.sum_eq_zero hall0];omega
      refine⟨by rw[hT'_split,hT_eq,hoff_eq];omega,fun hge2=> ?_⟩
-     have hP_both:P.onDiv C₁∧P.onDiv C₂:=(localInter_pos_iff S P hne).mp (by omega)
-     have hm1:multAt P.1 (localEq S P C₁)=1:=hsm C₁ hC₁ P hP_both.1
-     have hm2:multAt P.1 (localEq S P C₂)=1:=hsm C₂ hC₂ P hP_both.2
+     have hP_both:P.k7O C₁∧P.k7O C₂:=(laR S P hne).mp (by omega)
+     have hm1:k9H P.1 (kZy S P C₁)=1:=hsm C₁ hC₁ P hP_both.1
+     have hm2:k9H P.1 (kZy S P C₂)=1:=hsm C₂ hC₂ P hP_both.2
      rw[hm1,hm2,mul_one] at hover_eq
-     have hsum_pos:0 < ∑Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂:=by omega
+     have hsum_pos:0 < ∑Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂:=by omega
      obtain⟨Q₀,hQ₀_mem,hQ₀_pos⟩:=Finset.exists_ne_zero_of_sum_ne_zero (Nat.ne_of_gt hsum_pos)
-     have hlt_over: ∑Q∈T'.filter (fun Q=>Q.onDiv E),(localInter S' Q C_st₁ C_st₂-1) <
-       ∑Q∈T'.filter (fun Q=>Q.onDiv E),localInter S' Q C_st₁ C_st₂:=
+     have hlt_over: ∑Q∈T'.filter (fun Q=>Q.k7O E),(laJ S' Q C_st₁ C_st₂-1) <
+       ∑Q∈T'.filter (fun Q=>Q.k7O E),laJ S' Q C_st₁ C_st₂:=
       Finset.sum_lt_sum (fun _ _=>Nat.sub_le _ 1) ⟨Q₀,hQ₀_mem,by omega⟩
      rw[hT'_split,hT_eq,hoff_eq]
      omega
-    have hexcess_lt:tangencyExcess S' Γ'<tangencyExcess S Γ:=by
-     unfold tangencyExcess
-     have hE_not_im:E∉Γ.image (strictTransform S' S hdom'):=by
+    have hexcess_lt:ldY S' Γ'<ldY S Γ:=by
+     unfold ldY
+     have hE_not_im:E∉Γ.image (laa S' S hdom'):=by
       rintro hmem
       obtain⟨C,_,hCE⟩:=Finset.mem_image.mp hmem
-      exact strictTransform_ne_excDiv S P C hCE
+      exact lbe S P C hCE
      have hLHS:(∑D₁∈Γ', ∑D₂∈Γ',
-       if h:D₁=D₂ then 0 else ∑Q∈(finite_common_closedPt S' h).toFinset,(localInter S' Q D₁ D₂-1)) =
+       if h:D₁=D₂ then 0 else ∑Q∈(lap S' h).toFinset,(laJ S' Q D₁ D₂-1)) =
        ∑C₁∈Γ, ∑C₂∈Γ,
         if h:C₁=C₂ then 0 else
-         ∑Q∈(finite_common_closedPt S' (fun h'=>h (strictTransform_injective S' S hdom' h'))).toFinset,
-          (localInter S' Q (strictTransform S' S hdom' C₁) (strictTransform S' S hdom' C₂)-1):=by
+         ∑Q∈(lap S' (fun h'=>h (lab S' S hdom' h'))).toFinset,
+          (laJ S' Q (laa S' S hdom' C₁) (laa S' S hdom' C₂)-1):=by
       dsimp only[Γ']
       rw[Finset.sum_insert hE_not_im]
-      have hE_row0:(∑D₂∈insert E (Γ.image (strictTransform S' S hdom')),
-        if h:E=D₂ then 0 else ∑Q∈(finite_common_closedPt S' h).toFinset,(localInter S' Q E D₂-1))=0:=by
+      have hE_row0:(∑D₂∈insert E (Γ.image (laa S' S hdom')),
+        if h:E=D₂ then 0 else ∑Q∈(lap S' h).toFinset,(laJ S' Q E D₂-1))=0:=by
        refine Finset.sum_eq_zero fun D₂ hD₂=> ?_
        split_ifs with hEq
        · rfl
        · obtain⟨C₂,hC₂,rfl⟩:=Finset.mem_image.mp ((Finset.mem_insert.mp hD₂).resolve_left (Ne.symm hEq))
          refine Finset.sum_eq_zero fun Q _=> ?_
          have:=hE_zero C₂ hC₂ Q
-         rw[localInter_comm] at this;omega
-      rw[hE_row0,zero_add,Finset.sum_image (fun _ _ _ _ h=>strictTransform_injective S' S hdom' h)]
+         rw[laM] at this;omega
+      rw[hE_row0,zero_add,Finset.sum_image (fun _ _ _ _ h=>lab S' S hdom' h)]
       refine Finset.sum_congr rfl fun C₁ hC₁=> ?_
       rw[Finset.sum_insert hE_not_im]
-      have hE_col0:(if h:strictTransform S' S hdom' C₁=E then 0
-        else ∑Q∈(finite_common_closedPt S' h).toFinset,
-         (localInter S' Q (strictTransform S' S hdom' C₁) E-1))=0:=by
-       rw[dite_eq_right (strictTransform_ne_excDiv S P C₁)]
+      have hE_col0:(if h:laa S' S hdom' C₁=E then 0
+        else ∑Q∈(lap S' h).toFinset,
+         (laJ S' Q (laa S' S hdom' C₁) E-1))=0:=by
+       rw[dite_eq_right (lbe S P C₁)]
        refine Finset.sum_eq_zero fun Q _=> ?_
        have:=hE_zero C₁ hC₁ Q;omega
-      rw[hE_col0,zero_add,Finset.sum_image (fun _ _ _ _ h=>strictTransform_injective S' S hdom' h)]
+      rw[hE_col0,zero_add,Finset.sum_image (fun _ _ _ _ h=>lab S' S hdom' h)]
       refine Finset.sum_congr rfl fun C₂ _=> ?_
       by_cases hEq:C₁=C₂
       · rw[dite_eq_left (congr_arg _ hEq),dite_eq_left hEq]
-      · rw[dite_eq_right (fun h'=>hEq (strictTransform_injective S' S hdom' h')),dite_eq_right hEq]
+      · rw[dite_eq_right (fun h'=>hEq (lab S' S hdom' h')),dite_eq_right hEq]
      rw[hLHS]
      refine Finset.sum_lt_sum (fun C₁ hC₁=>Finset.sum_le_sum fun C₂ hC₂=> ?_) ?_
      · by_cases hEq:C₁=C₂
@@ -2845,206 +2845,206 @@ theorem exists_transverse_smooth_resolution(S:SmoothProjSurface C K)
        · rw[dite_eq_right hne₀,dite_eq_right hne₀]
          exact(hpair_le C₀₁ hC₀₁ C₀₂ hC₀₂ hne₀).2 hgt₁
     obtain⟨S₂,hdom₂,Γ₂,hst₂,hcontr₂,hsm₂,htrans₂⟩:=ih S' Γ' hsm' (by omega)
-    let hdom:Dominates S₂.toProjModel S.toProjModel:=Dominates.trans hdom₂ hdom'
+    let hdom:k73 S₂.toProjModel S.toProjModel:=k73.trans hdom₂ hdom'
     refine⟨S₂,hdom,Γ₂, ?_, ?_,hsm₂,htrans₂⟩
     · intro C hC
-      have hEq:strictTransform S₂ S hdom C=strictTransform S₂ S' hdom₂ (strictTransform S' S hdom' C):=
-       Subtype.ext ((strictTransform_val S₂ S hdom C).trans
-        ((strictTransform_val S' S hdom' C).symm.trans (strictTransform_val S₂ S' hdom₂ _).symm))
+      have hEq:laa S₂ S hdom C=laa S₂ S' hdom₂ (laa S' S hdom' C):=
+       Subtype.ext ((lad S₂ S hdom C).trans
+        ((lad S' S hdom' C).symm.trans (lad S₂ S' hdom₂ _).symm))
       rw[hEq]
       exact hst₂ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hC))
     · intro D hD
-      by_cases hex':∃C':S'.toProjModel.PrimeDiv,D.1=C'.1
+      by_cases hex':∃C':S'.toProjModel.gfg,D.1=C'.1
       · obtain⟨C',hDC'⟩:=hex'
         have hC'_E:C'=E:=by
          by_contra hneE
-         obtain⟨C,hC⟩:=exists_strictTransform_preimage_of_ne_excDiv S P hneE
-         exact hD C (hDC'.trans (by rw[←hC];exact strictTransform_val S' S hdom' C))
-        have hDE:D=strictTransform S₂ S' hdom₂ E:=
-         Subtype.ext (hDC'.trans (by rw[hC'_E];exact(strictTransform_val S₂ S' hdom₂ E).symm))
+         obtain⟨C,hC⟩:=laj S P hneE
+         exact hD C (hDC'.trans (by rw[←hC];exact lad S' S hdom' C))
+        have hDE:D=laa S₂ S' hdom₂ E:=
+         Subtype.ext (hDC'.trans (by rw[hC'_E];exact(lad S₂ S' hdom₂ E).symm))
         rw[hDE]
         exact hst₂ E (Finset.mem_insert_self _ _)
       · push Not at hex'
         exact hcontr₂ D hex'
-def IsSNCDivisor(S:SmoothProjSurface C K)(Γ:Finset S.toProjModel.PrimeDiv):Prop:=
- (∀C∈Γ,IsSmoothCurve S C) ∧
- (∀C₁∈Γ, ∀C₂∈Γ,C₁≠C₂→ ∀P:S.toProjModel.ClosedPt,localInter S P C₁ C₂≤1) ∧
- (∀P:S.toProjModel.ClosedPt,
-  letI:=Classical.decPred fun C:S.toProjModel.PrimeDiv=>P.onDiv C
-  (Γ.filter fun C=>P.onDiv C).card≤2)
-private noncomputable def triplePts(S:SmoothProjSurface C K)
-  (Γ:Finset S.toProjModel.PrimeDiv):Finset S.toProjModel.ClosedPt:=by
+def lc9(S:k6J C K)(Γ:Finset S.toProjModel.gfg):Prop:=
+ (∀C∈Γ,lcC S C) ∧
+ (∀C₁∈Γ, ∀C₂∈Γ,C₁≠C₂→ ∀P:S.toProjModel.k6E,laJ S P C₁ C₂≤1) ∧
+ (∀P:S.toProjModel.k6E,
+  letI:=Classical.decPred fun C:S.toProjModel.gfg=>P.k7O C
+  (Γ.filter fun C=>P.k7O C).card≤2)
+private noncomputable def ld2(S:k6J C K)
+  (Γ:Finset S.toProjModel.gfg):Finset S.toProjModel.k6E:=by
  classical
  let pairs:=Γ.biUnion fun C₁=>Γ.biUnion fun C₂=>
-  if h:C₁=C₂ then ∅ else (finite_common_closedPt S h).toFinset
- exact pairs.filter fun P=>3≤(Γ.filter fun C=>P.onDiv C).card
-private lemma mem_triplePts_iff(S:SmoothProjSurface C K)(Γ:Finset S.toProjModel.PrimeDiv)
-  (P:S.toProjModel.ClosedPt):
-  letI:=Classical.decPred fun C:S.toProjModel.PrimeDiv=>P.onDiv C
-  P∈triplePts S Γ↔3≤(Γ.filter fun C=>P.onDiv C).card:=by
+  if h:C₁=C₂ then ∅ else (lap S h).toFinset
+ exact pairs.filter fun P=>3≤(Γ.filter fun C=>P.k7O C).card
+private lemma ldL(S:k6J C K)(Γ:Finset S.toProjModel.gfg)
+  (P:S.toProjModel.k6E):
+  letI:=Classical.decPred fun C:S.toProjModel.gfg=>P.k7O C
+  P∈ld2 S Γ↔3≤(Γ.filter fun C=>P.k7O C).card:=by
  classical
- unfold triplePts
+ unfold ld2
  rw[Finset.mem_filter]
  refine⟨fun h=>h.2,fun hge3=>⟨?_,hge3⟩⟩
- have hlt1:1<(Γ.filter fun C=>P.onDiv C).card:=by omega
+ have hlt1:1<(Γ.filter fun C=>P.k7O C).card:=by omega
  obtain⟨C₁,hC₁,C₂,hC₂,hne⟩:=Finset.one_lt_card.mp hlt1
  refine Finset.mem_biUnion.mpr ⟨C₁,(Finset.mem_filter.mp hC₁).1,
   Finset.mem_biUnion.mpr ⟨C₂,(Finset.mem_filter.mp hC₂).1, ?_⟩⟩
  rw[dite_eq_right hne]
- exact(finite_common_closedPt S hne).mem_toFinset.mpr
+ exact(lap S hne).mem_toFinset.mpr
   ⟨(Finset.mem_filter.mp hC₁).2,(Finset.mem_filter.mp hC₂).2⟩
-theorem exists_snc_resolution(S:SmoothProjSurface C K)(Γ:Finset S.toProjModel.PrimeDiv):
-  ∃(Y:SmoothProjSurface C K) (hdom:Dominates Y.toProjModel S.toProjModel)
-   (Γ_Y:Finset Y.toProjModel.PrimeDiv),
-   (∀C∈Γ,strictTransform Y S hdom C∈Γ_Y) ∧
-   (∀D:Y.toProjModel.PrimeDiv,(∀C:S.toProjModel.PrimeDiv,D.1≠C.1)→D∈Γ_Y) ∧
-   IsSNCDivisor Y Γ_Y:=by
+theorem ldv(S:k6J C K)(Γ:Finset S.toProjModel.gfg):
+  ∃(Y:k6J C K) (hdom:k73 Y.toProjModel S.toProjModel)
+   (Γ_Y:Finset Y.toProjModel.gfg),
+   (∀C∈Γ,laa Y S hdom C∈Γ_Y) ∧
+   (∀D:Y.toProjModel.gfg,(∀C:S.toProjModel.gfg,D.1≠C.1)→D∈Γ_Y) ∧
+   lc9 Y Γ_Y:=by
  classical
- obtain⟨S₁,hdom₁,Γ₁,hst₁,hcontr₁,hsm₁⟩:=exists_smooth_system_resolution S Γ
- obtain⟨S₂,hdom₂,Γ₂,hst₂,hcontr₂,hsm₂,htrans₂⟩:=exists_transverse_smooth_resolution S₁ Γ₁ hsm₁
- suffices hphaseC:∀(n:ℕ) (S_c:SmoothProjSurface C K) (Γ_c:Finset S_c.toProjModel.PrimeDiv),
-   (∀C∈Γ_c,IsSmoothCurve S_c C) →
-   (∀C₁∈Γ_c, ∀C₂∈Γ_c,C₁≠C₂→ ∀P:S_c.toProjModel.ClosedPt,localInter S_c P C₁ C₂≤1) →
-   (triplePts S_c Γ_c).card≤n →
-   ∃(Y:SmoothProjSurface C K) (hdom:Dominates Y.toProjModel S_c.toProjModel)
-    (Γ_Y:Finset Y.toProjModel.PrimeDiv),
-    (∀C∈Γ_c,strictTransform Y S_c hdom C∈Γ_Y) ∧
-    (∀D:Y.toProjModel.PrimeDiv,(∀C:S_c.toProjModel.PrimeDiv,D.1≠C.1)→D∈Γ_Y) ∧
-    IsSNCDivisor Y Γ_Y by
-  obtain⟨Y,hdom₃,Γ_Y,hst₃,hcontr₃,hsnc⟩:=hphaseC (triplePts S₂ Γ₂).card S₂ Γ₂ hsm₂ htrans₂ le_rfl
-  let hdom₁₂:Dominates S₂.toProjModel S.toProjModel:=Dominates.trans hdom₂ hdom₁
-  let hdom:Dominates Y.toProjModel S.toProjModel:=Dominates.trans hdom₃ hdom₁₂
+ obtain⟨S₁,hdom₁,Γ₁,hst₁,hcontr₁,hsm₁⟩:=ldu S Γ
+ obtain⟨S₂,hdom₂,Γ₂,hst₂,hcontr₂,hsm₂,htrans₂⟩:=ldy S₁ Γ₁ hsm₁
+ suffices hphaseC:∀(n:ℕ) (S_c:k6J C K) (Γ_c:Finset S_c.toProjModel.gfg),
+   (∀C∈Γ_c,lcC S_c C) →
+   (∀C₁∈Γ_c, ∀C₂∈Γ_c,C₁≠C₂→ ∀P:S_c.toProjModel.k6E,laJ S_c P C₁ C₂≤1) →
+   (ld2 S_c Γ_c).card≤n →
+   ∃(Y:k6J C K) (hdom:k73 Y.toProjModel S_c.toProjModel)
+    (Γ_Y:Finset Y.toProjModel.gfg),
+    (∀C∈Γ_c,laa Y S_c hdom C∈Γ_Y) ∧
+    (∀D:Y.toProjModel.gfg,(∀C:S_c.toProjModel.gfg,D.1≠C.1)→D∈Γ_Y) ∧
+    lc9 Y Γ_Y by
+  obtain⟨Y,hdom₃,Γ_Y,hst₃,hcontr₃,hsnc⟩:=hphaseC (ld2 S₂ Γ₂).card S₂ Γ₂ hsm₂ htrans₂ le_rfl
+  let hdom₁₂:k73 S₂.toProjModel S.toProjModel:=k73.trans hdom₂ hdom₁
+  let hdom:k73 Y.toProjModel S.toProjModel:=k73.trans hdom₃ hdom₁₂
   refine⟨Y,hdom,Γ_Y, ?_, ?_,hsnc⟩
   · intro C hC
-    have hEq:strictTransform Y S hdom C =
-      strictTransform Y S₂ hdom₃ (strictTransform S₂ S₁ hdom₂ (strictTransform S₁ S hdom₁ C)):=
-     Subtype.ext ((strictTransform_val Y S hdom C).trans
-      ((strictTransform_val S₁ S hdom₁ C).symm.trans
-       ((strictTransform_val S₂ S₁ hdom₂ _).symm.trans (strictTransform_val Y S₂ hdom₃ _).symm)))
+    have hEq:laa Y S hdom C =
+      laa Y S₂ hdom₃ (laa S₂ S₁ hdom₂ (laa S₁ S hdom₁ C)):=
+     Subtype.ext ((lad Y S hdom C).trans
+      ((lad S₁ S hdom₁ C).symm.trans
+       ((lad S₂ S₁ hdom₂ _).symm.trans (lad Y S₂ hdom₃ _).symm)))
     rw[hEq];exact hst₃ _ (hst₂ _ (hst₁ C hC))
   · intro D hD
-    by_cases hex₂:∃C₂:S₂.toProjModel.PrimeDiv,D.1=C₂.1
+    by_cases hex₂:∃C₂:S₂.toProjModel.gfg,D.1=C₂.1
     · obtain⟨C₂,hDC₂⟩:=hex₂
       have hC₂_Γ₂:C₂∈Γ₂:=by
-       by_cases hex₁:∃C₁:S₁.toProjModel.PrimeDiv,C₂.1=C₁.1
+       by_cases hex₁:∃C₁:S₁.toProjModel.gfg,C₂.1=C₁.1
        · obtain⟨C₁,hC₂₁⟩:=hex₁
          have hC₁_Γ₁:C₁∈Γ₁:=hcontr₁ C₁ fun C hEq=>hD C (hDC₂.trans (hC₂₁.trans hEq))
-         have hC₂_eq:C₂=strictTransform S₂ S₁ hdom₂ C₁:=
-          Subtype.ext (hC₂₁.trans (strictTransform_val S₂ S₁ hdom₂ C₁).symm)
+         have hC₂_eq:C₂=laa S₂ S₁ hdom₂ C₁:=
+          Subtype.ext (hC₂₁.trans (lad S₂ S₁ hdom₂ C₁).symm)
          rw[hC₂_eq];exact hst₂ C₁ hC₁_Γ₁
        · push Not at hex₁;exact hcontr₂ C₂ hex₁
-      have hD_eq:D=strictTransform Y S₂ hdom₃ C₂:=
-       Subtype.ext (hDC₂.trans (strictTransform_val Y S₂ hdom₃ C₂).symm)
+      have hD_eq:D=laa Y S₂ hdom₃ C₂:=
+       Subtype.ext (hDC₂.trans (lad Y S₂ hdom₃ C₂).symm)
       rw[hD_eq];exact hst₃ C₂ hC₂_Γ₂
     · push Not at hex₂;exact hcontr₃ D hex₂
  intro n
  induction n with
  | zero=>
   intro S_c Γ_c hsm htrans h0
-  refine⟨S_c,Dominates.refl S_c.toProjModel,Γ_c, ?_,fun D hD=>absurd rfl (hD D),hsm,htrans, ?_⟩
+  refine⟨S_c,k73.refl S_c.toProjModel,Γ_c, ?_,fun D hD=>absurd rfl (hD D),hsm,htrans, ?_⟩
   · intro C hC
-    have hEq:strictTransform S_c S_c (Dominates.refl S_c.toProjModel) C=C:=
-     Subtype.ext (strictTransform_val S_c S_c (Dominates.refl S_c.toProjModel) C)
+    have hEq:laa S_c S_c (k73.refl S_c.toProjModel) C=C:=
+     Subtype.ext (lad S_c S_c (k73.refl S_c.toProjModel) C)
     rwa[hEq]
   · intro P
     by_contra hgt
-    have hmem:P∈triplePts S_c Γ_c:=(mem_triplePts_iff S_c Γ_c P).mpr (by omega)
+    have hmem:P∈ld2 S_c Γ_c:=(ldL S_c Γ_c P).mpr (by omega)
     have hpos:=Finset.card_pos.mpr ⟨P,hmem⟩
     omega
  | succ k ih=>
   intro S_c Γ_c hsm htrans hle
-  by_cases htri:(triplePts S_c Γ_c).Nonempty
+  by_cases htri:(ld2 S_c Γ_c).Nonempty
   · obtain⟨P,hP_tri⟩:=htri
-    let S':=blowupPoint S_c P
-    let hdom':=blowupPoint_dominates S_c P
-    let E:=excDiv S_c P
-    let Γ':Finset S'.toProjModel.PrimeDiv:=insert E (Γ_c.image (strictTransform S' S_c hdom'))
-    have hsm':∀D∈Γ',IsSmoothCurve S' D:=fun D hD=>by
+    let S':=k89 S_c P
+    let hdom':=k9e S_c P
+    let E:=k9n S_c P
+    let Γ':Finset S'.toProjModel.gfg:=insert E (Γ_c.image (laa S' S_c hdom'))
+    have hsm':∀D∈Γ',lcC S' D:=fun D hD=>by
      rcases Finset.mem_insert.mp hD with rfl | hDim
-     · exact excDiv_isSmoothCurve S_c P
+     · exact ldp S_c P
      · obtain⟨C,hC,rfl⟩:=Finset.mem_image.mp hDim
-       exact strictTransform_isSmoothCurve_of_isSmoothCurve S_c P C (hsm C hC)
-    have hdisjoint_over_E:∀C₁∈Γ_c, ∀C₂∈Γ_c,C₁≠C₂→ ∀Q:S'.toProjModel.ClosedPt,
-      Q.onDiv E→ ¬ (Q.onDiv (strictTransform S' S_c hdom' C₁)∧Q.onDiv (strictTransform S' S_c hdom' C₂)):=by
+       exact ldT S_c P C (hsm C hC)
+    have hdisjoint_over_E:∀C₁∈Γ_c, ∀C₂∈Γ_c,C₁≠C₂→ ∀Q:S'.toProjModel.k6E,
+      Q.k7O E→ ¬ (Q.k7O (laa S' S_c hdom' C₁)∧Q.k7O (laa S' S_c hdom' C₂)):=by
      intro C₁ hC₁ C₂ hC₂ hne Q hQE ⟨hQ₁,hQ₂⟩
-     have hmapP:mapClosedPt hdom' Q=P:=mapClosedPt_eq_of_onDiv_excDiv S_c P Q hQE
+     have hmapP:k8B hdom' Q=P:=k9B S_c P Q hQE
      have hP_le_Q:P.1≤Q.1:=by
-      have h:=mapClosedPt_le hdom' Q;rwa[congr_arg Subtype.val hmapP] at h
-     have hP₁:P.onDiv C₁:=by
-      change P.1≤C₁.1;rw[←strictTransform_val S' S_c hdom' C₁];exact hP_le_Q.trans hQ₁
-     have hP₂:P.onDiv C₂:=by
-      change P.1≤C₂.1;rw[←strictTransform_val S' S_c hdom' C₂];exact hP_le_Q.trans hQ₂
-     have hm1:multAt P.1 (localEq S_c P C₁)=1:=hsm C₁ hC₁ P hP₁
-     have hm2:multAt P.1 (localEq S_c P C₂)=1:=hsm C₂ hC₂ P hP₂
-     have hloc_le1:localInter S_c P C₁ C₂≤1:=htrans C₁ hC₁ C₂ hC₂ hne P
-     have hne':strictTransform S' S_c hdom' C₁≠strictTransform S' S_c hdom' C₂:=
-      fun h=>hne (strictTransform_injective S' S_c hdom' h)
-     have hsum: ∑R∈((finite_common_closedPt S' hne').toFinset).filter (fun R=>R.onDiv E),
-       localInter S' R (strictTransform S' S_c hdom' C₁) (strictTransform S' S_c hdom' C₂) +
-       multAt P.1 (localEq S_c P C₁)*multAt P.1 (localEq S_c P C₂) =
-       localInter S_c P C₁ C₂:=by
-      convert sum_localInter_strictTransform_over_pt S_c P hne
+      have h:=k8D hdom' Q;rwa[congr_arg Subtype.val hmapP] at h
+     have hP₁:P.k7O C₁:=by
+      change P.1≤C₁.1;rw[←lad S' S_c hdom' C₁];exact hP_le_Q.trans hQ₁
+     have hP₂:P.k7O C₂:=by
+      change P.1≤C₂.1;rw[←lad S' S_c hdom' C₂];exact hP_le_Q.trans hQ₂
+     have hm1:k9H P.1 (kZy S_c P C₁)=1:=hsm C₁ hC₁ P hP₁
+     have hm2:k9H P.1 (kZy S_c P C₂)=1:=hsm C₂ hC₂ P hP₂
+     have hloc_le1:laJ S_c P C₁ C₂≤1:=htrans C₁ hC₁ C₂ hC₂ hne P
+     have hne':laa S' S_c hdom' C₁≠laa S' S_c hdom' C₂:=
+      fun h=>hne (lab S' S_c hdom' h)
+     have hsum: ∑R∈((lap S' hne').toFinset).filter (fun R=>R.k7O E),
+       laJ S' R (laa S' S_c hdom' C₁) (laa S' S_c hdom' C₂) +
+       k9H P.1 (kZy S_c P C₁)*k9H P.1 (kZy S_c P C₂) =
+       laJ S_c P C₁ C₂:=by
+      convert ldX S_c P hne
      rw[hm1,hm2,mul_one] at hsum
-     have hQ_pos:1≤localInter S' Q (strictTransform S' S_c hdom' C₁) (strictTransform S' S_c hdom' C₂):=
-      (localInter_pos_iff S' Q hne').mpr ⟨hQ₁,hQ₂⟩
-     have hQ_mem:Q∈((finite_common_closedPt S' hne').toFinset).filter (fun R=>R.onDiv E):=
-      Finset.mem_filter.mpr ⟨(finite_common_closedPt S' hne').mem_toFinset.mpr ⟨hQ₁,hQ₂⟩,hQE⟩
+     have hQ_pos:1≤laJ S' Q (laa S' S_c hdom' C₁) (laa S' S_c hdom' C₂):=
+      (laR S' Q hne').mpr ⟨hQ₁,hQ₂⟩
+     have hQ_mem:Q∈((lap S' hne').toFinset).filter (fun R=>R.k7O E):=
+      Finset.mem_filter.mpr ⟨(lap S' hne').mem_toFinset.mpr ⟨hQ₁,hQ₂⟩,hQE⟩
      have hQ_le:=Finset.single_le_sum
-      (f:=fun R=>localInter S' R (strictTransform S' S_c hdom' C₁) (strictTransform S' S_c hdom' C₂))
+      (f:=fun R=>laJ S' R (laa S' S_c hdom' C₁) (laa S' S_c hdom' C₂))
       (fun _ _=>Nat.zero_le _) hQ_mem
      omega
-    have htrans':∀D₁∈Γ', ∀D₂∈Γ',D₁≠D₂→ ∀Q:S'.toProjModel.ClosedPt,localInter S' Q D₁ D₂≤1:=by
+    have htrans':∀D₁∈Γ', ∀D₂∈Γ',D₁≠D₂→ ∀Q:S'.toProjModel.k6E,laJ S' Q D₁ D₂≤1:=by
      intro D₁ hD₁ D₂ hD₂ hne Q
-     have hE_pair:∀C∈Γ_c,localInter S' Q (strictTransform S' S_c hdom' C) E≤1:=fun C hC=>by
-      have hm_le:multAt P.1 (localEq S_c P C)≤1:=by
-       by_cases hPC:P.onDiv C
+     have hE_pair:∀C∈Γ_c,laJ S' Q (laa S' S_c hdom' C) E≤1:=fun C hC=>by
+      have hm_le:k9H P.1 (kZy S_c P C)≤1:=by
+       by_cases hPC:P.k7O C
        · exact(hsm C hC P hPC).le
-       · rw[localEq_of_not_onDiv S_c P C hPC,multAt_eq_zero_iff_isUnit one_ne_zero |>.mpr isUnit_one];omega
-      have hinter:primeInterDistinct S' (strictTransform S' S_c hdom' C) E=multAt P.1 (localEq S_c P C):=by
-       have h:=inter_strictTransform_excDiv S_c P C
-       rw[inter_single_single S' _ E,one_mul,one_mul,primeInter_of_ne S' (strictTransform_ne_excDiv S_c P C)] at h
+       · rw[k8y S_c P C hPC,k9I one_ne_zero |>.mpr isUnit_one];omega
+      have hinter:la1 S' (laa S' S_c hdom' C) E=k9H P.1 (kZy S_c P C):=by
+       have h:=laG S_c P C
+       rw[laE S' _ E,one_mul,one_mul,la8 S' (lbe S_c P C)] at h
        exact_mod_cast h
-      by_cases hQ:Q.onDiv (strictTransform S' S_c hdom' C)∧Q.onDiv E
-      · have hle_sum:localInter S' Q (strictTransform S' S_c hdom' C) E ≤
-          primeInterDistinct S' (strictTransform S' S_c hdom' C) E:=by
-         unfold primeInterDistinct;rw[dite_eq_right (strictTransform_ne_excDiv S_c P C)]
-         exact Finset.single_le_sum (f:=fun R=>localInter S' R (strictTransform S' S_c hdom' C) E)
+      by_cases hQ:Q.k7O (laa S' S_c hdom' C)∧Q.k7O E
+      · have hle_sum:laJ S' Q (laa S' S_c hdom' C) E ≤
+          la1 S' (laa S' S_c hdom' C) E:=by
+         unfold la1;rw[dite_eq_right (lbe S_c P C)]
+         exact Finset.single_le_sum (f:=fun R=>laJ S' R (laa S' S_c hdom' C) E)
           (fun _ _=>Nat.zero_le _)
-          ((finite_common_closedPt S' (strictTransform_ne_excDiv S_c P C)).mem_toFinset.mpr hQ)
+          ((lap S' (lbe S_c P C)).mem_toFinset.mpr hQ)
         omega
-      · have h0:localInter S' Q (strictTransform S' S_c hdom' C) E=0:=by
+      · have h0:laJ S' Q (laa S' S_c hdom' C) E=0:=by
          by_contra hpos
-         exact hQ ((localInter_pos_iff S' Q (strictTransform_ne_excDiv S_c P C)).mp (Nat.pos_of_ne_zero hpos))
+         exact hQ ((laR S' Q (lbe S_c P C)).mp (Nat.pos_of_ne_zero hpos))
         omega
      rcases Finset.mem_insert.mp hD₁ with rfl | hD₁_im
      · obtain⟨C₂,hC₂,rfl⟩:=Finset.mem_image.mp ((Finset.mem_insert.mp hD₂).resolve_left (Ne.symm hne))
-       rw[localInter_comm];exact hE_pair C₂ hC₂
+       rw[laM];exact hE_pair C₂ hC₂
      · rcases Finset.mem_insert.mp hD₂ with rfl | hD₂_im
        · obtain⟨C₁,hC₁,rfl⟩:=Finset.mem_image.mp hD₁_im
          exact hE_pair C₁ hC₁
        · obtain⟨C₁,hC₁,rfl⟩:=Finset.mem_image.mp hD₁_im
          obtain⟨C₂,hC₂,rfl⟩:=Finset.mem_image.mp hD₂_im
          have hneC:C₁≠C₂:=fun h=>hne (congr_arg _ h)
-         by_cases hQE:Q.onDiv E
-         · have h0:localInter S' Q (strictTransform S' S_c hdom' C₁) (strictTransform S' S_c hdom' C₂)=0:=by
+         by_cases hQE:Q.k7O E
+         · have h0:laJ S' Q (laa S' S_c hdom' C₁) (laa S' S_c hdom' C₂)=0:=by
             by_contra hpos
             exact hdisjoint_over_E C₁ hC₁ C₂ hC₂ hneC Q hQE
-             ((localInter_pos_iff S' Q hne).mp (Nat.pos_of_ne_zero hpos))
+             ((laR S' Q hne).mp (Nat.pos_of_ne_zero hpos))
            omega
-         · have hneP:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S_c P Q hQE
-           rw[localInter_congr_subalg (blowupPoint_off_pt_eq S_c P Q hneP)
-            (strictTransform_val S' S_c hdom' C₁) (strictTransform_val S' S_c hdom' C₂)]
-           exact htrans C₁ hC₁ C₂ hC₂ hneC (mapClosedPt hdom' Q)
-    have htri_card:(triplePts S' Γ').card≤k:=by
-     have hnotE_of_tri:∀Q∈triplePts S' Γ', ¬ Q.onDiv E:=fun Q hQ hQE=>by
-      have hge3:3≤(Γ'.filter fun D=>Q.onDiv D).card:=by
-       convert (mem_triplePts_iff S' Γ' Q).mp hQ
-      have hge2:2≤((Γ'.filter fun D=>Q.onDiv D).erase E).card:=by
-       have hE_mem:E∈Γ'.filter fun D=>Q.onDiv D:=
+         · have hneP:=lda S_c P Q hQE
+           rw[laN (ldb S_c P Q hneP)
+            (lad S' S_c hdom' C₁) (lad S' S_c hdom' C₂)]
+           exact htrans C₁ hC₁ C₂ hC₂ hneC (k8B hdom' Q)
+    have htri_card:(ld2 S' Γ').card≤k:=by
+     have hnotE_of_tri:∀Q∈ld2 S' Γ', ¬ Q.k7O E:=fun Q hQ hQE=>by
+      have hge3:3≤(Γ'.filter fun D=>Q.k7O D).card:=by
+       convert (ldL S' Γ' Q).mp hQ
+      have hge2:2≤((Γ'.filter fun D=>Q.k7O D).erase E).card:=by
+       have hE_mem:E∈Γ'.filter fun D=>Q.k7O D:=
         Finset.mem_filter.mpr ⟨Finset.mem_insert_self _ _,hQE⟩
        have h1:=Finset.card_erase_of_mem hE_mem
        omega
-      obtain⟨D₁,hD₁,D₂,hD₂,hneD⟩:=Finset.one_lt_card.mp (by omega:1<((Γ'.filter fun D=>Q.onDiv D).erase E).card)
+      obtain⟨D₁,hD₁,D₂,hD₂,hneD⟩:=Finset.one_lt_card.mp (by omega:1<((Γ'.filter fun D=>Q.k7O D).erase E).card)
       have hD₁_neE:=(Finset.mem_erase.mp hD₁).1
       have hD₂_neE:=(Finset.mem_erase.mp hD₂).1
       have hD₁_filt:=Finset.mem_filter.mp (Finset.mem_erase.mp hD₁).2
@@ -3052,81 +3052,81 @@ theorem exists_snc_resolution(S:SmoothProjSurface C K)(Γ:Finset S.toProjModel.P
       obtain⟨C₁,hC₁,rfl⟩:=Finset.mem_image.mp ((Finset.mem_insert.mp hD₁_filt.1).resolve_left hD₁_neE)
       obtain⟨C₂,hC₂,rfl⟩:=Finset.mem_image.mp ((Finset.mem_insert.mp hD₂_filt.1).resolve_left hD₂_neE)
       exact hdisjoint_over_E C₁ hC₁ C₂ hC₂ (fun h=>hneD (congr_arg _ h)) Q hQE ⟨hD₁_filt.2,hD₂_filt.2⟩
-     have hinj:Set.InjOn (mapClosedPt hdom') (triplePts S' Γ':Set S'.toProjModel.ClosedPt):=by
+     have hinj:Set.InjOn (k8B hdom') (ld2 S' Γ':Set S'.toProjModel.k6E):=by
       intro Q₁ hQ₁ Q₂ hQ₂ hEq
-      have hne1:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S_c P Q₁ (hnotE_of_tri Q₁ hQ₁)
-      exact Subtype.ext ((blowupPoint_off_pt_eq S_c P Q₁ hne1).trans
-       (by rw[hEq];exact(blowupPoint_off_pt_eq S_c P Q₂ (hEq ▸ hne1)).symm))
-     have himg_sub:(triplePts S' Γ').image (mapClosedPt hdom')⊆(triplePts S_c Γ_c).erase P:=by
+      have hne1:=lda S_c P Q₁ (hnotE_of_tri Q₁ hQ₁)
+      exact Subtype.ext ((ldb S_c P Q₁ hne1).trans
+       (by rw[hEq];exact(ldb S_c P Q₂ (hEq ▸ hne1)).symm))
+     have himg_sub:(ld2 S' Γ').image (k8B hdom')⊆(ld2 S_c Γ_c).erase P:=by
       intro R hR
       obtain⟨Q,hQ,rfl⟩:=Finset.mem_image.mp hR
       have hnotE:=hnotE_of_tri Q hQ
-      have hneP:=blowupPoint_mapClosedPt_ne_of_not_onDiv_excDiv S_c P Q hnotE
-      have hQ1:=blowupPoint_off_pt_eq S_c P Q hneP
-      refine Finset.mem_erase.mpr ⟨hneP,(mem_triplePts_iff S_c Γ_c _).mpr ?_⟩
-      have hge3:3≤(Γ'.filter fun D=>Q.onDiv D).card:=by
-       convert (mem_triplePts_iff S' Γ' Q).mp hQ
-      have hsub_C:(Γ'.filter fun D=>Q.onDiv D) ⊆
-        (Γ_c.filter fun C=>(mapClosedPt hdom' Q).onDiv C).image (strictTransform S' S_c hdom'):=by
+      have hneP:=lda S_c P Q hnotE
+      have hQ1:=ldb S_c P Q hneP
+      refine Finset.mem_erase.mpr ⟨hneP,(ldL S_c Γ_c _).mpr ?_⟩
+      have hge3:3≤(Γ'.filter fun D=>Q.k7O D).card:=by
+       convert (ldL S' Γ' Q).mp hQ
+      have hsub_C:(Γ'.filter fun D=>Q.k7O D) ⊆
+        (Γ_c.filter fun C=>(k8B hdom' Q).k7O C).image (laa S' S_c hdom'):=by
        intro D hD
        obtain⟨hD_Γ',hDQ⟩:=Finset.mem_filter.mp hD
        have hD_neE:D≠E:=fun hEq=>hnotE (hEq ▸ hDQ)
        obtain⟨C,hC,rfl⟩:=Finset.mem_image.mp ((Finset.mem_insert.mp hD_Γ').resolve_left hD_neE)
        refine Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨hC, ?_⟩)
-       change (mapClosedPt hdom' Q).1≤C.1
-       rw[←hQ1, ←strictTransform_val S' S_c hdom' C];exact hDQ
+       change (k8B hdom' Q).1≤C.1
+       rw[←hQ1, ←lad S' S_c hdom' C];exact hDQ
       have h1:=Finset.card_le_card hsub_C
-      have h2:=Finset.card_image_le (s:=Γ_c.filter fun C=>(mapClosedPt hdom' Q).onDiv C)
-       (f:=strictTransform S' S_c hdom')
-      have h3:3≤(Γ_c.filter fun C=>(mapClosedPt hdom' Q).onDiv C).card:=by omega
+      have h2:=Finset.card_image_le (s:=Γ_c.filter fun C=>(k8B hdom' Q).k7O C)
+       (f:=laa S' S_c hdom')
+      have h3:3≤(Γ_c.filter fun C=>(k8B hdom' Q).k7O C).card:=by omega
       convert h3
-     have h1:(triplePts S' Γ').card=((triplePts S' Γ').image (mapClosedPt hdom')).card:=
+     have h1:(ld2 S' Γ').card=((ld2 S' Γ').image (k8B hdom')).card:=
       (Finset.card_image_of_injOn hinj).symm
      have h2:=Finset.card_le_card himg_sub
      have h3:=Finset.card_erase_of_mem hP_tri
-     have hP_pos:0<(triplePts S_c Γ_c).card:=Finset.card_pos.mpr ⟨P,hP_tri⟩
+     have hP_pos:0<(ld2 S_c Γ_c).card:=Finset.card_pos.mpr ⟨P,hP_tri⟩
      omega
     obtain⟨Y,hdom₂,Γ_Y,hst₂,hcontr₂,hsnc⟩:=ih S' Γ' hsm' htrans' htri_card
-    let hdom:Dominates Y.toProjModel S_c.toProjModel:=Dominates.trans hdom₂ hdom'
+    let hdom:k73 Y.toProjModel S_c.toProjModel:=k73.trans hdom₂ hdom'
     refine⟨Y,hdom,Γ_Y, ?_, ?_,hsnc⟩
     · intro C hC
-      have hEq:strictTransform Y S_c hdom C=strictTransform Y S' hdom₂ (strictTransform S' S_c hdom' C):=
-       Subtype.ext ((strictTransform_val Y S_c hdom C).trans
-        ((strictTransform_val S' S_c hdom' C).symm.trans (strictTransform_val Y S' hdom₂ _).symm))
+      have hEq:laa Y S_c hdom C=laa Y S' hdom₂ (laa S' S_c hdom' C):=
+       Subtype.ext ((lad Y S_c hdom C).trans
+        ((lad S' S_c hdom' C).symm.trans (lad Y S' hdom₂ _).symm))
       rw[hEq];exact hst₂ _ (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hC))
     · intro D hD
-      by_cases hex':∃C':S'.toProjModel.PrimeDiv,D.1=C'.1
+      by_cases hex':∃C':S'.toProjModel.gfg,D.1=C'.1
       · obtain⟨C',hDC'⟩:=hex'
         have hC'_E:C'=E:=by
          by_contra hneE
-         obtain⟨C,hC⟩:=exists_strictTransform_preimage_of_ne_excDiv S_c P hneE
-         exact hD C (hDC'.trans (by rw[←hC];exact strictTransform_val S' S_c hdom' C))
-        have hDE:D=strictTransform Y S' hdom₂ E:=
-         Subtype.ext (hDC'.trans (by rw[hC'_E];exact(strictTransform_val Y S' hdom₂ E).symm))
+         obtain⟨C,hC⟩:=laj S_c P hneE
+         exact hD C (hDC'.trans (by rw[←hC];exact lad S' S_c hdom' C))
+        have hDE:D=laa Y S' hdom₂ E:=
+         Subtype.ext (hDC'.trans (by rw[hC'_E];exact(lad Y S' hdom₂ E).symm))
         rw[hDE];exact hst₂ E (Finset.mem_insert_self _ _)
       · push Not at hex';exact hcontr₂ D hex'
   · rw[Finset.not_nonempty_iff_eq_empty] at htri
-    refine⟨S_c,Dominates.refl S_c.toProjModel,Γ_c, ?_,fun D hD=>absurd rfl (hD D),hsm,htrans, ?_⟩
+    refine⟨S_c,k73.refl S_c.toProjModel,Γ_c, ?_,fun D hD=>absurd rfl (hD D),hsm,htrans, ?_⟩
     · intro C hC
-      have hEq:strictTransform S_c S_c (Dominates.refl S_c.toProjModel) C=C:=
-       Subtype.ext (strictTransform_val S_c S_c (Dominates.refl S_c.toProjModel) C)
+      have hEq:laa S_c S_c (k73.refl S_c.toProjModel) C=C:=
+       Subtype.ext (lad S_c S_c (k73.refl S_c.toProjModel) C)
       rwa[hEq]
     · intro P
       by_contra hgt
-      have hmem:P∈triplePts S_c Γ_c:=(mem_triplePts_iff S_c Γ_c P).mpr (by omega)
+      have hmem:P∈ld2 S_c Γ_c:=(ldL S_c Γ_c P).mpr (by omega)
       rw[htri] at hmem;exact Finset.notMem_empty P hmem
-theorem snc_local_params(Y:SmoothProjSurface C K)(Γ_Y:Finset Y.toProjModel.PrimeDiv)
-  (hsnc:IsSNCDivisor Y Γ_Y)(P:Y.toProjModel.ClosedPt):
+theorem ldS(Y:k6J C K)(Γ_Y:Finset Y.toProjModel.gfg)
+  (hsnc:lc9 Y Γ_Y)(P:Y.toProjModel.k6E):
   ∃(u v:P.1),
    maximalIdeal P.1=Ideal.span ({u,v}:Set P.1) ∧
-   ∀D∈Γ_Y,P.onDiv D →
-    Ideal.span ({localEq Y P D}:Set P.1)=Ideal.span ({u}:Set P.1) ∨
-    Ideal.span ({localEq Y P D}:Set P.1)=Ideal.span ({v}:Set P.1):=by
+   ∀D∈Γ_Y,P.k7O D →
+    Ideal.span ({kZy Y P D}:Set P.1)=Ideal.span ({u}:Set P.1) ∨
+    Ideal.span ({kZy Y P D}:Set P.1)=Ideal.span ({v}:Set P.1):=by
  classical
- let F:=Γ_Y.filter fun D=>P.onDiv D
+ let F:=Γ_Y.filter fun D=>P.k7O D
  have hcard:F.card≤2:=by convert hsnc.2.2 P
  by_cases h0:F.card=0
- · obtain⟨u,v,_,hmax,_,_⟩:=IsSmoothLocal2D.exists_regular_params (R:=P.1)
+ · obtain⟨u,v,_,hmax,_,_⟩:=k4s.k4w (R:=P.1)
    refine⟨u,v,hmax,fun D hD hPD=> ?_⟩
    have hpos:0<F.card:=Finset.card_pos.mpr ⟨D,Finset.mem_filter.mpr ⟨hD,hPD⟩⟩
    omega
@@ -3134,9 +3134,9 @@ theorem snc_local_params(Y:SmoothProjSurface C K)(Γ_Y:Finset Y.toProjModel.Prim
    · obtain⟨D₁,hF1⟩:=Finset.card_eq_one.mp h1
      have hD₁_mem:D₁∈F:=hF1.symm ▸ Finset.mem_singleton_self D₁
      have hD₁_Γ:D₁∈Γ_Y:=(Finset.mem_filter.mp hD₁_mem).1
-     have hD₁_P:P.onDiv D₁:=(Finset.mem_filter.mp hD₁_mem).2
-     obtain⟨v,hmax⟩:=exists_regular_params_of_multAt_one (hsnc.1 D₁ hD₁_Γ P hD₁_P)
-     refine⟨localEq Y P D₁,v,hmax,fun D hD hPD=> ?_⟩
+     have hD₁_P:P.k7O D₁:=(Finset.mem_filter.mp hD₁_mem).2
+     obtain⟨v,hmax⟩:=lcJ (hsnc.1 D₁ hD₁_Γ P hD₁_P)
+     refine⟨kZy Y P D₁,v,hmax,fun D hD hPD=> ?_⟩
      have hD_eq:D=D₁:=Finset.mem_singleton.mp (hF1 ▸ Finset.mem_filter.mpr ⟨hD,hPD⟩)
      subst hD_eq;exact Or.inl rfl
    · have h2:F.card=2:=by omega
@@ -3144,27 +3144,27 @@ theorem snc_local_params(Y:SmoothProjSurface C K)(Γ_Y:Finset Y.toProjModel.Prim
      have hD₁_mem:D₁∈F:=hF2.symm ▸ Finset.mem_insert_self D₁ {D₂}
      have hD₂_mem:D₂∈F:=hF2.symm ▸ Finset.mem_insert_of_mem (Finset.mem_singleton_self D₂)
      have hD₁_Γ:D₁∈Γ_Y:=(Finset.mem_filter.mp hD₁_mem).1
-     have hD₁_P:P.onDiv D₁:=(Finset.mem_filter.mp hD₁_mem).2
+     have hD₁_P:P.k7O D₁:=(Finset.mem_filter.mp hD₁_mem).2
      have hD₂_Γ:D₂∈Γ_Y:=(Finset.mem_filter.mp hD₂_mem).1
-     have hD₂_P:P.onDiv D₂:=(Finset.mem_filter.mp hD₂_mem).2
-     have hloc_le:localInter Y P D₁ D₂≤1:=hsnc.2.1 D₁ hD₁_Γ D₂ hD₂_Γ hne P
-     have hloc_pos:1≤localInter Y P D₁ D₂:=(localInter_pos_iff Y P hne).mpr ⟨hD₁_P,hD₂_P⟩
-     have hloc1:localInter Y P D₁ D₂=1:=by omega
-     let I:=Ideal.span ({localEq Y P D₁,localEq Y P D₂}:Set P.1)
+     have hD₂_P:P.k7O D₂:=(Finset.mem_filter.mp hD₂_mem).2
+     have hloc_le:laJ Y P D₁ D₂≤1:=hsnc.2.1 D₁ hD₁_Γ D₂ hD₂_Γ hne P
+     have hloc_pos:1≤laJ Y P D₁ D₂:=(laR Y P hne).mpr ⟨hD₁_P,hD₂_P⟩
+     have hloc1:laJ Y P D₁ D₂=1:=by omega
+     let I:=Ideal.span ({kZy Y P D₁,kZy Y P D₂}:Set P.1)
      have hlen_ne:Module.length P.1 (P.1 ⧸ I)≠ ⊤ :=
-      LocalSurface2D7000.length_quotient_span_pair_ne_top (localEq_ne_zero Y P D₁)
-       (localEq_coprime_of_ne Y P hne)
+      k4t.k4G (k8x Y P D₁)
+       (laI Y P hne)
      have hlen1:Module.length P.1 (P.1 ⧸ I)=1:=by
       have h1:(Module.length P.1 (P.1 ⧸ I)).toNat=1:=hloc1
       rw[←ENat.natCast_toNat hlen_ne,h1];rfl
      have hsimple:IsSimpleModule P.1 (P.1 ⧸ I):=Module.length_eq_one_iff.mp hlen1
-     have hI_max:I.IsMaximal:=ideal_isMaximal_of_isSimpleModule_quot hsimple
-     have hmax:maximalIdeal P.1=Ideal.span ({localEq Y P D₁,localEq Y P D₂}:Set P.1):=
+     have hI_max:I.IsMaximal:=ldH hsimple
+     have hmax:maximalIdeal P.1=Ideal.span ({kZy Y P D₁,kZy Y P D₂}:Set P.1):=
       (IsLocalRing.eq_maximalIdeal hI_max).symm
-     refine⟨localEq Y P D₁,localEq Y P D₂,hmax,fun D hD hPD=> ?_⟩
-     have hDF:D∈({D₁,D₂}:Finset Y.toProjModel.PrimeDiv):=hF2 ▸ Finset.mem_filter.mpr ⟨hD,hPD⟩
+     refine⟨kZy Y P D₁,kZy Y P D₂,hmax,fun D hD hPD=> ?_⟩
+     have hDF:D∈({D₁,D₂}:Finset Y.toProjModel.gfg):=hF2 ▸ Finset.mem_filter.mpr ⟨hD,hPD⟩
      rcases Finset.mem_insert.mp hDF with rfl | hD2
      · exact Or.inl rfl
      · rw[Finset.mem_singleton.mp hD2];exact Or.inr rfl
 end TransverseAndSNC
-end EmbeddedSNC7000
+end lc8
