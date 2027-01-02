@@ -5,12 +5,12 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-open Polynomial ubl ubY ucB ubQ
+open Polynomial ubl lY Fl ubQ
 section
-open ube ufC
+open jZ ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-attribute [local irreducible] Ndom
+attribute [local irreducible] jF
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
@@ -18,103 +18,103 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:ubN}{s:ubh D}{p q r:K[X]}{R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+variable {D:kA}{s:pX D}{p q r:K[X]}{R T:E}
+variable {A:CQ s p q R T}
+variable {B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q}
 open BetaKernel.Table
-theorem uC7Q{k r₀ w a e G C₀ v i b p₀ c f:ℤ}
- (pl:ubf.Place53 k r₀ w a e G C₀ v i b p₀ 0 0)
- (b0:0<=b)(bi:b<=i)
- (nn:0<=G)(hd:G%32=0)(hc:c=G-32*((G/32)%2))
- (km:(k-r₀+w)%16=0)
- (fl: -i<=f)(fr:f<=r₀)(fa:a-i-1<=2*f)(fs:f%2=e) :
- PointEven74 i b v k r₀ e w a c (if 0<G then e else 0) G f:=by
- have basics:=pl.basic
- have low:=pl.low
- have S:=pl.src
- have P:=pl.par
- refine⟨?_,?_,⟨nn,hd,hc,km⟩,⟨fl,fr,fa,fs,by omega⟩,?_⟩
- ·have:=pl.lead
-  have:=pl.so
+lemma lJ2{k d w a e G C₀ v i b j c f:ℤ}
+ (g:jY.cc9 k d w a e G C₀ v i b j 0 0)
+ (B:0<=b)(C:b<=i)
+ (A:0<=G)(x:G%32=0)(u:c=G-32*((G/32)%2))
+ (y:(k-d+w)%16=0)
+ (p: -i<=f)(q:f<=d)(o:a-i-1<=2*f)(r:f%2=e):
+ aEO i b v k d e w a c (if 0<G then e else 0) G f:=by
+ have l:=g.basic
+ have low:=g.low
+ have S:=g.src
+ have P:=g.par
+ refine⟨?_,?_,⟨A,x,u,y⟩,⟨p,q,o,r,by omega⟩,?_⟩
+ ·have:=g.alW
+  have:=g.so
   omega
  ·by_cases h:v=1
-  ·exact .inr ⟨h,pl.three h⟩
+  ·exact .inr ⟨h,g.three h⟩
   exact .inl (by omega)
  by_cases h:G=0
- ·have z:=pl.zero h
-  refine .inl ⟨h,if_neg (by omega),(pl.pay.tight h).1,?_,z.hw,?_,?_,?_⟩
-  ·by_cases h':i=1
-   ·exact .inr (z.src h')
+ ·have z:=g.zero h
+  refine .inl ⟨h,if_neg (by omega),(g.pay.tight h).1,?_,z.hw,?_,?_,?_⟩
+  ·by_cases m:i=1
+   ·exact .inr (z.src m)
    exact .inl (by omega)
   ·rcases S with s|s
    ·exact .inl s
    exact .inr (z.gap s)
   ·exact or_iff_not_imp_left.mpr (fun e=>z.neg (by omega))
-  by_cases h':v=1
-  ·obtain⟨he,hr,hw,hk⟩:=z.hv h'
+  by_cases m:v=1
+  ·obtain⟨he,hr,hw,hk⟩:=z.hv m
    exact .inr ⟨he,hr,hw,or_iff_not_imp_left.mpr (fun e=>hk (by omega))⟩
   exact .inl (by omega)
- have hg:0<G:=by omega
- refine .inr ⟨by omega,if_pos hg,(pl.pos hg).1,?_⟩
- obtain t|t:=le_or_gt w (r₀+i)
+ have n:0<G:=by omega
+ refine .inr ⟨by omega,if_pos n,(g.pos n).1,?_⟩
+ obtain t|t:=le_or_gt w (d+i)
  ·exact .inl t
- exact .inr ⟨t,pl.peak (by omega) (by omega) (.inr t)⟩
-theorem uC7P(data:A.TerminalData B r)(input:NativeInputs A r)(J e:K[X])
- (Jn:J≠0)(en:e≠0)(gPow:A.secondG B=J^(2^5))(dPow:B.den=e^(2^5))
- (hpower:uADC data 5)
- (x:L){kind:TerminalSiteKind}(atSite:TerminalSiteAt D x kind)
- {m:ℤ}(pr:TerminalPointRows kind (data.pointNumbers x m)):
- let n:=data.pointNumbers x m
- PointEven74 (ucY D x) (uem D x) (udQ D x)
+ exact .inr ⟨t,g.amH (by omega) (by omega) (.inr t)⟩
+lemma lJ1(data:A.OR B r)(a:aeF A r)(J e:K[X])
+ (G:J≠0)(H:e≠0)(q:A.tA B=J^(2^5))(p:B.den=e^(2^5))
+ (k:bWq data 5)
+ (x:L){g:oY}(b:ax8 D x g)
+ {m:ℤ}(c:aaH g (data.Em x m)):
+ let n:=data.Em x m
+ aEO (Fb D x) (TN D x) (PA D x)
    n.determinantRoot (2*n.terminalDenominator+n.finalSource) n.finalSource
    (n.secondNumerator-n.firstDirection) n.leading (uf0 5 J x)
    (if 0<n.secondNumerator then n.finalSource else 0) n.secondNumerator n.firstCoefficient:=by
  intro n
- obtain⟨_,ai,av⟩:=atSite.site_values
- change TerminalPointRows kind n at pr
- have hg:=uk9 5 J Jn x
- have hz:=uk9 5 e en x
- dsimp only at hg hz
- rw[<- gPow] at hg
- rw[<- dPow] at hz
- have hGdiv:32∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
- have hzdiv:32∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
- have hc:uf0 5 J x=n.secondNumerator-32*((n.secondNumerator/32)%2):=by
-  change uf0 5 J x =
-    ord x (ext (planeMap (A.secondG B)))-((2^5:ℕ):ℤ)*(ord x (ext (planeMap (A.secondG B)))/((2^5:ℕ):ℤ) % 2)
-  have hd':((2^5:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
-  rw[hg.2.2.1,mul_sub,Int.mul_ediv_cancel' hd']
- have km:(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+ obtain⟨_,ai,av⟩:=b.aiF
+ change aaH g n at c
+ have v:=uk9 5 J G x
+ have y:=uk9 5 e H x
+ dsimp only at v y
+ rw[<- q] at v
+ rw[<- p] at y
+ have f:32∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr v.2.1
+ have z:32∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr y.2.1
+ have I:uf0 5 J x=n.secondNumerator-32*((n.secondNumerator/32)%2):=by
+  change uf0 5 J x=
+    ord x (ext (ji (A.tA B)))-((2^5:ℕ):ℤ)*(ord x (ext (ji (A.tA B)))/((2^5:ℕ):ℤ) % 2)
+  have w:((2^5:ℕ):ℤ)∣ord x (ext (ji (A.tA B))):=f
+  rw[v.2.2.1,mul_sub,Int.mul_ediv_cancel' w]
+ have M:(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
     (n.secondNumerator-n.firstDirection))%16=0:=by
   have h:32∣2*(n.secondDenominator+n.determinantRoot-
-   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)):=hpower x m pr
+   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)):=k x m c
   omega
  rw[ai,av]
- have one:=uAjE (D:=D) x
- rw[ai] at one
- have one0:0<=uem D x:=by unfold uem;split<;>decide
- have hs:=data.S_order_lower A B input.p0 input.bn input.qn input.p2 input.q2 input.r2
-   input.Tn input.norm input.cap input.primitive x
- rw[ai,av] at hs
- have direct:=data.uso input.p0 input.bn input.qn input.p2 input.q2 input.r2 input.Tn
-   input.norm input.width input.cap input.primitive x atSite 1 1 pr
- have ticket:=data.utH input.p2 input.q2 input.r2 1 1 x atSite pr input.bn input.qn direct
- rw[map_one,map_one,ord_one] at ticket
- have pl:=free53 pr hs ticket
- refine uC7Q pl one0 one pr.second_numerator_nonneg
-   (Int.dvd_iff_emod_eq_zero.mp hGdiv) hc km pr.uiX ?_ ?_ ?_
- ·have h₁:=pr.cross_polynomial_nonneg
-  have h₂:=pr.D_eq
-  have h₃:=pr.second_factor
+ have t:=eiT (D:=D) x
+ rw[ai] at t
+ have u:0<=TN D x:=by unfold TN;split<;>decide
+ have C:=data.bYq A B a.p0 a.bn a.qn a.p2 a.q2 a.r2
+   a.Tn a.norm a.cap a.aij x
+ rw[ai,av] at C
+ have j:=data.uso a.p0 a.bn a.qn a.p2 a.q2 a.r2 a.Tn
+   a.norm a.width a.cap a.aij x b 1 1 c
+ have d:=data.utH a.p2 a.q2 a.r2 1 1 x b c a.bn a.qn j
+ rw[map_one,map_one,ord_one] at d
+ have N:=eBF c C d
+ refine lJ2 N u t c.second_numerator_nonneg
+   (Int.dvd_iff_emod_eq_zero.mp f) I M c.uiX ?_ ?_ ?_
+ ·have l:=c.cross_polynomial_nonneg
+  have o:=c.D_eq
+  have s:=c.second_factor
   omega
- ·have h₁:=pr.first_source_simple
-  have h₂:=pr.middle_lower
-  have h₃:=pr.first_factor
+ ·have l:=c.first_source_simple
+  have o:=c.middle_lower
+  have s:=c.first_factor
   omega
- have h₁:=pr.second_source_simple
- have h₂:=pr.second_factor
+ have l:=c.second_source_simple
+ have o:=c.second_factor
  omega
-structure PointEven76 (H i b v k r e w a c j G f:ℤ):Prop where
+structure a1T (H i b v k r e w a c j G f:ℤ):Prop where
  base:0<=i/\0<=b/\b<=i/\0<=v/\v+i<=1/\ -i<=k/\0<=r/\0<=e/\e<=1/\0<=a/\2*w-r-6*i<=4*k/\4*v-3*i+b<=2*k-w
  three:v=0\/(v=1/\a=1/\w+4<=2*k/\1<=r)
  ords:0<=G/\G%H=0/\c=G-H*((G/H)%2)/\(k-r+w)%(H/2)=0
@@ -122,123 +122,121 @@ structure PointEven76 (H i b v k r e w a c j G f:ℤ):Prop where
  branches:(G=0/\j=0/\2*w-2*i<=a/\(i=0\/e=0)/\w<=r+i/\(e=0\/w<r)/\(0<=w \/ -w<=k) /\
    (v=0\/(e=0/\2<=r/\w<=0/\(0<=w\/1-w<=k)))) \/
    (H<=G/\j=e/\i+v<=e/\(w<=r+i\/(r+i<w/\w=2*G+a-r/\w<=2*r+i-4*v/\5*w<=4*G+4*r-2*e+5*i+2)))
-theorem uC7Q76{H k r₀ w a e G C₀ v i b p₀ c f:ℤ}
- (pl:ubf.Place53 k r₀ w a e G C₀ v i b p₀ 0 0)
- (b0:0<=b)(bi:b<=i)
- (Hlarge:32<=H)(gap:G=0\/H<=G)(nn:0<=G)(hd:G%H=0)(hc:c=G-H*((G/H)%2))
- (km:(k-r₀+w)%(H/2)=0)
- (fl: -i<=f)(fr:f<=r₀)(fa:a-i-1<=2*f)(fs:f%2=e) :
- PointEven76 H i b v k r₀ e w a c (if 0<G then e else 0) G f:=by
- have basics:=pl.basic
- have low:=pl.low
- have S:=pl.src
- have P:=pl.par
- refine⟨?_,?_,⟨nn,hd,hc,km⟩,⟨fl,fr,fa,fs,by omega⟩,?_⟩
- ·have:=pl.lead
-  have:=pl.so
+lemma jdI{H k d w a e G C₀ v i b j c f:ℤ}
+ (g:jY.cc9 k d w a e G C₀ v i b j 0 0)
+ (C:0<=b)(D:b<=i)
+ (l:32<=H)(gap:G=0\/H<=G)(B:0<=G)(y:G%H=0)(x:c=G-H*((G/H)%2))
+ (A:(k-d+w)%(H/2)=0)
+ (q: -i<=f)(r:f<=d)(p:a-i-1<=2*f)(u:f%2=e):
+ a1T H i b v k d e w a c (if 0<G then e else 0) G f:=by
+ have m:=g.basic
+ have low:=g.low
+ have S:=g.src
+ have P:=g.par
+ refine⟨?_,?_,⟨B,y,x,A⟩,⟨q,r,p,u,by omega⟩,?_⟩
+ ·have:=g.alW
+  have:=g.so
   omega
  ·by_cases h:v=1
-  ·exact .inr ⟨h,pl.three h⟩
+  ·exact .inr ⟨h,g.three h⟩
   exact .inl (by omega)
  by_cases h:G=0
- ·have z:=pl.zero h
-  refine .inl ⟨h,if_neg (by omega),(pl.pay.tight h).1,?_,z.hw,?_,?_,?_⟩
-  ·by_cases h':i=1
-   ·exact .inr (z.src h')
+ ·have z:=g.zero h
+  refine .inl ⟨h,if_neg (by omega),(g.pay.tight h).1,?_,z.hw,?_,?_,?_⟩
+  ·by_cases n:i=1
+   ·exact .inr (z.src n)
    exact .inl (by omega)
   ·rcases S with s|s
    ·exact .inl s
    exact .inr (z.gap s)
   ·exact or_iff_not_imp_left.mpr (fun e=>z.neg (by omega))
-  by_cases h':v=1
-  ·obtain⟨he,hr,hw,hk⟩:=z.hv h'
+  by_cases n:v=1
+  ·obtain⟨he,hr,hw,hk⟩:=z.hv n
    exact .inr ⟨he,hr,hw,or_iff_not_imp_left.mpr (fun e=>hk (by omega))⟩
   exact .inl (by omega)
- have hg:0<G:=by omega
- refine .inr ⟨gap.resolve_left h,if_pos hg,(pl.pos hg).1,?_⟩
- obtain t|t:=le_or_gt w (r₀+i)
+ have o:0<G:=by omega
+ refine .inr ⟨gap.resolve_left h,if_pos o,(g.pos o).1,?_⟩
+ obtain t|t:=le_or_gt w (d+i)
  ·exact .inl t
- exact .inr ⟨t,pl.peak (by omega) (by omega) (.inr t)⟩
-theorem uC7P76(data:A.TerminalData B r)(input:NativeInputs A r)(j:ℕ)(large:5<=j)(J e:K[X])
- (Jn:J≠0)(en:e≠0)(gPow:A.secondG B=J^(2^j))(dPow:B.den=e^(2^j))
- (hpower:uADC data j)
- (x:L){kind:TerminalSiteKind}(atSite:TerminalSiteAt D x kind)
- {m:ℤ}(pr:TerminalPointRows kind (data.pointNumbers x m)):
- let n:=data.pointNumbers x m
- PointEven76 ((2^j:ℕ):ℤ) (ucY D x) (uem D x) (udQ D x)
+ exact .inr ⟨t,g.amH (by omega) (by omega) (.inr t)⟩
+lemma gca(data:A.OR B r)(a:aeF A r)(j:ℕ)(y:5<=j)(J e:K[X])
+ (S:J≠0)(T:e≠0)(C:A.tA B=J^(2^j))(z:B.den=e^(2^j))
+ (q:bWq data j)
+ (x:L){l:oY}(c:ax8 D x l)
+ {m:ℤ}(f:aaH l (data.Em x m)):
+ let n:=data.Em x m
+ a1T ((2^j:ℕ):ℤ) (Fb D x) (TN D x) (PA D x)
    n.determinantRoot (2*n.terminalDenominator+n.finalSource) n.finalSource
    (n.secondNumerator-n.firstDirection) n.leading (uf0 j J x)
    (if 0<n.secondNumerator then n.finalSource else 0) n.secondNumerator n.firstCoefficient:=by
  intro n
  let H:ℤ:=((2^j:ℕ):ℤ)
- obtain⟨_,ai,av⟩:=atSite.site_values
- change TerminalPointRows kind n at pr
- have hg:=uk9 j J Jn x
- have hz:=uk9 j e en x
- dsimp only at hg hz
- rw[<- gPow] at hg
- rw[<- dPow] at hz
- have hGdiv:H∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
- have hzdiv:H∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
- have hc:uf0 j J x=n.secondNumerator-H*((n.secondNumerator/H)%2):=by
-  change uf0 j J x =
-    ord x (ext (planeMap (A.secondG B)))-((2^j:ℕ):ℤ)*(ord x (ext (planeMap (A.secondG B)))/((2^j:ℕ):ℤ) % 2)
-  have hd':((2^j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
-  rw[hg.2.2.1,mul_sub,Int.mul_ediv_cancel' hd']
- have km:(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+ obtain⟨_,ai,av⟩:=c.aiF
+ change aaH l n at f
+ have G:=uk9 j J S x
+ have Q:=uk9 j e T x
+ dsimp only at G Q
+ rw[<- C] at G
+ rw[<- z] at Q
+ have k:H∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr G.2.1
+ have w:H∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr Q.2.1
+ have U:uf0 j J x=n.secondNumerator-H*((n.secondNumerator/H)%2):=by
+  change uf0 j J x=
+    ord x (ext (ji (A.tA B)))-((2^j:ℕ):ℤ)*(ord x (ext (ji (A.tA B)))/((2^j:ℕ):ℤ) % 2)
+  have P:((2^j:ℕ):ℤ)∣ord x (ext (ji (A.tA B))):=k
+  rw[G.2.2.1,mul_sub,Int.mul_ediv_cancel' P]
+ have i:(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
     (n.secondNumerator-n.firstDirection))%(H/2)=0:=by
   have h:H∣2*(n.secondDenominator+n.determinantRoot-
-   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)):=hpower x m pr
-  let h₂:ℤ:=((2^(j-1):ℕ):ℤ)
-  have jp:j-1+1=j:=by omega
-  have hfactor:H=2*h₂:=by
-   dsimp only[H,h₂]
-   rw [<- jp,pow_succ]
+   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)):=q x m f
+  let b:ℤ:=((2^(j-1):ℕ):ℤ)
+  have W:j-1+1=j:=by omega
+  have d:H=2*b:=by
+   dsimp only[H,b]
+   rw[<- W,pow_succ]
    push_cast
    ring
-  have hhalf:H/2=h₂:=by rw [hfactor];omega
-  rw [hhalf]
+  have t:H/2=b:=by rw[d];omega
+  rw[t]
   obtain⟨v,hv⟩ := h
-  obtain⟨u,hu⟩ := hzdiv
-  rw [hfactor] at hv hu
+  obtain⟨u,hu⟩ := w
+  rw[d] at hv hu
   apply Int.dvd_iff_emod_eq_zero.mp
   refine⟨v-2*u,?_⟩
-  have heq:2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
-    (n.secondNumerator-n.firstDirection))=2*(h₂*(v-2*u)):=by
+  have V:2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+    (n.secondNumerator-n.firstDirection))=2*(b*(v-2*u)):=by
    linear_combination hv-2*hu
   omega
  rw[ai,av]
- have one:=uAjE (D:=D) x
- rw[ai] at one
- have one0:0<=uem D x:=by unfold uem;split<;>decide
- have hs:=data.S_order_lower A B input.p0 input.bn input.qn input.p2 input.q2 input.r2
-   input.Tn input.norm input.cap input.primitive x
- rw[ai,av] at hs
- have direct:=data.uso input.p0 input.bn input.qn input.p2 input.q2 input.r2 input.Tn
-   input.norm input.width input.cap input.primitive x atSite 1 1 pr
- have ticket:=data.utH input.p2 input.q2 input.r2 1 1 x atSite pr input.bn input.qn direct
- rw[map_one,map_one,ord_one] at ticket
- have pl:=free53 pr hs ticket
- have gap:n.secondNumerator=0\/H<=n.secondNumerator:=by
-  rcases hg.2.2.2.2.2.1 with h | h
-  ·exact .inl (le_antisymm h pr.second_numerator_nonneg)
+ have M:=eiT (D:=D) x
+ rw[ai] at M
+ have N:0<=TN D x:=by unfold TN;split<;>decide
+ have R:=data.bYq A B a.p0 a.bn a.qn a.p2 a.q2 a.r2
+   a.Tn a.norm a.cap a.aij x
+ rw[ai,av] at R
+ have p:=data.uso a.p0 a.bn a.qn a.p2 a.q2 a.r2 a.Tn
+   a.norm a.width a.cap a.aij x c 1 1 f
+ have g:=data.utH a.p2 a.q2 a.r2 1 1 x c f a.bn a.qn p
+ rw[map_one,map_one,ord_one] at g
+ have F:=eBF f R g
+ have O:n.secondNumerator=0\/H<=n.secondNumerator:=by
+  rcases G.2.2.2.2.2.1 with h | h
+  ·exact .inl (le_antisymm h f.second_numerator_nonneg)
   ·exact .inr h
- have Hlarge:32<=H:=by
-  have h:32<=(2^j:ℕ):=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) large
+ have o:32<=H:=by
+  have h:32<=(2^j:ℕ):=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) y
   dsimp only[H]
   exact_mod_cast h
- refine uC7Q76 pl one0 one Hlarge gap pr.second_numerator_nonneg
-   (Int.dvd_iff_emod_eq_zero.mp hGdiv) hc km pr.uiX ?_ ?_ ?_
- ·have h₁:=pr.cross_polynomial_nonneg
-  have h₂:=pr.D_eq
-  have h₃:=pr.second_factor
+ refine jdI F N M o O f.second_numerator_nonneg
+   (Int.dvd_iff_emod_eq_zero.mp k) U i f.uiX ?_ ?_ ?_
+ ·have s:=f.cross_polynomial_nonneg
+  have b:=f.D_eq
+  have I:=f.second_factor
   omega
- ·have h₁:=pr.first_source_simple
-  have h₂:=pr.middle_lower
-  have h₃:=pr.first_factor
+ ·have s:=f.first_source_simple
+  have b:=f.middle_lower
+  have I:=f.first_factor
   omega
- have h₁:=pr.second_source_simple
- have h₂:=pr.second_factor
+ have s:=f.second_source_simple
+ have b:=f.second_factor
  omega
-end
-end ProximityPrize.SubmissionBinaryLower.T60

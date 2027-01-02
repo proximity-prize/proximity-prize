@@ -5,8 +5,6 @@ set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.AP73
+namespace ProximityPrize.SubmissionBinaryLower.gAp
 open FQ
 noncomputable section
-end
-end ProximityPrize.SubmissionBinaryLower.AP73

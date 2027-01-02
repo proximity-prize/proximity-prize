@@ -8,21 +8,20 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-open Polynomial ubl ubY ucB ubQ
-open ube
+open Polynomial ubl lY Fl ubQ
+open jZ
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-def uAYz(x:ℕ→ℚ)(z db dp dt cash:ℚ):Prop :=
- uwU x z db dp dt cash\/uARB x z db dp dt\/up6 x db dp cash
-def uoJ{D:ubN}{s:ubh D}{p q:K[X]}{R T:E}
-   (A:NativeAlphaData s p q R T)
-   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-   (r:K[X]):Prop :=
- ∀ (cut pole T₀:K[X]),T₀≠0->cut≠0->pole≠0 ->
-  (∀ data:A.TerminalData B r,um0 data cut pole T₀) ->
-  uAYz (terminalCoordinates A B r)
-   ((uby.denominator (D.gj 2)).natDegree:ℚ)
-   cut.natDegree pole.natDegree T₀.natDegree (ujD D cut pole)
-end ProximityPrize.SubmissionBinaryLower.T60
+def fms(x:ℕ→ℚ)(z db a dt cash:ℚ):Prop:=
+ uwU x z db a dt cash\/edg x z db a dt\/up6 x db a cash
+def uoJ{D:kA}{s:pX D}{p q:K[X]}{R T:E}
+   (A:CQ s p q R T)
+   (B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q)
+   (r:K[X]):Prop:=
+ ∀ (jS OY T₀:K[X]),T₀≠0->jS≠0->OY≠0 ->
+  (∀ data:A.OR B r,um0 data jS OY T₀) ->
+  fms (pU A B r)
+   ((sY.denominator (D.gj 2)).natDegree:ℚ)
+   jS.natDegree OY.natDegree T₀.natDegree (ujD D jS OY)

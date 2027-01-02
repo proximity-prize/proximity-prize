@@ -1,13 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.BetaReceiptDefs76
 import ProximityPrize.SubmissionBinaryLower.BPSplice78
+local notation:max "Q0" h:max => (by clear * - h;omega)
+local notation:max "Q1" => (by clear * - ;omega)
 set_option Elab.async false
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
-open ubQ.Jet60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.Nq
+open ubQ.ajb
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
-private theorem y0(a b:ℤ):a<b\/b<=a:=lt_or_ge a b
-def bxHdeep0(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ):Prop:=
+private lemma y0(a b:ℤ):a<b\/b<=a:=lt_or_ge a b
+def dzr(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 b y ρ τ φ:ℤ):Prop:=
  ((0<=x0/\0<=-x0+1))/\
  ((0<=a-x0))/\
  ((0<=-H-a+2*t-y/\0<=H+a-2*t+y))/\
@@ -18,9 +20,9 @@ def bxHdeep0(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ):Prop:=
  ((0<=-2*x2+ρ/\0<=2*x2-ρ+1))/\
  ((0<=H+1))/\
  ((0<=8*a+20*ρ-8*τ+12))/\
- ((0<=xC))/\
- ((0<=xC-τ+2))/\
- ((0<=-τ+3)\/(0<=τ-5)\/(0<=xC-τ))/\
+ ((0<=b))/\
+ ((0<=b-τ+2))/\
+ ((0<=-τ+3)\/(0<=τ-5)\/(0<=b-τ))/\
  ((0<=y/\0<=-y+1))/\
  ((0<=-τ/\0<=-y)\/(0<=τ-1/\0<=y-1))/\
  ((0<=-τ)\/(0<=4*H+4*a+20*ρ-8*τ+16)\/(0<=-3*H+7*a+20*ρ-24*τ+13)\/(0<=5*a+20*ρ-40*τ+20))/\
@@ -39,96 +41,96 @@ def bxHdeep0(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ):Prop:=
  ((0<=a-x0-2*x8/\0<=-a+x0+2*x8))/\
  ((0<=t-2*x6/\0<=-t+2*x6+1))/\
  ((0<=a-2*x8/\0<=-a+2*x8+1))
-theorem bxFdeep0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
-  bxHdeep0 H a i m t (a%2) (τ/2) (ρ/2) ((a+y+ρ-2*τ+t)/2) ((a+y+ρ-2*τ+t)/4) ((a+y+ρ-2*τ)/2) (t/2) (τ/4) (a/2) (ucQ76 2 τ) y ρ τ φ:=by
+lemma fSJ{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(L:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+  dzr H a i m t (a%2) (τ/2) (ρ/2) ((a+y+ρ-2*τ+t)/2) ((a+y+ρ-2*τ+t)/4) ((a+y+ρ-2*τ)/2) (t/2) (τ/4) (a/2) (Ce 2 τ) y ρ τ φ:=by
  have ha:=s.ha
  have mn:=s.mn
- have hn:=s.nn
- have tt0:=s.intt
+ have F:=s.nn
+ have K:=s.intt
  have mh:=s.low (by decide)
- have hy:=s.node (by decide)
- obtain⟨d,pol⟩:=s.z rfl
- have hp (h:0<τ):=s.uv5 (by decide) h
- norm_num [ubQ.uhx,ubQ.ufX] at hp
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f6:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=by clear*-tt0;omega
- have f7:0<=a:=by clear*-ha;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=by clear*-dv;omega
- have f12:0<=(ρ)-2*(ρ/2)/\0<=1-(ρ)+2*(ρ/2):=by omega
- have f13:0<=H+1:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ)+12:=by clear*-d;omega
- have f15:0<=(ucQ76 2 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 2 τ)-τ+2:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f17:0<=3-τ\/0<=τ-5\/0<=(ucQ76 2 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f19:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f20:0<=-τ/\0<=-y\/0<=τ-1/\0<=y-1:=by clear*-hy;split_ifs at hy<;>omega
- have f21:0<=-τ\/0<=(8*a+20*ρ-8*τ)+4*H-4*a+16\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+13\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+20:=by clear*-hp;omega
- have f22:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+13:=by clear*-pol;omega
- have f23:0<=-τ\/0<=(8*a+20*ρ-8*τ)-a\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(16):=by clear*-pol;omega
- have f27:0<=((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2)/\0<=1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2):=by omega
- have f29:0<=(((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4)/\0<=1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4):=by omega
- have f36:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=(a+y+ρ-2*τ)+t\/0<=2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t:=by
-  clear*-info lev ha;by_cases eq:uiu a ρ τ y t
-  ·have law:=(info.law eq).parity.2
-   simp only[zz,root1] at law
+ have g:=s.node (by decide)
+ obtain⟨d,Bk⟩:=s.z rfl
+ have M (h:0<τ):=s.uv5 (by decide) h
+ norm_num[ubQ.uhx,ubQ.ufX] at M
+ have P:0<=(a%2)/\0<=1-(a%2):=by omega
+ have Q:0<=a-(a%2):=Q0 ha
+ have R:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=Q0 K
+ have S:0<=a:=Q0 ha
+ have T:0<=i:=Q0 F
+ have k:0<=m:=Q0 mn
+ have l:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=Q0 L
+ have n:0<=(ρ)-2*(ρ/2)/\0<=1-(ρ)+2*(ρ/2):=by omega
+ have o:0<=H+1:=Q0 mh
+ have p:0<=(8*a+20*ρ-8*τ)+12:=Q0 d
+ have q:0<=(Ce 2 τ):=by unfold Ce BG;split_ifs<;>omega
+ have r:0<=(Ce 2 τ)-τ+2:=by unfold Ce BG;split_ifs<;>omega
+ have u:0<=3-τ\/0<=τ-5\/0<=(Ce 2 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have v:0<=y/\0<=1-y:=by clear*-g;split_ifs at g<;>omega
+ have w:0<=-τ/\0<=-y\/0<=τ-1/\0<=y-1:=by clear*-g;split_ifs at g<;>omega
+ have x:0<=-τ\/0<=(8*a+20*ρ-8*τ)+4*H-4*a+16\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+13\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+20:=Q0 M
+ have A:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+13:=Q0 Bk
+ have B:0<=-τ\/0<=(8*a+20*ρ-8*τ)-a\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(16):=Q0 Bk
+ have C:0<=((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2)/\0<=1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2):=by omega
+ have D:0<=(((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4)/\0<=1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4):=by omega
+ have E:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=(a+y+ρ-2*τ)+t\/0<=2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t:=by
+  clear*-b c ha;by_cases f:uiu a ρ τ y t
+  ·have law:=(b.law f).agX.2
+   simp only[zz,XB] at law
    omega
-  unfold uiu ufA at eq
+  unfold uiu Sk at f
   omega
- have f37:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=((a+y+ρ-2*τ+t)/2)\/0<=2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2):=by
-  clear*-info lev ha;by_cases eq:uiu a ρ τ y t
-  ·have law:=(info.law eq).shifted lev |>.1
-   simp only[zz,root1] at law
+ have G:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=((a+y+ρ-2*τ+t)/2)\/0<=2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2):=by
+  clear*-b c ha;by_cases f:uiu a ρ τ y t
+  ·have law:=(b.law f).Xd c |>.1
+   simp only[zz,XB] at law
    omega
-  unfold uiu ufA at eq
+  unfold uiu Sk at f
   omega
- have f97:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have q0:=info.jet74 lev;clear*-q0;by_contra! bad;apply q0<;>omega
- have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
+ have I:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have N:=b.bag c;clear*-N;by_contra! O;apply N<;>omega
+ have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have e:=s.intt;clear*-e;omega
  have y4:0<=τ:=by exact s.ht
- have y2:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear*-xx;omega
- have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have xx:=info.floor.secondEven lev;clear*-xx;omega
- have gdv:τ=2*(τ/2):=by clear*-dv;omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g7:0<=t-2*(t/2)/\0<=1-(t-2*(t/2)):=by clear*-;omega
- have g9:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold bxHdeep0
+ have y2:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have e:=b.floor.firstEven (by omega);unfold zz at e;clear*-e;omega
+ have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have e:=b.floor.secondEven c;clear*-e;omega
+ have J:τ=2*(τ/2):=Q0 L
+ have U:(a%2)=a-2*(a/2):=Q1
+ have V:0<=t-2*(t/2)/\0<=1-(t-2*(t/2)):=Q1
+ have W:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dzr
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f6;omega
- ·clear*-f7;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f12;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f17;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f21;omega
- ·clear*-f22;omega
- ·clear*-f23;omega
- ·clear*-f27;omega
- ·clear*-f29;omega
- ·clear*-f36;omega
- ·clear*-f37;omega
- ·clear*-f97;omega
+ ·clear*-P;omega
+ ·clear*-Q;omega
+ ·clear*-R;omega
+ ·clear*-S;omega
+ ·clear*-T;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-x;omega
+ ·clear*-A;omega
+ ·clear*-B;omega
+ ·clear*-C;omega
+ ·clear*-D;omega
+ ·clear*-E;omega
+ ·clear*-G;omega
+ ·clear*-I;omega
  ·clear*-y1;omega
  ·clear*-y4;omega
  ·clear*-y2;omega
  ·clear*-y3;omega
- ·clear*-gdv;omega
- ·clear*-g1;omega
- ·clear*-g7;omega
- ·clear*-g9;omega
-def bxHdeep1(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ):Prop:=
+ ·clear*-J;omega
+ ·clear*-U;omega
+ ·clear*-V;omega
+ ·clear*-W;omega
+def dzs(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 b y ρ τ φ:ℤ):Prop:=
  ((0<=-a+x0+2*x1/\0<=a-x0-2*x1))/\
  ((0<=x0/\0<=-x0+1))/\
  ((0<=a-x0))/\
@@ -140,10 +142,10 @@ def bxHdeep1(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ):Prop:=
  ((0<=-2*x2+τ/\0<=2*x2-τ))/\
  ((0<=H+1))/\
  ((0<=8*a+20*ρ-8*τ+8))/\
- ((0<=xC))/\
- ((0<=xC-τ+2))/\
- ((0<=-τ+3)\/(0<=τ-5)\/(0<=xC-τ))/\
- ((0<=-τ+7)\/(0<=τ-9)\/(0<=xC-τ))/\
+ ((0<=b))/\
+ ((0<=b-τ+2))/\
+ ((0<=-τ+3)\/(0<=τ-5)\/(0<=b-τ))/\
+ ((0<=-τ+7)\/(0<=τ-9)\/(0<=b-τ))/\
  ((0<=y/\0<=-y+1))/\
  ((0<=-τ/\0<=-y)\/(0<=τ-1/\0<=y-1))/\
  ((0<=-τ)\/(0<=4*H+4*a+20*ρ-8*τ+12)\/(0<=-3*H+7*a+20*ρ-24*τ+11)\/(0<=5*a+20*ρ-40*τ+15))/\
@@ -159,111 +161,111 @@ def bxHdeep1(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ):Prop:=
  ((0<=-H-a+2*t-y/\0<=H+a-2*t+y))/\
  ((0<=t-2*x4/\0<=-t+2*x4))/\
  ((0<=2*x2-τ/\0<=-2*x2+τ))/\
- ((0<=4*x7-xC/\0<=-4*x7+xC))/\
+ ((0<=4*x7-b/\0<=-4*x7+b))/\
  ((0<=a-x0-2*x1/\0<=-a+x0+2*x1))/\
  ((0<=a-2*x1/\0<=-a+2*x1+1))/\
  ((0<=-2*x2+τ/\0<=2*x2-τ+1))/\
  ((0<=a-2*x3+y+ρ-2*τ/\0<=-a+2*x3-y-ρ+2*τ+1))/\
  ((0<=a+t-4*x6+y+ρ-2*τ/\0<=-a-t+4*x6-y-ρ+2*τ+3))/\
  ((0<=-4*x7+τ/\0<=4*x7-τ+3))
-theorem bxFdeep1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
-  bxHdeep1 H a i m t (a%2) (a/2) (τ/2) ((a+y+ρ-2*τ)/2) (t/2) ((a+y+ρ-2*τ+t)/2) ((a+y+ρ-2*τ+t)/4) (τ/4) (ucQ76 2 τ) y ρ τ φ:=by
+lemma fSK{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(g:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+  dzs H a i m t (a%2) (a/2) (τ/2) ((a+y+ρ-2*τ)/2) (t/2) ((a+y+ρ-2*τ+t)/2) ((a+y+ρ-2*τ+t)/4) (τ/4) (Ce 2 τ) y ρ τ φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
  have hn:=s.nn
- have tt0:=s.intt
+ have M:=s.intt
  have mh:=s.low (by decide)
- have hy:=s.node (by decide)
- obtain⟨d,pol,pos,first,tr⟩:=s.o rfl
- have hp (h:0<τ):=s.uv5 (by decide) h
- norm_num [ubQ.uhx,ubQ.ufX] at hp
- have ze:=info.floor.firstEven (by omega)
- unfold zz at ze
- have te:=info.floor.secondEven lev
- have f3:0<=(a%2)-a+2*(a/2)/\0<=-((a%2)-a+2*(a/2)):=by omega
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f6:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=by clear*-tt0;omega
- have f7:0<=a:=by clear*-ha;omega
- have f8:0<=τ:=by clear*-ht;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=by clear*-dv;omega
- have f13:0<=H+1:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ)+8:=by clear*-d;omega
- have f15:0<=(ucQ76 2 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 2 τ)-τ+2:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f17:0<=3-τ\/0<=τ-5\/0<=(ucQ76 2 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=7-τ\/0<=τ-9\/0<=(ucQ76 2 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f19:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f20:0<=-τ/\0<=-y\/0<=τ-1/\0<=y-1:=by clear*-hy;split_ifs at hy<;>omega
- have f21:0<=-τ\/0<=(8*a+20*ρ-8*τ)+4*H-4*a+12\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+11\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+15:=by clear*-hp;omega
- have f22:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+11:=by clear*-pol;omega
- have f26:0<=(8*a+20*ρ-8*τ)+7\/0<=H-a-1/\0<=τ-1:=by clear*-d pos;omega
- have f31:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=-((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear*-ze;omega
- have f32:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=by clear*-te;omega
- have f33:0<=((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2)/\0<=1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2):=by omega
- have f35:0<=(((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4)/\0<=1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4):=by omega
- have f42:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=(a+y+ρ-2*τ)+t\/0<=2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t:=by
-  clear*-info lev ha;by_cases eq:uiu a ρ τ y t
-  ·have law:=(info.law eq).parity.2
-   simp only[zz,root1] at law
+ have f:=s.node (by decide)
+ obtain⟨d,Bk,pos,first,tr⟩:=s.o rfl
+ have O (h:0<τ):=s.uv5 (by decide) h
+ norm_num[ubQ.uhx,ubQ.ufX] at O
+ have Q:=b.floor.firstEven (by omega)
+ unfold zz at Q
+ have te:=b.floor.secondEven c
+ have S:0<=(a%2)-a+2*(a/2)/\0<=-((a%2)-a+2*(a/2)):=by omega
+ have T:0<=(a%2)/\0<=1-(a%2):=by omega
+ have U:0<=a-(a%2):=Q0 ha
+ have V:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=Q0 M
+ have W:0<=a:=Q0 ha
+ have F:0<=τ:=Q0 ht
+ have f9:0<=i:=Q0 hn
+ have k:0<=m:=Q0 mn
+ have l:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=Q0 g
+ have n:0<=H+1:=Q0 mh
+ have p:0<=(8*a+20*ρ-8*τ)+8:=Q0 d
+ have q:0<=(Ce 2 τ):=by unfold Ce BG;split_ifs<;>omega
+ have r:0<=(Ce 2 τ)-τ+2:=by unfold Ce BG;split_ifs<;>omega
+ have u:0<=3-τ\/0<=τ-5\/0<=(Ce 2 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have v:0<=7-τ\/0<=τ-9\/0<=(Ce 2 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have w:0<=y/\0<=1-y:=by clear*-f;split_ifs at f<;>omega
+ have x:0<=-τ/\0<=-y\/0<=τ-1/\0<=y-1:=by clear*-f;split_ifs at f<;>omega
+ have z:0<=-τ\/0<=(8*a+20*ρ-8*τ)+4*H-4*a+12\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+11\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+15:=Q0 O
+ have A:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+11:=Q0 Bk
+ have B:0<=(8*a+20*ρ-8*τ)+7\/0<=H-a-1/\0<=τ-1:=by clear*-d pos;omega
+ have C:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=-((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=Q0 Q
+ have D:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=Q0 te
+ have E:0<=((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2)/\0<=1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2):=by omega
+ have G:0<=(((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4)/\0<=1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4):=by omega
+ have I:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=(a+y+ρ-2*τ)+t\/0<=2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t:=by
+  clear*-b c ha;by_cases e:uiu a ρ τ y t
+  ·have law:=(b.law e).agX.2
+   simp only[zz,XB] at law
    omega
-  unfold uiu ufA at eq
+  unfold uiu Sk at e
   omega
- have f43:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=((a+y+ρ-2*τ+t)/2)\/0<=2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2):=by
-  clear*-info lev ha;by_cases eq:uiu a ρ τ y t
-  ·have law:=(info.law eq).shifted lev |>.1
-   simp only[zz,root1] at law
+ have J:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=((a+y+ρ-2*τ+t)/2)\/0<=2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2):=by
+  clear*-b c ha;by_cases e:uiu a ρ τ y t
+  ·have law:=(b.law e).Xd c |>.1
+   simp only[zz,XB] at law
    omega
-  unfold uiu ufA at eq
+  unfold uiu Sk at e
   omega
- have f97:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have q0:=info.jet74 lev;clear*-q0;by_contra! bad;apply q0<;>omega
- have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
- have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have xx:=info.floor.secondEven lev;clear*-xx;omega
- have gdv:τ=2*(τ/2):=by clear*-dv;omega
- have gC:(ucQ76 2 τ)=4*(τ/4):=by have gq:=s.ht;clear*-dv gq;unfold ucQ76 ucQ;split_ifs<;>omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- have g3:0<=τ-2*(τ/2)/\0<=1-(τ-2*(τ/2)):=by clear*-;omega
- have g4:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=1-((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear*-;omega
- have g7:0<=(a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)/\0<=3-((a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)):=by clear*-;omega
- have g8:0<=τ-4*(τ/4)/\0<=3-(τ-4*(τ/4)):=by clear*-;omega
- unfold bxHdeep1
+ have K:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have P:=b.bag c;clear*-P;by_contra! R;apply P<;>omega
+ have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have N:=s.intt;clear*-N;omega
+ have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have N:=b.floor.secondEven c;clear*-N;omega
+ have L:τ=2*(τ/2):=Q0 g
+ have gC:(Ce 2 τ)=4*(τ/4):=by have gq:=s.ht;clear*-g gq;unfold Ce BG;split_ifs<;>omega
+ have g1:(a%2)=a-2*(a/2):=Q1
+ have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ have g3:0<=τ-2*(τ/2)/\0<=1-(τ-2*(τ/2)):=Q1
+ have g4:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=1-((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=Q1
+ have g7:0<=(a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)/\0<=3-((a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)):=Q1
+ have g8:0<=τ-4*(τ/4)/\0<=3-(τ-4*(τ/4)):=Q1
+ unfold dzs
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f3;omega
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f6;omega
- ·clear*-f7;omega
- ·clear*-f8;omega
+ ·clear*-S;omega
+ ·clear*-T;omega
+ ·clear*-U;omega
+ ·clear*-V;omega
+ ·clear*-W;omega
+ ·clear*-F;omega
  ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f17;omega
- ·clear*-f18;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f21;omega
- ·clear*-f22;omega
- ·clear*-f26;omega
- ·clear*-f31;omega
- ·clear*-f32;omega
- ·clear*-f33;omega
- ·clear*-f35;omega
- ·clear*-f42;omega
- ·clear*-f43;omega
- ·clear*-f97;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-x;omega
+ ·clear*-z;omega
+ ·clear*-A;omega
+ ·clear*-B;omega
+ ·clear*-C;omega
+ ·clear*-D;omega
+ ·clear*-E;omega
+ ·clear*-G;omega
+ ·clear*-I;omega
+ ·clear*-J;omega
+ ·clear*-K;omega
  ·clear*-y1;omega
  ·clear*-y3;omega
- ·clear*-gdv;omega
+ ·clear*-L;omega
  ·clear*-gC;omega
  ·clear*-g1;omega
  ·clear*-g2;omega
@@ -271,7 +273,7 @@ theorem bxFdeep1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
  ·clear*-g4;omega
  ·clear*-g7;omega
  ·clear*-g8;omega
-def bxHdeep2(H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ):Prop:=
+def dzt(H a i m t x0 x1 x2 x3 x4 x5 b c y ρ τ φ:ℤ):Prop:=
  ((0<=-a+x0+2*x1/\0<=a-x0-2*x1))/\
  ((0<=x0/\0<=-x0+1))/\
  ((0<=a-x0))/\
@@ -281,15 +283,15 @@ def bxHdeep2(H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ):Prop:=
  ((0<=m))/\
  ((0<=H))/\
  ((0<=8*a+20*ρ-8*τ))/\
- ((0<=xC))/\
- ((0<=xC-τ+2))/\
- ((0<=-τ+3)\/(0<=τ-5)\/(0<=xC-τ))/\
+ ((0<=c))/\
+ ((0<=c-τ+2))/\
+ ((0<=-τ+3)\/(0<=τ-5)\/(0<=c-τ))/\
  ((0<=y/\0<=-y+1))/\
  ((0<=-τ/\0<=-y)\/(0<=τ-1/\0<=y-1))/\
  ((0<=-τ)\/(0<=4*H+4*a+20*ρ-8*τ-4)\/(0<=-3*H+7*a+20*ρ-24*τ+3)\/(0<=5*a+20*ρ-40*τ+5))/\
  ((0<=τ-1)\/(0<=7*a+20*ρ-8*τ))/\
- ((0<=-a/\0<=-xA)\/(0<=a-1/\0<=xA-1/\0<=-xA+1))/\
- ((0<=-xA+1))/\
+ ((0<=-a/\0<=-b)\/(0<=a-1/\0<=b-1/\0<=-b+1))/\
+ ((0<=-b+1))/\
  ((0<=t-2*x2/\0<=-t+2*x2))/\
  ((0<=-τ+1)\/(0<=τ-3)\/(0<=-t+1)\/(0<=t-3)\/(0<=-a-y+3)\/(0<=a+y-5)\/(0<=ρ-1)\/(0<=-ρ-1)\/(0<=-y-1)\/(0<=y-2))/\
  ((0<=-2*x3+τ/\0<=2*x3-τ))/\
@@ -300,142 +302,142 @@ def bxHdeep2(H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ):Prop:=
  ((0<=2*x3-τ/\0<=-2*x3+τ))/\
  ((0<=a-x0-2*x1/\0<=-a+x0+2*x1))/\
  ((0<=a-2*x1/\0<=-a+2*x1+1))
-theorem bxFdeep2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
-  bxHdeep2 H a i m t (a%2) (a/2) (t/2) (τ/2) ((a+y+ρ-2*τ)/2) (τ/4) (if (1:ℤ)<=a then (1:ℤ) else 0) (ucQ76 2 τ) y ρ τ φ:=by
+lemma fSL{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(C:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+  dzt H a i m t (a%2) (a/2) (t/2) (τ/2) ((a+y+ρ-2*τ)/2) (τ/4) (if (1:ℤ)<=a then (1:ℤ) else 0) (Ce 2 τ) y ρ τ φ:=by
  have ha:=s.ha
  have mn:=s.mn
- have hn:=s.nn
- have tt0:=s.intt
- have mh:=s.mid (by decide)
- have hy:=s.node (by decide)
- obtain⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl
- have hp:=s.umi
- have te:=info.floor.secondEven lev
- have f3:0<=(a%2)-a+2*(a/2)/\0<=-((a%2)-a+2*(a/2)):=by omega
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f6:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=by clear*-tt0;omega
- have f7:0<=a:=by clear*-ha;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f13:0<=H:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ):=by clear*-d;omega
- have f15:0<=(ucQ76 2 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 2 τ)-τ+2:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f17:0<=3-τ\/0<=τ-5\/0<=(ucQ76 2 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f19:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f20:0<=-τ/\0<=-y\/0<=τ-1/\0<=y-1:=by clear*-hy;split_ifs at hy<;>omega
- have f21:0<=-τ\/0<=(8*a+20*ρ-8*τ)+4*H-4*a+(-4)\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+3\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+5:=by clear*-hp;omega
- have f22:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+0:=by clear*-pol;omega
- have f26:0<=-a/\0<=-(if (1:ℤ)<=a then (1:ℤ) else 0)\/0<=a-1/\0<=(if (1:ℤ)<=a then (1:ℤ) else 0)-1/\0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
- have f27:0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
- have f36:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=by clear*-te;omega
- have f97:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have q0:=info.jet74 lev;clear*-q0;by_contra! bad;apply q0<;>omega
- have y5:0<=τ-2*(τ/2)/\0<=2*(τ/2)-τ:=by clear*-dv;omega
- have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
- have y4:0<=τ:=by exact s.ht
- have y2:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear*-xx;omega
- have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have xx:=info.floor.secondEven lev;clear*-xx;omega
- have gdv:τ=2*(τ/2):=by clear*-dv;omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold bxHdeep2
+ have P:=s.nn
+ have B:=s.intt
+ have R:=s.mid (by decide)
+ have f:=s.node (by decide)
+ obtain⟨d,Bk,pos,mi,tr,no4⟩:=s.d rfl
+ have Q:=s.umi
+ have S:=b.floor.secondEven c
+ have G:0<=(a%2)-a+2*(a/2)/\0<=-((a%2)-a+2*(a/2)):=by omega
+ have I:0<=(a%2)/\0<=1-(a%2):=by omega
+ have J:0<=a-(a%2):=Q0 ha
+ have K:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=Q0 B
+ have L:0<=a:=Q0 ha
+ have M:0<=i:=Q0 P
+ have g:0<=m:=Q0 mn
+ have h:0<=H:=Q0 R
+ have k:0<=(8*a+20*ρ-8*τ):=Q0 d
+ have l:0<=(Ce 2 τ):=by unfold Ce BG;split_ifs<;>omega
+ have n:0<=(Ce 2 τ)-τ+2:=by unfold Ce BG;split_ifs<;>omega
+ have o:0<=3-τ\/0<=τ-5\/0<=(Ce 2 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have p:0<=y/\0<=1-y:=by clear*-f;split_ifs at f<;>omega
+ have q:0<=-τ/\0<=-y\/0<=τ-1/\0<=y-1:=by clear*-f;split_ifs at f<;>omega
+ have r:0<=-τ\/0<=(8*a+20*ρ-8*τ)+4*H-4*a+(-4)\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+3\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+5:=Q0 Q
+ have u:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+0:=Q0 Bk
+ have v:0<=-a/\0<=-(if (1:ℤ)<=a then (1:ℤ) else 0)\/0<=a-1/\0<=(if (1:ℤ)<=a then (1:ℤ) else 0)-1/\0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
+ have w:0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
+ have x:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=Q0 S
+ have z:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have D:=b.bag c;clear*-D;by_contra! E;apply D<;>omega
+ have F:0<=τ-2*(τ/2)/\0<=2*(τ/2)-τ:=Q0 C
+ have T:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have e:=s.intt;clear*-e;omega
+ have W:0<=τ:=by exact s.ht
+ have U:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have e:=b.floor.firstEven (by omega);unfold zz at e;clear*-e;omega
+ have V:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have e:=b.floor.secondEven c;clear*-e;omega
+ have A:τ=2*(τ/2):=Q0 C
+ have N:(a%2)=a-2*(a/2):=Q1
+ have O:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dzt
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f3;omega
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f6;omega
- ·clear*-f7;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f17;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f21;omega
- ·clear*-f22;omega
- ·clear*-f26;omega
- ·clear*-f27;omega
- ·clear*-f36;omega
- ·clear*-f97;omega
- ·clear*-y5;omega
- ·clear*-y1;omega
- ·clear*-y4;omega
- ·clear*-y2;omega
- ·clear*-y3;omega
- ·clear*-gdv;omega
- ·clear*-g1;omega
- ·clear*-g2;omega
-def bxHdeep3(H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ):Prop:=
+ ·clear*-G;omega
+ ·clear*-I;omega
+ ·clear*-J;omega
+ ·clear*-K;omega
+ ·clear*-L;omega
+ ·clear*-M;omega
+ ·clear*-g;omega
+ ·clear*-h;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-x;omega
+ ·clear*-z;omega
+ ·clear*-F;omega
+ ·clear*-T;omega
+ ·clear*-W;omega
+ ·clear*-U;omega
+ ·clear*-V;omega
+ ·clear*-A;omega
+ ·clear*-N;omega
+ ·clear*-O;omega
+def dzu(H a i m t x0 x1 x2 x3 x4 x5 b y ρ τ φ:ℤ):Prop:=
  ((0<=-H-a+2*t-y/\0<=H+a-2*t+y))/\
  ((0<=i))/\
  ((0<=m))/\
  ((0<=-2*x1+τ/\0<=2*x1-τ))/\
  ((0<=H))/\
  ((0<=8*a+20*ρ-8*τ-16))/\
- ((0<=xC))/\
- ((0<=xC-τ+2))/\
+ ((0<=b))/\
+ ((0<=b-τ+2))/\
  ((0<=y/\0<=-y+1))/\
  ((0<=a-1/\0<=-a+1))/\
  ((0<=t-2*x2/\0<=-t+2*x2))/\
  ((0<=a-2*x3+y+ρ-2*τ/\0<=-a+2*x3-y-ρ+2*τ))/\
  ((0<=2*x1-τ/\0<=-2*x1+τ))/\
- ((0<=4*x4-xC/\0<=-4*x4+xC))/\
+ ((0<=4*x4-b/\0<=-4*x4+b))/\
  ((0<=a-x0-2*x5/\0<=-a+x0+2*x5))/\
  ((0<=a-2*x5/\0<=-a+2*x5+1))
-theorem bxFdeep3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
-  bxHdeep3 H a i m t (a%2) (τ/2) (t/2) ((a+y+ρ-2*τ)/2) (τ/4) (a/2) (ucQ76 2 τ) y ρ τ φ:=by
+lemma fSM{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(c:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(r:2<=j):
+  dzu H a i m t (a%2) (τ/2) (t/2) ((a+y+ρ-2*τ)/2) (τ/4) (a/2) (Ce 2 τ) y ρ τ φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
- have hn:=s.nn
- have tt0:=s.intt
- have mh:=s.mid (by decide)
- have hy:=s.node (by decide)
+ have E:=s.nn
+ have u:=s.intt
+ have G:=s.mid (by decide)
+ have v:=s.node (by decide)
  obtain⟨d,sim,tr⟩:=s.tri rfl
- have te:=info.floor.secondEven lev
- have f6:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=by clear*-tt0;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=by clear*-dv;omega
- have f13:0<=H:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ)-16:=by clear*-d;omega
- have f15:0<=(ucQ76 2 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 2 τ)-τ+2:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f19:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f22:0<=a-1/\0<=-(a-1):=by clear*-sim;omega
- have f25:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=by clear*-te;omega
- have y2:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear*-xx;omega
- have gdv:τ=2*(τ/2):=by clear*-dv;omega
- have gC:(ucQ76 2 τ)=4*(τ/4):=by have gq:=s.ht;clear*-dv gq;unfold ucQ76 ucQ;split_ifs<;>omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g6:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold bxHdeep3
+ have I:=b.floor.secondEven r
+ have x:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=Q0 u
+ have z:0<=i:=Q0 E
+ have e:0<=m:=Q0 mn
+ have f:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=Q0 c
+ have g:0<=H:=Q0 G
+ have h:0<=(8*a+20*ρ-8*τ)-16:=Q0 d
+ have k:0<=(Ce 2 τ):=by unfold Ce BG;split_ifs<;>omega
+ have l:0<=(Ce 2 τ)-τ+2:=by unfold Ce BG;split_ifs<;>omega
+ have n:0<=y/\0<=1-y:=by clear*-v;split_ifs at v<;>omega
+ have o:0<=a-1/\0<=-(a-1):=Q0 sim
+ have p:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=Q0 I
+ have J:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have w:=b.floor.firstEven (by omega);unfold zz at w;clear*-w;omega
+ have q:τ=2*(τ/2):=Q0 c
+ have C:(Ce 2 τ)=4*(τ/4):=by have D:=s.ht;clear*-c D;unfold Ce BG;split_ifs<;>omega
+ have A:(a%2)=a-2*(a/2):=Q1
+ have B:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dzu
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f6;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f19;omega
- ·clear*-f22;omega
- ·clear*-f25;omega
- ·clear*-y2;omega
- ·clear*-gdv;omega
- ·clear*-gC;omega
- ·clear*-g1;omega
- ·clear*-g6;omega
-def bxHdeep4(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ):Prop:=
+ ·clear*-x;omega
+ ·clear*-z;omega
+ ·clear*-e;omega
+ ·clear*-f;omega
+ ·clear*-g;omega
+ ·clear*-h;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-J;omega
+ ·clear*-q;omega
+ ·clear*-C;omega
+ ·clear*-A;omega
+ ·clear*-B;omega
+def dzv(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 b y ρ τ φ:ℤ):Prop:=
  ((0<=-a+x0+2*x1/\0<=a-x0-2*x1))/\
  ((0<=x0/\0<=-x0+1))/\
  ((0<=a-x0))/\
@@ -448,10 +450,10 @@ def bxHdeep4(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ):Prop:=
  ((0<=-2*x3+ρ/\0<=2*x3-ρ+1))/\
  ((0<=H))/\
  ((0<=8*a+20*ρ-8*τ))/\
- ((0<=xC))/\
- ((0<=xC-τ+2))/\
- ((0<=-τ+3)\/(0<=τ-5)\/(0<=xC-τ))/\
- ((0<=-τ+7)\/(0<=τ-9)\/(0<=xC-τ))/\
+ ((0<=b))/\
+ ((0<=b-τ+2))/\
+ ((0<=-τ+3)\/(0<=τ-5)\/(0<=b-τ))/\
+ ((0<=-τ+7)\/(0<=τ-9)\/(0<=b-τ))/\
  ((0<=y/\0<=-y+1))/\
  ((0<=-τ)\/(0<=-y))/\
  ((0<=-τ)\/(0<=8*a+20*ρ-8*τ-1)\/(0<=-x0)\/(0<=-ρ-2/\0<=3*a-8*τ))/\
@@ -467,206 +469,205 @@ def bxHdeep4(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ):Prop:=
  ((0<=a-2*x4+y+ρ-2*τ/\0<=-a+2*x4-y-ρ+2*τ))/\
  ((0<=t-2*x5/\0<=-t+2*x5))/\
  ((0<=2*x2-τ/\0<=-2*x2+τ))/\
- ((0<=4*x8-xC/\0<=-4*x8+xC))/\
+ ((0<=4*x8-b/\0<=-4*x8+b))/\
  ((0<=a-x0-2*x1/\0<=-a+x0+2*x1))/\
  ((0<=a-2*x1/\0<=-a+2*x1+1))/\
  ((0<=-2*x3+ρ/\0<=2*x3-ρ+1))/\
  ((0<=a+t-4*x7+y+ρ-2*τ/\0<=-a-t+4*x7-y-ρ+2*τ+3))/\
  ((0<=-4*x8+τ/\0<=4*x8-τ+3))
-theorem bxFdeep4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
-  bxHdeep4 H a i m t (a%2) (a/2) (τ/2) (ρ/2) ((a+y+ρ-2*τ)/2) (t/2) ((a+y+ρ-2*τ+t)/2) ((a+y+ρ-2*τ+t)/4) (τ/4) (ucQ76 2 τ) y ρ τ φ:=by
+lemma fSN{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(g:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+  dzv H a i m t (a%2) (a/2) (τ/2) (ρ/2) ((a+y+ρ-2*τ)/2) (t/2) ((a+y+ρ-2*τ+t)/2) ((a+y+ρ-2*τ+t)/4) (τ/4) (Ce 2 τ) y ρ τ φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
  have hn:=s.nn
- have tt0:=s.intt
+ have K:=s.intt
  have mh:=s.mid (by decide)
  have y6:=s.uuO
- obtain⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
+ obtain⟨⟨yl,yh⟩,yu,d,do0,Bk,pos,mi,tr1,tr2⟩:=s.out rfl
  obtain⟨e1,e2,e0,ec,es,el⟩:=s.extra rfl
- have ze:=info.floor.firstEven (by omega)
- unfold zz at ze
- have te:=info.floor.secondEven lev
- have f3:0<=(a%2)-a+2*(a/2)/\0<=-((a%2)-a+2*(a/2)):=by omega
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f6:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=by clear*-tt0;omega
- have f7:0<=a:=by clear*-ha;omega
- have f8:0<=τ:=by clear*-ht;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=by clear*-dv;omega
- have f12:0<=(ρ)-2*(ρ/2)/\0<=1-(ρ)+2*(ρ/2):=by omega
- have f13:0<=H:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ):=by clear*-d;omega
- have f15:0<=(ucQ76 2 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 2 τ)-τ+2:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f17:0<=3-τ\/0<=τ-5\/0<=(ucQ76 2 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=7-τ\/0<=τ-9\/0<=(ucQ76 2 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f19:0<=y/\0<=1-y:=by clear*-yl yh;omega
- have f20:0<=-τ\/0<=-y:=by clear*-yu;omega
- have f24:0<=-τ\/0<=(8*a+20*ρ-8*τ)-1\/0<=-(a%2)\/0<=-ρ-2/\0<=3*a-8*τ:=by clear*-pos d;omega
- have f31:0<=(8*a+20*ρ-8*τ)+4*H-4*a-4*y\/0<=(8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H\/0<=(8*a+20*ρ-8*τ)+5*y-3*a-32*τ:=by clear*-y6;omega
- have f33:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=-((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear*-ze;omega
- have f34:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=by clear*-te;omega
- have f35:0<=((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2)/\0<=1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2):=by omega
- have f37:0<=(((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4)/\0<=1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4):=by omega
- have f44:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=(a+y+ρ-2*τ)+t\/0<=2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t:=by
-  clear*-info lev ha;by_cases eq:uiu a ρ τ y t
-  ·have law:=(info.law eq).parity.2
-   simp only[zz,root1] at law
+ have M:=b.floor.firstEven (by omega)
+ unfold zz at M
+ have te:=b.floor.secondEven c
+ have O:0<=(a%2)-a+2*(a/2)/\0<=-((a%2)-a+2*(a/2)):=by omega
+ have P:0<=(a%2)/\0<=1-(a%2):=by omega
+ have Q:0<=a-(a%2):=Q0 ha
+ have R:0<=2*t-a-H-y/\0<=-(2*t-a-H-y):=Q0 K
+ have S:0<=a:=Q0 ha
+ have T:0<=τ:=Q0 ht
+ have U:0<=i:=Q0 hn
+ have h:0<=m:=Q0 mn
+ have k:0<=τ-2*(τ/2)/\0<=-(τ-2*(τ/2)):=Q0 g
+ have l:0<=(ρ)-2*(ρ/2)/\0<=1-(ρ)+2*(ρ/2):=by omega
+ have n:0<=H:=Q0 mh
+ have o:0<=(8*a+20*ρ-8*τ):=Q0 d
+ have p:0<=(Ce 2 τ):=by unfold Ce BG;split_ifs<;>omega
+ have q:0<=(Ce 2 τ)-τ+2:=by unfold Ce BG;split_ifs<;>omega
+ have r:0<=3-τ\/0<=τ-5\/0<=(Ce 2 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have u:0<=7-τ\/0<=τ-9\/0<=(Ce 2 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have v:0<=y/\0<=1-y:=by clear*-yl yh;omega
+ have w:0<=-τ\/0<=-y:=Q0 yu
+ have x:0<=-τ\/0<=(8*a+20*ρ-8*τ)-1\/0<=-(a%2)\/0<=-ρ-2/\0<=3*a-8*τ:=by clear*-pos d;omega
+ have z:0<=(8*a+20*ρ-8*τ)+4*H-4*a-4*y\/0<=(8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H\/0<=(8*a+20*ρ-8*τ)+5*y-3*a-32*τ:=Q0 y6
+ have A:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=-((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=Q0 M
+ have B:0<=t-2*(t/2)/\0<=-(t-2*(t/2)):=Q0 te
+ have C:0<=((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2)/\0<=1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2):=by omega
+ have D:0<=(((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4)/\0<=1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4):=by omega
+ have E:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=(a+y+ρ-2*τ)+t\/0<=2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t:=by
+  clear*-b c ha;by_cases f:uiu a ρ τ y t
+  ·have law:=(b.law f).agX.2
+   simp only[zz,XB] at law
    omega
-  unfold uiu ufA at eq
+  unfold uiu Sk at f
   omega
- have f45:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=((a+y+ρ-2*τ+t)/2)\/0<=2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2):=by
-  clear*-info lev ha;by_cases eq:uiu a ρ τ y t
-  ·have law:=(info.law eq).shifted lev |>.1
-   simp only[zz,root1] at law
+ have G:0<=-τ\/0<=-t-1\/0<=1-a-ρ-6*τ\/0<=-(4*a+3*y+4*ρ+1)-1\/0<=-(t+4*τ-y)-1\/0<=-(t+4*τ-y+(a+y+ρ-2*τ))-1\/0<=((a+y+ρ-2*τ+t)/2)\/0<=2*((a+y+ρ-2*τ+t)/4)-((a+y+ρ-2*τ+t)/2):=by
+  clear*-b c ha;by_cases f:uiu a ρ τ y t
+  ·have law:=(b.law f).Xd c |>.1
+   simp only[zz,XB] at law
    omega
-  unfold uiu ufA at eq
+  unfold uiu Sk at f
   omega
- have f97:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have q0:=info.jet74 lev;clear*-q0;by_contra! bad;apply q0<;>omega
- have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
- have y2:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear*-xx;omega
- have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have xx:=info.floor.secondEven lev;clear*-xx;omega
- have gdv:τ=2*(τ/2):=by clear*-dv;omega
- have gC:(ucQ76 2 τ)=4*(τ/4):=by have gq:=s.ht;clear*-dv gq;unfold ucQ76 ucQ;split_ifs<;>omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- have g4:0<=ρ-2*(ρ/2)/\0<=1-(ρ-2*(ρ/2)):=by clear*-;omega
- have g8:0<=(a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)/\0<=3-((a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)):=by clear*-;omega
- have g9:0<=τ-4*(τ/4)/\0<=3-(τ-4*(τ/4)):=by clear*-;omega
- unfold bxHdeep4
+ have I:0<=1-τ\/0<=τ-3\/0<=1-t\/0<=t-3\/0<=3-a-y\/0<=a+y-5\/0<=ρ-1\/0<=-ρ-1\/0<=-y-1\/0<=y-2:=by have L:=b.bag c;clear*-L;by_contra! N;apply L<;>omega
+ have y1:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have e:=s.intt;clear*-e;omega
+ have y2:0<=(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)/\0<=2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ):=by have e:=b.floor.firstEven (by omega);unfold zz at e;clear*-e;omega
+ have y3:0<=t-2*(t/2)/\0<=2*(t/2)-t:=by have e:=b.floor.secondEven c;clear*-e;omega
+ have J:τ=2*(τ/2):=Q0 g
+ have gC:(Ce 2 τ)=4*(τ/4):=by have gq:=s.ht;clear*-g gq;unfold Ce BG;split_ifs<;>omega
+ have V:(a%2)=a-2*(a/2):=Q1
+ have W:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ have F:0<=ρ-2*(ρ/2)/\0<=1-(ρ-2*(ρ/2)):=Q1
+ have g8:0<=(a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)/\0<=3-((a+y+ρ-2*τ+t)-4*((a+y+ρ-2*τ+t)/4)):=Q1
+ have g9:0<=τ-4*(τ/4)/\0<=3-(τ-4*(τ/4)):=Q1
+ unfold dzv
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f3;omega
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f6;omega
- ·clear*-f7;omega
- ·clear*-f8;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f12;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f17;omega
- ·clear*-f18;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f24;omega
- ·clear*-f31;omega
- ·clear*-f33;omega
- ·clear*-f34;omega
- ·clear*-f35;omega
- ·clear*-f37;omega
- ·clear*-f44;omega
- ·clear*-f45;omega
- ·clear*-f97;omega
+ ·clear*-O;omega
+ ·clear*-P;omega
+ ·clear*-Q;omega
+ ·clear*-R;omega
+ ·clear*-S;omega
+ ·clear*-T;omega
+ ·clear*-U;omega
+ ·clear*-h;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-x;omega
+ ·clear*-z;omega
+ ·clear*-A;omega
+ ·clear*-B;omega
+ ·clear*-C;omega
+ ·clear*-D;omega
+ ·clear*-E;omega
+ ·clear*-G;omega
+ ·clear*-I;omega
  ·clear*-y1;omega
  ·clear*-y2;omega
  ·clear*-y3;omega
- ·clear*-gdv;omega
+ ·clear*-J;omega
  ·clear*-gC;omega
- ·clear*-g1;omega
- ·clear*-g2;omega
- ·clear*-g4;omega
+ ·clear*-V;omega
+ ·clear*-W;omega
+ ·clear*-F;omega
  ·clear*-g8;omega
  ·clear*-g9;omega
-def bxRdeep0:Rate:=⟨5761439,2880727,4477129,1015240,107903,728414,22467⟩
-theorem bxLdeep3k0(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ)(hh:bxHdeep0 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
- 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*xC-399113*y+3678920*ρ-3999982*τ+5761439:=by
- obtain⟨⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f23,⟨f27,f27_1⟩,⟨f29,f29_1⟩,f36,f37,f97,⟨y1,_⟩,y4,⟨y2,f113_1⟩,⟨y3,f114_1⟩,⟨gdv,_⟩,⟨g1,g1_1⟩,⟨g7,_⟩,⟨_,g9_1⟩⟩:=hh
- by_contra! bad0
- have bad:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*xC+399113*y-3678920*ρ+3999982*τ-5761440:=by clear*-bad0;omega
- rcases f23 with f23|f23|f23<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>linarith);linarith]);(rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36<;>[linarith;linarith;linarith;linarith;linarith;linarith;(rcases f37 with f37|f37|f37|f37|f37|f37|f37|f37<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x4 0<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>linarith);(rcases f21 with f21|f21|f21|f21<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x4 1<;>[linarith;(cases y0 x6 2<;>linarith)])]);linarith;linarith])])])]);(cases y0 x3 0<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>linarith);(rcases f21 with f21|f21|f21|f21<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x6 2<;>linarith)]);linarith;linarith])])])])]);(rcases f37 with f37|f37|f37|f37|f37|f37|f37|f37<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x4 0<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>linarith);(rcases f21 with f21|f21|f21|f21<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x3 3<;>[(cases y0 x4 1<;>[linarith;(cases y0 x5 1<;>linarith)]);(cases y0 x2 0<;>[(cases y0 x4 2<;>[(cases y0 t 4<;>linarith);linarith]);linarith])])]);linarith;linarith])])])]);(cases y0 t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 0<;>[(rcases f17 with f17|f17|f17<;>linarith);linarith])]);(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>linarith);(rcases f21 with f21|f21|f21|f21<;>[linarith;(cases y0 t 3<;>[(cases y0 x4 1<;>linarith);(cases y0 x3 3<;>[(cases y0 x5 1<;>linarith);(cases y0 x4 2<;>linarith)])]);linarith;linarith])])])])])]);(rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36<;>[linarith;linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;linarith;linarith;(rcases f37 with f37|f37|f37|f37|f37|f37|f37|f37<;>[linarith;linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;linarith;linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>linarith);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 x6 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith])])]);(cases y0 x4 1<;>[linarith;(cases y0 x6 2<;>linarith)]);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[(cases y0 x8 1<;>linarith);(cases y0 x6 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith])])]);(cases y0 x8 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x4 1<;>[linarith;(cases y0 x6 2<;>linarith)])])]);(cases y0 x2 1<;>[(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>linarith)]);linarith]);(cases y0 x2 0<;>[(cases y0 x6 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);linarith]);linarith;linarith]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>linarith);(cases y0 x3 0<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 x6 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith])])]);(cases y0 x6 2<;>linarith);(cases y0 x3 0<;>[linarith;(cases y0 x5 0<;>[(cases y0 x8 1<;>linarith);(cases y0 x6 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith])])]);(cases y0 x8 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x6 2<;>linarith)])]);(cases y0 x2 1<;>[(cases y0 x3 0<;>[linarith;(cases y0 x5 0<;>linarith)]);linarith]);(cases y0 x2 0<;>[(cases y0 x6 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);linarith]);linarith;linarith])]);(rcases f37 with f37|f37|f37|f37|f37|f37|f37|f37<;>[linarith;linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;linarith;linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>linarith);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 x3 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith)])])]);(cases y0 x3 3<;>[(cases y0 x4 1<;>[linarith;(cases y0 x5 1<;>linarith)]);(cases y0 x2 0<;>[(cases y0 x4 2<;>[(cases y0 t 4<;>linarith);linarith]);linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[(cases y0 x8 1<;>linarith);(cases y0 x3 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith)])])]);(cases y0 x8 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x3 3<;>[(cases y0 x4 1<;>[linarith;(cases y0 x5 1<;>linarith)]);(cases y0 x2 0<;>[(cases y0 x4 2<;>[(cases y0 t 4<;>linarith);linarith]);linarith])])])]);(cases y0 x2 1<;>[(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>linarith)]);linarith]);(cases y0 x2 0<;>[(cases y0 x6 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);linarith]);linarith;linarith]);(cases y0 t 1<;>[(cases y0 x3 (-1)<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 ρ 1<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 x3 (-4)<;>linarith)]);linarith])])]);(cases y0 x4 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith)])]);(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;(cases y0 x1 2<;>linarith);linarith;linarith;(cases y0 x8 1<;>linarith);linarith;linarith;linarith;linarith;linarith]);(cases y0 t 3<;>[(cases y0 x4 1<;>linarith);(cases y0 x3 3<;>[(cases y0 x5 1<;>linarith);(cases y0 x4 2<;>linarith)])])])])])])])]
-theorem bxSdeep3k0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
- 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(ucQ76 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))+5761439:=by
- have hL:=bxLdeep3k0 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bxFdeep0 s dv info lev)
- linarith only[hL]
-theorem bxLdeep3k1(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ:ℤ)(hh:bxHdeep1 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 xC y ρ τ φ) :
- 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*xC-399113*y+3678920*ρ-3999982*τ+2880727:=by
- obtain⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,f14,f15,f16,f17,f18,⟨f19,f19_1⟩,f20,f21,f22,f26,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,⟨f35,f35_1⟩,f42,f43,f97,⟨y1,_⟩,_,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩,⟨g3,_⟩,_,⟨g7,g7_1⟩,⟨g8,_⟩⟩:=hh
- by_contra! bad0
- have bad:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*xC+399113*y-3678920*ρ+3999982*τ-2880728:=by clear*-bad0;omega
- rcases f26 with f26|⟨f26,f26_1⟩<;>[(rcases f21 with f21|f21|f21|f21<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases y0 x1 2<;>[(cases y0 x4 1<;>[(cases y0 x5 0<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 ρ 0<;>linarith)])]);linarith]);(cases y0 x6 1<;>[linarith;(cases y0 x3 2<;>[linarith;(cases y0 x4 2<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x3 3<;>[linarith;(cases y0 x1 5<;>[linarith;(cases y0 x4 3<;>[linarith;(cases y0 x5 7<;>[linarith;(cases y0 ρ (-5)<;>linarith)])])])])])])])])])]);linarith]);(rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;(cases y0 x1 1<;>[(cases y0 x6 0<;>[linarith;(cases y0 t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 x2 1<;>linarith)]);(cases y0 x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x2 1<;>linarith)])])])]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases y0 x2 3<;>linarith);linarith])]);(cases y0 x3 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])]);(cases y0 x3 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 xC 1<;>linarith)])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(cases y0 x6 0<;>[linarith;(cases y0 x2 2<;>[(cases y0 x3 1<;>[linarith;(cases y0 x5 2<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 τ 2<;>linarith)])])]);linarith])])]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])])])]);(cases y0 x3 0<;>[(rcases f17 with f17|f17|f17<;>linarith);(cases y0 x4 1<;>linarith)]);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 x5 3<;>[linarith;(cases y0 xC 1<;>linarith)])])])]);(cases y0 x5 4<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])]);linarith;linarith])]);(cases y0 x1 1<;>[(cases y0 x5 0<;>[linarith;(cases y0 t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 x2 1<;>linarith)]);(cases y0 x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x2 1<;>linarith)])])])]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases y0 x2 3<;>linarith);linarith])]);(cases y0 x3 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])]);(cases y0 x3 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 xC 1<;>linarith)])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x6 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x2 2<;>linarith)]);(cases y0 x2 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])])]);(cases y0 x3 0<;>[(rcases f17 with f17|f17|f17<;>linarith);(cases y0 x4 1<;>linarith)]);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 x5 3<;>[linarith;(cases y0 x6 2<;>linarith)])])])]);(cases y0 x5 4<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])]);linarith;linarith])])]);(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 x6 0<;>[linarith;(cases y0 ρ 0<;>linarith)]);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith;(cases y0 x1 1<;>[(cases y0 x6 0<;>[linarith;(cases y0 t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 x2 1<;>linarith)]);(cases y0 x3 0<;>[linarith;(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x2 1<;>linarith)])])])]);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases y0 x2 3<;>linarith);linarith])]);(cases y0 x3 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])]);(cases y0 x3 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 xC 1<;>linarith)])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(cases y0 x5 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(rcases f17 with f17|f17|f17<;>linarith)]);(cases y0 xC 1<;>[(cases y0 x3 1<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 τ 2<;>linarith)])]);(cases y0 τ 3<;>linarith)])])]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])])]);(cases y0 x3 0<;>[(rcases f17 with f17|f17|f17<;>linarith);(cases y0 x4 1<;>linarith)]);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 xC 1<;>linarith)])])]);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])]);linarith;linarith])]);(cases y0 t 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 ρ 1<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>[(cases y0 x6 0<;>[linarith;(cases y0 x2 1<;>linarith)]);linarith]);(cases y0 x2 3<;>[linarith;(cases y0 x3 (-4)<;>[(cases y0 x6 (-2)<;>[(rcases f18 with f18|f18|f18<;>linarith);linarith]);linarith])]);linarith])])]);(cases y0 x1 1<;>[(cases y0 x4 1<;>linarith);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases y0 x2 3<;>[linarith;(cases y0 t 2<;>[(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>linarith)])]);linarith])]);(cases y0 x3 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])]);(cases y0 x3 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 1<;>[linarith;(cases y0 xC 1<;>[linarith;(cases y0 x2 2<;>linarith)])])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(cases y0 x2 2<;>[(cases y0 x3 1<;>[linarith;(cases y0 τ 2<;>linarith)]);(rcases f17 with f17|f17|f17<;>[linarith;(cases y0 x2 3<;>linarith);linarith])])]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])]);(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>[(cases y0 x4 1<;>linarith);linarith]);(cases y0 x2 3<;>[linarith;(cases y0 t 2<;>[(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>linarith)])]);linarith]);(cases y0 x3 2<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 x6 2<;>linarith)])])]);(cases y0 x1 4<;>[(cases y0 t 4<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);linarith]);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])]);linarith;linarith])])])])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases y0 x1 2<;>[(cases y0 x4 1<;>[(cases y0 x5 0<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 ρ 0<;>linarith)])]);linarith]);(cases y0 x6 1<;>[linarith;(cases y0 x3 2<;>[linarith;(cases y0 x4 2<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x3 3<;>[linarith;(cases y0 x1 5<;>[linarith;(cases y0 x4 3<;>[linarith;(cases y0 x5 7<;>[linarith;(cases y0 ρ (-5)<;>linarith)])])])])])])])])])]);(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x2 1<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 t 1<;>[linarith;(cases y0 x1 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;linarith;(cases y0 x4 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x3 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])]);linarith;linarith])])])])]);(cases y0 x2 1<;>[linarith;(rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x5 0<;>[linarith;(cases y0 t 1<;>[linarith;(cases y0 x1 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;linarith;(cases y0 x4 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x6 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[linarith;(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])]);linarith;linarith])])])]);(cases y0 t 1<;>[(cases y0 x3 0<;>linarith);(cases y0 x1 1<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[linarith;linarith;(cases y0 x4 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 ρ (-1)<;>[linarith;(cases y0 x3 2<;>linarith)]);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x3 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 ρ (-1)<;>[linarith;(cases y0 x3 2<;>linarith)]);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 ρ (-1)<;>[linarith;(cases y0 x3 2<;>linarith)]);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])]);linarith;linarith])])])])])])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(cases y0 x5 1<;>[(cases y0 x6 0<;>[linarith;(cases y0 x1 1<;>[(cases y0 ρ 0<;>linarith);linarith])]);(cases y0 x4 1<;>[linarith;(cases y0 x3 2<;>linarith)])]);linarith])]);(rcases f43 with f43|f43|f43|f43|f43|f43|f43|f43<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(rcases f42 with f42|f42|f42|f42|f42|f42|f42|f42<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x4 1<;>linarith)])])]
-theorem bxSdeep3k1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
- 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(ucQ76 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))+2880727:=by
- have hL:=bxLdeep3k1 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bxFdeep1 s dv info lev)
- linarith only[hL]
-theorem bxLdeep3k2(H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ:ℤ)(hh:bxHdeep2 H a i m t x0 x1 x2 x3 x4 x5 xA xC y ρ τ φ) :
- 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0-728414*xA+3596438*xC-399113*y+3678920*ρ-3999982*τ:=by
- obtain⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,_,f15,f16,f17,⟨f19,f19_1⟩,f20,f21,f22,f26,f27,⟨f36,f36_1⟩,f97,⟨y5,f110_1⟩,⟨y1,_⟩,y4,⟨y2,f113_1⟩,⟨_,f114_1⟩,⟨gdv,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩⟩:=hh
- by_contra! bad0
- have bad:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0+728414*xA-3596438*xC+399113*y-3678920*ρ+3999982*τ-1:=by clear*-bad0;omega
- rcases f21 with f21|f21|f21|f21<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases y0 t 1<;>[(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>linarith);(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[(cases y0 x2 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[linarith;(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>linarith)])])])])])])])])]);linarith]);(cases y0 x2 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x3 1<;>linarith);(cases y0 x3 2<;>[linarith;(rcases f17 with f17|f17|f17<;>[linarith;(cases y0 x3 3<;>linarith);linarith])]);linarith;(cases y0 x2 2<;>[linarith;(cases y0 ρ 0<;>[linarith;(cases y0 x3 2<;>linarith)])]);(cases y0 x1 1<;>[(cases y0 ρ 1<;>[linarith;(rcases f17 with f17|f17|f17<;>[(cases y0 x3 2<;>linarith);linarith;linarith])]);(cases y0 ρ 1<;>[(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>linarith);(rcases f17 with f17|f17|f17<;>[(cases y0 x3 2<;>linarith);linarith;linarith])])]);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(cases y0 ρ 0<;>[linarith;(cases y0 x3 2<;>linarith)])])]);(rcases f17 with f17|f17|f17<;>[(cases y0 x3 2<;>[(cases y0 x4 1<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>[(cases y0 τ 2<;>linarith);linarith])]);linarith]);(cases y0 x3 3<;>linarith);linarith]);linarith;linarith;linarith])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases y0 t 1<;>[(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>linarith);(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[(cases y0 x2 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[linarith;(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>linarith)])])])])])])])])]);(cases y0 x2 1<;>[linarith;(cases y0 x3 1<;>[linarith;(cases y0 x4 1<;>[linarith;(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(cases y0 ρ 0<;>[(cases y0 x2 3<;>linarith);linarith])])])])])])]);(rcases f20 with ⟨f20,f20_1⟩|⟨f20,f20_1⟩<;>[(rcases f22 with f22|f22<;>[linarith;(cases y0 t 1<;>[(rcases f26 with ⟨f26,f26_1⟩|⟨f26,f26_1,f26_2⟩<;>linarith);(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[(cases y0 x2 1<;>linarith);(cases y0 x1 2<;>linarith)])])])]);linarith])]
-theorem bxSdeep3k2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
- 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(ucQ76 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))-728414*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
- have hL:=bxLdeep3k2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bxFdeep2 s dv info lev)
- linarith only[hL]
-theorem bxLdeep3k3(H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ:ℤ)(hh:bxHdeep3 H a i m t x0 x1 x2 x3 x4 x5 xC y ρ τ φ) :
- 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*xC-399113*y+3678920*ρ-3999982*τ-4477129:=by
- obtain⟨⟨f6,f6_1⟩,f9,f10,⟨f11,_⟩,f13,f14,f15,f16,⟨f19,f19_1⟩,⟨f22,f22_1⟩,⟨f25,f25_1⟩,⟨y2,f113_1⟩,⟨gdv,_⟩,⟨gC,gC_1⟩,⟨g1,_⟩,⟨_,g6_1⟩⟩:=hh
- by_contra! bad0
- have bad:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*xC+399113*y-3678920*ρ+3999982*τ+4477128:=by clear*-bad0;omega
+def a8X:tK:=⟨5761439,2880727,4477129,1015240,107903,728414,22467⟩
+lemma iwO(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 n y ρ τ φ:ℤ)(p:dzr H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 n y ρ τ φ):
+ 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*n-399113*y+3678920*ρ-3999982*τ+5761439:=by
+ obtain⟨⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,oK,jW,kI,h,⟨f19,f19_1⟩,d,f,k,j,⟨f27,f27_1⟩,⟨f29,f29_1⟩,g,e,c,⟨y1,_⟩,y4,⟨y2,f113_1⟩,⟨y3,f114_1⟩,⟨gdv,_⟩,⟨g1,g1_1⟩,⟨g7,_⟩,⟨_,g9_1⟩⟩:=p
+ by_contra! l
+ have o:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*n+399113*y-3678920*ρ+3999982*τ-5761440:=Q0 l
+ rcases j with j|j|j<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>[(rcases k with k|k<;>linarith);linarith]);(rcases g with g|g|g|g|g|g|g|g<;>[linarith;linarith;linarith;linarith;linarith;linarith;(rcases e with e|e|e|e|e|e|e|e<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x4 0<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases c with c|c|c|c|c|c|c|c|c|c<;>linarith);(rcases f with f|f|f|f<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);(cases y0 x4 1<;>[linarith;(cases y0 x6 2<;>linarith)])]);linarith;linarith])])])]);(cases y0 x3 0<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases c with c|c|c|c|c|c|c|c|c|c<;>linarith);(rcases f with f|f|f|f<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);(cases y0 x6 2<;>linarith)]);linarith;linarith])])])])]);(rcases e with e|e|e|e|e|e|e|e<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x4 0<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases c with c|c|c|c|c|c|c|c|c|c<;>linarith);(rcases f with f|f|f|f<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);(cases y0 x3 3<;>[(cases y0 x4 1<;>[linarith;(cases y0 x5 1<;>linarith)]);(cases y0 x2 0<;>[(cases y0 x4 2<;>[(cases y0 t 4<;>linarith);linarith]);linarith])])]);linarith;linarith])])])]);(cases y0 t 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>[linarith;(cases y0 x4 0<;>[(rcases h with h|h|h<;>linarith);linarith])]);(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases c with c|c|c|c|c|c|c|c|c|c<;>linarith);(rcases f with f|f|f|f<;>[linarith;(cases y0 t 3<;>[(cases y0 x4 1<;>linarith);(cases y0 x3 3<;>[(cases y0 x5 1<;>linarith);(cases y0 x4 2<;>linarith)])]);linarith;linarith])])])])])]);(rcases g with g|g|g|g|g|g|g|g<;>[linarith;linarith;(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith;linarith;linarith;(rcases e with e|e|e|e|e|e|e|e<;>[linarith;linarith;(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith;linarith;linarith;(rcases c with c|c|c|c|c|c|c|c|c|c<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>linarith);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 x6 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith])])]);(cases y0 x4 1<;>[linarith;(cases y0 x6 2<;>linarith)]);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[(cases y0 x8 1<;>linarith);(cases y0 x6 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith])])]);(cases y0 x8 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);(cases y0 x4 1<;>[linarith;(cases y0 x6 2<;>linarith)])])]);(cases y0 x2 1<;>[(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>linarith)]);linarith]);(cases y0 x2 0<;>[(cases y0 x6 2<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);linarith]);linarith;linarith]);(rcases c with c|c|c|c|c|c|c|c|c|c<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>linarith);(cases y0 x3 0<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 x6 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith])])]);(cases y0 x6 2<;>linarith);(cases y0 x3 0<;>[linarith;(cases y0 x5 0<;>[(cases y0 x8 1<;>linarith);(cases y0 x6 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith])])]);(cases y0 x8 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);(cases y0 x6 2<;>linarith)])]);(cases y0 x2 1<;>[(cases y0 x3 0<;>[linarith;(cases y0 x5 0<;>linarith)]);linarith]);(cases y0 x2 0<;>[(cases y0 x6 2<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);linarith]);linarith;linarith])]);(rcases e with e|e|e|e|e|e|e|e<;>[linarith;linarith;(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith;linarith;linarith;(rcases c with c|c|c|c|c|c|c|c|c|c<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>linarith);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 x3 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith)])])]);(cases y0 x3 3<;>[(cases y0 x4 1<;>[linarith;(cases y0 x5 1<;>linarith)]);(cases y0 x2 0<;>[(cases y0 x4 2<;>[(cases y0 t 4<;>linarith);linarith]);linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>[(cases y0 x8 1<;>linarith);(cases y0 x3 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith)])])]);(cases y0 x8 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);(cases y0 x3 3<;>[(cases y0 x4 1<;>[linarith;(cases y0 x5 1<;>linarith)]);(cases y0 x2 0<;>[(cases y0 x4 2<;>[(cases y0 t 4<;>linarith);linarith]);linarith])])])]);(cases y0 x2 1<;>[(cases y0 x4 0<;>[linarith;(cases y0 x5 0<;>linarith)]);linarith]);(cases y0 x2 0<;>[(cases y0 x6 2<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);linarith]);linarith]);linarith;linarith]);(cases y0 t 1<;>[(cases y0 x3 (-1)<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>[linarith;(cases y0 ρ 1<;>[linarith;(rcases h with h|h|h<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 x3 (-4)<;>linarith)]);linarith])])]);(cases y0 x4 0<;>[linarith;(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith)])]);(cases y0 x6 1<;>[linarith;(cases y0 x8 2<;>[(rcases c with c|c|c|c|c|c|c|c|c|c<;>[linarith;(cases y0 x1 2<;>linarith);linarith;linarith;(cases y0 x8 1<;>linarith);linarith;linarith;linarith;linarith;linarith]);(cases y0 t 3<;>[(cases y0 x4 1<;>linarith);(cases y0 x3 3<;>[(cases y0 x5 1<;>linarith);(cases y0 x4 2<;>linarith)])])])])])])])]
+lemma iwY{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(d:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+ 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(Ce 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))+5761439:=by
+ have e:=iwO _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fSJ s d b c)
+ linarith only[e]
+lemma iwP(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 k y ρ τ φ:ℤ)(r:dzs H a i m t x0 x1 x2 x3 x4 x5 x6 x7 k y ρ τ φ):
+ 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*k-399113*y+3678920*ρ-3999982*τ+2880727:=by
+ obtain⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,f13,oK,jW,kI,e,l,⟨f19,f19_1⟩,c,j,h,n,⟨f31,f31_1⟩,⟨f32,f32_1⟩,⟨f33,f33_1⟩,⟨f35,f35_1⟩,g,f,d,⟨y1,_⟩,_,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩,⟨g3,_⟩,_,⟨g7,g7_1⟩,⟨g8,_⟩⟩:=r
+ by_contra! o
+ have q:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*k+399113*y-3678920*ρ+3999982*τ-2880728:=Q0 o
+ rcases n with n|⟨n,p⟩<;>[(rcases j with j|j|j|j<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(rcases h with h|h<;>[linarith;(cases y0 x1 2<;>[(cases y0 x4 1<;>[(cases y0 x5 0<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 ρ 0<;>linarith)])]);linarith]);(cases y0 x6 1<;>[linarith;(cases y0 x3 2<;>[linarith;(cases y0 x4 2<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x3 3<;>[linarith;(cases y0 x1 5<;>[linarith;(cases y0 x4 3<;>[linarith;(cases y0 x5 7<;>[linarith;(cases y0 ρ (-5)<;>linarith)])])])])])])])])])]);linarith]);(rcases g with g|g|g|g|g|g|g|g<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith;(rcases f with f|f|f|f|f|f|f|f<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith;(cases y0 x1 1<;>[(cases y0 x6 0<;>[linarith;(cases y0 t 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 x2 1<;>linarith)]);(cases y0 x3 0<;>[linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x2 1<;>linarith)])])])]);(rcases d with d|d|d|d|d|d|d|d|d|d<;>[(cases y0 x2 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases e with e|e|e<;>[linarith;(cases y0 x2 3<;>linarith);linarith])]);(cases y0 x3 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])]);(cases y0 x3 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 k 1<;>linarith)])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);(cases y0 x6 0<;>[linarith;(cases y0 x2 2<;>[(cases y0 x3 1<;>[linarith;(cases y0 x5 2<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 τ 2<;>linarith)])])]);linarith])])]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])])])]);(cases y0 x3 0<;>[(rcases e with e|e|e<;>linarith);(cases y0 x4 1<;>linarith)]);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 x5 3<;>[linarith;(cases y0 k 1<;>linarith)])])])]);(cases y0 x5 4<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])]);linarith;linarith])]);(cases y0 x1 1<;>[(cases y0 x5 0<;>[linarith;(cases y0 t 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 x2 1<;>linarith)]);(cases y0 x3 0<;>[linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x2 1<;>linarith)])])])]);(rcases d with d|d|d|d|d|d|d|d|d|d<;>[(cases y0 x2 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases e with e|e|e<;>[linarith;(cases y0 x2 3<;>linarith);linarith])]);(cases y0 x3 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])]);(cases y0 x3 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x5 0<;>[linarith;(cases y0 k 1<;>linarith)])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x6 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x2 2<;>linarith)]);(cases y0 x2 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x5 4<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])])]);(cases y0 x3 0<;>[(rcases e with e|e|e<;>linarith);(cases y0 x4 1<;>linarith)]);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 x5 3<;>[linarith;(cases y0 x6 2<;>linarith)])])])]);(cases y0 x5 4<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])]);linarith;linarith])])]);(rcases f with f|f|f|f|f|f|f|f<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 x6 0<;>[linarith;(cases y0 ρ 0<;>linarith)]);linarith]);linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);linarith]);linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith;(cases y0 x1 1<;>[(cases y0 x6 0<;>[linarith;(cases y0 t 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 x2 1<;>linarith)]);(cases y0 x3 0<;>[linarith;(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x2 1<;>linarith)])])])]);(rcases d with d|d|d|d|d|d|d|d|d|d<;>[(cases y0 x2 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases e with e|e|e<;>[linarith;(cases y0 x2 3<;>linarith);linarith])]);(cases y0 x3 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])]);(cases y0 x3 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 k 1<;>linarith)])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);(cases y0 x5 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(rcases e with e|e|e<;>linarith)]);(cases y0 k 1<;>[(cases y0 x3 1<;>[linarith;(cases y0 x6 1<;>[linarith;(cases y0 τ 2<;>linarith)])]);(cases y0 τ 3<;>linarith)])])]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])])]);(cases y0 x3 0<;>[(rcases e with e|e|e<;>linarith);(cases y0 x4 1<;>linarith)]);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 k 1<;>linarith)])])]);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])]);linarith;linarith])]);(cases y0 t 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 ρ 0<;>linarith);(cases y0 ρ 1<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>[(cases y0 x6 0<;>[linarith;(cases y0 x2 1<;>linarith)]);linarith]);(cases y0 x2 3<;>[linarith;(cases y0 x3 (-4)<;>[(cases y0 x6 (-2)<;>[(rcases l with l|l|l<;>linarith);linarith]);linarith])]);linarith])])]);(cases y0 x1 1<;>[(cases y0 x4 1<;>linarith);(rcases d with d|d|d|d|d|d|d|d|d|d<;>[(cases y0 x2 1<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith]);(cases y0 x2 2<;>[linarith;(rcases e with e|e|e<;>[linarith;(cases y0 x2 3<;>[linarith;(cases y0 t 2<;>[(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>linarith)])]);linarith])]);(cases y0 x3 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])]);(cases y0 x3 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 1<;>[linarith;(cases y0 k 1<;>[linarith;(cases y0 x2 2<;>linarith)])])]);(cases y0 x4 1<;>linarith)]);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ 0<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);(cases y0 x2 2<;>[(cases y0 x3 1<;>[linarith;(cases y0 τ 2<;>linarith)]);(rcases e with e|e|e<;>[linarith;(cases y0 x2 3<;>linarith);linarith])])]);(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x4 2<;>[linarith;(rcases e with e|e|e<;>[(cases y0 x2 2<;>linarith);linarith;linarith])])]);(cases y0 x1 4<;>[(cases y0 t 4<;>linarith);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])])])])]);(rcases e with e|e|e<;>[(cases y0 x2 2<;>[(cases y0 x4 1<;>linarith);linarith]);(cases y0 x2 3<;>[linarith;(cases y0 t 2<;>[(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>linarith)])]);linarith]);(cases y0 x3 2<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[linarith;(cases y0 x1 3<;>[(cases y0 x4 2<;>linarith);(cases y0 t 4<;>[linarith;(cases y0 x6 2<;>linarith)])])]);(cases y0 x1 4<;>[(cases y0 t 4<;>[(rcases c with ⟨c,b⟩|⟨c,b⟩<;>linarith);linarith]);(cases y0 t 5<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 5<;>linarith)])])]);linarith;linarith])])])])]);(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(rcases h with h|h<;>[linarith;(cases y0 x1 2<;>[(cases y0 x4 1<;>[(cases y0 x5 0<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 ρ 0<;>linarith)])]);linarith]);(cases y0 x6 1<;>[linarith;(cases y0 x3 2<;>[linarith;(cases y0 x4 2<;>[linarith;(cases y0 x6 2<;>[linarith;(cases y0 x3 3<;>[linarith;(cases y0 x1 5<;>[linarith;(cases y0 x4 3<;>[linarith;(cases y0 x5 7<;>[linarith;(cases y0 ρ (-5)<;>linarith)])])])])])])])])])]);(rcases f with f|f|f|f|f|f|f|f<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x2 1<;>[linarith;(cases y0 x6 0<;>[linarith;(cases y0 t 1<;>[linarith;(cases y0 x1 1<;>[linarith;(rcases d with d|d|d|d|d|d|d|d|d|d<;>[linarith;linarith;(cases y0 x4 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x3 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])]);linarith;linarith])])])])]);(cases y0 x2 1<;>[linarith;(rcases g with g|g|g|g|g|g|g|g<;>[linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x5 0<;>[linarith;(cases y0 t 1<;>[linarith;(cases y0 x1 1<;>[linarith;(rcases d with d|d|d|d|d|d|d|d|d|d<;>[linarith;linarith;(cases y0 x4 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x6 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 x5 4<;>linarith);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x6 2<;>[linarith;(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[linarith;(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])]);linarith;linarith])])])]);(cases y0 t 1<;>[(cases y0 x3 0<;>linarith);(cases y0 x1 1<;>[linarith;(rcases d with d|d|d|d|d|d|d|d|d|d<;>[linarith;linarith;(cases y0 x4 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 ρ (-1)<;>[linarith;(cases y0 x3 2<;>linarith)]);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 x3 1<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[(cases y0 x4 2<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 ρ (-1)<;>[linarith;(cases y0 x3 2<;>linarith)]);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])])])])])]);(cases y0 x4 1<;>linarith);(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>[(cases y0 ρ (-1)<;>[linarith;(cases y0 x3 2<;>linarith)]);(cases y0 x1 5<;>[linarith;(cases y0 t 6<;>[(cases y0 x4 3<;>linarith);(cases y0 x1 6<;>[linarith;(cases y0 t 7<;>[linarith;(cases y0 x1 7<;>[linarith;(cases y0 t 8<;>linarith)])])])])])])]);linarith;linarith])])])])])])]);(rcases c with ⟨c,b⟩|⟨c,b⟩<;>[(cases y0 x5 1<;>[(cases y0 x6 0<;>[linarith;(cases y0 x1 1<;>[(cases y0 ρ 0<;>linarith);linarith])]);(cases y0 x4 1<;>[linarith;(cases y0 x3 2<;>linarith)])]);linarith])]);(rcases f with f|f|f|f|f|f|f|f<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(rcases g with g|g|g|g|g|g|g|g<;>[linarith;linarith;linarith;linarith;linarith;linarith;linarith;(cases y0 x4 1<;>linarith)])])]
+lemma iwZ{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(d:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+ 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(Ce 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))+2880727:=by
+ have e:=iwP _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fSK s d b c)
+ linarith only[e]
+lemma iwQ(H a i m t x0 x1 x2 x3 x4 x5 n o y ρ τ φ:ℤ)(q:dzt H a i m t x0 x1 x2 x3 x4 x5 n o y ρ τ φ):
+ 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0-728414*n+3596438*o-399113*y+3678920*ρ-3999982*τ:=by
+ obtain⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,f13,_,jW,kI,c,⟨f19,f19_1⟩,d,j,g,h,f27,⟨f36,f36_1⟩,f,⟨y5,f110_1⟩,⟨y1,_⟩,y4,⟨y2,f113_1⟩,⟨_,f114_1⟩,⟨gdv,_⟩,⟨g1,_⟩,⟨g2,g2_1⟩⟩:=q
+ by_contra! l
+ have p:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0+728414*n-3596438*o+399113*y-3678920*ρ+3999982*τ-1:=Q0 l
+ rcases j with j|j|j|j<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>[(rcases g with g|g<;>[linarith;(cases y0 t 1<;>[(rcases h with ⟨h,e⟩|⟨h,e,k⟩<;>linarith);(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[(cases y0 x2 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[linarith;(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>linarith)])])])])])])])])]);linarith]);(cases y0 x2 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);(rcases f with f|f|f|f|f|f|f|f|f|f<;>[(cases y0 x3 1<;>linarith);(cases y0 x3 2<;>[linarith;(rcases c with c|c|c<;>[linarith;(cases y0 x3 3<;>linarith);linarith])]);linarith;(cases y0 x2 2<;>[linarith;(cases y0 ρ 0<;>[linarith;(cases y0 x3 2<;>linarith)])]);(cases y0 x1 1<;>[(cases y0 ρ 1<;>[linarith;(rcases c with c|c|c<;>[(cases y0 x3 2<;>linarith);linarith;linarith])]);(cases y0 ρ 1<;>[(rcases d with ⟨d,b⟩|⟨d,b⟩<;>linarith);(rcases c with c|c|c<;>[(cases y0 x3 2<;>linarith);linarith;linarith])])]);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(cases y0 ρ 0<;>[linarith;(cases y0 x3 2<;>linarith)])])]);(rcases c with c|c|c<;>[(cases y0 x3 2<;>[(cases y0 x4 1<;>[(cases y0 x1 1<;>linarith);(cases y0 x1 2<;>[(cases y0 τ 2<;>linarith);linarith])]);linarith]);(cases y0 x3 3<;>linarith);linarith]);linarith;linarith;linarith])]);(rcases d with ⟨d,b⟩|⟨d,b⟩<;>[(rcases g with g|g<;>[linarith;(cases y0 t 1<;>[(rcases h with ⟨h,e⟩|⟨h,e,k⟩<;>linarith);(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[(cases y0 x2 1<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>[(cases y0 ρ (-1)<;>linarith);(cases y0 x1 3<;>[linarith;(cases y0 t 4<;>[linarith;(cases y0 x1 4<;>[linarith;(cases y0 t 5<;>linarith)])])])])])])])])]);(cases y0 x2 1<;>[linarith;(cases y0 x3 1<;>[linarith;(cases y0 x4 1<;>[linarith;(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(cases y0 ρ 0<;>[(cases y0 x2 3<;>linarith);linarith])])])])])])]);(rcases d with ⟨d,b⟩|⟨d,b⟩<;>[(rcases g with g|g<;>[linarith;(cases y0 t 1<;>[(rcases h with ⟨h,e⟩|⟨h,e,k⟩<;>linarith);(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[(cases y0 x2 1<;>linarith);(cases y0 x1 2<;>linarith)])])])]);linarith])]
+lemma iw0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(d:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+ 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(Ce 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))-728414*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
+ have e:=iwQ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fSL s d b c)
+ linarith only[e]
+lemma iwR(H a i m t x0 x1 x2 x3 x4 x5 c y ρ τ φ:ℤ)(e:dzu H a i m t x0 x1 x2 x3 x4 x5 c y ρ τ φ):
+ 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*c-399113*y+3678920*ρ-3999982*τ-4477129:=by
+ obtain⟨⟨f6,f6_1⟩,f9,f10,⟨f11,_⟩,f13,oK,jW,kI,⟨f19,f19_1⟩,⟨f22,f22_1⟩,⟨f25,f25_1⟩,⟨y2,f113_1⟩,⟨gdv,_⟩,⟨gC,gC_1⟩,⟨g1,_⟩,⟨_,g6_1⟩⟩:=e
+ by_contra! b
+ have d:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*c+399113*y-3678920*ρ+3999982*τ+4477128:=Q0 b
  cases y0 x2 1<;>[linarith;(cases y0 x3 0<;>[(cases y0 ρ 2<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 τ 2<;>[(cases y0 x1 1<;>linarith);linarith])])]
-theorem bxSdeep3k3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
- 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(ucQ76 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))-4477129:=by
- have hL:=bxLdeep3k3 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bxFdeep3 s dv info lev)
- linarith only[hL]
-theorem bxLdeep3k4(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ:ℤ)(hh:bxHdeep4 H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 xC y ρ τ φ) :
- 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*xC-399113*y+3678920*ρ-3999982*τ:=by
- obtain⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f16,f17,_,⟨f19,f19_1⟩,f20,f24,f31,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,⟨f37,f37_1⟩,f44,f45,f97,⟨y1,_⟩,⟨_,f113_1⟩,⟨_,f114_1⟩,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,g1_1⟩,⟨_,g2_1⟩,_,⟨g8,g8_1⟩,⟨g9,_⟩⟩:=hh
- by_contra! bad0
- have bad:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*xC+399113*y-3678920*ρ+3999982*τ-1:=by clear*-bad0;omega
- rcases f31 with f31|f31|f31<;>[(rcases f44 with f44|f44|f44|f44|f44|f44|f44|f44<;>[(cases y0 t 1<;>linarith);linarith;(cases y0 x6 0<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[(cases y0 t 1<;>linarith);(cases y0 x7 0<;>[linarith;(cases y0 x0 1<;>[(rcases f20 with f20|f20<;>[linarith;(cases y0 a 1<;>linarith)]);(cases y0 t 1<;>linarith)])]);(rcases f20 with f20|f20<;>[linarith;(cases y0 x7 0<;>[linarith;(cases y0 a 1<;>linarith)])]);linarith])]);linarith;linarith;linarith;(rcases f20 with f20|f20<;>[(cases y0 t 1<;>linarith);(rcases f45 with f45|f45|f45|f45|f45|f45|f45|f45<;>[(cases y0 t 1<;>linarith);linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[(cases y0 t 1<;>linarith);(cases y0 x6 0<;>[linarith;(cases y0 x7 0<;>[linarith;(cases y0 x0 1<;>[(cases y0 a 1<;>linarith);(cases y0 t 1<;>linarith)])])]);(cases y0 x6 0<;>[linarith;(cases y0 x7 0<;>[linarith;(cases y0 a 1<;>linarith)])]);linarith]);linarith;linarith;linarith;(cases y0 x7 0<;>[linarith;(cases y0 a 3<;>[(cases y0 x1 1<;>[(cases y0 t 1<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases y0 x4 0<;>linarith);linarith;linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x2 1<;>linarith)])]);(cases y0 t 2<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 xC 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x6 1<;>[linarith;(cases y0 τ 2<;>linarith)])]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases f17 with f17|f17|f17<;>linarith);linarith;linarith;linarith])])])]);(cases y0 x6 0<;>[linarith;(cases y0 a 3<;>[(cases y0 x1 1<;>[(cases y0 t 1<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases y0 x4 0<;>linarith);linarith;linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x2 1<;>linarith)])]);(cases y0 t 2<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 xC 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x6 1<;>[linarith;(cases y0 x7 1<;>linarith)])]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases f17 with f17|f17|f17<;>linarith);linarith;linarith;linarith])])])])])]);(rcases f45 with f45|f45|f45|f45|f45|f45|f45|f45<;>[(cases y0 t 1<;>linarith);linarith;(cases y0 x7 0<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[(cases y0 t 1<;>linarith);(cases y0 x0 1<;>[(rcases f20 with f20|f20<;>[linarith;(cases y0 a 1<;>linarith)]);(cases y0 t 1<;>linarith)]);(rcases f20 with f20|f20<;>[linarith;(cases y0 a 1<;>linarith)]);linarith])]);linarith;linarith;linarith;(rcases f20 with f20|f20<;>[(cases y0 t 1<;>linarith);(cases y0 x7 0<;>[linarith;(cases y0 a 3<;>[(cases y0 x1 1<;>[(cases y0 t 1<;>[linarith;(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases y0 x4 0<;>linarith);linarith;linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x2 1<;>linarith)])]);(cases y0 t 2<;>[linarith;(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 xC 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x7 1<;>[(cases y0 τ 2<;>linarith);linarith])]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases f17 with f17|f17|f17<;>linarith);linarith;linarith;linarith])])])])]);(cases y0 t 1<;>[(cases y0 x3 1<;>[(cases y0 x4 (-1)<;>[(cases y0 xC 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x7 0<;>linarith)]);(cases y0 x2 3<;>[(rcases f17 with f17|f17|f17<;>[(cases y0 x2 2<;>[(cases y0 x7 0<;>linarith);linarith]);linarith;linarith]);(cases y0 x7 (-2)<;>linarith)])]);(rcases f20 with f20|f20<;>[linarith;(cases y0 x1 1<;>[(rcases f24 with f24|f24|f24|⟨f24,f24_1⟩<;>[linarith;(cases y0 x5 1<;>linarith);linarith;linarith]);(cases y0 t 2<;>[(cases y0 x5 1<;>linarith);(rcases f97 with f97|f97|f97|f97|f97|f97|f97|f97|f97|f97<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[(cases y0 x2 2<;>linarith);(cases y0 x2 2<;>[linarith;(rcases f17 with f17|f17|f17<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 xC 1<;>[linarith;(cases y0 x2 2<;>linarith)]);(cases y0 x7 1<;>linarith)]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases f17 with f17|f17|f17<;>linarith);linarith;linarith;linarith])])])])])])]);(rcases f20 with f20|f20<;>[(cases y0 x7 1<;>[(cases y0 ρ 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x3 0<;>[(cases y0 x4 2<;>[linarith;(cases y0 x5 2<;>[linarith;(cases y0 x7 2<;>[linarith;(cases y0 ρ (-2)<;>[(cases y0 x3 (-1)<;>[(cases y0 x1 4<;>[linarith;(cases y0 x5 3<;>linarith)]);linarith]);linarith])])])]);linarith])]);(cases y0 t 1<;>[linarith;(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[linarith;(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>linarith)])])])])]);(rcases f20 with f20|f20<;>[(cases y0 x5 1<;>[linarith;(cases y0 x3 0<;>[(cases y0 x4 2<;>linarith);linarith])]);(cases y0 t 1<;>linarith)])]
-theorem bxSdeep3k4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m)(dv:(2:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:2<=j) :
- 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(ucQ76 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))+0:=by
- have hL:=bxLdeep3k4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (bxFdeep4 s dv info lev)
- linarith only[hL]
-theorem bxCdeep0{j:ℕ}(lev:2<=j) :
- uAC676 ⟨183946,2533632,-5200,-399113,-2528414,3596438,0⟩ bxRdeep0 2 5 j:=by
- intro k a H ρ τ y t φ i m s div _ info
- have cap:=s.kind
+lemma iw1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(d:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+ 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(Ce 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))-4477129:=by
+ have e:=iwR _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fSM s d b c)
+ linarith only[e]
+lemma iwS(H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 k y ρ τ φ:ℤ)(o:dzv H a i m t x0 x1 x2 x3 x4 x5 x6 x7 x8 k y ρ τ φ):
+ 0<=2533632*H+1466368*a+107903*i+22467*m-1015240*x0+3596438*k-399113*y+3678920*ρ-3999982*τ:=by
+ obtain⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,oK,jW,kI,c,_,⟨f19,f19_1⟩,e,d,j,⟨f33,f33_1⟩,⟨f34,f34_1⟩,⟨f35,f35_1⟩,⟨f37,f37_1⟩,h,f,b,⟨y1,_⟩,⟨_,f113_1⟩,⟨_,f114_1⟩,⟨gdv,_⟩,⟨gC,_⟩,⟨g1,g1_1⟩,⟨_,g2_1⟩,_,⟨g8,g8_1⟩,⟨g9,_⟩⟩:=o
+ by_contra! l
+ have n:0<=-2533632*H-1466368*a-107903*i-22467*m+1015240*x0-3596438*k+399113*y-3678920*ρ+3999982*τ-1:=Q0 l
+ rcases j with j|j|j<;>[(rcases h with h|h|h|h|h|h|h|h<;>[(cases y0 t 1<;>linarith);linarith;(cases y0 x6 0<;>[linarith;(rcases d with d|d|d|⟨d,g⟩<;>[(cases y0 t 1<;>linarith);(cases y0 x7 0<;>[linarith;(cases y0 x0 1<;>[(rcases e with e|e<;>[linarith;(cases y0 a 1<;>linarith)]);(cases y0 t 1<;>linarith)])]);(rcases e with e|e<;>[linarith;(cases y0 x7 0<;>[linarith;(cases y0 a 1<;>linarith)])]);linarith])]);linarith;linarith;linarith;(rcases e with e|e<;>[(cases y0 t 1<;>linarith);(rcases f with f|f|f|f|f|f|f|f<;>[(cases y0 t 1<;>linarith);linarith;(rcases d with d|d|d|⟨d,g⟩<;>[(cases y0 t 1<;>linarith);(cases y0 x6 0<;>[linarith;(cases y0 x7 0<;>[linarith;(cases y0 x0 1<;>[(cases y0 a 1<;>linarith);(cases y0 t 1<;>linarith)])])]);(cases y0 x6 0<;>[linarith;(cases y0 x7 0<;>[linarith;(cases y0 a 1<;>linarith)])]);linarith]);linarith;linarith;linarith;(cases y0 x7 0<;>[linarith;(cases y0 a 3<;>[(cases y0 x1 1<;>[(cases y0 t 1<;>[linarith;(rcases d with d|d|d|⟨d,g⟩<;>[linarith;(cases y0 x4 0<;>linarith);linarith;linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x2 1<;>linarith)])]);(cases y0 t 2<;>[linarith;(rcases b with b|b|b|b|b|b|b|b|b|b<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(rcases c with c|c|c<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 k 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x6 1<;>[linarith;(cases y0 τ 2<;>linarith)])]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases c with c|c|c<;>linarith);linarith;linarith;linarith])])])]);(cases y0 x6 0<;>[linarith;(cases y0 a 3<;>[(cases y0 x1 1<;>[(cases y0 t 1<;>[linarith;(rcases d with d|d|d|⟨d,g⟩<;>[linarith;(cases y0 x4 0<;>linarith);linarith;linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x2 1<;>linarith)])]);(cases y0 t 2<;>[linarith;(rcases b with b|b|b|b|b|b|b|b|b|b<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(rcases c with c|c|c<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 k 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x6 1<;>[linarith;(cases y0 x7 1<;>linarith)])]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases c with c|c|c<;>linarith);linarith;linarith;linarith])])])])])]);(rcases f with f|f|f|f|f|f|f|f<;>[(cases y0 t 1<;>linarith);linarith;(cases y0 x7 0<;>[linarith;(rcases d with d|d|d|⟨d,g⟩<;>[(cases y0 t 1<;>linarith);(cases y0 x0 1<;>[(rcases e with e|e<;>[linarith;(cases y0 a 1<;>linarith)]);(cases y0 t 1<;>linarith)]);(rcases e with e|e<;>[linarith;(cases y0 a 1<;>linarith)]);linarith])]);linarith;linarith;linarith;(rcases e with e|e<;>[(cases y0 t 1<;>linarith);(cases y0 x7 0<;>[linarith;(cases y0 a 3<;>[(cases y0 x1 1<;>[(cases y0 t 1<;>[linarith;(rcases d with d|d|d|⟨d,g⟩<;>[linarith;(cases y0 x4 0<;>linarith);linarith;linarith])]);(cases y0 x4 0<;>[linarith;(cases y0 x2 1<;>linarith)])]);(cases y0 t 2<;>[linarith;(rcases b with b|b|b|b|b|b|b|b|b|b<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[linarith;(cases y0 x2 2<;>[linarith;(rcases c with c|c|c<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 k 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x7 1<;>[(cases y0 τ 2<;>linarith);linarith])]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases c with c|c|c<;>linarith);linarith;linarith;linarith])])])])]);(cases y0 t 1<;>[(cases y0 x3 1<;>[(cases y0 x4 (-1)<;>[(cases y0 k 1<;>[linarith;(cases y0 τ 3<;>linarith)]);(cases y0 x7 0<;>linarith)]);(cases y0 x2 3<;>[(rcases c with c|c|c<;>[(cases y0 x2 2<;>[(cases y0 x7 0<;>linarith);linarith]);linarith;linarith]);(cases y0 x7 (-2)<;>linarith)])]);(rcases e with e|e<;>[linarith;(cases y0 x1 1<;>[(rcases d with d|d|d|⟨d,g⟩<;>[linarith;(cases y0 x5 1<;>linarith);linarith;linarith]);(cases y0 t 2<;>[(cases y0 x5 1<;>linarith);(rcases b with b|b|b|b|b|b|b|b|b|b<;>[(cases y0 x1 2<;>linarith);(cases y0 x1 2<;>[(cases y0 x2 2<;>linarith);(cases y0 x2 2<;>[linarith;(rcases c with c|c|c<;>linarith)])]);linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])]);(cases y0 x4 0<;>[(cases y0 k 1<;>[linarith;(cases y0 x2 2<;>linarith)]);(cases y0 x7 1<;>linarith)]);(cases y0 t 3<;>[linarith;(cases y0 x1 3<;>[(cases y0 x5 2<;>linarith);(cases y0 t 4<;>[(cases y0 x5 2<;>linarith);(cases y0 x1 4<;>linarith)])])]);(rcases c with c|c|c<;>linarith);linarith;linarith;linarith])])])])])])]);(rcases e with e|e<;>[(cases y0 x7 1<;>[(cases y0 ρ 0<;>[linarith;(cases y0 x4 1<;>linarith)]);(cases y0 x3 0<;>[(cases y0 x4 2<;>[linarith;(cases y0 x5 2<;>[linarith;(cases y0 x7 2<;>[linarith;(cases y0 ρ (-2)<;>[(cases y0 x3 (-1)<;>[(cases y0 x1 4<;>[linarith;(cases y0 x5 3<;>linarith)]);linarith]);linarith])])])]);linarith])]);(cases y0 t 1<;>[linarith;(cases y0 x1 1<;>[linarith;(cases y0 t 2<;>[linarith;(cases y0 x1 2<;>[linarith;(cases y0 t 3<;>linarith)])])])])]);(rcases e with e|e<;>[(cases y0 x5 1<;>[linarith;(cases y0 x3 0<;>[(cases y0 x4 2<;>linarith);linarith])]);(cases y0 t 1<;>linarith)])]
+lemma iw2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(d:(2:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:2<=j):
+ 0<=183946*((8*a+20*ρ-8*τ))+2533632*(H)-5200*(a)-399113*(y)-2528414*(τ)+3596438*(Ce 2 τ)+107903*(i)+22467*(m)-1015240*((a%2))+0:=by
+ have e:=iwS _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (fSN s d b c)
+ linarith only[e]
+lemma iLk{j:ℕ}(d:2<=j):
+ a9E ⟨183946,2533632,-5200,-399113,-2528414,3596438,0⟩ a8X 2 5 j:=by
+ intro k a H ρ τ y t φ i m s c _ b
+ have f:=s.kind
  interval_cases k
- ·have v:=bxSdeep3k0 s div info lev
-  norm_num [bxRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iwY s c b d
+  norm_num[a8X,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSdeep3k1 s div info lev
-  norm_num [bxRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iwZ s c b d
+  norm_num[a8X,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSdeep3k2 s div info lev
-  by_cases ap:(1:ℤ)<=a<;>norm_num [bxRdeep0,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢<;>linarith only[v]
- ·have v:=bxSdeep3k3 s div info lev
-  norm_num [bxRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iw0 s c b d
+  by_cases e:(1:ℤ)<=a<;>norm_num[a8X,tK.Qi,tK.node,KP.eval,e] at v ⊢<;>linarith only[v]
+ ·have v:=iw1 s c b d
+  norm_num[a8X,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSdeep3k4 s div info lev
-  norm_num [bxRdeep0,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iw2 s c b d
+  norm_num[a8X,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
-theorem bxEdeep0{W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B)(uc:4*U<=W+n0+n1)
- (paid:bxRdeep0.total
-  ((⟨183946,2533632,-5200,-399113,-2528414,3596438,0⟩:Mix).eval
-   (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
-  boostedPaid76 bxRdeep0
-   3999978 0 W n0 n1 v den E i m:=by
- obtain⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold boostedPaid76
- simp only[bxRdeep0,Rate.total,Mix.eval] at paid ⊢
+lemma iLm{W A R H a S U C B n0 n1 v c E i m:ℤ}
+ (b:Pl W A R H a S U C B)(e:4*U<=W+n0+n1)
+ (paid:a8X.total
+  ((⟨183946,2533632,-5200,-399113,-2528414,3596438,0⟩:KP).eval
+   (8*A+20*R-8*(262144+U)) H A a (262144+U) C B) n0 n1 v c E i m):
+  ado a8X
+   3999978 0 W n0 n1 v c E i m:=by
+ obtain⟨hm,hu,hy,he,hc,hn,hb,d⟩:=b
+ unfold ado
+ simp only[a8X,tK.total,KP.eval] at paid ⊢
  norm_num
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
-end ProximityPrize.SubmissionBinaryLower.ufn.J60
+ rcases d with d|d<;>linarith only[hm,hu,hy,he,hc,hn,hb,d,paid,e]

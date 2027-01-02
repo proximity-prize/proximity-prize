@@ -6,14 +6,14 @@ set_option Elab.async false
 set_option linter.all false
 private abbrev _2 {a b:Prop}(x:a)(y:b):=And.intro x y
 private abbrev _8 {a b c d e f g h:Prop}(x1:a)(x2:b)(x3:c)(x4:d)(x5:e)(x6:f)(x7:g)(x8:h):=And.intro (And.intro (And.intro x1 x2) (And.intro x3 x4)) (And.intro (And.intro x5 x6) (And.intro x7 x8))
-private abbrev _6 {a1 a2 a3 a4 a5 a6 a7 a8 b1 b2 b3 b4 b5 b6 b7 b8:Prop}(x1:a1)(x2:a2)(x3:a3)(x4:a4)(x5:a5)(x6:a6)(x7:a7)(x8:a8)(y1:b1)(y2:b2)(y3:b3)(y4:b4)(y5:b5)(y6:b6)(y7:b7)(y8:b8):=_2 (_8 x1 x2 x3 x4 x5 x6 x7 x8) (_8 y1 y2 y3 y4 y5 y6 y7 y8)
-private def _x0(a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
-private def _x2(a s1 d1 s2 d2:Nat):Nat:=Nat.xor (Nat.xor a (Nat.shiftLeft d1 s1)) (Nat.shiftLeft d2 s2)
-private def _xR(a k s d:Nat):Nat:=Nat.xor (Nat.shiftRight a k) (Nat.shiftLeft d s)
-namespace Ve578a0420
+private abbrev _6 {a b c d e f g h j k l m n o p q:Prop}(x1:a)(x2:b)(x3:c)(x4:d)(x5:e)(x6:f)(x7:g)(x8:h)(r:j)(s:k)(t:l)(u:m)(v:n)(w:o)(x:p)(y:q):=_2 (_8 x1 x2 x3 x4 x5 x6 x7 x8) (_8 r s t u v w x y)
+private def iY(a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
+private def kS(a b d1 c d2:Nat):Nat:=Nat.xor (Nat.xor a (Nat.shiftLeft d1 b)) (Nat.shiftLeft d2 c)
+private def BH(a k s d:Nat):Nat:=Nat.xor (Nat.shiftRight a k) (Nat.shiftLeft d s)
+namespace fNh
 def Wn:=0x364054500404a1ecbdff3239f
 def _h1:=0x39d2f91094c04e14195c42e5a70f8de7e9c38e3b00065302a9
-def _h2:=0x74213004d11748f653c4582dc6289f824aa00f0a503371a0fc0a4097efc489201ad1ecd4ab0509c444500f80371552041ee16c99
+def TP:=0x74213004d11748f653c4582dc6289f824aa00f0a503371a0fc0a4097efc489201ad1ecd4ab0509c444500f80371552041ee16c99
 def _h3:=0x3822402511a11c2ccf11c16e6289f049580718dcd0f814825fbf2092575a3d280092b8284c0a8344603c01b95520821dc5519
 def _h4:=0x20cc92bb825776997f721c7ccbc28ff57138af16762cfe15b5edc989a65c180faf7feba7f2fe18ff8459f5d0a4ef2d3bf1ed80edbfe
 def WI:=0x509a390f9185df1718f665e82a32a4c4b2fdff46e0493c2454b9166763818e057be
@@ -31,21 +31,21 @@ def WL:=0x326644d89a22bcb21e98524b41e182ff7c4b136ca4378790be437837c5a32
 def WM:=0xb1380e346d617227c09706fe2e1efc88d4a9d84ff46dbd7467d195c763818057be
 def WN:=0xc936a7c8f03181f28b1828a131f56e85d2231977ff4389644dd056bf7a45631d778108056e2ce32
 def _hj:=0x902c060ab19c558093e18a62bf0c58251320a5c6051df
-end Ve578a0420
-open Ve578a0420
+end fNh
+open fNh
 open ProximityPrize.SubmissionBinaryLower.ue5
 set_option autoImplicit false
 set_option linter.unusedVariables false
-namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
-open ucs
-open ProximityPrize.SubmissionBinaryLower.ubP
-namespace Ve578a0421
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.KV
+open O5
+open ProximityPrize.SubmissionBinaryLower.CV
+namespace fNi
 abbrev WD:=Proof.step
 abbrev WS:=Proof.sum
 abbrev JA:=(mBh 0x583af98278b38048608dffb9bcd836f)
 abbrev JB:=(mAK Wn)
-abbrev JC:=(mAK (_x0 Wn 0 0x3f877))
-abbrev JD:=(mAK (_x0 Wn 1 0x982f))
+abbrev JC:=(mAK (iY Wn 0 0x3f877))
+abbrev JD:=(mAK (iY Wn 1 0x982f))
 abbrev JE:=(mA 0x8d0882)
 abbrev JF:=(mA 0x8d2882)
 abbrev JG:=(jI 131974 0xa7e6757a4c1a7)
@@ -55,7 +55,7 @@ abbrev JJ:=(jI 530055 0x99608200e7399fc3cf0)
 abbrev JK:=(jI 133001 0x4172c0cc9ffb88c870134)
 abbrev JL:=(jI 395145 0x3650282b128392f7fc4f4519f)
 abbrev JM:=(jI 530059 0xa30229d3e166ac6297efe6ecd6badc)
-abbrev JN:=(mAK (_x0 Wn 1 0x1f83b))
+abbrev JN:=(mAK (iY Wn 1 0x1f83b))
 abbrev JO:=(WD 28 (jI 1070490 0x18c790b2041fb0baf05bf088fb0a14002a1e2c38ec349d0b17cfa5d2758187ad73b9c50b31cc0106418c173ccc3c) (jI 939416 0x3809fe8224b14f82df8c4e8292b6d1338d048d0544ec02e2f9f7134418eb39fa14999c12b97a9b1c))
 abbrev JP:=(WD 25 (jI 656786 0x6b179624032fa4254b42f6acc2fc7a1f6a748966208a54d8f9) (jI 787860 0xb59db6c4d8aa065f742ea690de65cd1985f97a2fb89dd1766385095db039))
 abbrev JQ:=(jI 530062 0x2924179032c4784b040a04e60ff81fff334ab3df)
@@ -76,7 +76,7 @@ abbrev Je:=(jI 796309 0xc88071e81d70d1f029244013179fcb8183c4ae6c88001a0913689121
 abbrev Jf:=(WD 136 (jI 1320215 0x44af204df122d014fe4a6a0453b2244648d626c22b4a11c717afd1c087fdf9592919292811adf98c181707df) (WD 137 Je (jI 1193749 0x2124048e1060bd6807a0231c918cad0919594ff2ee8d8f3044c1e2c63063185a2b079118c1f3e)))
 abbrev Jg:=(jI 1472152 0x1d084c01322fc81e3df386389f828800f264c35901be61c517efc48944ce06c051506c828a1938403e0103558a07b9f)
 abbrev Jh:=(mA 0x89c89a)
-abbrev Ji:=(WD 62 (jI 263822 0x20b6e0e386e9a61ff2c4c41c4415561) (WD 62 JZ (WD 25 (WD 78 Jh (WD 78 (jI 1472153 _h2) (jI 1472153 (_x0 _h2 132 0x50745cf29a7e1c80d2a49629b068c5b4ea26c2fbb66cd8c8f9b3ac0001)))) (WD 78 Jh (WD 78 (jI 1332890 _h3) (jI 1332890 (_x0 _h3 150 0x2883d373411f6086d011da6fae4b3e7f2aff07a6e388b9560003)))))))
+abbrev Ji:=(WD 62 (jI 263822 0x20b6e0e386e9a61ff2c4c41c4415561) (WD 62 JZ (WD 25 (WD 78 Jh (WD 78 (jI 1472153 TP) (jI 1472153 (iY TP 132 0x50745cf29a7e1c80d2a49629b068c5b4ea26c2fbb66cd8c8f9b3ac0001)))) (WD 78 Jh (WD 78 (jI 1332890 _h3) (jI 1332890 (iY _h3 150 0x2883d373411f6086d011da6fae4b3e7f2aff07a6e388b9560003)))))))
 abbrev Jj:=(jI 530314 0x3cc0204c0e5383fe605e08050d9aa)
 abbrev Jk:=(jI 803985 0x10053fe1f3a82ca46f6d8afa47365f6cb0d735e09c5c05be7820f)
 abbrev Jl:=(WD 32 Jk (jI 394385 0x62dc8150cf597466cbde31e6c18902be40020f))
@@ -90,8 +90,8 @@ abbrev Js:=(jI 533643 0x18207aa006bf3e365f9d24d802d982af)
 abbrev Jt:=(jI 1746456 0x3dd134981a4cd161e124ce1a4695eb12f18787dc12dec27feb08f1207c52cd0975effa920dffb99e99dce2ac3e49b0e1e5804911e659c2cb38b14b8)
 abbrev Ju:=(mA6 0xe1380e8aaf2e32f00b8ec1408bcdbe2250b5976fdf87dbcb10b98bca2e83f0a1c)
 abbrev Jv:=(WD 133 (jI 1074584 0x4c2320322765dde210ed5055f2445d850a0b95249dd8b2a5ebe614d0167db6c858750131ee4e1061e5259) (jI 529815 0x448141f1811960bfe709411479d2f14cbb7de39402cfbd8b147aaf299))
-def bKA:=tree85 WD (fun i=>[JZ,Jt,Ju,Jv].getD i JZ) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(mB8)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 8 2 1
-abbrev Jw:=(bKA 0xf910891a920324d269406c43601b448bbe482ccc1a7e6d8628378044d3a9245179f9b3af014fe6d894f913690be88bd88a58580a893280ef17bb2028eb32343898679f341f8d98928057f35f19af8483c3920418ac8a1b391ec5ebe79e33f7d89af8be2e7135c7327159831e1eb8306c0984b2c80b42cd0defb0a61380e34962e46f027eb00f1d34bdebb7fbe1f6f7c9ae17095dbbe17380ebd615a2681a89fc0b409e0c3eb635b0f825607168154b148ca5e7ede3d03cf969d5c8e232d0baade250a7f201c8b322cbb89125b025b14022de3f09b80c7efbb022613eec3e3828ab03c63c9297dd48dcd0b3bcbdfd2d03cffdc22861455c8c611fdc0bc69dfe0dffc5248582fc80c52cd902e9a4d45214e10e00e47e4121eea4ce23c03c0c001c21c3a1c829982fe0e07c19c54189c390c1418d90272bf3e020ad302b3ada11e601e61062f2cd2f64d170951398ce701060e2e0069704819034a140e18f17317fc86e21e457b18a2c3a0660b12610b1618ce60e949cac092bef80d4b4d100e3c21e00f2227d03a6038bd5b0138164026100006066c6a17127178ffa3807bb2fe21a1f308d854c99607f3e028cd302f38cb614384e03a35c4607d9d8762b0d84c94bb7ff87dbee8e14c87e16057b20146d261f3c4a5a0b4a580ef976d0582ef2407f8ae8ec84a1af30feb01bfa3e8210015e4d83fa0ffe10313976261c0cf809324c0baf0a95320ca15624b0259e9c22e84f03d8d6f84ffdee7d65545fb179ff7872c20ffac59e0d2e5ce16de1bde1bc2a814764020cc2e2e391895c0ae7bf085a19c0a0e6cee13ff49cf2dd5e17a5abeff2c20ff2dcb9c1b3e1c61ff0b0b86dbc28f8bc054d9009330b8c4f0a312604cf784f464e6a784ffd9cf27559794af3ffc39841ff63cdcbf0b3e1b3c3e1582fb200e461513dcb1270273db097465735be13ff4b9e57564bce2beff1841ff71e970d61f6161e1b1e12f8b20a4fc804158545671942b34660cc0abd1e0a79755fce50be94881a1700df6d2072f3d9f6cc02be5039ecb9e213460f0bfa1697f95fc08767d0324c033c049ce6c6c729846e01baaa1f7b2f051681ec2ca022493b08e0cbefe6c5101e62d83f407d02e3c03de04f0cf7c165e70302a7c21209f1901476991a9e14cf0ce0ce0a38b8ffc14f47d6b970835d38118c4780df239b92f3f3ecce113f0c8ed7ac35d11e6bcb5c087cfa18a9b819e0240734343a923606c0abe0f053f495071b00e12312c4a5a4aa30a5f7cd558073e59a3521c8240a8439c507e102a792c23ec0cf809324d0c8f4a0f6e9286c4bee2981c120f803c0ac70c5f72d7be23cc0aa4cbcff217036e0c97649fc8a9527c4120fc43fd82500079017d0ca11df108a5380312d343cbbd4a7a9055e2ac191a672e591f063d1ab92324156017f267371cb1f8a7c265af2f1fd4821f51a0d91ac8fe2c8668a831f00aaca2b80ee40470bf48c807380d59cd904e233)
+def lF:=IZ WD (fun i=>[JZ,Jt,Ju,Jv].getD i JZ) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(mB8)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 8 2 1
+abbrev Jw:=(lF 0xf910891a920324d269406c43601b448bbe482ccc1a7e6d8628378044d3a9245179f9b3af014fe6d894f913690be88bd88a58580a893280ef17bb2028eb32343898679f341f8d98928057f35f19af8483c3920418ac8a1b391ec5ebe79e33f7d89af8be2e7135c7327159831e1eb8306c0984b2c80b42cd0defb0a61380e34962e46f027eb00f1d34bdebb7fbe1f6f7c9ae17095dbbe17380ebd615a2681a89fc0b409e0c3eb635b0f825607168154b148ca5e7ede3d03cf969d5c8e232d0baade250a7f201c8b322cbb89125b025b14022de3f09b80c7efbb022613eec3e3828ab03c63c9297dd48dcd0b3bcbdfd2d03cffdc22861455c8c611fdc0bc69dfe0dffc5248582fc80c52cd902e9a4d45214e10e00e47e4121eea4ce23c03c0c001c21c3a1c829982fe0e07c19c54189c390c1418d90272bf3e020ad302b3ada11e601e61062f2cd2f64d170951398ce701060e2e0069704819034a140e18f17317fc86e21e457b18a2c3a0660b12610b1618ce60e949cac092bef80d4b4d100e3c21e00f2227d03a6038bd5b0138164026100006066c6a17127178ffa3807bb2fe21a1f308d854c99607f3e028cd302f38cb614384e03a35c4607d9d8762b0d84c94bb7ff87dbee8e14c87e16057b20146d261f3c4a5a0b4a580ef976d0582ef2407f8ae8ec84a1af30feb01bfa3e8210015e4d83fa0ffe10313976261c0cf809324c0baf0a95320ca15624b0259e9c22e84f03d8d6f84ffdee7d65545fb179ff7872c20ffac59e0d2e5ce16de1bde1bc2a814764020cc2e2e391895c0ae7bf085a19c0a0e6cee13ff49cf2dd5e17a5abeff2c20ff2dcb9c1b3e1c61ff0b0b86dbc28f8bc054d9009330b8c4f0a312604cf784f464e6a784ffd9cf27559794af3ffc39841ff63cdcbf0b3e1b3c3e1582fb200e461513dcb1270273db097465735be13ff4b9e57564bce2beff1841ff71e970d61f6161e1b1e12f8b20a4fc804158545671942b34660cc0abd1e0a79755fce50be94881a1700df6d2072f3d9f6cc02be5039ecb9e213460f0bfa1697f95fc08767d0324c033c049ce6c6c729846e01baaa1f7b2f051681ec2ca022493b08e0cbefe6c5101e62d83f407d02e3c03de04f0cf7c165e70302a7c21209f1901476991a9e14cf0ce0ce0a38b8ffc14f47d6b970835d38118c4780df239b92f3f3ecce113f0c8ed7ac35d11e6bcb5c087cfa18a9b819e0240734343a923606c0abe0f053f495071b00e12312c4a5a4aa30a5f7cd558073e59a3521c8240a8439c507e102a792c23ec0cf809324d0c8f4a0f6e9286c4bee2981c120f803c0ac70c5f72d7be23cc0aa4cbcff217036e0c97649fc8a9527c4120fc43fd82500079017d0ca11df108a5380312d343cbbd4a7a9055e2ac191a672e591f063d1ab92324156017f267371cb1f8a7c265af2f1fd4821f51a0d91ac8fe2c8668a831f00aaca2b80ee40470bf48c807380d59cd904e233)
 abbrev Jx:=(jI 1472023 0x1d124c0933c6db31a385ffc69cf13f0d12974326c8bdb706297efe249a2057fe0ad16130ec858a2dc6c12b904fad8a0fbbe)
 abbrev Jy:=(jI 1201687 0x51230233c94c3b85ffcfb3fe0cca5130ce1622c4f04a5fbf8499815ff22d5885ffcb3ec334dbf8d1283bbe)
 abbrev Jz:=(jI 1472023 0x1d124c0933c41f311785ffe38f13f0d129513560fc18a5fbf89268815ff13f0515cf3570ec858a2628145f0479c13ec7bbe)
@@ -144,7 +144,7 @@ abbrev JAj:=(WD 31 JB (WD 31 We (WD 133 (jI 1328279 0x17a783ca2039e27d4481241278
 abbrev Wp:=(jI 800398 0x2988f943e0546d08bc1221432f7f93651af68b988dc)
 abbrev Wc:=(mA0 0x2820d3b03a0d63ac1484b1302d0b65eff4da8f11545199c)
 abbrev Wa:=(jI 804241 0x2399ea097f51e0313640f0518a85fbe207ff5e8871b1c4170a1c)
-abbrev WX:=(jI 800400 (_x0 _h1 51 0x5))
+abbrev WX:=(jI 800400 (iY _h1 51 0x5))
 abbrev JAo:=(jI 935571 0x6808313bb0fa2d435802902c023885a5eff33668d7c0b0f068978ea108dc)
 abbrev JAp:=(jI 264201 0x5e20683c07329ff5ad1341f64)
 abbrev JAq:=(jI 533643 0xb9588eb861c733d7a0f0ad9029f)
@@ -173,8 +173,8 @@ abbrev JBC:=(jI 935445 0x554cf0a424febe1da141366c8c7371e9d7bfeadd58d95702464bb8f
 abbrev JBD:=(mCI 0x2e25e342386a8c5596137f97c3f132f352363e7db577fef0e706dfe1a6cbc5478a7128fccf61afc5fb8)
 abbrev JBE:=(WD 133 (jI 1340953 0x35e491f048fb4fc1830c3c7ab225c991d09ff8f3f100e97355959de6df2f7fe3835fefc19cf152b8a91cdfe341af34e1e7f16238) Jc)
 abbrev JBF:=(WD 133 (jI 1050261 0x34208802312b00597358316811891643009f460bf08d4281a91d6415024d4145548c16b088dc) Jc)
-def bKB:=tree85 WD (fun i=>[W2,JBC,JBD,JBE,Wr,WO,JBF,Jc].getD i W2) (fun i=>[(mAd),((fun t=>jI (t%268435456) (t >>> 28))),(mA2)].getD i (mAd)) (mAd) 8 3 2
-abbrev JBG:=(WD 59 (bKB 0x1349a3e1f115104944b26be49920647fb8183dd62b08814ae10380104d1a143d42580b5b4192c60dad0f096b36463e9d7bff2d022313c591892d12620f15a8832f0bce0038dc504e7d086bb123183a41c268d731e9cbbfe60c5a5014f1c9c12310821882c54a412f09ce007234a894f4611c18334b3c9e0047fe323174e21ef15803ee6d3fc7c3806fe2c706089440b605f5608989c008330a8a2fa12c05a294e554f92d983a1d0f09a1cb846c2ff96847c923604650611894ec49b20cb556af830bc2f380123715169e5451822112cd4848853ff2c3517e7d4db73e7aeffc4380347f21119f20e04c8500740c86f9d8076f803118544b7c518409b79e5582c369fc1b8f8460b54c200c0d1812be84b0168a53df6cc1d0e8784d0e3d3b0e11b0bfe5a11f248d811941846254f126c832d55abe0c2f0bce0048dc545a79f0f828918119e4a66eaafb07408fffdc3eb9ac74c824f5d788b27afffc20dbfc0538897192fb06605d75c1c3b8520f0020ac30313c6171071501f64df836b431096b1eee1e8277abdff99b6e23d01a02ac0f3c4af83d15d083d82c4e00395c58567a8918119e4a65385fff161d0e1389a19e711e22c9ebfff08347e7d11969c44ab479815886a1ad7a1dc29dc0082b0b8baf4a23115d8927024e7a3131a3c2fff03b44efe989fd9e5132cb068663919d7ffe260d3f9dfc9590eeeb04ad2ba1dc1bf02775ac4fe1f78513ff00310c2e39bc28e4911125812cf14998fbaaa837feb971459ff05358f49d7ffe2834ff889040c470d478f8932921a23aed0623c55dc00a330b0c2f10940a7878a84dfdf8712f9a0d7c7c3eebdff01a7f01b63be1a1d13cd0c5e786b8bb800a2617131e6a3244124669cada4b8b80baf3720b3db57fb0c31b901101203d075e06ba114200c47100f1ea0893670a9f2eb6345d0bcffb8138d3833faf0172c7770083435e03f0e2470030d6483f790e679e539caf88afca71424463748ee046f154f1d65e3f99e39a7b817cfe0d3e5a5e8d7e4ec09c0896192e4adf5edc0092b0c8ccf312b8aa193a070d5c31ec1720addb57f4212c1db83d1790722b64200c47100f5e93e1f0a89051f9f5509093fee1c4e9123d3663bdd3307f89068fa124965f706275890e70ad451629d169f789467069c0fbe024ea2e313f8912089045fad5597093f51c7abb4487f99d5f7f8c1fe101a3ecb93a96a387575e30fc8b44b582feefc68f90dd81f7c049d460667889ca0650ab8f8a65f5c596c60580e092d7eff5a1124b85827118157425833df005138a88ef1c1224044a2a35ff6075b8b4e0b4466b71f302d0760ffc2342f2111317ec06b70a6025790b582c982d1e87281bb3e0127717191e6451230233d64c12b904dfd3cd5b4fc253cdc0d7560ff841a7f850e7cd4f1544f512ec16de1783b85f3800e5617165e7c3e44224d13deb24a60a7189822471c227319ff7013869fc2e43b10e800c02622741d8839c00e0693121e92b41088022890afc606f71a881101e604bdcd7e4c1fe21a0d03358b8c05ee17908d884ab8aa012321e40eb0530e0093b4c0c2f4622a207c3e4487087007446f8135d19a49257019797dfcee7a1040dd3012d07a204011304e955207e092700495a5450792a44f2def23a10864a6504a5effe8090d3a748a8e910e014052a9112e07572ac8d9a381fa00302009b8020344836f3a2134d79e68e0bff0a68ee10b1a2964c6b205c997ef930c481a7c68d0e3604250d9250a405c038dac507b8515c0167597189e1106102b800ae8b9b8a3c732113f06da38ddac09de0ea2825b4734c581ef6303f82b6da8416ec0734fc23d9641b2025ec03812a515c141e09451c1d0e55) (bKB 0x1182848c0461770e08f062527a60e5ee4482e6cb7852a3a91854a70a08ebe7f85a423c8adf8b11f124460494c09c6832df564460d67c02cae30383e20928942ba84a050fdac8437f186dc3896d14cb3c53c5ed7bfe035fe915c544f441c09a18ad90d717700144c30283c951003cbc5c7b7ac1931a24e93331c1970a0d7affe2052874bd549b8e0da810204f2b8f080381c50507a3095d0575e0c5ab476e32d6830fddc38a36c0bb147d8914ccbffe5c0ebf6ef59a6bcd3467608c82d8057f34d1a3383ef80b428b0d0fb4261200079f7cf181c9e3491d93ceae0a183a3ebbffc20e5bdc9e15131e8983440410310a51306b7be0126715169e0b))
+def RJ:=IZ WD (fun i=>[W2,JBC,JBD,JBE,Wr,WO,JBF,Jc].getD i W2) (fun i=>[(mAd),((fun t=>jI (t%268435456) (t >>> 28))),(mA2)].getD i (mAd)) (mAd) 8 3 2
+abbrev JBG:=(WD 59 (RJ 0x1349a3e1f115104944b26be49920647fb8183dd62b08814ae10380104d1a143d42580b5b4192c60dad0f096b36463e9d7bff2d022313c591892d12620f15a8832f0bce0038dc504e7d086bb123183a41c268d731e9cbbfe60c5a5014f1c9c12310821882c54a412f09ce007234a894f4611c18334b3c9e0047fe323174e21ef15803ee6d3fc7c3806fe2c706089440b605f5608989c008330a8a2fa12c05a294e554f92d983a1d0f09a1cb846c2ff96847c923604650611894ec49b20cb556af830bc2f380123715169e5451822112cd4848853ff2c3517e7d4db73e7aeffc4380347f21119f20e04c8500740c86f9d8076f803118544b7c518409b79e5582c369fc1b8f8460b54c200c0d1812be84b0168a53df6cc1d0e8784d0e3d3b0e11b0bfe5a11f248d811941846254f126c832d55abe0c2f0bce0048dc545a79f0f828918119e4a66eaafb07408fffdc3eb9ac74c824f5d788b27afffc20dbfc0538897192fb06605d75c1c3b8520f0020ac30313c6171071501f64df836b431096b1eee1e8277abdff99b6e23d01a02ac0f3c4af83d15d083d82c4e00395c58567a8918119e4a65385fff161d0e1389a19e711e22c9ebfff08347e7d11969c44ab479815886a1ad7a1dc29dc0082b0b8baf4a23115d8927024e7a3131a3c2fff03b44efe989fd9e5132cb068663919d7ffe260d3f9dfc9590eeeb04ad2ba1dc1bf02775ac4fe1f78513ff00310c2e39bc28e4911125812cf14998fbaaa837feb971459ff05358f49d7ffe2834ff889040c470d478f8932921a23aed0623c55dc00a330b0c2f10940a7878a84dfdf8712f9a0d7c7c3eebdff01a7f01b63be1a1d13cd0c5e786b8bb800a2617131e6a3244124669cada4b8b80baf3720b3db57fb0c31b901101203d075e06ba114200c47100f1ea0893670a9f2eb6345d0bcffb8138d3833faf0172c7770083435e03f0e2470030d6483f790e679e539caf88afca71424463748ee046f154f1d65e3f99e39a7b817cfe0d3e5a5e8d7e4ec09c0896192e4adf5edc0092b0c8ccf312b8aa193a070d5c31ec1720addb57f4212c1db83d1790722b64200c47100f5e93e1f0a89051f9f5509093fee1c4e9123d3663bdd3307f89068fa124965f706275890e70ad451629d169f789467069c0fbe024ea2e313f8912089045fad5597093f51c7abb4487f99d5f7f8c1fe101a3ecb93a96a387575e30fc8b44b582feefc68f90dd81f7c049d460667889ca0650ab8f8a65f5c596c60580e092d7eff5a1124b85827118157425833df005138a88ef1c1224044a2a35ff6075b8b4e0b4466b71f302d0760ffc2342f2111317ec06b70a6025790b582c982d1e87281bb3e0127717191e6451230233d64c12b904dfd3cd5b4fc253cdc0d7560ff841a7f850e7cd4f1544f512ec16de1783b85f3800e5617165e7c3e44224d13deb24a60a7189822471c227319ff7013869fc2e43b10e800c02622741d8839c00e0693121e92b41088022890afc606f71a881101e604bdcd7e4c1fe21a0d03358b8c05ee17908d884ab8aa012321e40eb0530e0093b4c0c2f4622a207c3e4487087007446f8135d19a49257019797dfcee7a1040dd3012d07a204011304e955207e092700495a5450792a44f2def23a10864a6504a5effe8090d3a748a8e910e014052a9112e07572ac8d9a381fa00302009b8020344836f3a2134d79e68e0bff0a68ee10b1a2964c6b205c997ef930c481a7c68d0e3604250d9250a405c038dac507b8515c0167597189e1106102b800ae8b9b8a3c732113f06da38ddac09de0ea2825b4734c581ef6303f82b6da8416ec0734fc23d9641b2025ec03812a515c141e09451c1d0e55) (RJ 0x1182848c0461770e08f062527a60e5ee4482e6cb7852a3a91854a70a08ebe7f85a423c8adf8b11f124460494c09c6832df564460d67c02cae30383e20928942ba84a050fdac8437f186dc3896d14cb3c53c5ed7bfe035fe915c544f441c09a18ad90d717700144c30283c951003cbc5c7b7ac1931a24e93331c1970a0d7affe2052874bd549b8e0da810204f2b8f080381c50507a3095d0575e0c5ab476e32d6830fddc38a36c0bb147d8914ccbffe5c0ebf6ef59a6bcd3467608c82d8057f34d1a3383ef80b428b0d0fb4261200079f7cf181c9e3491d93ceae0a183a3ebbffc20e5bdc9e15131e8983440410310a51306b7be0126715169e0b))
 abbrev Wf:=(jI 804498 0x208492040a5d23c0340ec3d82a70d4977fc810ff00102480487ea859f)
 abbrev Wj:=(mB7 0x24021e4f00cffda7cb61203439e3aabb7fc38107fc571f6c3be)
 abbrev Wg:=(WD 133 (jI 804370 0x1091022790f317604fff49f0b6068874e3a95ebf8041ff04c80c8feb0dbe) Wj)
@@ -305,12 +305,12 @@ abbrev JDJ:=(jI 669459 0xe3cc1201cad5a5c63f97d0700e0be7fde0783f13613d6d32f0578fa
 abbrev JDK:=(WD 133 (mCJ 0xb847807a32f8c7027f0b0b13c3a3c3d861002b848f49be0e85f3f3bd37ac8f3a3e02c02fc211c) (jI 534163 0x20003c048420ab0822068a86015e5ebfc18f72d0e5839f))
 abbrev Wm:=(jI 657043 0x252e21c09005c4e1dc1947019314415cbffe43966123280e49c991c)
 abbrev JDM:=(jI 395026 0x4c162bb07c2e8fa1b02c5effc130249911e8143e9589c38)
-abbrev JDN:=(mCC (_xR WI 14 0 0x3cc0e21ef34b11d52bd00f58860000002000343f))
+abbrev JDN:=(mCC (BH WI 14 0 0x3cc0e21ef34b11d52bd00f58860000002000343f))
 abbrev WC:=(mA4 0xea6a1d026e28c75cce7f38141e040fd0942173e3019f)
 abbrev JDP:=(WD 122 (mCB 0x89a1f110ab62c51eb4ba25c60bfd09c09278780912744569f4604bbe) (WD 59 JDM (WD 59 (mCA 0x49a1f5055e2f63eb2e497982ff2270253c2b81a1e98362359f5c0f3e) (WD 59 (WD 136 JDN (WD 137 WC (WD 133 (jI 935700 0xb0970171ae2e10f5b03207ff179c7bfb32761bfcc57824ef1a38f9033322fe7e5c0afbe) Jc))) (WD 136 JDN (WD 137 WC (WD 133 (jI 669330 0x1042009ee3d10378a71f986020454c0fe0107f447441a238f8c05df) Jc)))))))
 abbrev JDQ:=(mA9 0xc93282c8823052e6c7ec97b70a1e6454685afdfe644d404d099038ede062098f11d93a1e0eec281b8)
 abbrev JDR:=(mAD 0xd3196248ae5dc7dcbac284f9d82ff1933096990c798148f995b9d0833850b8)
-abbrev JDS:=(WD 133 (jI 931604 (_x0 _h7 16 0xd642a5064d033c11)) (mAD (_x0 Wo 13 0xd71e114611)))
+abbrev JDS:=(WD 133 (jI 931604 (iY _h7 16 0xd642a5064d033c11)) (mAD (iY Wo 13 0xd71e114611)))
 abbrev JDT:=(jI 657170 0xd3216148ae5dc7dc888c942acc9d76ff7891931098c9bbfba178b132)
 abbrev JDU:=(mA9 0x9848c811934a309a0099c5b70a1626dc8881f95020a24e85a3af7fe187e8f1a80f682b6e7d040c1be)
 abbrev JDV:=(mK 0x20a9fc2c0c70637ff020ece1c104a3de0)
@@ -320,10 +320,10 @@ abbrev JDY:=(jI 804624 0xc58ef6a70a2562036132068c0c989ff609af6781d3817654c6ddd4)
 abbrev JDZ:=(mB8 0x41001c9572abc540d09ad79e457633fd09d26f1ea892c5be15050ef32)
 abbrev JDa:=(jI 1345174 0x18843100628d61912a972c04386c706a20c20884041104a3c3aa65dbfc70662d21c64a88cb024e010cbe39f)
 abbrev JDb:=(WD 133 (jI 1336981 0xec24e027472bc82cf29bb00c98826c14fe1915762b87a3cbd7e9b445e3cc110190aac0ec07e0064ae77df) JDa)
-abbrev JDc:=(mAD (_x0 Wo 13 0x17602611))
+abbrev JDc:=(mAD (iY Wo 13 0x17602611))
 abbrev JDd:=(jI 657173 0xd321614aaebcc28488c9942d40904ad7dff7891934098efb8358518b3a578b132)
 abbrev JDe:=(jI 526099 0x10ee7916291597a3f4ba9b0126beffb8170f24d04ce351f05750bbe)
-abbrev JDf:=(mAD (_x0 Wo 2 0xa888803cb68b38c1887b0a0de80000000800800f302303))
+abbrev JDf:=(mAD (iY Wo 2 0xa888803cb68b38c1887b0a0de80000000800800f302303))
 abbrev JDg:=(jI 665235 0x184c068f5d87c5440f05f1110af2e7fe09f0f049fd72b20f85023d9)
 abbrev JDh:=(jI 792087 0x2260668b1d85ffc7933d9a34e0b75fbf8f1e5426093fdf3d3926cb3e1c387bc78b0a3f2)
 abbrev JDi:=(mAY _hd)
@@ -336,8 +336,8 @@ abbrev JDo:=(jI 1480214 0x8324d740d74d359dd4d061fd72277ec5590b05854fb8eb64bd7818
 abbrev JDp:=(jI 657165 0x3a188217f940a46ccfcda0ffedb28599718120998fed4)
 abbrev JDq:=(WD 133 (jI 1476248 0x77089e013d1c739059e15dbc494607e84263053fc3e806b25acc13a397efc9da22f8f30114cc84a305fc03f153b003a00efdf) JDa)
 abbrev JDr:=(WD 133 (mCI 0x1624e04e6840daa2e3460fe0d6057e117fb59e535eaacdebf7f1951092831fe475763ed6f94097fe) Wj)
-abbrev JDs:=(mAV (_x2 _h8 233 0x1624c10004007 40 0x40c35a08c0f))
-abbrev JDt:=(WD 25 (WD 75 (WD 133 JDs Wy) (WD 133 (mCD (_x0 _h9 26 0x10b28511e0f)) JDc)) (mCK 0x192635be4785aa2c7c294263eafa0a470a51123aeffe8713913e84b5f7bbc194563e7c402b716e32))
+abbrev JDs:=(mAV (kS _h8 233 0x1624c10004007 40 0x40c35a08c0f))
+abbrev JDt:=(WD 25 (WD 75 (WD 133 JDs Wy) (WD 133 (mCD (iY _h9 26 0x10b28511e0f)) JDc)) (mCK 0x192635be4785aa2c7c294263eafa0a470a51123aeffe8713913e84b5f7bbc194563e7c402b716e32))
 abbrev JDu:=(WD 133 (jI 919317 0x4448b022cd21587c8b3974c7d3224018242dc6a05dbfd68d0a7e1f36a5699f100638504171b2) JDf)
 abbrev JDv:=(mAD 0x14494e1d62c8bc2ce2cc7ccbacd9819d81ff29b3897e108188f29599f101bbe)
 abbrev JDw:=(jI 394635 0x1c6834ff48b336dfe764652a7819)
@@ -348,7 +348,7 @@ abbrev JD0:=(jI 669329 0x4210053a09413f1d0944a1cb980fff1d3d571d045cb45f9f)
 abbrev JD1:=(WS 12 6 0x8eec4cce9c2c842888)
 abbrev JD2:=(jI 657169 0x1932df2c2865884dc7886ac1d47882948c57cff319be54c5b83abe)
 abbrev JD3:=(jI 395027 0x1304484a22a5a1f0ea3e8485f7fc130149d11e91a551da2438)
-abbrev JD4:=(mCD (_x2 WI 170 0x1ce57fbeb3e8e5ec93 51 0xc0010000000b))
+abbrev JD4:=(mCD (kS WI 170 0x1ce57fbeb3e8e5ec93 51 0xc0010000000b))
 abbrev WB:=(mAD 0x1448c08cd2961c8b40dacfc7813e89c97aff095505af7b0321149f081b8b8b2)
 abbrev Wl:=(jI 395029 0x449024d25848f0341f8a47f46c9b603ff8725505b5c9fa54a1e2fb2)
 abbrev JD7:=(WD 133 WB Wl)
@@ -359,58 +359,58 @@ abbrev JEB:=(mB7 _hf)
 abbrev JEC:=(jI 669460 WL)
 abbrev JED:=(jI 395027 0x480210a4ab6b1e46a274590a97aff61c1b7381e62533a0dbe)
 abbrev JEE:=(WD 25 (WD 75 (WD 133 (jI 1205782 0x1364e60730aa1a8a3f45b86b78a67845fe70ab89b7d130fae5d1f5effb25690b47877fc835673b438300183fe) Wl) (WD 133 (jI 796436 WM) JD8)) (mAY WN))
-abbrev JEF:=(jI 1746455 (_x2 _ha 245 0x4cf0c2252bb4297a2217ef84eea9b61a2aa27 112 0x6ca84219b))
+abbrev JEF:=(jI 1746455 (kS _ha 245 0x4cf0c2252bb4297a2217ef84eea9b61a2aa27 112 0x6ca84219b))
 abbrev WE:=(jI 657168 0x1932df2c2865884dc7888d47882948c57cff319be54815c7abe)
 abbrev JEH:=(WD 122 (jI 657169 0x9311108da02da2e07d9e9982ff1132054e538141329161f8815be) (WD 136 (mCC 0x14268e422a368c2ef8b3c7b3664c4b2fdff46e0293ca4051932e44f9f8e057be) (WD 137 WC (WD 133 (jI 1210132 0x11c25780af1a9a7ccf85e7e2cfe14384c8e44b02cb1b882abcbdff971b4df3afe4ed88a1e7e7f030fbe) Jc))))
 abbrev JEI:=(jI 1066773 0x1948f8a28515bc4c448c140da3a88ecdb8ad85ff32935085a19d3476f8188931e91379df03bb85338)
-abbrev JEJ:=(jI 530196 (_x0 WK 14 0x6b8580b38d))
-abbrev JEK:=(mB7 (_x0 _hf 14 0x680e1c99b0a1d))
-abbrev JEL:=(jI 669460 (_x0 WL 25 0x369d353164163453))
+abbrev JEJ:=(jI 530196 (iY WK 14 0x6b8580b38d))
+abbrev JEK:=(mB7 (iY _hf 14 0x680e1c99b0a1d))
+abbrev JEL:=(jI 669460 (iY WL 25 0x369d353164163453))
 abbrev WF:=(jI 804241 0xd597b240ffea211d4c31c94c0a32b2f7fd6f5852ab029e6cc5fc)
 abbrev JEN:=(jI 395026 0x120084292adac79434590a97aff61c1b73818415894ddbe)
 abbrev JEO:=(WD 79 WF (WD 133 (jI 919317 0x5048d0234f8002f92aadbbd8ff028c4a10ae97eff0c6f7cec8400877c177897c0c0314e069be) JEN))
 abbrev WG:=(WD 117 Wm (WD 31 JB (WD 31 (jI 788243 0xd4cebe5c28716f0a289bc8843eb1e281081964635f3fcd3bde14c0ae96f435be) Wx)))
-abbrev JEQ:=(jI 919317 (_x2 _hb 180 0x43123e616214ea490d 57 0xf4035))
-abbrev JER:=(jI 669204 (_x2 WJ 161 0x8707bb6f54d 45 0x298f21d))
+abbrev JEQ:=(jI 919317 (kS _hb 180 0x43123e616214ea490d 57 0xf4035))
+abbrev JER:=(jI 669204 (kS WJ 161 0x8707bb6f54d 45 0x298f21d))
 abbrev JES:=(jI 804624 0x304391bb832569c2895880d84c98cff663e074e05d85ae3cc6ddd4)
 abbrev JET:=(mB8 0x41b255caaf1503426b12129e457633fd53bc7aa24b0b82be15050ef32)
 abbrev JEU:=(jI 395025 0x4490263a1e00eb7c78434ca5dbff8726fce87bc1e2eb2)
 abbrev JEV:=(mB7 0x2bb573d70570d708bfa0d26253d3cdaffbc0c72a4965be2a1477b2)
-abbrev JEW:=(jI 530196 (_x2 WK 90 0x5ac5a783952db07b 14 0x138c38d))
+abbrev JEW:=(jI 530196 (kS WK 90 0x5ac5a783952db07b 14 0x138c38d))
 abbrev JEX:=(mB8 0x184e038d214b977c4ae1cfee109a24f02baf9fef87dcd72b82de0d76efbe)
-abbrev JEY:=(jI 669460 (_x0 WL 25 0x2a74d63453))
+abbrev JEY:=(jI 669460 (iY WL 25 0x2a74d63453))
 abbrev JEZ:=(WD 140 (WD 133 (jI 1480084 0x3744498093444e5c385eb899705f3c59402cf98c204b55517bfad19892093f547104d7dd80dde287055af9) (jI 665107 0x31381cd28316b92692786bfc4af867af7fd715f1f089ff12beef8b85bf2)) (WD 133 WB JDg))
 abbrev JEa:=(jI 1070616 0x712702734f58e33cfe0b1c15825ff7131f0fe3cc653ffc39cabc2fc137fa79e8f24ee59ac35875aff8bd32)
-abbrev JEb:=(mAY (_x2 _hd 205 0x6a618242ef0b 73 0x3d003d))
-abbrev JEc:=(jI 669203 (_x2 WJ 161 0x8928dbac8b8069b6f54d 24 0x531e430fe4d5))
+abbrev JEb:=(mAY (kS _hd 205 0x6a618242ef0b 73 0x3d003d))
+abbrev JEc:=(jI 669203 (kS WJ 161 0x8928dbac8b8069b6f54d 24 0x531e430fe4d5))
 abbrev JEd:=(jI 661265 0x162e3c065cb84c7053126b0ffe539c7a224b0b052c181c762b2)
 abbrev JEe:=(jI 1312278 0x6bcc990c6db75f12d7a343860b047fdc23fba14363c1a9cea60bf9ae9a642cca17ff1b457541a1e5551f1ac1d7c506b8)
 abbrev JEf:=(jI 1340951 0x4dc926ee23d8b69b57e1fb047fe3857e26518a654e70ecc8aff5e3f9376cf058f617ff661598144f0e7064cfbd02f7fe)
 abbrev WH:=(mAV 0x162470239a5161246d02b83c62aa3ff6ecb09fe195502d39c71f19554f8a06f16db2)
-abbrev JEh:=(WD 25 (WD 75 (WD 133 WH Wl) (WD 133 (jI 796436 (_x0 WM 25 0xd642c005409a4f)) JEJ)) (mAY (_x0 WN 45 0x1d69ffcac0a4f)))
-abbrev JEi:=(jI 1611286 (_x2 _h4 222 0x185de9d4aeb782f7c7eebd2e3a5876c50b 90 0x1bd408e8e93e83))
+abbrev JEh:=(WD 25 (WD 75 (WD 133 WH Wl) (WD 133 (jI 796436 (iY WM 25 0xd642c005409a4f)) JEJ)) (mAY (iY WN 45 0x1d69ffcac0a4f)))
+abbrev JEi:=(jI 1611286 (kS _h4 222 0x185de9d4aeb782f7c7eebd2e3a5876c50b 90 0x1bd408e8e93e83))
 abbrev JEj:=(jI 657170 0x1448c08e3ac8bc1940ceafd8c409818584ff09bfced98885fbf101bbe)
 abbrev JEk:=(WD 79 WF (WD 133 JEj JEN))
 abbrev JEl:=(WD 133 (jI 1205781 0x2e24f0279e6d45e47f0a9f845febf3c8f540039a7801a42bf7f1c20ff23cf1c2ee3ebf7cb025f8a038) Wj)
 abbrev JEm:=(jI 669460 0x509a39c89712b917c2cf1587cecf01f303ff46f82bf9480c63e8ab1f4037be)
 abbrev JEn:=(WD 122 (mCK 0x2e4c72233892f914783d00cd62dc3d3e1e61a22d4faffff713382bd7c9e1d1e94fe7d602bf0a238) (WD 136 JCP (WD 137 (mAD 0x10394f091384887880c41ac0ca2b87d19cffd812875131052e772571f2819be) JCQ)))
-abbrev JEo:=(WD 25 (WD 75 (WD 133 WH Wl) (WD 133 (jI 796436 (_x0 WM 25 0x990b409a4f)) JEW)) (mAY (_x0 WN 45 0x269eacac0a4f)))
+abbrev JEo:=(WD 25 (WD 75 (WD 133 WH Wl) (WD 133 (jI 796436 (iY WM 25 0x990b409a4f)) JEW)) (mAY (iY WN 45 0x269eacac0a4f)))
 abbrev JEp:=(WD 139 JBn (WD 59 Wc (WD 59 Wa (WD 59 (jI 534155 0x35d846fd65fbf58c374441560c66039f) Wd))))
 abbrev JEq:=(WD 117 (WD 137 Wh Wt) (jI 530066 _hj))
 abbrev JEr:=(WD 108 (WD 63 (WD 139 Wu (WD 59 Wc (WD 59 Wa (WD 59 (jI 534155 0x35d846fd65fbf58c374440d61c66039f) Wd)))) (WD 63 WA (WD 139 (WD 59 Wc (WD 59 Wa (WD 59 (mAy 0xe69bb2165fbff187732147565417099c) Wd))) (WD 59 Wc (WD 59 Wa (WD 59 (jI 534157 0xf9fac3782f2f1fac60bedf4440f61c66039f) Wd)))))) (WD 108 W6 (WD 63 (WD 58 (WD 59 Wc (WD 59 Wa (WD 59 (WD 25 (jI 939672 0x131316fc432c834322c3bb80ee11438023b88815709165f3f98c772900e68ee122438301676809dd9) (jI 665234 0x625599705d90b2e0e945c454be7f9781ea290602e805ba58519)) Wd))) (WD 105 JN (WD 105 (jI 669330 0x50311c45053c54900bc643f25d8227188a0c04a42876111c) (jI 669329 0x140c4511414f1524865bf25d8227188a0c04a42876111c)))) (WD 63 WA (WD 59 Wc (WD 59 Wa (WD 59 Ww Wd)))))))
-abbrev JEs:=(WD 117 (WD 137 Wh Wt) (jI 530066 (_x0 _hj 64 0x1)))
+abbrev JEs:=(WD 117 (WD 137 Wh Wt) (jI 530066 (iY _hj 64 0x1)))
 abbrev JEt:=(WD 143 (jI 526220 0x841002a49c105514a0944c970fee28613c1) (jI 395147 0x200014a7c8520883f2e1fc8a109c1))
 abbrev JEu:=(WD 105 JF (WD 105 (jI 665231 0x184c067107023feb85b8eb84b8c023cbdff9a3675e45dc) (jI 665234 0x42201200b2c38123f2c380c040258458a0145f7fada2675e445c)))
 abbrev JEv:=(jI 939406 0x510a015c1150e103f109bd911662fbf2b4d027ffcc63bc1c)
 abbrev JEw:=(jI 530316 0x209008c83480b1b01387d97bff4f49479f)
 abbrev JEx:=(jI 534412 0x822008cc1b202c13c52c4ccbdff53e1479f)
 abbrev JEy:=(jI 1070738 0x78478079028b1022fe4718be1dc0dc0c0097c22f8a507317bfe2ed7939de411c)
-end Ve578a0421
-open Ve578a0421
+end fNi
+open fNi
 set_option maxRecDepth 19000
-private def bKC:=tree85 WD (fun i=>[JA,JB,JC,JD,JE,JF,JI,JJ,JK,JL,JM,JN,JO,JP,JR,JS,JT,JU,JV,JW,JX,JY,JZ,Ja,Jb,Jd,Jf,Jg,Ji,Jj,Jl,Jm,Jn,Jo,Jp,Jr,Js,Jw,Jx,Jy,Jz,J0,J1,J3,J4,J5,J9,JAA,JAB,JAC,JAG,Jq,WP,JAH,JAL,JAM,JAP,JAQ,JAR,JAS,JAT,JAU,WU,Wi,JAW,JAY,WW,JAa,JAb,J8,We,JAc,JAd,JAe,JAf,WR,JAg,JAh,JAi,Wb,JAj,Wp,Wc,Wa,WX,JAo,JAp,JAq,Wq,JAs,JAu,W0,JAx,Wr,JAz,JA0,JA1,JA2,JA3,JA4,JA5,WQ,JA6,JA7,JA8,JA9,JBA,JBG,JBK,JBL,JBM,Wf,JBN,JBO,JBP,JBQ,Wg,JBR,W3,W4,Ws,JBV,W5,JBX,Wt,JBa,JBb,Wv,JBd,W6,JBi,JBj,JBk,JBm,JBn,JBo,JBp,JQ,JBq,JBr,JBs,JBt,JBv,JBw,Wx,JBy,JBz,W1,JB1,JB2,Ju,Jh,JB3,JB4,JB5,JB6,JB7,JB8,JB9,JCA,JCB,JCC,JCD,JCE,JCF,JCG,JCH,JCI,JCJ,JCK,JCL,JCM,JCN,JCO,JCP,JCQ,JCR,JCS,JCT,JCU,JCV,JCX,JCY,WA,W9,JCa,WY,JCb,Wd,Wh,Ww,JCd,JCe,JCf,JCg,JCh,JCi,JCj,JCk,JCl,JCn,JCm,JCo,JCp,WZ,JBu,JCq,Wk,JCs,JCt,JCu,JCv,JCw,JG,JH,JCx,JCy,JCz,JC0,JC1,JC2,JC3,JC4,JC7,JC9,JDA,JDB,JDC,JDD,JDE,JDF,JDG,JDH,Wz,JDI,JDJ,JDK,Wm,JDP,JDQ,JDM,JDR,JDS,JDT,JDU,JDV,JDW,JDX,JDY,JDZ,JDb,JDc,JDd,JDe,JC5,JDf,JDg,JDh,JDi,JDj,JDk,JDl,JDm,JDn,JDo,JDp,JDq,JDr,JDt,JDu,JDv,JDs,JDw,JDy,JDx,JDz,JD0,JD1,JD2,JD3,JD4,JD7,WB,JD8,JD9,JEA,JEB,JEC,JED,JEE,JEF,WE,JEH,JEI,JEJ,J7,JEK,JEL,JEO,WF,WG,JEQ,JER,JES,JET,JEU,JEV,JEW,JEX,JEY,JEZ,JEa,JEb,JEc,JEd,JEe,JEf,JEh,JEi,JEk,JEl,JEm,JEn,JEj,Wj,JEo,WH,JEp,JEq,JEr,JEs,Wu,W7,W8,JEt,JEu,JEv,JEw,JEx,JEy].getD i JA) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(mAF),(mCT),(mAH),(mS),(mCJ),(mAB),(mA2),(mA9),(mBS),(mAT),(mAy),(mAW),(mCA),(mCE),(mAV),(mA),(mAp),(WS 13 5),(mA4),(mBz),(mA6),(mCF),(mBy),(mQ),(mBv),(mA8),(mA7),(mCI),(mF),(mCK),(mAD),(mCC),(mCP),(mA1)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 8 9 6
+private def SX:=IZ WD (fun i=>[JA,JB,JC,JD,JE,JF,JI,JJ,JK,JL,JM,JN,JO,JP,JR,JS,JT,JU,JV,JW,JX,JY,JZ,Ja,Jb,Jd,Jf,Jg,Ji,Jj,Jl,Jm,Jn,Jo,Jp,Jr,Js,Jw,Jx,Jy,Jz,J0,J1,J3,J4,J5,J9,JAA,JAB,JAC,JAG,Jq,WP,JAH,JAL,JAM,JAP,JAQ,JAR,JAS,JAT,JAU,WU,Wi,JAW,JAY,WW,JAa,JAb,J8,We,JAc,JAd,JAe,JAf,WR,JAg,JAh,JAi,Wb,JAj,Wp,Wc,Wa,WX,JAo,JAp,JAq,Wq,JAs,JAu,W0,JAx,Wr,JAz,JA0,JA1,JA2,JA3,JA4,JA5,WQ,JA6,JA7,JA8,JA9,JBA,JBG,JBK,JBL,JBM,Wf,JBN,JBO,JBP,JBQ,Wg,JBR,W3,W4,Ws,JBV,W5,JBX,Wt,JBa,JBb,Wv,JBd,W6,JBi,JBj,JBk,JBm,JBn,JBo,JBp,JQ,JBq,JBr,JBs,JBt,JBv,JBw,Wx,JBy,JBz,W1,JB1,JB2,Ju,Jh,JB3,JB4,JB5,JB6,JB7,JB8,JB9,JCA,JCB,JCC,JCD,JCE,JCF,JCG,JCH,JCI,JCJ,JCK,JCL,JCM,JCN,JCO,JCP,JCQ,JCR,JCS,JCT,JCU,JCV,JCX,JCY,WA,W9,JCa,WY,JCb,Wd,Wh,Ww,JCd,JCe,JCf,JCg,JCh,JCi,JCj,JCk,JCl,JCn,JCm,JCo,JCp,WZ,JBu,JCq,Wk,JCs,JCt,JCu,JCv,JCw,JG,JH,JCx,JCy,JCz,JC0,JC1,JC2,JC3,JC4,JC7,JC9,JDA,JDB,JDC,JDD,JDE,JDF,JDG,JDH,Wz,JDI,JDJ,JDK,Wm,JDP,JDQ,JDM,JDR,JDS,JDT,JDU,JDV,JDW,JDX,JDY,JDZ,JDb,JDc,JDd,JDe,JC5,JDf,JDg,JDh,JDi,JDj,JDk,JDl,JDm,JDn,JDo,JDp,JDq,JDr,JDt,JDu,JDv,JDs,JDw,JDy,JDx,JDz,JD0,JD1,JD2,JD3,JD4,JD7,WB,JD8,JD9,JEA,JEB,JEC,JED,JEE,JEF,WE,JEH,JEI,JEJ,J7,JEK,JEL,JEO,WF,WG,JEQ,JER,JES,JET,JEU,JEV,JEW,JEX,JEY,JEZ,JEa,JEb,JEc,JEd,JEe,JEf,JEh,JEi,JEk,JEl,JEm,JEn,JEj,Wj,JEo,WH,JEp,JEq,JEr,JEs,Wu,W7,W8,JEt,JEu,JEv,JEw,JEx,JEy].getD i JA) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(mAF),(mCT),(mAH),(mS),(mCJ),(mAB),(mA2),(mA9),(mBS),(mAT),(mAy),(mAW),(mCA),(mCE),(mAV),(mA),(mAp),(WS 13 5),(mA4),(mBz),(mA6),(mCF),(mBy),(mQ),(mBv),(mA8),(mA7),(mCI),(mF),(mCK),(mAD),(mCC),(mCP),(mA1)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 8 9 6
 set_option maxHeartbeats 280000000 in
-private theorem uDxf{k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC mc Pay deepRem:ℤ}
+private lemma m0h{k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC mc Pay deepRem:ℤ}
  (M:0<=i)
  (j4:0<=b)
  (U:0 <=-i+e)
@@ -435,15 +435,15 @@ private theorem uDxf{k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁
  (a1:0<=zd)
  (n:0<=yy)
  (x:0 <=-d+P)
- (rowX63:0<=d+P)
+ (wT:0<=d+P)
  (c5:0<=i+R-g+P\/0<=2+2*a-2*o+2*i+4*R-m-2*y+4*P)
  (p:0<=k+3*i+T)
  (L:0<=1+4*T+π₀)
- (d6:bZLr a i m π₀ e)
+ (d6:cDX a i m π₀ e)
  (a3:0 <=-2*l+4*i+3*m)
  (b8:0<=2*a+2*i+4*R+m)
- (c:bZOa s R zd T g₁)
- (b4:bZJW a d o R g g₁ i e m)
+ (c:dSD s R zd T g₁)
+ (b4:cDS a d o R g g₁ i e m)
  (A:0 <=-g\/0<=a+2*d-i+e-m+4*g₁)
  (c7:0 <=-k+2*a+4*R-4*H+2*xr)
  (b7:0<=k-2*a-4*R+4*H-2*xr)
@@ -452,221 +452,221 @@ private theorem uDxf{k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁
  (a8:0 <=-a+o-2*R+T+2*g-uu)
  (c8:0<=a-o-yy+R-g+zz)
  (r:0 <=-a+o+yy-R+g-zz)
- (n3:bZPs xr yr)
- (C:bZPt yr uu zz)
+ (n3:cEg xr yr)
+ (C:cEh yr uu zz)
  (F:0<=6*k-4*l-2*s+a+11*d-4*o-z+28*i-6*b+3*P)
  (s4:0<=rA)
  (d7:0<=1-rA)
  (h1:0<=rB)
  (e0:0<=1-rB)
- (f4:bZN3 uu rB)
- (j8:bZIO g)
- (n9:bZIO H)
- (q9:bZIO rA)
- (f6:bZNQ k i)
- (r8:bZLl d R T xr uu P)
- (g8:bZKd k o i R)
- (k0:bZIe k o yy R g rA)
- (j2:bZOv k xr uu)
- (j6:bZJ8 k a g₁ rB)
- (n6:bZLs k d xr rB)
- (ubc:bZHH a e i m k z)
- (ubT:0<=1-i)
- (ucX:bZPD e g y)
- (ubk:bZMB e g₁ o d)
- (ubg:bZMC e g₁ o d)
- (uhH:bZJE yr)
- (ucA:bZJE s)
- (udO:bZNR a z)
- (ubZ:0<=P-d-2*g\/0<=P-d-2*g₁)
- (ub0:bZMD R T)
- (udU:bZJ9 R g₁)
- (ufF:bZKv yy g g₁ rA)
- (uzC:bZLv k xr rB)
- (uj7:bZLz d zz P)
- (uv3:bZKn yy g g₁ rA)
- (u2h:bZMS xr P rB)
- (pluseq67b19:bZPS P d)
- (plusextra7213:bZME g₁)
- (uce:bZNB a z)
- (ubb:bZNC a z)
- (pluspolar62:bZIC o g m i a R)
- (plusred:bZQG g yy)
- (new73q0:0<=i)
- (new73q1:0<=e-i)
- (new73q2:0<=1-e)
- (new73q3:0<=a-z)
- (new73q4:0<=z)
- (new73q5:0<=1-z)
- (new73q6:0<=m)
- (new73q7:0<=2*o+4*g-m)
- (new73q8:0<=k+2*i-m)
- (new73q9:0<=k+2*i-2*mc)
- (new73q10:0<=2*mc-m)
- (new73q12:0<=o-2*d)
- (new73q13:0<=1+2*d-o)
- (new73q14:0<=2*o+1-a+i)
- (new73q15:0<=2*o+y-a+i)
- (new73q16:0<=π₀-4*m-4*i+e)
- (new73q18:0<=s)
- (new73q19:0<=k+3*i+T)
- (new73q20:0<=1+4*T+π₀)
- (new73q21:0<=1-e+4*R+π₀)
- (new73q24:0<=y)
- (new73q25:0<=1-y)
- (new73q27:0<=2*a+2*i+4*R+m)
- (new73q29:bZQF s π₀)
- (new73q30:bZLt s π₀ zd o d T)
- (new73q32:0<=zd)
- (new73q33:0<=g₁)
- (new73q36:bZLu e i o d a m y)
- (new73q37:0<=a+e-i-m\/0<=m-a-e+i-2)
- (new73q38:0<=H)
- (new73q39:0<=1-H-i)
- (new73q40:0<=e-H)
- (new73q41:bZKG xr k H a R)
- (new73q42:bZKY uu o g T a R)
- (new73q43:bZI4 yr o g l a R)
- (new73q44:bZMZ zz o g yy a R)
- (new73q45:bZQW xr yr)
- (new73q46:bZPC yr xr)
- (new73q50:bZNF uu zz yr)
- (new73q52:bZMO e g y)
- (new73q53:0<=yy)
- (new73q55:bZLy i l m o g)
- (new73q56:bZQY m i l)
- (new73q57:0<=b)
- (new73q58:0<=i-b)
- (new73q61:0<=P-d)
- (new73q62:0<=P+d)
- (pd1:0<=deepRem)
- (pd2:0<=32-deepRem)
- (pd3:0<=Pay-R+T+deepRem)
- (pd4:0<=R-T-deepRem-Pay)
- (pd100:0<=Pay-(0)\/0<=(-32)-R+T)
- (pd164:0<=Pay-(64)\/0<=(32)-R+T)
- (pd228:0<=Pay-(128)\/0<=(96)-R+T)
- (bad62:3*k-4*s+3*a+3*d-3*z+14*i+3*P+2*T+1*Pay<0)
- (extra174:0<=(0)-(deepRem)\/0<=(deepRem)-(32))
- (extra175:0<=(0)-(g₁)\/0<=(g₁)-(16))
- (extra176:bZLA d)
- (extra177:0<=(-1)-(m+T)\/0<=(m+T)-(0))
- (extra178:0<=(-2)-(P+d+2*R)\/0<=(P+d+2*R)-(0))
- (extra183:bZIi e)
- (extra184:0<=(16)-(g₁)\/0<=(g₁)-(32))
- (extra185:0<=(-1)-(R)\/0<=(R)-(0)):False:=by
- exact ubP.sumFalse
+ (f4:cD7 uu rB)
+ (j8:a62 g)
+ (n9:a62 H)
+ (q9:a62 rA)
+ (f6:cEa k i)
+ (r8:dSt d R T xr uu P)
+ (g8:cDW k o i R)
+ (k0:cDP k o yy R g rA)
+ (j2:dSG k xr uu)
+ (j6:cDQ k a g₁ rB)
+ (n6:cDY k d xr rB)
+ (w7:cDM a e i m k z)
+ (w4:0<=1-i)
+ (xb:dSJ e g y)
+ (w9:cD0 e g₁ o d)
+ (w8:cD1 e g₁ o d)
+ (xg:bLs yr)
+ (xa:bLs s)
+ (xd:c5t a z)
+ (w5:0<=P-d-2*g\/0<=P-d-2*g₁)
+ (w3:cD2 R T)
+ (xe:cDR R g₁)
+ (xf:c5f yy g g₁ rA)
+ (xj:c5j k xr rB)
+ (xh:dSu d zz P)
+ (xi:c5e yy g g₁ rA)
+ (w2:dSw xr P rB)
+ (h:dSK P d)
+ (f:cD3 g₁)
+ (xc:c5q a z)
+ (w6:c5r a z)
+ (q:cDO o g m i a R)
+ (wS:cEj g yy)
+ (wI:0<=i)
+ (wJ:0<=e-i)
+ (wK:0<=1-e)
+ (wL:0<=a-z)
+ (wM:0<=z)
+ (wN:0<=1-z)
+ (wO:0<=m)
+ (wP:0<=2*o+4*g-m)
+ (wQ:0<=k+2*i-m)
+ (wR:0<=k+2*i-2*mc)
+ (O:0<=2*mc-m)
+ (S:0<=o-2*d)
+ (V:0<=1+2*d-o)
+ (wa:0<=2*o+1-a+i)
+ (wb:0<=2*o+y-a+i)
+ (wc:0<=π₀-4*m-4*i+e)
+ (wd:0<=s)
+ (we:0<=k+3*i+T)
+ (wf:0<=1+4*T+π₀)
+ (wg:0<=1-e+4*R+π₀)
+ (wh:0<=y)
+ (wi:0<=1-y)
+ (wj:0<=2*a+2*i+4*R+m)
+ (wk:c5K s π₀)
+ (wl:c5h s π₀ zd o d T)
+ (wm:0<=zd)
+ (wn:0<=g₁)
+ (wo:c5i e i o d a m y)
+ (wp:0<=a+e-i-m\/0<=m-a-e+i-2)
+ (wq:0<=H)
+ (wr:0<=1-H-i)
+ (ws:0<=e-H)
+ (wt:cDV xr k H a R)
+ (wu:cjU uu o g T a R)
+ (wv:cjO yr o g l a R)
+ (ww:cj3 zz o g yy a R)
+ (wx:c5N xr yr)
+ (wy:ckc yr xr)
+ (wz:bLz uu zz yr)
+ (wA:cj1 e g y)
+ (wB:0<=yy)
+ (wC:cjZ i l m o g)
+ (wD:bLC m i l)
+ (wE:0<=b)
+ (wF:0<=i-b)
+ (wG:0<=P-d)
+ (wH:0<=P+d)
+ (wY:0<=deepRem)
+ (wZ:0<=32-deepRem)
+ (w0:0<=Pay-R+T+deepRem)
+ (w1:0<=R-T-deepRem-Pay)
+ (wV:0<=Pay-(0)\/0<=(-32)-R+T)
+ (wW:0<=Pay-(64)\/0<=(32)-R+T)
+ (wX:0<=Pay-(128)\/0<=(96)-R+T)
+ (wU:3*k-4*s+3*a+3*d-3*z+14*i+3*P+2*T+1*Pay<0)
+ (t:0<=(0)-(deepRem)\/0<=(deepRem)-(32))
+ (u:0<=(0)-(g₁)\/0<=(g₁)-(16))
+ (B:b6R d)
+ (D:0<=(-1)-(m+T)\/0<=(m+T)-(0))
+ (E:0<=(-2)-(P+d+2*R)\/0<=(P+d+2*R)-(0))
+ (G:bvZ e)
+ (I:0<=(16)-(g₁)\/0<=(g₁)-(32))
+ (K:0<=(-1)-(R)\/0<=(R)-(0)):False:=by
+ exact CV.Ci
   (.branch 16 (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf k) (.leaf l)) (.branch 3 (.leaf s) (.leaf a))) (.branch 6 (.branch 5 (.leaf d) (.leaf o)) (.branch 7 (.leaf z) (.leaf i)))) (.branch 12 (.branch 10 (.branch 9 (.leaf b) (.leaf yy)) (.branch 11 (.leaf R) (.leaf H))) (.branch 14 (.branch 13 (.leaf T) (.leaf v)) (.branch 15 (.leaf g) (.leaf e))))) (.branch 24 (.branch 20 (.branch 18 (.branch 17 (.leaf m) (.leaf π₀)) (.branch 19 (.leaf xr) (.leaf yr))) (.branch 22 (.branch 21 (.leaf uu) (.leaf zz)) (.branch 23 (.leaf y) (.leaf g₁)))) (.branch 28 (.branch 26 (.branch 25 (.leaf zd) (.leaf P)) (.branch 27 (.leaf rA) (.leaf rB))) (.branch 30 (.branch 29 (.leaf rC) (.leaf mc)) (.branch 31 (.leaf Pay) (.leaf deepRem))))))
   jHA
-  (WD 132 (WD 55 (WD 64 (WD 56 (WD 54 (WD 58 (WD 57 (bKC 0x353c1e03e1f0cdcf2e38ea07d378230c8c6005e2fc0c035e32f2f9f98b8fbc719c14759cf806234a08a072dd97a3a0273284233926218ce000061b8d65f3f12f77f1882d58df00806950f80e01518880023e1f176fd96947114290848c9cb52325093802047a33b2f9f972e7e28c1f61cf18a0245796f807034a89c075db5e5a51c450a42123272d4852c34a12700408f46765f3f2e5cfc5182bc39e314048af2df00e06961440e01476e72b04de717b9d86cf499ad16707daaf618801c0dbc02812403403b6910005a038cfa4ad2233a5a1380e018722e8165f3f12d0a7102330fc9d641c00806940ec0f9f496a44674b42701c030e85e02cbe7e25a152204661f93ac8380100d281d81c048f87c3d03bd415ea515bf54b9517d85bd4091ce075e16390d7d8723cc05fc245405d7f303fee02e7db28a5bb11cf148f3023c0001805f40ae055eb3e3985de81938611386a23cea972a2fb0b7a81239c0ebc2c721afb00f58623cc05fc245405d7f303f95725cfb6514b76239e291e60478000300be815c0abd67c79078053422000e055f1024f91861f35a9d647141ec1255b5c646bf1994c6b47a97d7cf8c1ffd3ef07dd1646310b243478082a0b8b4078031e94c1374e688a4718e013d08905b8effaa65dac5f388043e47eb702e20f89b05605bc1a7014739414c0e23) (bKC 0x431812c98680e26b17be859e0b7e14cbd29d1d024445c6d405084008cbe7c9ec86e9a148afa6fe487003816544b038a6004157d8880ac658802c5eff4da6ee42e68e04e37012d01c6827fd65cc4782af8a46c2e9825d64006992405e08cbe7cdd95bdc0babb31a27cadccae00602cb89c07b4137c102c16688982af8721f09f4bb4580d136d2020af2f9f5bb53b7e0e2a7e61e23e53f359c00e05971500e024c9384a1041eeb800afc343c4f9561d254002053135cbe7c60e3d573c9f61ca03c44f061e018092e2681ca4d2690357a0311c50e854083e42a02f02f067f461460e52f12f191919e8befcba51c2babce8c51cc445037e14663ecae0061acd8b007970da6134c07fe3f307e059f20384d8e0296ab8e112fd0af078e30bfb5926c7825ddac8f5909b1e65600211696e1ac8ca17635dc01895981bc0e0b5a4d206af4062381465114107c22282e0b833fc43101d5715c61344e52fbf5a6302f6e788a6640883f86267b0bc00a059b14c0e25c36984d301ff8fcc1f8167c80e136380a5aae3844bf42bc1e38c2fed649b1e09776b23d642dd8cac00422d2dc3591942ec6bb80312b303781c1681d3e1f0d088002d01c29f6613433d2d88706060920242b97cfe6c8ce1fc178fb05eb8e0040b4a07607052024d4961f0f8128c097e58f4f31d06ab7e012811ca0529c039089b83df809bb0d3cc31e002301308171d19becbe7f817094e54a790df02722b376f80b4b4c0de0700a0852cd01c0c1813ffd005ff2f861d10ee09dc01d90a3e8f402d661ba7246d83d003bc34200b317cfe0dbba390c6a778a5f042e1c4fdee8e00b4acc0da075ec137e4010582ffee19224e0ce4b47420b0bc70a4f245f2480f62f9f2f7b2e3c90ea13e5dc15c29c01f77377c01465971840e02410981a0381f0f9f50b0a558b08a704be5ac526c2538c8d016e023cbe7ff374485f097e0c9c42984b0aa74260a8704e178f30b7f1148c18517403023c44ab9df900aa18bc232949303465f3e79ec7a049f45c51787072182860e0ab8893e00a02cb0c40700b06f29ac3446f04dc804098caa90abc107194cbe7e82d9d486e13783be21b90de99fb80200d262601c0481d4134070d2691a0ec0663a0b7cae96a65b2c24160445900de061603690f107c3a45efc7406bbc4097a51ad973516980d484f00069c05a4e505d03b2c2f331f93e164fa02227341d80cc5511795b2167055f3a320601a2842ed88d856e22ce0a62f7f8adb6024ff70a070ad2259c46c1b60a1f76ce0093acb8bc0763e56663f27c289d71c04c3e054b1c1bf704fdcfc026001c192f08987832fc00f72a8cc172706f7c1a7ee071f17cff5f9ba389263815d9c04bfc18ef4300e04f3810066523f7006ada60790381101a5b)) (bKC 0x4b34070396a8f3492250c3fd3e150913cb83427cb2250cbd069a704470e8b306720be7835180b1dd7cfee5b7519cc8a5613e5d3e0cb706d3fcd46700314c303b81c8904df0402840c3e1f109c89f0a7d27345082a50b64975008c6080bbcbe7d13b3af24aa9f943e10f853f93f70048165c6003809911e5155a350e11c3eda7fa850eec004070c0900e07)) (WD 104 JC (WD 68 JR (WD 41 (WD 28 (jI 1345173 0x371358dcb4064ec02423b81770106149c0a282891b3a120f836806ed97cfcdcd992347e58b8eef1896dc) (WD 33 JS (WD 67 (WD 31 JB (WD 31 JT (WD 59 (jI 1209239 0x2f027f0580815feeb3c83803f980d3bee9046fa23f0f8b925fbaf03ff37847c03f80d0f07602bd78afea600e7) (WD 59 (jI 1479576 0x2320b5d76b1f671a0ab5630c641f2daed919ee7c276d2af980f1903ff8be1a6d2a9cb454e502e806f38803f8c8c67a8c80e7) (WD 59 (bKC 0x3d1e9e8723a228a812456a71389a4d0a92a04914a284a81244e899301f04a9502487503a9a4d1f0f88a2a049122744624046900d454092214449a8a8124428810fa1e42c950248750e28c3a228369a8a8124348650c27c3e1502485d0b21542884d2a04908a51) (bKC 0x391e8f48c3a3d0c0a088150248d51a23340e851192f42a04918a144609a8a81245e950248b97a2305a950248b10a225)))))) (WD 122 JX (WD 42 (WD 57 (bKC 0x3e1f0d4741e2763b0ed1d2394708dd1b20d) (bKC 0x3d1e8c07488448a090125a7c3e442243e1f4289e9d8ec762724d4748e52320149892d1ba3e1f1aa21122524047e8ca211224a4047ec4224484808fd2320140e84d301a87c3e884488e9011fa464029d08aa6934763b1d8888451d239465108910d2023e1f0fd212016211220a4047c3e1fa3e4028f503a5f)) JV))))) (WD 28 Wp (WD 33 JS (WD 67 (WD 31 JB (WD 31 (jI 2016154 0x13b482ee5a3e0afcdf827d270c893eb8168007eb4608e16e6fc226ecba78ba789841cf9b14d0f2b46877865f393b483fe83161616d27d7807e5a209be02fe26ed2d180e7) (WD 59 Wc (WD 59 Wa (WD 59 (bKC 0x3d1e9e8723a228a854456a71389a4d0a92a15114a284a85444e899301f04a950a887503a9a4d1f0f88a2a151122744624046900d4542a2214449a8a8544428810fa1e42c950a88750e28c3a228369a8a8544348650c27c3e150a885d0b2154d02d78ac0c9cc3001fa4166e2c6bcbb4673d288bdfd004f39835ec30a14e78c2c820057e85ae92039c0414e60590384d2a15108a51) (bKC 0x391e8f48c3a3d0c0a088150a88d51a23340ebd281614db17a60961260794c4459a01588a6c5f7ff424b0ea87c05c212c313280c201800c25a4817aef80a3b4a8b607192f42a15118a2cd5100264695c6185f38b881744fa61fce319e0ee12f0b18befe5992eb3f9c286c2ec23760e00092ca58367be024cd303081c609a8a85445e950a88b97a2305a950a88b1860b2c640950cb1a9863829f31779033980160464ec34f9884a879a18107b307fc3026736bc08064a849cf11eba0a18c02c404f85592a0c31df018a6991e80e25)))))) (WD 122 (jI 1603225 0x329d0d234056b03148e60abe4038098b03110d20a60a49f00a761701c1182fdf9912af944ca32058134157cc7e200b026b47c74c10c9c) (WD 42 (WD 57 (bKC 0x3e1f0d4741e2763b0ed2aa524708dd1b20d) (bKC 0x3d1e8c07488448a0a0ed188f8f02e008888c123822f09421dc02f8222f1f97c0b07a25c88a45056714760700239b47344e008234c8b20725a7c3e442243e1f4289e9d8ec762724d4a69492320149892d1ba3e1f1aa2112253787a74963e03b032fd4c57382c80162654c41d85850196123c603f85e0d387d7259088bc09fec76183b290c054828f2b164614417b802d2b343901c7e8ca211224a61fa46e10fe62978700630c7b00a4563f8bc7e3c1e193a7113027fc785cc0a2680262da08c86113201c8b342b81c7ec4224487873a53821fdb17705c00931b1dd02f0971f7178fd3c1387792e223813fd9618195300d32b2291070976404196645b038fd2320140e84d301a87c3e884488eb0fe935fbf025fcc578390342b0698fd03012c603eef07c323ec604ffd18a964e80905654ed1d106e0082acc8b0071fa464029d08aa6934763b1d8888452aa52465108910d30fd2375281c7cc52f0e00c618f60148ac7f178fc783c3274e22604ff8f13993401316d04643089900e459a15c0e3e1f0fd212016211220bc39d29c10fed8bb82e00498d8ee81784b8fb8bc7e9e09c3bc97111c09fecb140c8980699591488384bb2020cb322d81c7c3e1fa3e4028f503a5f)) WX))))))))) (WD 58 (WD 48 (bKC 0x391b1a0881c1f0f89e2ea37c0c6197fe7153d13b3c6894f741c3ef0e301a76cbf91aabe5bb8eee2939adf38d700200c242601c9820f9b39b0bbf4654f1194ef51c3ce1cedeff965ce83064da4c307c03094443f03bb9349a3b1d8ec444b8e404e4c9457c2f87c80d85a06f87978f5f0f3ec57f93e5f0bff0b6025e15c34bf00072389892072f48cb879ae3bc27c39e02b0a381201a3e03e1b7088f86af981fef18f8ebd1a3e2dca13ee015e11e19f27c1c012669817c0e4196e8238d1c74e26d3f0e88d0d600102d161201c4c826268516f0af0f280ac2c41af0fb87af878f62bfd6a671def0f705386fd800395c484703b60ee146a11e17c217c35870044f8f70e5f0dbe62bf2fe5f0b3d0ee09e18be980e0082b49892071e591b1f60b70187d078a3c747020c7280cbc08f1f5c32f120f853e833c5f7e1ed87811fd7f8e3c541e2476a9dc01485971880e5b404bb11488002524c190b495d2ca98321692e5623ae18719af40c7d7a0f0ad9029f008248c09c0e59504ee2c2d2690fee0e2045f31c32fdd77efe16df61f847f0efe547c68fa5065fb0bf87f9dff63f847ff1cff0b35a2e3860f8091a8b0bc071c090a451dc16f45930c207df0250258b8c01603be05fc1ab83570e4216a30bfa433be6de9de602e25a62e4d3bce008334c8c207240a354638a2f41840353e04881231736008c029f023f8386070c1a050b44617f4818a7cd8f4e96c04712ba16f49c79c014869819c0e05406a2000948c8564ae990aca09a4d2d8b04f200c55075c31c29d70230118bec140f009f824fc612e45e2f9fb66ac48ebc214e711f04eb8c23e901466961700e38197582ad1518620b4602c02c5ac0af817e03f82fe1e01444445f3f31a5a4bf0b2290c35f068c6b8c59c00e56991680fae3689c30859c02c02cb2c18c0bc07817830c244844be7e334449a8469460778338cb984380180d302881c0a80d1c220851d4ac15fffb6b895b980099ffbf7a2f82f9578b31c8f5709717f6d7e97430039e02009262401c1ead815febc643e12e1c584af0920086e04809d44a402901160290703f664ba810c00b80ae34ba62ce00a42ca8ae07e1d0815ffb8dfc14239f13b84d80bbc0d828a221e043c4878470e47e2817400203b1baa6b9c01275951480e4d) (bKC 0x1c22064403d1e8f87c1f0f8ec763b230cc88c217005d3815953c654e09bb22138753d0dde0ad009bcbefe2debcf1ee780d40eb013fc130e05f0d3fcf9c008f8a68c80a3b4c0d00723d05f017c08b86605fe3873b3b36624d803f4b136700be5afc9bc64217ee17822f30dc1ae3ff8198e4a570d9b609e03f88e11f925843580cf01aa3991e40e3c163c0f37d97893007e18399df00bebd278d80de2fbc7822f2de0b88702fe49785ed63c07f0e0fc8310b019e028e7303001cf058ed7ccf64e24c01f860d673c02faf49e300278bef1e08bc9f82e21c0a79fe09da5780fe1c1f906216033c051ce605f0399100a614bc98d3127a3d1f0f83e1f1d8ec76461993219510620ae00af10338fae30e20a8446621fae42503cee13165f7f0afdf5c7fdc0314162c0d0c12f45a4c1d0cfbcc083c5189901406981a80e6417c0a30501a8671bf03010004c1f0004068d0900e8c17841f003e884d7b45c18f0c6625302478b19f8d842fdf87bd6f0e2f7011c0887c01af8235f01fc341dcf27017e09301119901886981ac0f4f08df00df448b634f71ad604d16390d44a7b976bf195525fbf37bda078f4c703ee05dbe0444c1fe801c84d17831133de8e029fc221a84fb320312d323c81de0b1db79fd8f12c01f8802ddfe017ef4bc6a0bc5f79e08bc8785c47023e47787da4780fef87e42116033c0518e605c038f058f5f9bd8712c01f88053bbc02fde978a4078bef3c1179be1711c0ef25f85dbaf01fdf0fc8422c06780931cc0b607322014be97931a624807c3e0f87c763b1d948300c14be0f118d9e10a05f318e1c73847f02bcbef84117c8f2880951234306a9407f88172c4067c049525c58038a818060a5e0f38b1e20803f2d3100bff20e398302fbc1045e47ab0095246861aa501fc205c8b24406780931cc0b40760b1ede48fac4401f800fd91c05fb4712e83397de608bcce840d64c6047bb603f887901580cf010439714c0ec163d0c8ff488803f001db1f80bf68e2510572fbcc11796d0817c95c7b68c07f10f202b019e020872e2901cc080530a5e4f87c1f0f8ec763b29030060a5ee98ca60c401e31ca845018290762fbe0822fea2441c07a024691407f9605ca880cf809324b8aa07150300c14bba66560c806212500bfaa861000a2fbc1045fa9461c0f409348a03f960b9104880cf01263981540e7058fd1e11bcc724000ce31bd77188d011e5f7e7045f93e21805384a706c6cddef03e1002bb2024ab2a2981c7058fc6e1bc60c9000bc3bcb5c6e80dc5f7e3822fc87106011e123c0b8d63bcf01f080097640499654520398100a5f4bcb40cc4e166113983df00230b39008f19fa01df0816043318027e806c022428eba00d717cfd986d748c5a70e3e149390493901de1abad4d747006a5a647603809680a60c5c41a190ac0a80a1c44020a864008befe4d95a3a08e808347a68e0071b4a0820701259)) (WD 54 (bKC 0x341a12919d30099f3ca021f871a01679c7fc3851ced814f8051246854072184e7d4f366398f1625356e2ff8ef5e6e0a5f008250e0b40e07) (WD 104 JC (WD 68 W0 (WD 41 (WD 28 (jI 1070615 0x197b8e2fc4b067d0536197f5fa25f3ec1d6057e4a6c3589589bf867d1665eff8db8c11ff5fb25f6d7ecacf8) (WD 33 JS (WD 67 (bKC 0x4f0f87c7247180ec763b1c54919a242085e24cb55c167f7bef3504c4328f35fff80347ee4123a0f70620ce3bc57c2bf802818584b03a8220704de9b936a4aa1e5de6b560e05c0d07b87baf7feb4620b0eb1e01a23342f7c0104e241d81c9514f474b335ab0650a90607b87caf7ff6839058758f01c46685ef80205c4c3e03975301d8ec6c49501eccf28f656d0da0ecbfff968c2dc0687e0320243ed43cf8028dc443a039a92ea763b1ad1245e6d04e82c438c219c0306417bfc9a28ae80e1f009811aab06612dc0e87e6a42080534a25) (bKC 0x7a1d8ec76884487c3e8513d2724640290125a7c3e18221121f0fa144f4e44d4e691900a404969c87c3e8844a144f520725249e2ea6c33dcf86f8b62823fea3e65da26633e25dc340bffcf0ab035f982a1c0c88f8f210b40c2bb7c56b8020cb2e2b81cb08700745f5cae17c25c08c4c02378cb099e33297dfc6ece0161161e1c19815861905f0a0700395a5c52039011fa464028f87c9e2ea27903e00f8117a23c17fb3dc655ec9779cf1255faef022fcd3125fbc5e069e075bbc8ae7459b8a55d92efccc719f8b3c039e031292c3581c8c805ea6ad51be18ff57d11c7ac255f3e70f0392f837b57efee93ad1ba08ffbe04b3148f0ea715531caf6cf1e8193a3801266171880e60884487c3e8513db487087d2c055f5217fefc6cd6fde05ecda1533c64582fc1d5606dfa32d91db2bd3996bfe9d1af07df00e05171640e4640290125a5c4748e50a249)))) (WD 28 Wp (WD 33 JS (WD 67 (bKC 0x4f0f87c724618221123a2490e5ae7838e27067e7885c7372bd8093f9738a0a27cdbeb8bff0a465dffdf3825ae39b5ee8c087f9238b96153c5bf85911be67499c9467002d0c343b81cde975471812466bc48f811f3c5098ef7ff9fb71b1e0f2c2c78ba35fffc3f46590510336163c9ab030d0f6e17fd0dfbe1448ea0881d8ec7638a704a694937a6e4da975301d8ec6c4a69492ea763b1ad29a524a3cb8ae3957e188210df9060c8f02959f838491e05f9eabfe0d20e1c1c0f160ae0f5f3fd1e0d3fca1d5c6c0a15c5abf96418511c095ab5f9e2c1ce006298647e0380534a2d) (bKC 0x771d8ec761f0fa250a27a4e4ec91900a7c3e442243e1f4289e9c8c0f426ab92704ed0da99b35d8a11fe6788d520dc9e9abcdaebd7ef5460dbf4794e4b1c7b446efc35f94820e3e020aa2e2c81d207253c5d4eabd0e68b89c071a5019649783c84844e2ebe0c6c7efaf5fe1e556d470b81858533062e0d2b5306be1485c007138b8ac0723201640cf711f323eb824137db731b610c7c446dd73190f17bfe1603c3d1b90093e6e929098512a01b6d7474c4856f00499660610392d7a7535668df34df46070a7fabe88e3d612af9f3917c1bdabf7f749d68dd047fdf02598a5787538aa98e57b678f40c9d1c009330c0cc078a6af359e373c8cd829feafd17f1e60255f9ede45ff87905fbf8893af462208ffcf81350aafc38ae2b287af37fe3e944a13801486181ac0ef4884487c3e8513d164870439604e5c13f5d49aa432feceb66685267864582fe0d5542bf0cffa314e876c57a399ace86bfe00e06171680e4640289873de32c45ddd1f6a3e197edbc4365b77d23cf673cbe7f9184f1f64ccb2b2fd98127e74a6a12b22554136f6e9e9ea66038f809328d0d80725b2d71bccaa84bf93c54f0249f6609025ec5ff20d7f31c9c716531e5bb6400e3e01c8a262301caa94918107abd95e0cbcee93f02796336eca140206c8671117ef364ff8c08fc7e16a1780ef4c6ea4301cf010449815c0e39)))))))))) (WD 31 JB (WD 31 (bKC 0x4d268d8ea3bb10e039c612ff01d4100ac571041619cbe7e470fc6b5be1695cd03269997aa4207c86e830a90432692f9f309bf30bd3ca5900805900cc0fa665ea3081f21ba0c2a2208864d25f3e6137e617a796f20100b221a81c6f09eae29044fe60c19109307fc764b2052a67c0209a382e038c8848f9d1f81a0c1638243e5eff366ddf0689e0f) (WD 28 Ws (WD 52 JL (WD 117 (WD 68 (mAy 0xeb37112a2b8ea2d97ffc4e5c2cf851df) (WD 41 (jI 1667 0x345a9) (WD 33 JS (WD 67 (jI 804502 0x1a7f64bc930c001b86bc4f02e14c0783f01740ae5f7f31cec1c058bb2a607c101c) (WD 119 (bKC 0x3e1f221123e27a3d1f90ab49a4323b1d8ec76464b90b3f43d4148cb91c977fdf2369814fda8098282463472e4a1264030d6483f0394d3d23e37e037e0c0ebe79078078899cf0398efaef8e78be7ffe0fc77d83da7c0a7d610de64ed4e7fe43c2be033e024e9302f01cec844f482d41ad2691d8ec763b34f861f942d1e5dff641d0825fa9041015ca90b80100b1c1701ca69c1f859eedbb30f401384bc5b03e11787e127978ffc1af69d5e106ba2e328e006234a08a073b1d8ec7669f0c3f02baad1e5dff641d0825fa9602b95217002016382e0394d1c1f859eedbb30e401384bc17e1d815e22f0fc24f2f1ff835ed3abc20d745c651c00c46951240e0b47eb61b0763b1d8fca0929a7a5029f8fc763b1d8fca0129a7a4fe9d8ec763f27d4a69e9891f18b1d8ec763b27b4a69e93ca51) (bKC 0x3d1e8f87c88448f89d8ec763b27e42a326d79b507a4290d72f9ffe23044ff50280a05146875c17c2a091900a36910ec0ee4371818fd74093e6e001102e105807c76e926eb5f337d90222eff6260e31d59817037f72b09b8b4634db4fa7e9878a26e8a9e033e02d29343881ca69e91fa763b1d8fcb61b0825029f8fc804fe9f529a7a4ec763b448f89d9891f18b1ed3ca534f498d3b1d8ed123e2766247c62c35dc6597efeb028208102ac0c3300e3e0104f161381d0c94d3d23d)))))) W4)))))) (WD 72 (WD 54 (bKC 0x391807c3e8d120a5eb55867073642900ae765eff03bf9c860257010f781ff00824940ec0e41d054147f60285a018700e84e2001604879cbdffdda208020ac873e0146d281f81c02a21770f87c3d417efb802f8a5f01604a156004094e3b7c5a032f8f5f2f7fbc62d75c72c0dc023d63fbe020ad2a2801cf058f2d811c4632387c2f29106f25b9bc0002405115dae0ab97bf7b3e05df17583104405bcde07fc0415260570380543a0f) (WD 31 JB (WD 31 (jI 263822 0xbffa62080a06024a083e5eff3b1116df) (WD 68 JQ (WD 41 (WD 28 Ws (WD 33 (bKC 0x69348d09e45a8c4129a13c8b51482505a0d) (WD 80 (bKC 0x69348d09e4728f4129a13c8e51a82505a0d) (WD 67 (WD 79 (bKC 0x69349b495710711b25ae902dfe44f400df8f8829818ec0ff4b6a61d2e7057e39a36507001c0c242381cd14e06f3083f5041460fe6c8672975d6eb800c0b1c1401c129c8d07e5c20708acbfb6fe5c447a3815f3efe0cfc1a3b03fe7fa5a0bdf933f131a548c9ff8547700200e262881c12b6b595760418e5eb1fb5e1025fe247af22d7939bb33983600afec0ffd6b6c07cccd555e4bcef99cce0049d85056039a0c99c13c176ae0bbf5222bec5cc1fdad436cd2d74a111bd70028d644370382505a11) (WD 119 Wx (WD 32 (bKC 0x39180ec763b4411c716250a4ea98538a518826935128c42936a614e27054c2932a614d2955389c894284490243c20c27508cff812379f64c1185e7ff0e41abfa095048946607037a1ef8028d8584803a614ab12852654c29552ec4a14964509602c611c6a315381a1afc780f2e6e68952beff96a4e128892265483a06835fa15ef8473ba554a2916522040cec813ac28ba8214244e697533ece35517eff25329f3950b2881501ea20c748be9d020706f851239757a1d8ec768942924d24e81d12ee82d9528d1d54308bf998b226dfb550e4c07f62aa16dc27fe56ba09f20f18b982fff007230b0aa0749b108942924d0930131af2e011403ff1598f7ece41d6b05fe22be0afe7a12e8c7a01e18cb02bdf006238a094071e8f52ea2adc5a1ebbb45fbfe70341f09d055e7ae5d09a318c0b3e0d8de222488b16416c4e7156850226db12404b0766bfff9136942db9e84a8502bc996633c0c37c01c0e282801d22ccab80aec551f6ec84a2fdfe04d42dcf62aa0487a03262e04df004038907407164d344b78abe3d3cab005643b017f06c03617fff589cc153e7b395f80a393b98c7815f0ac38130ce47) (WD 122 (mAV 0x1698d58b9736ab6546031a1240da0d20692fffe593342b73d52a9818e28a06f0a338) (WD 71 (WD 53 (bKC 0x32442250af89f81f878f831f39de0dc1ddb2fc28fe4f8e4058e3a7d318b917cfeff1fe56e14be13ff779a778660ee15cb2bfc5938010561a19c0e8f12be057cc16783ce0f9d44f8d35f0a3fb3a39a0298e3ff9ffa301fcbcaf38539f09ffbe79b662497d73307ce164d61170276051fc59a7002d0c343b81d46a79881c8c1123e1f2310a4da889a034619e7095f54d97861d86f0d4a24976ff32353510e2124c9e11367481c77c219dd389c8528917a47c23e7ff0ff961d166142119f2b6c2dde761abffe46d0faa1161427fd4c31eb59997b45415fc5c2161bf07df010051818c0f0a4ca80c955c155c9e9c1268c4bc1e940d3fc0964b827fc9b2661ef018f4bd756fb09f956dba5c277e4109572c9727074d1d463b74970db5e0fbe0314a303b81d34c3e48900c873b1d8ed0a4eaa1614a045212d80b61318729c0ae896d8aab02d818a13a71e307ee2fd51ae55f7fcd1bbd39ae3a9095c3dca0e60334368e866ef80419c646703a45e2703829ff8abd7004e33e920a30d10058cbb7df839f97317650daefc51c00c359410c0e9f4bac4a14926925b05b1e070c0ee20c26f88afc60aa6b7ef18fad130527dafb2f9f9aa9be56fc27fccf6c04f69a219405bf74153c1f7c04994646803a7d4f22f) (bKC 0x3b1d8ec7045440c8654f87c8942958ab54fa381c523c810bf4ed38a41cb02252fffc50751e2760a5633be29104b0172e93b3e024ed202401e250a562a1544bd636994180cbf7f40219f18286a5fc82247a914d26888d0930131ae04a2956d32fb10f36172c1b9afffe227c0a773d0c1a1a3bf0ba0a46a4804bdf007238a8a007104a028d3960c4d545bed4dc4d0a8b8393d7fff04dcb0bcbcfe6c1a823d63262f852fc2822a45b020bbe012271516c0eea321958844a14ab554a7d522344d2e0abd0384c845fe112c3c5e23c0c18286cf607fe8cbc1f412bf37ad502433d365946960167fc020ac2a2c01e21123e1f2310a54aa85389c852895430a53a2fcfc3f3b5c66ea5782b8a3c4879d31f01ff23afc0ffc3d84fbc057c9eb1f09fe8314bdd5297087f50a835f07de020a82e3101d4cc3e48900c8785084c060fc83c8b882c680ae217f46967c9cd0cd5fbfae3c0d5fa3a2708a48e0395aff005130b8980722958567998ccd4e859ae15f885f1b4be03fdc04fed1a1d82f941abeae2a62969aece11dc0a7d014783ef01054181700ea5548a45126c058832c3dba5d4f9032128bf7f89360bb3d4ab8151ecd400bbe00807130f80e3f)) (bKC 0x3044224af546ab92ea07)))))) (WD 119 (jI 1336602 0x83ade739f061fbd58c611fe47c6392a7c6f82f9ed0f6829fe368a5ece3fca5157efc41e54f85dffe3fec88fdfe7fa19ef2b4071f) (WD 63 (bKC 0x69349e8964c1d8ecb556cad159a763b2c95b268461c9389c1750a5c5b07e046121e0a1d64697717cfee24ce143cda98f8143845b13e09a619043501b17aa11345e9e1488c42246a3582ab1188fc0950acd06140221415008350d7b00806930e40f051e006ca8408fddac570654c478ca95e8818f701067723087e01009261d01d62ac14268200c6211aab054c5254c47e24a85668cc41286bd8545726d799000c5a59178b606c028b500bcbe06bcc0fe226c158d144bc38057c35e8da900c46961280e0945407812a960ac085446e607f04ac259a29baaba4281bbd12c983b1d96aa455a2b34ec76592914d0724627139ea5fa000105bf642f84323e13d688b73c8623e7b1f69b87c3589723e2a4620d2099c3780180b302701d3c29432a28dc16731d190bdfe0961734314044506808381d783800c0d2a1c81d828f882cd60a3fe670a001661f3d18caa5efe69413b4f1e04069fc4f9161f002016604503ac54249c0675014657b049941e3d311f92484cd33209875e2e003034986807494a04b05ec220a31d053f5e560f0297405e0e72f303f24f099a408bebc64456c6be25d85c00c35991440eb0412ec888456a4e0ab00b9444080e200303be607fc4ab0939a29c6aaf1e025c20e006134a88a0705a3d) (bKC 0x3f361b0763b1d8d25e8160fff04c01028bfff97142e1a0d765305f7c0289a383103af948a689b7b33d606b160d018242fdfa5e58b0d632d47851c0a94e094a93024ffa963f35830fc135f14e3e427b46b17b1fb1562fdfa6cbeab3c27ffb07b1fb3c067d05d4d3e5900e3e020ca302f01ce4684e271d8b08c57634c4177d0f5090048f683b2541054e303fecbd0bdb25d319618900a263b207b715a70049d65455038dbf22c351ec41d483b408122fff9af6ea9d6ff844e056571beb2705f82efa1f5280a394f7102a7c60bcc0fc6fde15f605a94f8cbf948791d1aac723e16fe229fc01445951640e09518687a0945c69d94e2a268ba368c2fe44d04b94be482229cf8569f52c063a42309c8c1fe094159a934201a2928df00606900b40e09466f7d8462e822fa386c650487b08a4365c0360d8c0fd975f04bfb308dca02926e2b7003916584c03a60ec763b44a144f6e20f007d003d363807fcc45206197aff698c8e18b0df8695760df7c0309a4c3e03af57a44a144f44d8833803386c780d9cfb4d7022099982cc8a62796984ff229810b332b116ee31c10f410d970d6557906637c0495a5c5f03af5134f7148fb57e0afc02f8e513714d50152603f9895f84bf29f2fcbc83b87590d6457e3ac0a7c229c1405e91568bd0ec763b2f160fe8299a190497ffc1282a577c9083e1a6502df00606900bc0e914d09c4e76df30bdef0580002d724c000143303f8e4b015e54eeae77e1c63125024bef806034a08a07312a906198471d27500927052e01168f250a37181fc624a3c29394a9748274c434ca2c4b0df01036951480ee6fe316dd7c1c0000bb8a001b8318c0fe713804be534bac1d321b08d614113f3e01cad282401c129c8d064106443f30319bc8d80452f6a2571d90de0b7806e3990471ac5fbfb12de137d46211c32717821683be4378fe057c233801c8d2c2801c12f5c0081fb8f706e02c7286f3ae0ae981f9c9b8572a04147ce1c09567dc7b83f08ae0072aca894074c1d8ec76894289ea9c9dc0ee2631cb9a0438c10d7fae0c5137835d6cab1cb382f834c21a615fbfb66ef05dfcb1268cf626396acb986a1c5183c00a330c8d6075c3128513d4f1f0f8bb574ae5ec4d80d8c09768bf863c9194d0d041e84ba57dff11e970120d009578f548742b4983778529b8010471514c0eb8522ad15ba5b))))))) (WD 28 JCd (WD 79 (WD 33 JCe (WD 119 (jI 664727 0x202af40bbcb5ac1b20e8c03f0492278892d4bdfcc6c177e3d9353c15c901cf) (WD 62 (bKC 0x7a180ec763b448bd0bc0bc29780813ac78778bb010633b8587529b841abb976f8fe762ed04fe58c8f91e626c02c82e1637e07fc04012686003eaab45c0bc15c04317229197178bb7fc2312b857ce83513412e8d0f40bef8051b4a8860789709c07451b2f027829c063178e41c104a827c5c25dbf5e7270a7cf4317265849d1e1c817ef8061b4c0a2071d45b4a32c0b8283565dc9f976fce20c94051b8a4c42594538a0bdf00a06930f80e534f4b05ec0abfb02ef4cab3831e26386a7380739a7f6838de16bd6472f7fda4c7263c177966679609625a6bbf6177c8e01cf01264991900e0f) (WD 62 (bKC 0x6c360e8ec1b814ff68177ca598a7827840477e214f26019503f010e2c8f2f7f6e64f0279381c0235334a5c0a99db826fc4fdc014759818c0e37029fed02ef94b314f04f0808efc429e4c032a07e021c591e5efedcc9e04f27038046a6694b81f33b704df89fb8028eb303181cec763b7544ec21d787445f0d78801b07c0c00bcc0ffcb839431731f8048131f817ef87caf301f8fcbe4feb1560a534f4a053a3b0fc7e7a1d8ec76612c2ffac2e28d5ddcda2d2ffe39415c0b3f047e58c81c96067ca2f03fe01409261f81ca69e96227f5e8763b1d984985ff585c51abbbce4bdf8e505702c9411f96160725819f28bc0ff805024907a0729a7a5869f8fcf43b1d8ecc270bfeb0b8a35777368b4bff8e505702cfc11f96320725811f2b945e07fc0281250410394d3d2c44febd0ec763b309617fd617146aeef392f7e39415c0b25047e58581c96047cae51781ff00a04930fc0e534f4b0d3b1d8ecc24fc7e2dbf03bfe8e6e361c8c6e01bae043a09b981fdaef3c61b485d1aa83587057c447c00e45951240e7f5b6fe55043fa3ae343d1175d21a0ae607ed7ae21a90e8dd0569f1570028d6503e0394d3d24b) (bKC 0x891d5761f90ab49a4705ffaf0594402f1af5af4cf2edfbe4732c0b31c083f644009f9621381cadcec763b31982ffd608b03581eaaa7a5dbf722640462041f885820939845c00825930e40e534f482d3f2156934b82ffd782ca20178d7ad7a67976fdf239960598e041fb22004f4b1ec4270031164c42039d8ec7663305ffac11606b03d554f4bb7ee44c808c4083f10b0412630f08b80104b281d81ca69e905a1d))))) (WD 33 JBr (WD 119 (jI 1074966 0x16aa5b4c9c0b7c29233270af01bc0ec82c406001ce0b982f45effcb196fce94391079cd530f2c0ef3e) (WD 61 (bKC 0x7a1d8ec7663b128509080829f92d070b6b480a224f0976fe32a62e04fe4c950306005ff80ff8051a4b0840729181829f92a307e27d41cfbd1c1127c25ebca8f93f04fe4d88d2d14260057e85781ff00c34971340fa8b4502c15354bb27cbb7e62092a15ce4311500ab240bbe0100d241b01ca69e91aa9b4d80b707a02e3360a00600e60ac06806fc5f17bff313d056f39c3941cc363a7f0f303f3e00c47181500e0d) (WD 61 (WD 32 (jI 656791 0x1563f14e3059f881e13a00088e2b68c0100f25efe563c13fde640c268f160b881c) (jI 664983 0xb58f1653c2982cfc60c148c08c71bd30a639cbdfcb6604ff7cc88d1a3e405e2dc)) (WD 62 (bKC 0x7a1d8ec7663b12852815cba8b4502c15354bb27cbb7e62092a15ce43113012b240bbe0100d241b01ca69e91aa9b4d80b707a02e3360a00600e60ac06806fc5f17bff313d056f39c3941cc2e3a9f0f303f3e00c47181500e0d) (bKC 0x3e448ec763b42956ab58c42952aed4e27215c4380714c09bf48bd0360b4800934a2142973f942f86737604ff280aa571920c8bfc203801cab2e2781cb11c0712c13be60886860f05c8a10ee4562872e7f318cdf027fd00de52149288ac62ad02ae2a7003916645503c294e8c9ae48f04791dc13bd6d8898d6d84f853ca362ed6a712a4f3f5cb9fabb6476cf813fa3b6b6523b11f1db00afe687379768a38067c05212686e038d1220891dc287a46ae13e29ea51288af76edf176f5564367c13f98d54a4950067ea1af25098c0cf8072a4c0ae07532534f49f90ab49a4763b1d996a17feab222aed3e5dbf641d0e48c485020972442e00402c80600729a7a4ec763b32d105ffad608b03d574fcbb7ee45a5986885820979849c0b17e534f482d6c360fc7e3b1d8ecca57c94d3d27f4c0763b1d994b1529a7a4baa053f1f8ec763b3257a5aa147ea0b0ae6d2c5efe29515aa384624280c4b920b81ff80402c906e07e17ffdc0bb87d0313372f706506ba0e0c07f393e85775607888e5875896905e14a8d1cf583fbe00e56171500e534f49fd493d190a78167da7ab4f04c63300063a801d591a32fc28e446cafecbdfcf2660498c13fa1d569e1a639101af0d39a067b92800e780a424c0d0077a321485afeb13d031e1a383732a68942f43df97c2f7fd24d1c58f568e3431605c1d626fc1fa95f3e80d3fe00e56181640e55))))))))))))) (WD 48 (WD 57 (bKC 0x681b1d8ee2c2cf510546923829345212810cd05dd5887c25e0b7f91a762284433ec266ba2035c7117ef94c43810ed2af3b3a746901229b909375c42b8020ab302b81d9eb49a4684f17547a872c2943ec20087e02ef050f008728450d97078c0fe43b443b087b6ad94c67380246d242381cd09e2ea8d59c82d69348d09e2ea8c50e584422e64010fc05de0a1e010e732e0f0a8797bfc876887d15b298743c4e70048da4847039a13c5d514b3905a5228aa0470150544204542e150285220520b85197efc1b05d71e835d9a028c5dc00a36951040e64770a5210aa90c240127050030bf8620268beeea8e002034905c0766a6805249317a60172f96e0aa1e5e449c1d85f839783b11003475f3fe4dd974c25ac1df915f32e7001c8e2a2801c709e2ea4187e762caf21c00d6583b2f7fb76053d520f3b80102b201781d98bc1bd4716101bcce372ad60c380301c6840070123f) (WD 54 JBp (WD 118 (WD 68 JR (WD 42 (WD 28 (bKC 0x290f87cbf5a68054328337ba2aca08ff6de937672323edf7fdecfc2e67ac2f341c7c01814503703a587c3e14601f93b602036140b83183fecfc4b4667c21c00616900b80ed3402b49a49e4d1a884a18a47f292e16c3a7897028e60ff99a998ef01dcaef03e25e719dc00e56921100e23c7ecd5ea4bc147974059e098c1fe47688ec23c0606671d5e495dcf380208d202081cfc7e1f0fb0aff9a78544e700106cc2fcf438b628d4a99710f002016403003b4d00a83f225910c0531cd024df2061fa8e1b17aad165f3f6aec7871422ddf800c2b221781c9d31e111faac70c79e453e1adc597863831c3a1c11c1b9c7fc4ae5f3fced65768b3d563fe2ea12c157cccae004198605f0382d4c0f87c6047ca94e2023f61cd8b1e25d17d05fbb037f1c1678e8f81ce01867201c81da6805693493c4e35004b045607df4e2170518828bf7e4da26cbb09f8fdc07648f719b801c0d222081c8f1f8097e4af591e5d0167826307f91da23b2c0abe411c92bb9e700411a3c3d039f8fc3e1f0e4fca56509c700081b30bf9b42e590a1a8a8cb842e0565769a0156e9a32304e056a172a934bdfe5a2e3308a044bb700181a3c2b03ce98f449f0cbfaac70c79e556e09e0e5e18e0c70e8704706e71ff12b97cff3b595cd5d9fc5d42582af9995c008330c0bc0705a37) (bKC 0x293454328084d05d4583ffd46714073084772bcc6fe200c8e3986602924bbc21715ec1ffea338a0398423b95e63bf191c730cc0524977840201a3c3203a587c3ee5e0b441225ea47297845c15e2c17fffb3be21f1f892ecbf091c00c36910ec0fee3a90aa24dd020383c47bc55cc22e4152c198c1fe3de77389d0ce3809b924db2f785538024ad262781c02b49a4ee6e60e13310bfab1c0a244fde1a144412ac34a3c7145af9fcdb2cc146c9ac6bb2ad32a1cbf00e06141400ecd5dc393382760fffd045fdf8e24589a117797a0f78afc3a0edc5b2f9ff8cbb074ceb1ae4c8f7e9fb9d700188c302b81d9a82d4c0f87c9e2ea38c8a214b7b2ac6b1e8bdfe7a105e45c7e11381333c2080569349dc9664e17b10bf8f1c4a254fa6a8a247875c7ae2bb5f3fa567d82ad941c9f469a61c397e01c0c262681d9ebb8e4ce09d83fff4117f7e3891626845de5e83de2bf0e83b716cbe7fe32ec1d33ae7fa2ad3f73ae0031185c5403b3d05a29)) JCu)) (WD 119 Wk Wq)))) (WD 54 (bKC 0x771d0d0684a46747c3e04a6920a3ee84c700ee8bcbcec86ab0f2f7e049ef78b5ecf013d01fe010472c1e01c029c93086502e531298a04000088021e335ffbe1ae1a0945c015b0549f1f0f98fa7682470518c87910101a04b8c8c022f7fe191e6be1db20b994b2b7c030da4c41038e7d87a2b109e05c7370500a0190360a00e06b0182f7fb8cf4de0e3908e36ef806234a88c0700ad01c1a1d4763b1d9118b81778ddb04342fc1bf056075c0b034f1662fbf8c74398346de02c65fb333801cad262301c66a4380f19fa1941ca1b2017068c55605f2f9f993bf984636601d1cc8994174b91700381a504b039f0f827fbb21b8961bf07f1181e0584c0572f9f91cf9814f05c27e0b6b8380146d281f81d74b596aa7c3e69fabb4864f2761bdc1f713207e1ac05dcbe7ed1d3e62122c26c17c27b8336ba0e0072b4a092075d3a7eaed2193c9d86f707dc2d81c81f88772f9fb474f98848b09605f09ee0cdae83801cad282481dc829998efdf906d01013c9c3da0b6aa56a5784cac15fc0142aa8af7c4dbc1560e7808fcbe7f01997f9ded235641506280cf619527ece0093b4b8be0734029410b188257f12be13c10983fcadb26d98d5dee00503458560701a024d4a056115964642b2f1a58dc1110266c0bc1717efcaf34f0f83038812500e40211b000e369511c0ed45406c07fca0837f2ce312c77133b142e26ff1b39f61ec64a40b0b6853e5f3db637f04dfe1dccee9a7244a0e7c069a3e061e028c9303381da8989406ccd7feb00008e20080d0c0b01e28218806438f87de0b28bf104047838507e050002432cbe7e931fe80b09f453e0104d281c01cd612d43f90408f04e284431c1800286597cfda63fd02389f467c0205a543b0380543a43) (WD 104 JC (WD 28 (bKC 0x44150a45148746f40c837a87620a0d78b22f7f89b13ea0d7b3602c623700311a403803948a2a1d4f40c83258a50ec4141af1645eff13628d7a7616c058c46e066d766209) (WD 41 (WD 68 JR (WD 33 (WD 32 (bKC 0x750f87c727a1d8ec7688238524608da30ca6097f106dffc74ab14dbcf70c62d1afff853312d05bfcd7531951fba8e3b81f7c03954585403c48e10a72a812a054d383704621b8c380bbfdc8a224e57e0a5299896a2ecbdff23fe0e7f9886e07c7ecbaa619ffc01c8c302c81cc865464e152ce0614e45c6b896f310890c9c2a59c0b7d2f1ebbca822bff450e4b67746cbdd52a1a1f15e5dffb3c35c743e6289aa0eff5a8b67d77c2af855f07df012751516c0ede5b4b654263962c4589718fb4bbe15a320b0bfe413384bb8572a211b4eea047031be00c07121100ef43b1d8ed1089429ba92a918c231e8973337b47433fe1f284a96d7aa7cd2608e8946cacd94e35eff0c40ffd2f0e7f66c61a45b5ed3e15bc30583ef80a028b8d6076e2db6211285375584b80b8d71f2d81903ff8bce3dfcea3911032761bfcc57824ef9c8199917f3b1e065c0afbe00e47151480edc5b6b696ca44d0f88855b1628f5a5d02913f8c17fa138124f0f15a22b4ea3028c0977c1e37db08056ba3f) (bKC 0x750f87c8e7a44224ec44397c232c12fc51894c117f47d2ee2bb624ad7aff6129d53124a227f4ef4250cc1f7c02814584c03ac4b9c20d694bd13f169c22ffa3d4c7d1e562a3b262e1d7bfee1cc9909505bfcded53763c1502bff007230b8ae07174c70da4a5f451e2bfc22fe4f3d3e3cc688099c547cad55fffdc99c4bc16ff27da9f763e0ac0afc5138151cef4321d8ec7632b108939d75aa134739617227c2a78a9c7a72e5c2a32b80f981ffa37c24fe122345539d8e0500af7c229ddb4b6588448ec763b1c1d48c9c2a5a14e95d0c29c8ba173ada5b2b9926c926dc554431cabe12ffbcc57c4d7eea268e60760ac8ff40afebc7f26dba84d5616ff642b28f3075fbb1382f017bfe012661819c0e35d3132886c076d29afa2a1e12ff8513ddd551a02afa2a87bfd42458beffd7264ca4a6585bfdb429d5ceeeaed0f82d605afc51a7002d0c2e3801db08056ba31)) (WD 67 (WD 32 (WD 117 Wm (WD 31 JB (WD 31 JT (WD 80 (bKC 0x393d0ec763b4411c5091808c68c0ca6962dbf07494b787b818c168d7fff0899825ab7307887a983288fc86e7c2499e24703a26432a3279a967930a722f44e0ef249935c4868d1e3fa0841108c48008305fcfc0bc1eef0906b875c57a3d7e03e7c0419a504c03a518844864f352cf25bede1eb9e54115ffd0a1c4b66ba36d950687a2bcbbffb3c1ae1d0f4c509aa0c7ff726b48b66fabe0abff0093b0a0b2074a2f15e0bbd77223) (WD 57 JDP (bKC 0x7a1e8f470832547c310891d8ec7632195194158d42a08bd18c42a06bd1854097a232854054d896702ce6a3d630b85fff8c191857a70c89d5784ab0e4cd03d72f7fcccf91f849fe5bcf3d324fdcb33f0c89c38906e23489e144f15e02e7b2016861a1e80f18854017f30a7fafe5fabc17aa944ec763b44224703a26432a327e296853ed7a30a722f45eaa5188448643d322d8a455c25ff4e29857075e88192b14cd72f5dffaf93e4c8498b093fb8f32b3e3891af85bcba6401c8c2e2c81d2d0a7db713c078d21ac471280cdc1f4b4f1efe4484faf9965ebfd8fc3d347371e1c5c8bfa15f7c01c6e282701dbebd54a2f15e0c4224703a2747d2327ca547c318853dd71b0a7b2e35eaa5177a5f)))))) (WD 117 Wm (WD 31 JB (WD 31 JT (WD 71 (WD 122 (jI 1476118 0x6ba62651b6d29afa2a1e18b023ff0a27bba8a6c3c680abecbd460bfeb932652532c2dfeda14eac150f95dd5f6b02d7e28d38) (WD 50 (bKC 0x3d1ea21123b1d8ec7085a325041579b1a854115525484b188540d5530a812aa464a085405291236046cd362c7f68c07097fef81771357c3df72a1cb172fbfc34ab609d9049ff279eabc94865a0b0d0439d8ddf3e28069c5c13201486191c40ef36307085b0a8030861abf5782e660ec4224763b1d8e10b464fc52d0a7daaa614e4554c317eaf05ccc1d88448e10b4e8a085389302668144038e8d85a2117f5e7a71e50c07116c167af5ffce8091049feccd915e19b1f7c0188c2e2881c64a07caf34a9096310a7bb08614f67a1330198d1f6b1172b9dd74fc2bcacd30282832cd7dff7cc6a454fb12fbefbfc4fc2c7f46e013bc5d4ec80495c545c03b9983a57) (bKC 0x3b1d8ec654f47a8844864a0882f36310a8030f61abad873108943175b0e70321ea19009778a630c294c8acbd1fa5d529b05fe24cc4be1702a3d88883d3e005df004038987c077821b))) (bKC 0x7a44224af440e53c258222e06b0328b41f42ee4a25f7ff604a1d44c424b8dc9687ca066f83f7f8b12e709617a27e1d81bf08bfe8f531f4795be62dbd7bfee1cc9909505bfcdc747954df502bff007230b0a807172639617c8a3c1e8066b149e3d3e1e61a20133ab4faffff713384bd6c9e1d1e953e7d602bf0a238141ee07)))))) (bKC 0x2a3a94f11a945b0cde06c11463789102708507705d17efc239acc09f203b80792d85830161ce102700395a6053038a788d4a2d866f03608a31bc4881384283b82e8bf7e11cd6604f901dc03c96c2c1810639c204e0072b4c0a8071f0fa2112754289ea82390c8a31f26f81be1e93a4bdd2d70db814ba12ff4e0c58521ece402a9d59e6edbaf5fd7a1be093f95f3e18984eb9356c9c389e2e470028ec303581e26cc9605879a936c03b028424ff428134ad02bdf628d95effd3fc127fe65acb4ead0e58b5c0061b0b89e073e2d86c1f8fc763b1d8ecaf910ef716559451cc1945112e01e01c1317afee1e571061a0a1f4a58ab016621c00a06961180e491e9cb51f24708afa98a227b89e9c3d396a649187963b8f2d571b675e3fa71fc40bfea63a0028fd7c75cf5532d4c1e3663c0e3e0290a323781d70c45541a7c7d6131490f406d62f40bb82de141869e1085ebf4f0ded7db0ea9164a61660261ca1155c00e56971500e7e3f281d440bdf6e2d25cd80a0603ea211da4736dcfa2491b9a690b43613b81aade05efb71692e6c050301f5108ed239b6e7d1248dcd340d1d686c2770031164c3e03c495c31147e91900a2d)))) (WD 68 JR (WD 33 (WD 32 (bKC 0x770f87c727a1d8ec76882393d090810876bf4110db78721541368d303d056af9fe0d062092e606222f3b106b7c0140e2a2401d80c48e10a72a59238238f7ac985532317182eff4ef8dd8d3fcb1c57a96f2f7f86127f8c32c19cfebf51e3bc5180e3e020ca2e2c81d009e85481142468235f000be95506dff79e8cd7c9ff2d08ae97efe19bde13bf3880137792f83017fd053834fe00e061615c0ec04c8654651f52d0a8f31c6151d638b89be497dc6c8c87949e4850741851fc264f5d12216e34e828a1c53baf1fcbf0ecc32fe1f450e1845111bbc7050e0d5fe01206171940f10890c8a267925df2e05192285084f6acb16b918577ff644944cb0b7f74418444b3b7839458ac80301c544e03a5a151b634c65bc1caf1b78854448de79c147096cce9de5550343d80ffb3c095e1d0f26502957eed1141cebbe055f02afbe01267151740fa89d4e27fee408809ffa6272e7a614a0ecb4ef0ac745debc7fd50cfc32fe8913c1aa46b3b9706b035f14a70020cc2e2f01e2e9494263913e25622c4b147da75a320b0bfe413382bb9572a2113ceea047031be00c07121100ef43b1d8ed1089429baa552318463d12e666c41fcef284a96d6e8e954f9a4c11d128d959b29c6bdfe18ed2f0eff66c61a4485ed3e15bc30583ef80a028b8d0076e3186211285375584b80b8d71f2d85ff8b563dfcea391103272325f7fcc57814efbc819991433b1e065c0afbe00e47151480edc630c5d2932622211b405b45c0fb1d41f3305fe22640a9ca72a522c3b103102b7c0140e241f81e2c8058aa4b) (bKC 0x770f87c8e7a44224ec4872f8465edc9146253045fb9f4ebb624ad7aff6129d53114a237eeef4250cc1f7c02814584903ae9ee2185f65692f89f969c22ff9ea671baa3e5970ebdffc769a1682ffcdc16fd1fb1e1a0af83ef8071a8b8ac072e98e1b46cce497d1478aff08bfdc7a7c798d10747cad55fffdc99c2bc17ff27da7f763e0ac0afc513814dcef4321d8ec7632b108948552a284d1ce445c497227c2a78ac3d39d465701f303ff46f829fca4468ab1d8e0500af7c221de2e94988448ec763b1c1d4a013d0a902284b0168e5c89f07c053d57e3f06a3269d87ff236fe71b3cfc49338e0500af7c2041d808ca3ea5a151e644c2a3ac8990b174a4a7d9b249b7155f95f097fc615f135f8a61744d1cc0ec1591fe815fd78fe4db7505aac2ffec85651e60c93b1382f017bfe01266181940e6ba699066d9b57d275e4543c25ffc21eeea28d878683a87beea12162fbfdae4e641532c2ffe6d0bd54f543b43e09ac0b5f8a1a7002d2c2e3781e2c8058aa37)) (WD 67 (WD 32 (WD 80 (bKC 0x770f87c727a1d8ec76882393c71656c48e0745012a4c8654652952d0a943276151d64ea714a310890c8a267925df2e05192285084f6acb16b918577ff644944cb0b7cdbd4a20c2225a19458ac80301c544e03a5a1526634c655e0e578dbc42a2246f3ce0a384b66cd50343d80ffb3c095e1d0f265029579cef27688a0e7d5f02afbe01267141640e944a694992b2464680566a31) (WD 119 WG (WD 31 JB (WD 31 WE (WD 57 JEH (WD 122 JEI (WD 61 (bKC 0x88448e0744e8fa5009e194c9854c5231360368e4e456eddfb18102406e613fd46e4e7439e931b422567f4063c5b5b200e47121200f2b465304a92f6310a973ea254605466914c69da547831fe1d1338e29395b638a9f0688e6accba7fbf8d2895d8836ff070b14e2cec3b980a747f350b9bfc02d2c2e3701e152d4e6899981999a4698d73376f3fcaf09bfbc44b25c52e2da183477a2b575d3fa7dcd4c9550839ff1a717f2e3d500ae47954e155396f1fc86d87bd54a21b) (bKC 0x3d1c20c990ec763b195403a8eebb588448651066cbd54a2534a4a01d4775da9525ec4224763b1d8653a6350a823276310a9cb276153864e8ca15374d04c40620f712657dc01fa7a427dc7a49e4c8d3af7fe815502e5e7651ff03508d47ea035ef84b33cd929a525eaa513b1d8ed1047278e2cad891c0e8a0254990ca8ca6aa5a153464ec2a3ac9d7aa946211219149977cb814648a14213dab2c5ae451027aedfec892899616fe77834418444b4328b159006038a89c074b42a66c698caf552894d2925d)))))))) (WD 119 WG (WD 80 (bKC 0x1f0f91d425e8643b1d8ec65621129eaa568294d29310891d8ec7638501404fd194a54b42a50cf9854759f33d4a69494fb3c676c8d00a2b) (WD 31 JB (WD 31 WE (WD 71 (WD 122 JEe (WD 50 (bKC 0x3d1ea21123b1d8ec70a02809fa329d31a8541128830071903188a9543a8ba24b2f3fb070841fc6398a51e202e2b590de2e5497b18854e59f30a9c33e4650a9ba5224d81366b62c7f67a870603825c127f0a07b89abe19bf683f8d2bb029b309bfe4f3d579290cb4161c10eec6853e50094f2c82e4028ec323801e310a803466142244089a358a44c0ad971e08c81bafbfea15c389530afdd5bb8bb640100e261f01e8c94d2929f678c4224763b1d8e1405013f4653552d0a9a33e6151d67cd1529a5253ecf188448e10aa222c24e0271a101b47aa1370d181fc0d602bf8b5f1e53866f5fbfc62a2052b391caec3ebe7ca025f7c020ae2c2b81ce90a5009e194c9854c5a1b2b465304a92f6310a972428936281b14d36ee254dbfb8826feb689e058ab30b248ec021c59075653624eba7f4206ac4107fb93c5dbb9f668b59bc6dc01dc7fc0314c2c3901e152d7a1330198d1f6b1172b9dd74fc2bcacd30282832cd7dff7cc6a454fbe6fb85bfc4fc2c7f46e013bc5d4ec80495c545c03a7d9e25d) (bKC 0x3b1d8ec654f47a8844865106310a8034661489028aeb8a9a47069f16248572fbf6c478e093f2d0bc8f1429f20142b241d81e8498098d78433a337130136b27e3d405c951d7dff631a2367fdc8c8b3a32012f170ec80391c504d03a95a0b108951552b4170321ea190097794d2921b))) JEn)))))) (bKC 0x1f0f9dd128513d5047219146f27c0f9a3450ebbf86e17fc23fee35c788110785ecbaeaf9fdceb826fee663d7356ee1df8b8e0039185c5403c4d1712c058d5228e6d82efaa5c780140705e84bf1ac57dffe365e697331e1bb077c2c38114eed86c1f8fc763b1d8ecaf929a52570b49a4763b1d8ecd3529a524ec763b1d9a62534a482d40a7e3f1d8ec763b316c1613ff782f2f1fac14205f7440f61c66039f008268d0b00ee16126ec63fff04c41081fa8eaca82e13381197ca69495c2d269458ec763b1d91ae4237eb2fdfac158817010960690e3321008268c0a80e534a4d2d3b2112920b4a87a3d26294d2541a98a53474f47a4c521a4a835314868e91900a5b))))))))))) (bKC 0x3922930821c349a5534d03e1f220802c91a4103f5354992f7fceeeb928ef8465fa93516a0815a7b4e4a422c71c2736dff8d161f5200c2d100e01cd83e1f209008051f66646b05a941625e021132f3be57c5197cf9a0dff1b6af052c5f2ec0ff806224b89607209008051f33323582d4a0b09d81780844c5e6be4be2465f3e00dfe7db57829617c9d81ff00e44981400ee11c03a964eac310ce01c5480705e19812b0df84fc1b0122f7fbb7ae9502719e25bbe0188d2e2601cb2a6064d01c3a8a82d13681b4c37ee8c3b2c2dfe28d5cdb7c55786d899c1c1c9100880ea03197cff69d9fb3537eb9aebd5bedd415d64020cc323181f9139039023fbe19c60b7e48a53827408f37a0a8e3001001cc0ec5f3e8db947668dc3e643f453b740a364049965c5b038e1380e4a3a05c37bb607051721789c1717dff8e366737bc66f47054c8061b4988007c260346586b8338c51642e617fcde6e7193a3051900a268f0c00f84601a3a0d7051e28aa217278bdfecdbedee3375a3215a7da03875150e227881e2610bd9080dd0e80c91c0a3f8d1adcda174ca9869c4fd406997cffc4eaf7675378ce6a33d50bb7a82a57c8051d85c6503f227207290083e19c60b7e48a538275cc30a8e3003cc0ec5f3e8db947668dc3e643f453b74091fc80932cb0ac071c2701c92740b86e44ec603446813e3f17dff8e2667373c64f4704bd900c36931000e61301a32c35fa2493c040a1002b8d80c5f7fcde6ef197a304bb20144d261d81ce11c03a3b065e0c38e125e028150c5e498bdfee6cfdb87190eb2f640391a443e03a09a0386934aa69a0d83e1f1e2781e0a3f5b800a602b857caae16112f9ec5f7e7fab725e45a22bb7856e00722c988807a93514658981acf83afb7b3c282585912e6c03cbeff6b73791a2413ef85320144b281e01c626060a3f6f682825859040ae6c03cbeff6f6f791a2413ef84be402896503c03d4102b4f408d391f0fa108026538a56859c4412877cbdfe984afd19e7c028da342e03a20802c970aaa84e15884228fe5eff1095f932ef850cf42404a9c33895594904e12c7f97bfe095f8cbdf008168e0b80e49))
-  (_6 (_8 M j4 U d0 a4 W d9 (_2 a0 j)) (_8 d1 N d4 a9 Q w e2 (_2 f3 b9)) (_8 b0 b1 b3 a1 n x rowX63 (_2 c5 p)) (_8 L d6 a3 b8 c b4 A (_2 c7 b7)) (_8 b2 J a8 c8 r n3 C (_2 F s4)) (_8 d7 h1 e0 f4 j8 n9 q9 (_2 f6 r8)) (_8 g8 k0 j2 j6 n6 ubc ubT (_2 ucX ubk)) (_8 ubg uhH ucA udO ubZ ub0 udU (_2 ufF uzC)) (_8 uj7 uv3 u2h pluseq67b19 plusextra7213 uce ubb (_2 pluspolar62 plusred)) (_8 new73q0 new73q1 new73q2 new73q3 new73q4 new73q5 new73q6 (_2 new73q7 new73q8)) (_8 new73q9 new73q10 new73q12 new73q13 new73q14 new73q15 new73q16 (_2 new73q18 new73q19)) (_8 new73q20 new73q21 new73q24 new73q25 new73q27 new73q29 new73q30 (_2 new73q32 new73q33)) (_8 new73q36 new73q37 new73q38 new73q39 new73q40 new73q41 new73q42 (_2 new73q43 new73q44)) (_8 new73q45 new73q46 new73q50 new73q52 new73q53 new73q55 new73q56 (_2 new73q57 new73q58)) (_8 new73q61 new73q62 pd1 pd2 pd3 pd4 pd100 (_2 pd164 pd228)) (_8 bad62 extra174 extra175 extra176 extra177 extra178 extra183 (_2 extra184 extra185)))
+  (WD 132 (WD 55 (WD 64 (WD 56 (WD 54 (WD 58 (WD 57 (SX 0x353c1e03e1f0cdcf2e38ea07d378230c8c6005e2fc0c035e32f2f9f98b8fbc719c14759cf806234a08a072dd97a3a0273284233926218ce000061b8d65f3f12f77f1882d58df00806950f80e01518880023e1f176fd96947114290848c9cb52325093802047a33b2f9f972e7e28c1f61cf18a0245796f807034a89c075db5e5a51c450a42123272d4852c34a12700408f46765f3f2e5cfc5182bc39e314048af2df00e06961440e01476e72b04de717b9d86cf499ad16707daaf618801c0dbc02812403403b6910005a038cfa4ad2233a5a1380e018722e8165f3f12d0a7102330fc9d641c00806940ec0f9f496a44674b42701c030e85e02cbe7e25a152204661f93ac8380100d281d81c048f87c3d03bd415ea515bf54b9517d85bd4091ce075e16390d7d8723cc05fc245405d7f303fee02e7db28a5bb11cf148f3023c0001805f40ae055eb3e3985de81938611386a23cea972a2fb0b7a81239c0ebc2c721afb00f58623cc05fc245405d7f303f95725cfb6514b76239e291e60478000300be815c0abd67c79078053422000e055f1024f91861f35a9d647141ec1255b5c646bf1994c6b47a97d7cf8c1ffd3ef07dd1646310b243478082a0b8b4078031e94c1374e688a4718e013d08905b8effaa65dac5f388043e47eb702e20f89b05605bc1a7014739414c0e23) (SX 0x431812c98680e26b17be859e0b7e14cbd29d1d024445c6d405084008cbe7c9ec86e9a148afa6fe487003816544b038a6004157d8880ac658802c5eff4da6ee42e68e04e37012d01c6827fd65cc4782af8a46c2e9825d64006992405e08cbe7cdd95bdc0babb31a27cadccae00602cb89c07b4137c102c16688982af8721f09f4bb4580d136d2020af2f9f5bb53b7e0e2a7e61e23e53f359c00e05971500e024c9384a1041eeb800afc343c4f9561d254002053135cbe7c60e3d573c9f61ca03c44f061e018092e2681ca4d2690357a0311c50e854083e42a02f02f067f461460e52f12f191919e8befcba51c2babce8c51cc445037e14663ecae0061acd8b007970da6134c07fe3f307e059f20384d8e0296ab8e112fd0af078e30bfb5926c7825ddac8f5909b1e65600211696e1ac8ca17635dc01895981bc0e0b5a4d206af4062381465114107c22282e0b833fc43101d5715c61344e52fbf5a6302f6e788a6640883f86267b0bc00a059b14c0e25c36984d301ff8fcc1f8167c80e136380a5aae3844bf42bc1e38c2fed649b1e09776b23d642dd8cac00422d2dc3591942ec6bb80312b303781c1681d3e1f0d088002d01c29f6613433d2d88706060920242b97cfe6c8ce1fc178fb05eb8e0040b4a07607052024d4961f0f8128c097e58f4f31d06ab7e012811ca0529c039089b83df809bb0d3cc31e002301308171d19becbe7f817094e54a790df02722b376f80b4b4c0de0700a0852cd01c0c1813ffd005ff2f861d10ee09dc01d90a3e8f402d661ba7246d83d003bc34200b317cfe0dbba390c6a778a5f042e1c4fdee8e00b4acc0da075ec137e4010582ffee19224e0ce4b47420b0bc70a4f245f2480f62f9f2f7b2e3c90ea13e5dc15c29c01f77377c01465971840e02410981a0381f0f9f50b0a558b08a704be5ac526c2538c8d016e023cbe7ff374485f097e0c9c42984b0aa74260a8704e178f30b7f1148c18517403023c44ab9df900aa18bc232949303465f3e79ec7a049f45c51787072182860e0ab8893e00a02cb0c40700b06f29ac3446f04dc804098caa90abc107194cbe7e82d9d486e13783be21b90de99fb80200d262601c0481d4134070d2691a0ec0663a0b7cae96a65b2c24160445900de061603690f107c3a45efc7406bbc4097a51ad973516980d484f00069c05a4e505d03b2c2f331f93e164fa02227341d80cc5511795b2167055f3a320601a2842ed88d856e22ce0a62f7f8adb6024ff70a070ad2259c46c1b60a1f76ce0093acb8bc0763e56663f27c289d71c04c3e054b1c1bf704fdcfc026001c192f08987832fc00f72a8cc172706f7c1a7ee071f17cff5f9ba389263815d9c04bfc18ef4300e04f3810066523f7006ada60790381101a5b)) (SX 0x4b34070396a8f3492250c3fd3e150913cb83427cb2250cbd069a704470e8b306720be7835180b1dd7cfee5b7519cc8a5613e5d3e0cb706d3fcd46700314c303b81c8904df0402840c3e1f109c89f0a7d27345082a50b64975008c6080bbcbe7d13b3af24aa9f943e10f853f93f70048165c6003809911e5155a350e11c3eda7fa850eec004070c0900e07)) (WD 104 JC (WD 68 JR (WD 41 (WD 28 (jI 1345173 0x371358dcb4064ec02423b81770106149c0a282891b3a120f836806ed97cfcdcd992347e58b8eef1896dc) (WD 33 JS (WD 67 (WD 31 JB (WD 31 JT (WD 59 (jI 1209239 0x2f027f0580815feeb3c83803f980d3bee9046fa23f0f8b925fbaf03ff37847c03f80d0f07602bd78afea600e7) (WD 59 (jI 1479576 0x2320b5d76b1f671a0ab5630c641f2daed919ee7c276d2af980f1903ff8be1a6d2a9cb454e502e806f38803f8c8c67a8c80e7) (WD 59 (SX 0x3d1e9e8723a228a812456a71389a4d0a92a04914a284a81244e899301f04a9502487503a9a4d1f0f88a2a049122744624046900d454092214449a8a8124428810fa1e42c950248750e28c3a228369a8a8124348650c27c3e1502485d0b21542884d2a04908a51) (SX 0x391e8f48c3a3d0c0a088150248d51a23340e851192f42a04918a144609a8a81245e950248b97a2305a950248b10a225)))))) (WD 122 JX (WD 42 (WD 57 (SX 0x3e1f0d4741e2763b0ed1d2394708dd1b20d) (SX 0x3d1e8c07488448a090125a7c3e442243e1f4289e9d8ec762724d4748e52320149892d1ba3e1f1aa21122524047e8ca211224a4047ec4224484808fd2320140e84d301a87c3e884488e9011fa464029d08aa6934763b1d8888451d239465108910d2023e1f0fd212016211220a4047c3e1fa3e4028f503a5f)) JV))))) (WD 28 Wp (WD 33 JS (WD 67 (WD 31 JB (WD 31 (jI 2016154 0x13b482ee5a3e0afcdf827d270c893eb8168007eb4608e16e6fc226ecba78ba789841cf9b14d0f2b46877865f393b483fe83161616d27d7807e5a209be02fe26ed2d180e7) (WD 59 Wc (WD 59 Wa (WD 59 (SX 0x3d1e9e8723a228a854456a71389a4d0a92a15114a284a85444e899301f04a950a887503a9a4d1f0f88a2a151122744624046900d4542a2214449a8a8544428810fa1e42c950a88750e28c3a228369a8a8544348650c27c3e150a885d0b2154d02d78ac0c9cc3001fa4166e2c6bcbb4673d288bdfd004f39835ec30a14e78c2c820057e85ae92039c0414e60590384d2a15108a51) (SX 0x391e8f48c3a3d0c0a088150a88d51a23340ebd281614db17a60961260794c4459a01588a6c5f7ff424b0ea87c05c212c313280c201800c25a4817aef80a3b4a8b607192f42a15118a2cd5100264695c6185f38b881744fa61fce319e0ee12f0b18befe5992eb3f9c286c2ec23760e00092ca58367be024cd303081c609a8a85445e950a88b97a2305a950a88b1860b2c640950cb1a9863829f31779033980160464ec34f9884a879a18107b307fc3026736bc08064a849cf11eba0a18c02c404f85592a0c31df018a6991e80e25)))))) (WD 122 (jI 1603225 0x329d0d234056b03148e60abe4038098b03110d20a60a49f00a761701c1182fdf9912af944ca32058134157cc7e200b026b47c74c10c9c) (WD 42 (WD 57 (SX 0x3e1f0d4741e2763b0ed2aa524708dd1b20d) (SX 0x3d1e8c07488448a0a0ed188f8f02e008888c123822f09421dc02f8222f1f97c0b07a25c88a45056714760700239b47344e008234c8b20725a7c3e442243e1f4289e9d8ec762724d4a69492320149892d1ba3e1f1aa2112253787a74963e03b032fd4c57382c80162654c41d85850196123c603f85e0d387d7259088bc09fec76183b290c054828f2b164614417b802d2b343901c7e8ca211224a61fa46e10fe62978700630c7b00a4563f8bc7e3c1e193a7113027fc785cc0a2680262da08c86113201c8b342b81c7ec4224487873a53821fdb17705c00931b1dd02f0971f7178fd3c1387792e223813fd9618195300d32b2291070976404196645b038fd2320140e84d301a87c3e884488eb0fe935fbf025fcc578390342b0698fd03012c603eef07c323ec604ffd18a964e80905654ed1d106e0082acc8b0071fa464029d08aa6934763b1d8888452aa52465108910d30fd2375281c7cc52f0e00c618f60148ac7f178fc783c3274e22604ff8f13993401316d04643089900e459a15c0e3e1f0fd212016211220bc39d29c10fed8bb82e00498d8ee81784b8fb8bc7e9e09c3bc97111c09fecb140c8980699591488384bb2020cb322d81c7c3e1fa3e4028f503a5f)) WX))))))))) (WD 58 (WD 48 (SX 0x391b1a0881c1f0f89e2ea37c0c6197fe7153d13b3c6894f741c3ef0e301a76cbf91aabe5bb8eee2939adf38d700200c242601c9820f9b39b0bbf4654f1194ef51c3ce1cedeff965ce83064da4c307c03094443f03bb9349a3b1d8ec444b8e404e4c9457c2f87c80d85a06f87978f5f0f3ec57f93e5f0bff0b6025e15c34bf00072389892072f48cb879ae3bc27c39e02b0a381201a3e03e1b7088f86af981fef18f8ebd1a3e2dca13ee015e11e19f27c1c012669817c0e4196e8238d1c74e26d3f0e88d0d600102d161201c4c826268516f0af0f280ac2c41af0fb87af878f62bfd6a671def0f705386fd800395c484703b60ee146a11e17c217c35870044f8f70e5f0dbe62bf2fe5f0b3d0ee09e18be980e0082b49892071e591b1f60b70187d078a3c747020c7280cbc08f1f5c32f120f853e833c5f7e1ed87811fd7f8e3c541e2476a9dc01485971880e5b404bb11488002524c190b495d2ca98321692e5623ae18719af40c7d7a0f0ad9029f008248c09c0e59504ee2c2d2690fee0e2045f31c32fdd77efe16df61f847f0efe547c68fa5065fb0bf87f9dff63f847ff1cff0b35a2e3860f8091a8b0bc071c090a451dc16f45930c207df0250258b8c01603be05fc1ab83570e4216a30bfa433be6de9de602e25a62e4d3bce008334c8c207240a354638a2f41840353e04881231736008c029f023f8386070c1a050b44617f4818a7cd8f4e96c04712ba16f49c79c014869819c0e05406a2000948c8564ae990aca09a4d2d8b04f200c55075c31c29d70230118bec140f009f824fc612e45e2f9fb66ac48ebc214e711f04eb8c23e901466961700e38197582ad1518620b4602c02c5ac0af817e03f82fe1e01444445f3f31a5a4bf0b2290c35f068c6b8c59c00e56991680fae3689c30859c02c02cb2c18c0bc07817830c244844be7e334449a8469460778338cb984380180d302881c0a80d1c220851d4ac15fffb6b895b980099ffbf7a2f82f9578b31c8f5709717f6d7e97430039e02009262401c1ead815febc643e12e1c584af0920086e04809d44a402901160290703f664ba810c00b80ae34ba62ce00a42ca8ae07e1d0815ffb8dfc14239f13b84d80bbc0d828a221e043c4878470e47e2817400203b1baa6b9c01275951480e4d) (SX 0x1c22064403d1e8f87c1f0f8ec763b230cc88c217005d3815953c654e09bb22138753d0dde0ad009bcbefe2debcf1ee780d40eb013fc130e05f0d3fcf9c008f8a68c80a3b4c0d00723d05f017c08b86605fe3873b3b36624d803f4b136700be5afc9bc64217ee17822f30dc1ae3ff8198e4a570d9b609e03f88e11f925843580cf01aa3991e40e3c163c0f37d97893007e18399df00bebd278d80de2fbc7822f2de0b88702fe49785ed63c07f0e0fc8310b019e028e7303001cf058ed7ccf64e24c01f860d673c02faf49e300278bef1e08bc9f82e21c0a79fe09da5780fe1c1f906216033c051ce605f0399100a614bc98d3127a3d1f0f83e1f1d8ec76461993219510620ae00af10338fae30e20a8446621fae42503cee13165f7f0afdf5c7fdc0314162c0d0c12f45a4c1d0cfbcc083c5189901406981a80e6417c0a30501a8671bf03010004c1f0004068d0900e8c17841f003e884d7b45c18f0c6625302478b19f8d842fdf87bd6f0e2f7011c0887c01af8235f01fc341dcf27017e09301119901886981ac0f4f08df00df448b634f71ad604d16390d44a7b976bf195525fbf37bda078f4c703ee05dbe0444c1fe801c84d17831133de8e029fc221a84fb320312d323c81de0b1db79fd8f12c01f8802ddfe017ef4bc6a0bc5f79e08bc8785c47023e47787da4780fef87e42116033c0518e605c038f058f5f9bd8712c01f88053bbc02fde978a4078bef3c1179be1711c0ef25f85dbaf01fdf0fc8422c06780931cc0b607322014be97931a624807c3e0f87c763b1d948300c14be0f118d9e10a05f318e1c73847f02bcbef84117c8f2880951234306a9407f88172c4067c049525c58038a818060a5e0f38b1e20803f2d3100bff20e398302fbc1045e47ab0095246861aa501fc205c8b24406780931cc0b40760b1ede48fac4401f800fd91c05fb4712e83397de608bcce840d64c6047bb603f887901580cf010439714c0ec163d0c8ff488803f001db1f80bf68e2510572fbcc11796d0817c95c7b68c07f10f202b019e020872e2901cc080530a5e4f87c1f0f8ec763b29030060a5ee98ca60c401e31ca845018290762fbe0822fea2441c07a024691407f9605ca880cf809324b8aa07150300c14bba66560c806212500bfaa861000a2fbc1045fa9461c0f409348a03f960b9104880cf01263981540e7058fd1e11bcc724000ce31bd77188d011e5f7e7045f93e21805384a706c6cddef03e1002bb2024ab2a2981c7058fc6e1bc60c9000bc3bcb5c6e80dc5f7e3822fc87106011e123c0b8d63bcf01f080097640499654520398100a5f4bcb40cc4e166113983df00230b39008f19fa01df0816043318027e806c022428eba00d717cfd986d748c5a70e3e149390493901de1abad4d747006a5a647603809680a60c5c41a190ac0a80a1c44020a864008befe4d95a3a08e808347a68e0071b4a0820701259)) (WD 54 (SX 0x341a12919d30099f3ca021f871a01679c7fc3851ced814f8051246854072184e7d4f366398f1625356e2ff8ef5e6e0a5f008250e0b40e07) (WD 104 JC (WD 68 W0 (WD 41 (WD 28 (jI 1070615 0x197b8e2fc4b067d0536197f5fa25f3ec1d6057e4a6c3589589bf867d1665eff8db8c11ff5fb25f6d7ecacf8) (WD 33 JS (WD 67 (SX 0x4f0f87c7247180ec763b1c54919a242085e24cb55c167f7bef3504c4328f35fff80347ee4123a0f70620ce3bc57c2bf802818584b03a8220704de9b936a4aa1e5de6b560e05c0d07b87baf7feb4620b0eb1e01a23342f7c0104e241d81c9514f474b335ab0650a90607b87caf7ff6839058758f01c46685ef80205c4c3e03975301d8ec6c49501eccf28f656d0da0ecbfff968c2dc0687e0320243ed43cf8028dc443a039a92ea763b1ad1245e6d04e82c438c219c0306417bfc9a28ae80e1f009811aab06612dc0e87e6a42080534a25) (SX 0x7a1d8ec76884487c3e8513d2724640290125a7c3e18221121f0fa144f4e44d4e691900a404969c87c3e8844a144f520725249e2ea6c33dcf86f8b62823fea3e65da26633e25dc340bffcf0ab035f982a1c0c88f8f210b40c2bb7c56b8020cb2e2b81cb08700745f5cae17c25c08c4c02378cb099e33297dfc6ece0161161e1c19815861905f0a0700395a5c52039011fa464028f87c9e2ea27903e00f8117a23c17fb3dc655ec9779cf1255faef022fcd3125fbc5e069e075bbc8ae7459b8a55d92efccc719f8b3c039e031292c3581c8c805ea6ad51be18ff57d11c7ac255f3e70f0392f837b57efee93ad1ba08ffbe04b3148f0ea715531caf6cf1e8193a3801266171880e60884487c3e8513db487087d2c055f5217fefc6cd6fde05ecda1533c64582fc1d5606dfa32d91db2bd3996bfe9d1af07df00e05171640e4640290125a5c4748e50a249)))) (WD 28 Wp (WD 33 JS (WD 67 (SX 0x4f0f87c724618221123a2490e5ae7838e27067e7885c7372bd8093f9738a0a27cdbeb8bff0a465dffdf3825ae39b5ee8c087f9238b96153c5bf85911be67499c9467002d0c343b81cde975471812466bc48f811f3c5098ef7ff9fb71b1e0f2c2c78ba35fffc3f46590510336163c9ab030d0f6e17fd0dfbe1448ea0881d8ec7638a704a694937a6e4da975301d8ec6c4a69492ea763b1ad29a524a3cb8ae3957e188210df9060c8f02959f838491e05f9eabfe0d20e1c1c0f160ae0f5f3fd1e0d3fca1d5c6c0a15c5abf96418511c095ab5f9e2c1ce006298647e0380534a2d) (SX 0x771d8ec761f0fa250a27a4e4ec91900a7c3e442243e1f4289e9c8c0f426ab92704ed0da99b35d8a11fe6788d520dc9e9abcdaebd7ef5460dbf4794e4b1c7b446efc35f94820e3e020aa2e2c81d207253c5d4eabd0e68b89c071a5019649783c84844e2ebe0c6c7efaf5fe1e556d470b81858533062e0d2b5306be1485c007138b8ac0723201640cf711f323eb824137db731b610c7c446dd73190f17bfe1603c3d1b90093e6e929098512a01b6d7474c4856f00499660610392d7a7535668df34df46070a7fabe88e3d612af9f3917c1bdabf7f749d68dd047fdf02598a5787538aa98e57b678f40c9d1c009330c0cc078a6af359e373c8cd829feafd17f1e60255f9ede45ff87905fbf8893af462208ffcf81350aafc38ae2b287af37fe3e944a13801486181ac0ef4884487c3e8513d164870439604e5c13f5d49aa432feceb66685267864582fe0d5542bf0cffa314e876c57a399ace86bfe00e06171680e4640289873de32c45ddd1f6a3e197edbc4365b77d23cf673cbe7f9184f1f64ccb2b2fd98127e74a6a12b22554136f6e9e9ea66038f809328d0d80725b2d71bccaa84bf93c54f0249f6609025ec5ff20d7f31c9c716531e5bb6400e3e01c8a262301caa94918107abd95e0cbcee93f02796336eca140206c8671117ef364ff8c08fc7e16a1780ef4c6ea4301cf010449815c0e39)))))))))) (WD 31 JB (WD 31 (SX 0x4d268d8ea3bb10e039c612ff01d4100ac571041619cbe7e470fc6b5be1695cd03269997aa4207c86e830a90432692f9f309bf30bd3ca5900805900cc0fa665ea3081f21ba0c2a2208864d25f3e6137e617a796f20100b221a81c6f09eae29044fe60c19109307fc764b2052a67c0209a382e038c8848f9d1f81a0c1638243e5eff366ddf0689e0f) (WD 28 Ws (WD 52 JL (WD 117 (WD 68 (mAy 0xeb37112a2b8ea2d97ffc4e5c2cf851df) (WD 41 (jI 1667 0x345a9) (WD 33 JS (WD 67 (jI 804502 0x1a7f64bc930c001b86bc4f02e14c0783f01740ae5f7f31cec1c058bb2a607c101c) (WD 119 (SX 0x3e1f221123e27a3d1f90ab49a4323b1d8ec76464b90b3f43d4148cb91c977fdf2369814fda8098282463472e4a1264030d6483f0394d3d23e37e037e0c0ebe79078078899cf0398efaef8e78be7ffe0fc77d83da7c0a7d610de64ed4e7fe43c2be033e024e9302f01cec844f482d41ad2691d8ec763b34f861f942d1e5dff641d0825fa9041015ca90b80100b1c1701ca69c1f859eedbb30f401384bc5b03e11787e127978ffc1af69d5e106ba2e328e006234a08a073b1d8ec7669f0c3f02baad1e5dff641d0825fa9602b95217002016382e0394d1c1f859eedbb30e401384bc17e1d815e22f0fc24f2f1ff835ed3abc20d745c651c00c46951240e0b47eb61b0763b1d8fca0929a7a5029f8fc763b1d8fca0129a7a4fe9d8ec763f27d4a69e9891f18b1d8ec763b27b4a69e93ca51) (SX 0x3d1e8f87c88448f89d8ec763b27e42a326d79b507a4290d72f9ffe23044ff50280a05146875c17c2a091900a36910ec0ee4371818fd74093e6e001102e105807c76e926eb5f337d90222eff6260e31d59817037f72b09b8b4634db4fa7e9878a26e8a9e033e02d29343881ca69e91fa763b1d8fcb61b0825029f8fc804fe9f529a7a4ec763b448f89d9891f18b1ed3ca534f498d3b1d8ed123e2766247c62c35dc6597efeb028208102ac0c3300e3e0104f161381d0c94d3d23d)))))) W4)))))) (WD 72 (WD 54 (SX 0x391807c3e8d120a5eb55867073642900ae765eff03bf9c860257010f781ff00824940ec0e41d054147f60285a018700e84e2001604879cbdffdda208020ac873e0146d281f81c02a21770f87c3d417efb802f8a5f01604a156004094e3b7c5a032f8f5f2f7fbc62d75c72c0dc023d63fbe020ad2a2801cf058f2d811c4632387c2f29106f25b9bc0002405115dae0ab97bf7b3e05df17583104405bcde07fc0415260570380543a0f) (WD 31 JB (WD 31 (jI 263822 0xbffa62080a06024a083e5eff3b1116df) (WD 68 JQ (WD 41 (WD 28 Ws (WD 33 (SX 0x69348d09e45a8c4129a13c8b51482505a0d) (WD 80 (SX 0x69348d09e4728f4129a13c8e51a82505a0d) (WD 67 (WD 79 (SX 0x69349b495710711b25ae902dfe44f400df8f8829818ec0ff4b6a61d2e7057e39a36507001c0c242381cd14e06f3083f5041460fe6c8672975d6eb800c0b1c1401c129c8d07e5c20708acbfb6fe5c447a3815f3efe0cfc1a3b03fe7fa5a0bdf933f131a548c9ff8547700200e262881c12b6b595760418e5eb1fb5e1025fe247af22d7939bb33983600afec0ffd6b6c07cccd555e4bcef99cce0049d85056039a0c99c13c176ae0bbf5222bec5cc1fdad436cd2d74a111bd70028d644370382505a11) (WD 119 Wx (WD 32 (SX 0x39180ec763b4411c716250a4ea98538a518826935128c42936a614e27054c2932a614d2955389c894284490243c20c27508cff812379f64c1185e7ff0e41abfa095048946607037a1ef8028d8584803a614ab12852654c29552ec4a14964509602c611c6a315381a1afc780f2e6e68952beff96a4e128892265483a06835fa15ef8473ba554a2916522040cec813ac28ba8214244e697533ece35517eff25329f3950b2881501ea20c748be9d020706f851239757a1d8ec768942924d24e81d12ee82d9528d1d54308bf998b226dfb550e4c07f62aa16dc27fe56ba09f20f18b982fff007230b0aa0749b108942924d0930131af2e011403ff1598f7ece41d6b05fe22be0afe7a12e8c7a01e18cb02bdf006238a094071e8f52ea2adc5a1ebbb45fbfe70341f09d055e7ae5d09a318c0b3e0d8de222488b16416c4e7156850226db12404b0766bfff9136942db9e84a8502bc996633c0c37c01c0e282801d22ccab80aec551f6ec84a2fdfe04d42dcf62aa0487a03262e04df004038907407164d344b78abe3d3cab005643b017f06c03617fff589cc153e7b395f80a393b98c7815f0ac38130ce47) (WD 122 (mAV 0x1698d58b9736ab6546031a1240da0d20692fffe593342b73d52a9818e28a06f0a338) (WD 71 (WD 53 (SX 0x32442250af89f81f878f831f39de0dc1ddb2fc28fe4f8e4058e3a7d318b917cfeff1fe56e14be13ff779a778660ee15cb2bfc5938010561a19c0e8f12be057cc16783ce0f9d44f8d35f0a3fb3a39a0298e3ff9ffa301fcbcaf38539f09ffbe79b662497d73307ce164d61170276051fc59a7002d0c343b81d46a79881c8c1123e1f2310a4da889a034619e7095f54d97861d86f0d4a24976ff32353510e2124c9e11367481c77c219dd389c8528917a47c23e7ff0ff961d166142119f2b6c2dde761abffe46d0faa1161427fd4c31eb59997b45415fc5c2161bf07df010051818c0f0a4ca80c955c155c9e9c1268c4bc1e940d3fc0964b827fc9b2661ef018f4bd756fb09f956dba5c277e4109572c9727074d1d463b74970db5e0fbe0314a303b81d34c3e48900c873b1d8ed0a4eaa1614a045212d80b61318729c0ae896d8aab02d818a13a71e307ee2fd51ae55f7fcd1bbd39ae3a9095c3dca0e60334368e866ef80419c646703a45e2703829ff8abd7004e33e920a30d10058cbb7df839f97317650daefc51c00c359410c0e9f4bac4a14926925b05b1e070c0ee20c26f88afc60aa6b7ef18fad130527dafb2f9f9aa9be56fc27fccf6c04f69a219405bf74153c1f7c04994646803a7d4f22f) (SX 0x3b1d8ec7045440c8654f87c8942958ab54fa381c523c810bf4ed38a41cb02252fffc50751e2760a5633be29104b0172e93b3e024ed202401e250a562a1544bd636994180cbf7f40219f18286a5fc82247a914d26888d0930131ae04a2956d32fb10f36172c1b9afffe227c0a773d0c1a1a3bf0ba0a46a4804bdf007238a8a007104a028d3960c4d545bed4dc4d0a8b8393d7fff04dcb0bcbcfe6c1a823d63262f852fc2822a45b020bbe012271516c0eea321958844a14ab554a7d522344d2e0abd0384c845fe112c3c5e23c0c18286cf607fe8cbc1f412bf37ad502433d365946960167fc020ac2a2c01e21123e1f2310a54aa85389c852895430a53a2fcfc3f3b5c66ea5782b8a3c4879d31f01ff23afc0ffc3d84fbc057c9eb1f09fe8314bdd5297087f50a835f07de020a82e3101d4cc3e48900c8785084c060fc83c8b882c680ae217f46967c9cd0cd5fbfae3c0d5fa3a2708a48e0395aff005130b8980722958567998ccd4e859ae15f885f1b4be03fdc04fed1a1d82f941abeae2a62969aece11dc0a7d014783ef01054181700ea5548a45126c058832c3dba5d4f9032128bf7f89360bb3d4ab8151ecd400bbe00807130f80e3f)) (SX 0x3044224af546ab92ea07)))))) (WD 119 (jI 1336602 0x83ade739f061fbd58c611fe47c6392a7c6f82f9ed0f6829fe368a5ece3fca5157efc41e54f85dffe3fec88fdfe7fa19ef2b4071f) (WD 63 (SX 0x69349e8964c1d8ecb556cad159a763b2c95b268461c9389c1750a5c5b07e046121e0a1d64697717cfee24ce143cda98f8143845b13e09a619043501b17aa11345e9e1488c42246a3582ab1188fc0950acd06140221415008350d7b00806930e40f051e006ca8408fddac570654c478ca95e8818f701067723087e01009261d01d62ac14268200c6211aab054c5254c47e24a85668cc41286bd8545726d799000c5a59178b606c028b500bcbe06bcc0fe226c158d144bc38057c35e8da900c46961280e0945407812a960ac085446e607f04ac259a29baaba4281bbd12c983b1d96aa455a2b34ec76592914d0724627139ea5fa000105bf642f84323e13d688b73c8623e7b1f69b87c3589723e2a4620d2099c3780180b302701d3c29432a28dc16731d190bdfe0961734314044506808381d783800c0d2a1c81d828f882cd60a3fe670a001661f3d18caa5efe69413b4f1e04069fc4f9161f002016604503ac54249c0675014657b049941e3d311f92484cd33209875e2e003034986807494a04b05ec220a31d053f5e560f0297405e0e72f303f24f099a408bebc64456c6be25d85c00c35991440eb0412ec888456a4e0ab00b9444080e200303be607fc4ab0939a29c6aaf1e025c20e006134a88a0705a3d) (SX 0x3f361b0763b1d8d25e8160fff04c01028bfff97142e1a0d765305f7c0289a383103af948a689b7b33d606b160d018242fdfa5e58b0d632d47851c0a94e094a93024ffa963f35830fc135f14e3e427b46b17b1fb1562fdfa6cbeab3c27ffb07b1fb3c067d05d4d3e5900e3e020ca302f01ce4684e271d8b08c57634c4177d0f5090048f683b2541054e303fecbd0bdb25d319618900a263b207b715a70049d65455038dbf22c351ec41d483b408122fff9af6ea9d6ff844e056571beb2705f82efa1f5280a394f7102a7c60bcc0fc6fde15f605a94f8cbf948791d1aac723e16fe229fc01445951640e09518687a0945c69d94e2a268ba368c2fe44d04b94be482229cf8569f52c063a42309c8c1fe094159a934201a2928df00606900b40e09466f7d8462e822fa386c650487b08a4365c0360d8c0fd975f04bfb308dca02926e2b7003916584c03a60ec763b44a144f6e20f007d003d363807fcc45206197aff698c8e18b0df8695760df7c0309a4c3e03af57a44a144f44d8833803386c780d9cfb4d7022099982cc8a62796984ff229810b332b116ee31c10f410d970d6557906637c0495a5c5f03af5134f7148fb57e0afc02f8e513714d50152603f9895f84bf29f2fcbc83b87590d6457e3ac0a7c229c1405e91568bd0ec763b2f160fe8299a190497ffc1282a577c9083e1a6502df00606900bc0e914d09c4e76df30bdef0580002d724c000143303f8e4b015e54eeae77e1c63125024bef806034a08a07312a906198471d27500927052e01168f250a37181fc624a3c29394a9748274c434ca2c4b0df01036951480ee6fe316dd7c1c0000bb8a001b8318c0fe713804be534bac1d321b08d614113f3e01cad282401c129c8d064106443f30319bc8d80452f6a2571d90de0b7806e3990471ac5fbfb12de137d46211c32717821683be4378fe057c233801c8d2c2801c12f5c0081fb8f706e02c7286f3ae0ae981f9c9b8572a04147ce1c09567dc7b83f08ae0072aca894074c1d8ec76894289ea9c9dc0ee2631cb9a0438c10d7fae0c5137835d6cab1cb382f834c21a615fbfb66ef05dfcb1268cf626396acb986a1c5183c00a330c8d6075c3128513d4f1f0f8bb574ae5ec4d80d8c09768bf863c9194d0d041e84ba57dff11e970120d009578f548742b4983778529b8010471514c0eb8522ad15ba5b))))))) (WD 28 JCd (WD 79 (WD 33 JCe (WD 119 (jI 664727 0x202af40bbcb5ac1b20e8c03f0492278892d4bdfcc6c177e3d9353c15c901cf) (WD 62 (SX 0x7a180ec763b448bd0bc0bc29780813ac78778bb010633b8587529b841abb976f8fe762ed04fe58c8f91e626c02c82e1637e07fc04012686003eaab45c0bc15c04317229197178bb7fc2312b857ce83513412e8d0f40bef8051b4a8860789709c07451b2f027829c063178e41c104a827c5c25dbf5e7270a7cf4317265849d1e1c817ef8061b4c0a2071d45b4a32c0b8283565dc9f976fce20c94051b8a4c42594538a0bdf00a06930f80e534f4b05ec0abfb02ef4cab3831e26386a7380739a7f6838de16bd6472f7fda4c7263c177966679609625a6bbf6177c8e01cf01264991900e0f) (WD 62 (SX 0x6c360e8ec1b814ff68177ca598a7827840477e214f26019503f010e2c8f2f7f6e64f0279381c0235334a5c0a99db826fc4fdc014759818c0e37029fed02ef94b314f04f0808efc429e4c032a07e021c591e5efedcc9e04f27038046a6694b81f33b704df89fb8028eb303181cec763b7544ec21d787445f0d78801b07c0c00bcc0ffcb839431731f8048131f817ef87caf301f8fcbe4feb1560a534f4a053a3b0fc7e7a1d8ec76612c2ffac2e28d5ddcda2d2ffe39415c0b3f047e58c81c96067ca2f03fe01409261f81ca69e96227f5e8763b1d984985ff585c51abbbce4bdf8e505702c9411f96160725819f28bc0ff805024907a0729a7a5869f8fcf43b1d8ecc270bfeb0b8a35777368b4bff8e505702cfc11f96320725811f2b945e07fc0281250410394d3d2c44febd0ec763b309617fd617146aeef392f7e39415c0b25047e58581c96047cae51781ff00a04930fc0e534f4b0d3b1d8ecc24fc7e2dbf03bfe8e6e361c8c6e01bae043a09b981fdaef3c61b485d1aa83587057c447c00e45951240e7f5b6fe55043fa3ae343d1175d21a0ae607ed7ae21a90e8dd0569f1570028d6503e0394d3d24b) (SX 0x891d5761f90ab49a4705ffaf0594402f1af5af4cf2edfbe4732c0b31c083f644009f9621381cadcec763b31982ffd608b03581eaaa7a5dbf722640462041f885820939845c00825930e40e534f482d3f2156934b82ffd782ca20178d7ad7a67976fdf239960598e041fb22004f4b1ec4270031164c42039d8ec7663305ffac11606b03d554f4bb7ee44c808c4083f10b0412630f08b80104b281d81ca69e905a1d))))) (WD 33 JBr (WD 119 (jI 1074966 0x16aa5b4c9c0b7c29233270af01bc0ec82c406001ce0b982f45effcb196fce94391079cd530f2c0ef3e) (WD 61 (SX 0x7a1d8ec7663b128509080829f92d070b6b480a224f0976fe32a62e04fe4c950306005ff80ff8051a4b0840729181829f92a307e27d41cfbd1c1127c25ebca8f93f04fe4d88d2d14260057e85781ff00c34971340fa8b4502c15354bb27cbb7e62092a15ce4311500ab240bbe0100d241b01ca69e91aa9b4d80b707a02e3360a00600e60ac06806fc5f17bff313d056f39c3941cc363a7f0f303f3e00c47181500e0d) (WD 61 (WD 32 (jI 656791 0x1563f14e3059f881e13a00088e2b68c0100f25efe563c13fde640c268f160b881c) (jI 664983 0xb58f1653c2982cfc60c148c08c71bd30a639cbdfcb6604ff7cc88d1a3e405e2dc)) (WD 62 (SX 0x7a1d8ec7663b12852815cba8b4502c15354bb27cbb7e62092a15ce43113012b240bbe0100d241b01ca69e91aa9b4d80b707a02e3360a00600e60ac06806fc5f17bff313d056f39c3941cc2e3a9f0f303f3e00c47181500e0d) (SX 0x3e448ec763b42956ab58c42952aed4e27215c4380714c09bf48bd0360b4800934a2142973f942f86737604ff280aa571920c8bfc203801cab2e2781cb11c0712c13be60886860f05c8a10ee4562872e7f318cdf027fd00de52149288ac62ad02ae2a7003916645503c294e8c9ae48f04791dc13bd6d8898d6d84f853ca362ed6a712a4f3f5cb9fabb6476cf813fa3b6b6523b11f1db00afe687379768a38067c05212686e038d1220891dc287a46ae13e29ea51288af76edf176f5564367c13f98d54a4950067ea1af25098c0cf8072a4c0ae07532534f49f90ab49a4763b1d996a17feab222aed3e5dbf641d0e48c485020972442e00402c80600729a7a4ec763b32d105ffad608b03d574fcbb7ee45a5986885820979849c0b17e534f482d6c360fc7e3b1d8ecca57c94d3d27f4c0763b1d994b1529a7a4baa053f1f8ec763b3257a5aa147ea0b0ae6d2c5efe29515aa384624280c4b920b81ff80402c906e07e17ffdc0bb87d0313372f706506ba0e0c07f393e85775607888e5875896905e14a8d1cf583fbe00e56171500e534f49fd493d190a78167da7ab4f04c63300063a801d591a32fc28e446cafecbdfcf2660498c13fa1d569e1a639101af0d39a067b92800e780a424c0d0077a321485afeb13d031e1a383732a68942f43df97c2f7fd24d1c58f568e3431605c1d626fc1fa95f3e80d3fe00e56181640e55))))))))))))) (WD 48 (WD 57 (SX 0x681b1d8ee2c2cf510546923829345212810cd05dd5887c25e0b7f91a762284433ec266ba2035c7117ef94c43810ed2af3b3a746901229b909375c42b8020ab302b81d9eb49a4684f17547a872c2943ec20087e02ef050f008728450d97078c0fe43b443b087b6ad94c67380246d242381cd09e2ea8d59c82d69348d09e2ea8c50e584422e64010fc05de0a1e010e732e0f0a8797bfc876887d15b298743c4e70048da4847039a13c5d514b3905a5228aa0470150544204542e150285220520b85197efc1b05d71e835d9a028c5dc00a36951040e64770a5210aa90c240127050030bf8620268beeea8e002034905c0766a6805249317a60172f96e0aa1e5e449c1d85f839783b11003475f3fe4dd974c25ac1df915f32e7001c8e2a2801c709e2ea4187e762caf21c00d6583b2f7fb76053d520f3b80102b201781d98bc1bd4716101bcce372ad60c380301c6840070123f) (WD 54 JBp (WD 118 (WD 68 JR (WD 42 (WD 28 (SX 0x290f87cbf5a68054328337ba2aca08ff6de937672323edf7fdecfc2e67ac2f341c7c01814503703a587c3e14601f93b602036140b83183fecfc4b4667c21c00616900b80ed3402b49a49e4d1a884a18a47f292e16c3a7897028e60ff99a998ef01dcaef03e25e719dc00e56921100e23c7ecd5ea4bc147974059e098c1fe47688ec23c0606671d5e495dcf380208d202081cfc7e1f0fb0aff9a78544e700106cc2fcf438b628d4a99710f002016403003b4d00a83f225910c0531cd024df2061fa8e1b17aad165f3f6aec7871422ddf800c2b221781c9d31e111faac70c79e453e1adc597863831c3a1c11c1b9c7fc4ae5f3fced65768b3d563fe2ea12c157cccae004198605f0382d4c0f87c6047ca94e2023f61cd8b1e25d17d05fbb037f1c1678e8f81ce01867201c81da6805693493c4e35004b045607df4e2170518828bf7e4da26cbb09f8fdc07648f719b801c0d222081c8f1f8097e4af591e5d0167826307f91da23b2c0abe411c92bb9e700411a3c3d039f8fc3e1f0e4fca56509c700081b30bf9b42e590a1a8a8cb842e0565769a0156e9a32304e056a172a934bdfe5a2e3308a044bb700181a3c2b03ce98f449f0cbfaac70c79e556e09e0e5e18e0c70e8704706e71ff12b97cff3b595cd5d9fc5d42582af9995c008330c0bc0705a37) (SX 0x293454328084d05d4583ffd46714073084772bcc6fe200c8e3986602924bbc21715ec1ffea338a0398423b95e63bf191c730cc0524977840201a3c3203a587c3ee5e0b441225ea47297845c15e2c17fffb3be21f1f892ecbf091c00c36910ec0fee3a90aa24dd020383c47bc55cc22e4152c198c1fe3de77389d0ce3809b924db2f785538024ad262781c02b49a4ee6e60e13310bfab1c0a244fde1a144412ac34a3c7145af9fcdb2cc146c9ac6bb2ad32a1cbf00e06141400ecd5dc393382760fffd045fdf8e24589a117797a0f78afc3a0edc5b2f9ff8cbb074ceb1ae4c8f7e9fb9d700188c302b81d9a82d4c0f87c9e2ea38c8a214b7b2ac6b1e8bdfe7a105e45c7e11381333c2080569349dc9664e17b10bf8f1c4a254fa6a8a247875c7ae2bb5f3fa567d82ad941c9f469a61c397e01c0c262681d9ebb8e4ce09d83fff4117f7e3891626845de5e83de2bf0e83b716cbe7fe32ec1d33ae7fa2ad3f73ae0031185c5403b3d05a29)) JCu)) (WD 119 Wk Wq)))) (WD 54 (SX 0x771d0d0684a46747c3e04a6920a3ee84c700ee8bcbcec86ab0f2f7e049ef78b5ecf013d01fe010472c1e01c029c93086502e531298a04000088021e335ffbe1ae1a0945c015b0549f1f0f98fa7682470518c87910101a04b8c8c022f7fe191e6be1db20b994b2b7c030da4c41038e7d87a2b109e05c7370500a0190360a00e06b0182f7fb8cf4de0e3908e36ef806234a88c0700ad01c1a1d4763b1d9118b81778ddb04342fc1bf056075c0b034f1662fbf8c74398346de02c65fb333801cad262301c66a4380f19fa1941ca1b2017068c55605f2f9f993bf984636601d1cc8994174b91700381a504b039f0f827fbb21b8961bf07f1181e0584c0572f9f91cf9814f05c27e0b6b8380146d281f81d74b596aa7c3e69fabb4864f2761bdc1f713207e1ac05dcbe7ed1d3e62122c26c17c27b8336ba0e0072b4a092075d3a7eaed2193c9d86f707dc2d81c81f88772f9fb474f98848b09605f09ee0cdae83801cad282481dc829998efdf906d01013c9c3da0b6aa56a5784cac15fc0142aa8af7c4dbc1560e7808fcbe7f01997f9ded235641506280cf619527ece0093b4b8be0734029410b188257f12be13c10983fcadb26d98d5dee00503458560701a024d4a056115964642b2f1a58dc1110266c0bc1717efcaf34f0f83038812500e40211b000e369511c0ed45406c07fca0837f2ce312c77133b142e26ff1b39f61ec64a40b0b6853e5f3db637f04dfe1dccee9a7244a0e7c069a3e061e028c9303381da8989406ccd7feb00008e20080d0c0b01e28218806438f87de0b28bf104047838507e050002432cbe7e931fe80b09f453e0104d281c01cd612d43f90408f04e284431c1800286597cfda63fd02389f467c0205a543b0380543a43) (WD 104 JC (WD 28 (SX 0x44150a45148746f40c837a87620a0d78b22f7f89b13ea0d7b3602c623700311a403803948a2a1d4f40c83258a50ec4141af1645eff13628d7a7616c058c46e066d766209) (WD 41 (WD 68 JR (WD 33 (WD 32 (SX 0x750f87c727a1d8ec7688238524608da30ca6097f106dffc74ab14dbcf70c62d1afff853312d05bfcd7531951fba8e3b81f7c03954585403c48e10a72a812a054d383704621b8c380bbfdc8a224e57e0a5299896a2ecbdff23fe0e7f9886e07c7ecbaa619ffc01c8c302c81cc865464e152ce0614e45c6b896f310890c9c2a59c0b7d2f1ebbca822bff450e4b67746cbdd52a1a1f15e5dffb3c35c743e6289aa0eff5a8b67d77c2af855f07df012751516c0ede5b4b654263962c4589718fb4bbe15a320b0bfe413384bb8572a211b4eea047031be00c07121100ef43b1d8ed1089429ba92a918c231e8973337b47433fe1f284a96d7aa7cd2608e8946cacd94e35eff0c40ffd2f0e7f66c61a45b5ed3e15bc30583ef80a028b8d6076e2db6211285375584b80b8d71f2d81903ff8bce3dfcea3911032761bfcc57824ef9c8199917f3b1e065c0afbe00e47151480edc5b6b696ca44d0f88855b1628f5a5d02913f8c17fa138124f0f15a22b4ea3028c0977c1e37db08056ba3f) (SX 0x750f87c8e7a44224ec44397c232c12fc51894c117f47d2ee2bb624ad7aff6129d53124a227f4ef4250cc1f7c02814584c03ac4b9c20d694bd13f169c22ffa3d4c7d1e562a3b262e1d7bfee1cc9909505bfcded53763c1502bff007230b8ae07174c70da4a5f451e2bfc22fe4f3d3e3cc688099c547cad55fffdc99c4bc16ff27da9f763e0ac0afc5138151cef4321d8ec7632b108939d75aa134739617227c2a78a9c7a72e5c2a32b80f981ffa37c24fe122345539d8e0500af7c229ddb4b6588448ec763b1c1d48c9c2a5a14e95d0c29c8ba173ada5b2b9926c926dc554431cabe12ffbcc57c4d7eea268e60760ac8ff40afebc7f26dba84d5616ff642b28f3075fbb1382f017bfe012661819c0e35d3132886c076d29afa2a1e12ff8513ddd551a02afa2a87bfd42458beffd7264ca4a6585bfdb429d5ceeeaed0f82d605afc51a7002d0c2e3801db08056ba31)) (WD 67 (WD 32 (WD 117 Wm (WD 31 JB (WD 31 JT (WD 80 (SX 0x393d0ec763b4411c5091808c68c0ca6962dbf07494b787b818c168d7fff0899825ab7307887a983288fc86e7c2499e24703a26432a3279a967930a722f44e0ef249935c4868d1e3fa0841108c48008305fcfc0bc1eef0906b875c57a3d7e03e7c0419a504c03a518844864f352cf25bede1eb9e54115ffd0a1c4b66ba36d950687a2bcbbffb3c1ae1d0f4c509aa0c7ff726b48b66fabe0abff0093b0a0b2074a2f15e0bbd77223) (WD 57 JDP (SX 0x7a1e8f470832547c310891d8ec7632195194158d42a08bd18c42a06bd1854097a232854054d896702ce6a3d630b85fff8c191857a70c89d5784ab0e4cd03d72f7fcccf91f849fe5bcf3d324fdcb33f0c89c38906e23489e144f15e02e7b2016861a1e80f18854017f30a7fafe5fabc17aa944ec763b44224703a26432a327e296853ed7a30a722f45eaa5188448643d322d8a455c25ff4e29857075e88192b14cd72f5dffaf93e4c8498b093fb8f32b3e3891af85bcba6401c8c2e2c81d2d0a7db713c078d21ac471280cdc1f4b4f1efe4484faf9965ebfd8fc3d347371e1c5c8bfa15f7c01c6e282701dbebd54a2f15e0c4224703a2747d2327ca547c318853dd71b0a7b2e35eaa5177a5f)))))) (WD 117 Wm (WD 31 JB (WD 31 JT (WD 71 (WD 122 (jI 1476118 0x6ba62651b6d29afa2a1e18b023ff0a27bba8a6c3c680abecbd460bfeb932652532c2dfeda14eac150f95dd5f6b02d7e28d38) (WD 50 (SX 0x3d1ea21123b1d8ec7085a325041579b1a854115525484b188540d5530a812aa464a085405291236046cd362c7f68c07097fef81771357c3df72a1cb172fbfc34ab609d9049ff279eabc94865a0b0d0439d8ddf3e28069c5c13201486191c40ef36307085b0a8030861abf5782e660ec4224763b1d8e10b464fc52d0a7daaa614e4554c317eaf05ccc1d88448e10b4e8a085389302668144038e8d85a2117f5e7a71e50c07116c167af5ffce8091049feccd915e19b1f7c0188c2e2881c64a07caf34a9096310a7bb08614f67a1330198d1f6b1172b9dd74fc2bcacd30282832cd7dff7cc6a454fb12fbefbfc4fc2c7f46e013bc5d4ec80495c545c03b9983a57) (SX 0x3b1d8ec654f47a8844864a0882f36310a8030f61abad873108943175b0e70321ea19009778a630c294c8acbd1fa5d529b05fe24cc4be1702a3d88883d3e005df004038987c077821b))) (SX 0x7a44224af440e53c258222e06b0328b41f42ee4a25f7ff604a1d44c424b8dc9687ca066f83f7f8b12e709617a27e1d81bf08bfe8f531f4795be62dbd7bfee1cc9909505bfcdc747954df502bff007230b0a807172639617c8a3c1e8066b149e3d3e1e61a20133ab4faffff713384bd6c9e1d1e953e7d602bf0a238141ee07)))))) (SX 0x2a3a94f11a945b0cde06c11463789102708507705d17efc239acc09f203b80792d85830161ce102700395a6053038a788d4a2d866f03608a31bc4881384283b82e8bf7e11cd6604f901dc03c96c2c1810639c204e0072b4c0a8071f0fa2112754289ea82390c8a31f26f81be1e93a4bdd2d70db814ba12ff4e0c58521ece402a9d59e6edbaf5fd7a1be093f95f3e18984eb9356c9c389e2e470028ec303581e26cc9605879a936c03b028424ff428134ad02bdf628d95effd3fc127fe65acb4ead0e58b5c0061b0b89e073e2d86c1f8fc763b1d8ecaf910ef716559451cc1945112e01e01c1317afee1e571061a0a1f4a58ab016621c00a06961180e491e9cb51f24708afa98a227b89e9c3d396a649187963b8f2d571b675e3fa71fc40bfea63a0028fd7c75cf5532d4c1e3663c0e3e0290a323781d70c45541a7c7d6131490f406d62f40bb82de141869e1085ebf4f0ded7db0ea9164a61660261ca1155c00e56971500e7e3f281d440bdf6e2d25cd80a0603ea211da4736dcfa2491b9a690b43613b81aade05efb71692e6c050301f5108ed239b6e7d1248dcd340d1d686c2770031164c3e03c495c31147e91900a2d)))) (WD 68 JR (WD 33 (WD 32 (SX 0x770f87c727a1d8ec76882393d090810876bf4110db78721541368d303d056af9fe0d062092e606222f3b106b7c0140e2a2401d80c48e10a72a59238238f7ac985532317182eff4ef8dd8d3fcb1c57a96f2f7f86127f8c32c19cfebf51e3bc5180e3e020ca2e2c81d009e85481142468235f000be95506dff79e8cd7c9ff2d08ae97efe19bde13bf3880137792f83017fd053834fe00e061615c0ec04c8654651f52d0a8f31c6151d638b89be497dc6c8c87949e4850741851fc264f5d12216e34e828a1c53baf1fcbf0ecc32fe1f450e1845111bbc7050e0d5fe01206171940f10890c8a267925df2e05192285084f6acb16b918577ff644944cb0b7f74418444b3b7839458ac80301c544e03a5a151b634c65bc1caf1b78854448de79c147096cce9de5550343d80ffb3c095e1d0f26502957eed1141cebbe055f02afbe01267151740fa89d4e27fee408809ffa6272e7a614a0ecb4ef0ac745debc7fd50cfc32fe8913c1aa46b3b9706b035f14a70020cc2e2f01e2e9494263913e25622c4b147da75a320b0bfe413382bb9572a2113ceea047031be00c07121100ef43b1d8ed1089429baa552318463d12e666c41fcef284a96d6e8e954f9a4c11d128d959b29c6bdfe18ed2f0eff66c61a4485ed3e15bc30583ef80a028b8d0076e3186211285375584b80b8d71f2d85ff8b563dfcea391103272325f7fcc57814efbc819991433b1e065c0afbe00e47151480edc630c5d2932622211b405b45c0fb1d41f3305fe22640a9ca72a522c3b103102b7c0140e241f81e2c8058aa4b) (SX 0x770f87c8e7a44224ec4872f8465edc9146253045fb9f4ebb624ad7aff6129d53114a237eeef4250cc1f7c02814584903ae9ee2185f65692f89f969c22ff9ea671baa3e5970ebdffc769a1682ffcdc16fd1fb1e1a0af83ef8071a8b8ac072e98e1b46cce497d1478aff08bfdc7a7c798d10747cad55fffdc99c2bc17ff27da7f763e0ac0afc513814dcef4321d8ec7632b108948552a284d1ce445c497227c2a78ac3d39d465701f303ff46f829fca4468ab1d8e0500af7c221de2e94988448ec763b1c1d4a013d0a902284b0168e5c89f07c053d57e3f06a3269d87ff236fe71b3cfc49338e0500af7c2041d808ca3ea5a151e644c2a3ac8990b174a4a7d9b249b7155f95f097fc615f135f8a61744d1cc0ec1591fe815fd78fe4db7505aac2ffec85651e60c93b1382f017bfe01266181940e6ba699066d9b57d275e4543c25ffc21eeea28d878683a87beea12162fbfdae4e641532c2ffe6d0bd54f543b43e09ac0b5f8a1a7002d2c2e3781e2c8058aa37)) (WD 67 (WD 32 (WD 80 (SX 0x770f87c727a1d8ec76882393c71656c48e0745012a4c8654652952d0a943276151d64ea714a310890c8a267925df2e05192285084f6acb16b918577ff644944cb0b7cdbd4a20c2225a19458ac80301c544e03a5a1526634c655e0e578dbc42a2246f3ce0a384b66cd50343d80ffb3c095e1d0f265029579cef27688a0e7d5f02afbe01267141640e944a694992b2464680566a31) (WD 119 WG (WD 31 JB (WD 31 WE (WD 57 JEH (WD 122 JEI (WD 61 (SX 0x88448e0744e8fa5009e194c9854c5231360368e4e456eddfb18102406e613fd46e4e7439e931b422567f4063c5b5b200e47121200f2b465304a92f6310a973ea254605466914c69da547831fe1d1338e29395b638a9f0688e6accba7fbf8d2895d8836ff070b14e2cec3b980a747f350b9bfc02d2c2e3701e152d4e6899981999a4698d73376f3fcaf09bfbc44b25c52e2da183477a2b575d3fa7dcd4c9550839ff1a717f2e3d500ae47954e155396f1fc86d87bd54a21b) (SX 0x3d1c20c990ec763b195403a8eebb588448651066cbd54a2534a4a01d4775da9525ec4224763b1d8653a6350a823276310a9cb276153864e8ca15374d04c40620f712657dc01fa7a427dc7a49e4c8d3af7fe815502e5e7651ff03508d47ea035ef84b33cd929a525eaa513b1d8ed1047278e2cad891c0e8a0254990ca8ca6aa5a153464ec2a3ac9d7aa946211219149977cb814648a14213dab2c5ae451027aedfec892899616fe77834418444b4328b159006038a89c074b42a66c698caf552894d2925d)))))))) (WD 119 WG (WD 80 (SX 0x1f0f91d425e8643b1d8ec65621129eaa568294d29310891d8ec7638501404fd194a54b42a50cf9854759f33d4a69494fb3c676c8d00a2b) (WD 31 JB (WD 31 WE (WD 71 (WD 122 JEe (WD 50 (SX 0x3d1ea21123b1d8ec70a02809fa329d31a8541128830071903188a9543a8ba24b2f3fb070841fc6398a51e202e2b590de2e5497b18854e59f30a9c33e4650a9ba5224d81366b62c7f67a870603825c127f0a07b89abe19bf683f8d2bb029b309bfe4f3d579290cb4161c10eec6853e50094f2c82e4028ec323801e310a803466142244089a358a44c0ad971e08c81bafbfea15c389530afdd5bb8bb640100e261f01e8c94d2929f678c4224763b1d8e1405013f4653552d0a9a33e6151d67cd1529a5253ecf188448e10aa222c24e0271a101b47aa1370d181fc0d602bf8b5f1e53866f5fbfc62a2052b391caec3ebe7ca025f7c020ae2c2b81ce90a5009e194c9854c5a1b2b465304a92f6310a972428936281b14d36ee254dbfb8826feb689e058ab30b248ec021c59075653624eba7f4206ac4107fb93c5dbb9f668b59bc6dc01dc7fc0314c2c3901e152d7a1330198d1f6b1172b9dd74fc2bcacd30282832cd7dff7cc6a454fbe6fb85bfc4fc2c7f46e013bc5d4ec80495c545c03a7d9e25d) (SX 0x3b1d8ec654f47a8844865106310a8034661489028aeb8a9a47069f16248572fbf6c478e093f2d0bc8f1429f20142b241d81e8498098d78433a337130136b27e3d405c951d7dff631a2367fdc8c8b3a32012f170ec80391c504d03a95a0b108951552b4170321ea190097794d2921b))) JEn)))))) (SX 0x1f0f9dd128513d5047219146f27c0f9a3450ebbf86e17fc23fee35c788110785ecbaeaf9fdceb826fee663d7356ee1df8b8e0039185c5403c4d1712c058d5228e6d82efaa5c780140705e84bf1ac57dffe365e697331e1bb077c2c38114eed86c1f8fc763b1d8ecaf929a52570b49a4763b1d8ecd3529a524ec763b1d9a62534a482d40a7e3f1d8ec763b316c1613ff782f2f1fac14205f7440f61c66039f008268d0b00ee16126ec63fff04c41081fa8eaca82e13381197ca69495c2d269458ec763b1d91ae4237eb2fdfac158817010960690e3321008268c0a80e534a4d2d3b2112920b4a87a3d26294d2541a98a53474f47a4c521a4a835314868e91900a5b))))))))))) (SX 0x3922930821c349a5534d03e1f220802c91a4103f5354992f7fceeeb928ef8465fa93516a0815a7b4e4a422c71c2736dff8d161f5200c2d100e01cd83e1f209008051f66646b05a941625e021132f3be57c5197cf9a0dff1b6af052c5f2ec0ff806224b89607209008051f33323582d4a0b09d81780844c5e6be4be2465f3e00dfe7db57829617c9d81ff00e44981400ee11c03a964eac310ce01c5480705e19812b0df84fc1b0122f7fbb7ae9502719e25bbe0188d2e2601cb2a6064d01c3a8a82d13681b4c37ee8c3b2c2dfe28d5cdb7c55786d899c1c1c9100880ea03197cff69d9fb3537eb9aebd5bedd415d64020cc323181f9139039023fbe19c60b7e48a53827408f37a0a8e3001001cc0ec5f3e8db947668dc3e643f453b740a364049965c5b038e1380e4a3a05c37bb607051721789c1717dff8e366737bc66f47054c8061b4988007c260346586b8338c51642e617fcde6e7193a3051900a268f0c00f84601a3a0d7051e28aa217278bdfecdbedee3375a3215a7da03875150e227881e2610bd9080dd0e80c91c0a3f8d1adcda174ca9869c4fd406997cffc4eaf7675378ce6a33d50bb7a82a57c8051d85c6503f227207290083e19c60b7e48a538275cc30a8e3003cc0ec5f3e8db947668dc3e643f453b74091fc80932cb0ac071c2701c92740b86e44ec603446813e3f17dff8e2667373c64f4704bd900c36931000e61301a32c35fa2493c040a1002b8d80c5f7fcde6ef197a304bb20144d261d81ce11c03a3b065e0c38e125e028150c5e498bdfee6cfdb87190eb2f640391a443e03a09a0386934aa69a0d83e1f1e2781e0a3f5b800a602b857caae16112f9ec5f7e7fab725e45a22bb7856e00722c988807a93514658981acf83afb7b3c282585912e6c03cbeff6b73791a2413ef85320144b281e01c626060a3f6f682825859040ae6c03cbeff6f6f791a2413ef84be402896503c03d4102b4f408d391f0fa108026538a56859c4412877cbdfe984afd19e7c028da342e03a20802c970aaa84e15884228fe5eff1095f932ef850cf42404a9c33895594904e12c7f97bfe095f8cbdf008168e0b80e49))
+  (_6 (_8 M j4 U d0 a4 W d9 (_2 a0 j)) (_8 d1 N d4 a9 Q w e2 (_2 f3 b9)) (_8 b0 b1 b3 a1 n x wT (_2 c5 p)) (_8 L d6 a3 b8 c b4 A (_2 c7 b7)) (_8 b2 J a8 c8 r n3 C (_2 F s4)) (_8 d7 h1 e0 f4 j8 n9 q9 (_2 f6 r8)) (_8 g8 k0 j2 j6 n6 w7 w4 (_2 xb w9)) (_8 w8 xg xa xd w5 w3 xe (_2 xf xj)) (_8 xh xi w2 h f xc w6 (_2 q wS)) (_8 wI wJ wK wL wM wN wO (_2 wP wQ)) (_8 wR O S V wa wb wc (_2 wd we)) (_8 wf wg wh wi wj wk wl (_2 wm wn)) (_8 wo wp wq wr ws wt wu (_2 wv ww)) (_8 wx wy wz wA wB wC wD (_2 wE wF)) (_8 wG wH wY wZ w0 w1 wV (_2 wW wX)) (_8 wU t u B D E G (_2 I K)))
   (by decide+kernel)
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
+variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w kO:ℤ}
 set_option maxHeartbeats 21000000 in
-private theorem _c1_42f3(c1 c2 x:ℤ)(h:c1+1=c2):0<=c1-x\/0<=x-c2:=by omega
-theorem uDB0(r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)(pr:Prior .nr k l s a d o i b yy P R H T v)
- (red72:g₁=0\/zd=0)(sec72:(g₁-zd)%2=0/\g₁%2=0)
- (rootLoc:(R-T)%32=0)
- (Pay:ℤ)(rootPaid:R-T-(R-T)%64<=Pay)
- (sec:ℤ)(secMore:g₁%16=0/\zd%16=0)
- (common67:bZOs d g g₁ P)
- (hard72:e=1->i=0->∀ j:ℤ,o=2*j->m<=a\/2*m<=h)
- (strong67:e=1->i=0->a=1->∀ j:ℤ,h=4*j->2*j<m->m<=1):
+private lemma fSr(a b x:ℤ)(h:a+1=b):0<=a-x\/0<=x-b:=by omega
+lemma mhe(r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)(F:aaj .nr k l s a d o i b yy P R H T v)
+ (we:g₁=0\/zd=0)(n:(g₁-zd)%2=0/\g₁%2=0)
+ (c:(R-T)%32=0)
+ (Pay:ℤ)(p:R-T-(R-T)%64<=Pay)
+ (sec:ℤ)(A:g₁%16=0/\zd%16=0)
+ (t:aDg d g g₁ P)
+ (N:e=1->i=0->∀ j:ℤ,o=2*j->m<=a\/2*m<=h)
+ (u:e=1->i=0->a=1->∀ j:ℤ,h=4*j->2*j<m->m<=1):
  0<=3*k-4*s+3*a+3*d-3*(a%2)+14*i+3*P+2*T+1*Pay:=by
- have use70NrRoot:=u2m r pr (R-T) (by clear*-rootLoc;omega) common67 strong67
- have use70NrFourthFlat:=u5I r pr (by clear*-rootLoc;omega) common67 strong67
- have use68NrFlat:=u5H r pr (by clear*-rootLoc;omega) common67 strong67
- have use71NrEighthFlat:=u5J r pr (by clear*-rootLoc;omega) common67 strong67
- have use65nr:=r65nr r pr
- have r0:=r.data.site
+ have U:=u2m r F (R-T) (by clear*-c;omega) t u
+ have D:=u5I r F (by clear*-c;omega) t u
+ have S:=u5H r F (by clear*-c;omega) t u
+ have E:=u5J r F (by clear*-c;omega) t u
+ have wp:=bJy r F
+ have G:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
  have r6:=r.data.middle
  have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
+ have M:=r.data.wronskian
+ have V:=r.data.plane
+ have I:=r.data.plane_upper
+ have O:=r.data.determinant
+ have wa:=r.data.OU
+ have C:=r.data.source
+ have J:=r.data.second_source
+ have wb:=r.data.denominator
+ have q:=r.data.second_factor
+ have wg:=r.data.second_wronskian
+ have wt:=r.data.polar
+ have wh:=r.data.polar_lower
+ have wy:=r.data.leading_odd
+ have wi:=r.data.quartic
+ have wc:=r.data.GW
+ have wd:=r.data.second_companion
+ have wj:=r.data.parity37
+ have wk:=r.g0
+ have wl:=r.g1
+ have L:=r.node
+ have B:=r.par
+ have wu:=r.s0
+ have x:=r.ke
+ have wz:=r.lI
+ have wm:=r.h0
+ have wn:=r.hc
+ have wo:=r.tp
+ have wv:=r.ro
+ have wA:=r.one
+ have ww:=r.sharp
+ have wx:=r.sharper
  have tr:=r.tr
  have red:=r.red
- have yr0:=r.yr
+ have wq:=r.yr
  have hh:=r.hh
  have la:=r.large
  obtain⟨r43,r44,r45,r46⟩:=r.nz rfl
- have nonzero:=pr.1 rfl
+ have K:=F.1 rfl
  obtain⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
- have ext₀:=spec.quo rfl
+ have ws:=spec.quo rfl
  have he:=spec.new
  simp only[Tag.extra] at he
  obtain⟨na,nb,⟨nc,nd⟩⟩:=he
- have rGG:=r.g1
- have rZD:=r.data.denominator
- have hardZ:=fun en iz=>hard72 en iz d
- have base72:=uABi r pr red72 sec72 (by clear*-rootLoc;omega) common67 strong67
- by_contra! bd73
- have _m0:(g₁) % 16=0:=by clear*-rootLoc secMore sec72 r32 r30 r18 r45 na nb eu ex;omega
- refine uDxf (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((-yy+g)%2)) (rB:=(xr%2)) (rC:=(yr%2)) (mc:=((m+1)/2)) (Pay:=(R-T-(R-T)%64)) (deepRem:=((R-T)%64)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear*-r0;omega
+ have wB:=r.g1
+ have wC:=r.data.denominator
+ have W:=fun en iz=>N en iz d
+ have wr:=cL0 r F we n (by clear*-c;omega) t u
+ by_contra! wf
+ have _m0:(g₁) % 16=0:=by clear*-c A n x B q r45 na nb eu ex;omega
+ refine m0h (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((-yy+g)%2)) (rB:=(xr%2)) (rC:=(yr%2)) (mc:=((m+1)/2)) (Pay:=(R-T-(R-T)%64)) (deepRem:=((R-T)%64)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ ·clear*-G;omega
  ·clear*-r3;omega
- ·clear*-r0;omega
- ·clear*-r0;omega
- ·clear*-r34;omega
- ·clear*-r35;omega
+ ·clear*-G;omega
+ ·clear*-G;omega
+ ·clear*-wm;omega
+ ·clear*-wn;omega
  ·clear*-hh;omega
  ·clear*-r5;omega
  ·clear*-r5;omega
  ·clear*-;omega
  ·clear*-;omega
- ·clear*-r9;omega
- ·clear*-r10 r8;omega
- ·clear*-r11;omega
- ·clear*-r15 r18;omega
- ·clear*-r15 r18;omega
- ·clear*-r13;omega
- ·clear*-r13;omega
- ·clear*-r28;omega
+ ·clear*-V;omega
+ ·clear*-I M;omega
+ ·clear*-O;omega
+ ·clear*-J q;omega
+ ·clear*-J q;omega
+ ·clear*-C;omega
+ ·clear*-C;omega
+ ·clear*-wl;omega
  ·clear*-r6 r7;omega
- ·clear*-r27;omega
- ·clear*-r17;omega
- ·clear*-yr0;omega
+ ·clear*-wk;omega
+ ·clear*-wb;omega
+ ·clear*-wq;omega
  ·clear*-r43;omega
  ·clear*-r44;omega
- ·clear*-r46 r7 r8;omega
- ·clear*-r38;omega
- ·clear*-r24;omega
- ·clear*-r23 r6 r7 r9;omega
- ·clear*-r10 r12 r8 r9;omega
- ·clear*-r10 r21 r8 r9;omega
- ·clear*-r18 r25;omega
- ·clear*-r18 r19 r41 r8;omega
- ·clear*-r18 r19 r42;omega
+ ·clear*-r46 r7 M;omega
+ ·clear*-wo;omega
+ ·clear*-wc;omega
+ ·clear*-wi r6 r7 V;omega
+ ·clear*-I wa M V;omega
+ ·clear*-I wh M V;omega
+ ·clear*-q wd;omega
+ ·clear*-q wg ww M;omega
+ ·clear*-q wg wx;omega
  ·clear*-ex;omega
  ·clear*-ex;omega
  ·clear*-ey;omega
@@ -676,7 +676,7 @@ theorem uDB0(r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy 
  ·clear*-ez;omega
  ·clear*-tx;omega
  ·clear*-tw;omega
- ·clear*-nonzero;omega
+ ·clear*-K;omega
  ·clear*-;omega
  ·clear*-;omega
  ·clear*-;omega
@@ -685,66 +685,66 @@ theorem uDB0(r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy 
  ·clear*-;omega
  ·clear*-;omega
  ·clear*-;omega
- ·clear*-r32;omega
+ ·clear*-x;omega
  ·clear*-na nb r45;omega
  ·clear*-eu ex na nb;omega
  ·clear*-eu ex na nb;omega
- ·clear*-nb r32;omega
+ ·clear*-nb x;omega
  ·clear*-ex;omega
- ·clear*-r32;omega
- ·clear*-r26 r32 r0 r11;omega
- ·clear*-r0;omega
- ·clear*-r29 r0;omega
- ·clear*-r29 r18 r0;omega
- ·clear*-r29 r18 r0;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
+ ·clear*-x;omega
+ ·clear*-wj x G O;omega
+ ·clear*-G;omega
+ ·clear*-L G;omega
+ ·clear*-L q G;omega
+ ·clear*-L q G;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
  ·clear*-;omega
- ·clear*-common67;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear*-rootLoc sec72 r32 r30 r18 r45 na nb;omega
+ ·clear*-t;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
+ ·clear*-c n x B q r45 na nb;omega
  ·clear*-r45;omega
- ·clear*-sec72;omega
+ ·clear*-n;omega
  ·clear*-;omega
  ·clear*-;omega
- ·clear*-r20 r8;omega
+ ·clear*-wt M;omega
  ·clear*-red;omega
- ·clear*-r0;omega
- ·clear*-r0;omega
- ·clear*-r0;omega
+ ·clear*-G;omega
+ ·clear*-G;omega
+ ·clear*-G;omega
  ·clear*-r5;omega
  ·clear*-r5;omega
  ·clear*-r5;omega
- ·clear*-r9;omega
- ·clear*-r10 r8;omega
- ·clear*-r11;omega
- ·clear*-r11;omega
+ ·clear*-V;omega
+ ·clear*-I M;omega
+ ·clear*-O;omega
+ ·clear*-O;omega
  ·clear*-;omega
- ·clear*-r15 r18;omega
- ·clear*-r15 r18;omega
- ·clear*-r7 r6 r13;omega
- ·clear*-r7 r6 r13;omega
- ·clear*-r23;omega
- ·clear*-r31;omega
- ·clear*-r38;omega
- ·clear*-r24;omega
- ·clear*-r39;omega
- ·clear*-r13;omega
- ·clear*-r13;omega
- ·clear*-r21 r8 r10 r9;omega
- ·clear*-r25 r24 r15 r17;omega
- ·clear*-r25 r18;omega
- ·clear*-r17;omega
- ·clear*-r28;omega
- ·clear*-r0 r15 r18 r7 hardZ;omega
- ·clear*-r9 r26 r0 r5;omega
- ·clear*-r34;omega
- ·clear*-r35;omega
+ ·clear*-J q;omega
+ ·clear*-J q;omega
+ ·clear*-r7 r6 C;omega
+ ·clear*-r7 r6 C;omega
+ ·clear*-wi;omega
+ ·clear*-wu;omega
+ ·clear*-wo;omega
+ ·clear*-wc;omega
+ ·clear*-wv;omega
+ ·clear*-C;omega
+ ·clear*-C;omega
+ ·clear*-wh M I V;omega
+ ·clear*-wd wc J wb;omega
+ ·clear*-wd q;omega
+ ·clear*-wb;omega
+ ·clear*-wl;omega
+ ·clear*-G J q r7 W;omega
+ ·clear*-V wj G r5;omega
+ ·clear*-wm;omega
+ ·clear*-wn;omega
  ·clear*-hh;omega
  ·clear*-ex;omega
  ·clear*-eu;omega
@@ -753,28 +753,27 @@ theorem uDB0(r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy 
  ·clear*-tx ty tz;omega
  ·clear*-tx ty tz;omega
  ·clear*-tu tv tw;omega
- ·clear*-r0 r13 r29 r27;split_ifs at r29<;>omega
- ·clear*-yr0;omega
- ·clear*-r12 r8;omega
- ·clear*-r10 r8 r12 r9;omega
+ ·clear*-G C L wk;split_ifs at L<;>omega
+ ·clear*-wq;omega
+ ·clear*-wa M;omega
+ ·clear*-I M wa V;omega
  ·clear*-r3;omega
  ·clear*-r3;omega
  ·clear*-r43;omega
  ·clear*-r44;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-rootLoc rootPaid;omega
- ·clear*-bd73 secMore rootPaid;omega
- ·clear*-rootLoc secMore sec72 r32 r30 r18 r45 na nb eu ex;omega
+ ·clear*-c p;omega
+ ·clear*-c p;omega
+ ·clear*-c p;omega
+ ·clear*-c p;omega
+ ·clear*-c p;omega
+ ·clear*-c p;omega
+ ·clear*-c p;omega
+ ·clear*-wf A p;omega
+ ·clear*-c A n x B q r45 na nb eu ex;omega
  ·clear*-_m0;omega
- ·clear*-rootLoc secMore sec72 r32 r30 r18 r45 na nb eu ex;omega
- ·exact _c1_42f3 _ _ _ rfl
+ ·clear*-c A n x B q r45 na nb eu ex;omega
+ ·exact fSr _ _ _ rfl
  ·clear*-r45;omega
- ·clear*-rootLoc secMore sec72 r32 r30 r18 r45 na nb eu ex;omega
+ ·clear*-c A n x B q r45 na nb eu ex;omega
  ·clear*-_m0;omega
- ·exact _c1_42f3 _ _ _ rfl
-end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+ ·exact fSr _ _ _ rfl

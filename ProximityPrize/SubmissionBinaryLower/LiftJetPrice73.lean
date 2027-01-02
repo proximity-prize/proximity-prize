@@ -2,147 +2,147 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option Elab.async false
 set_option linter.all false
 section ProofsLiftJetPrice73
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.jZ.jY
 set_option autoImplicit false
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end ProximityPrize.SubmissionBinaryLower.jZ.jY
 end ProofsLiftJetPrice73
 section ProofsAuxBudget70
-namespace ProximityPrize.SubmissionBinaryLower.ube
+namespace ProximityPrize.SubmissionBinaryLower.jZ
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 7400
-open ubf ubQ
-open ubl ubY ucB
+open jY ubQ
+open ubl lY Fl
 open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-namespace ubf
-def solo70:Spec:=⟨-4,0,-4,-2,-2,0,0,12,-4,-4,-4,2,4,-2,-4,-4,-2,false,4,2⟩
-def uBN0(H t G L xT yT:ℤ):Prop :=
- (2*H<=G->solo70.rest*H<=yT) /\
+namespace jY
+def alL:Spec:=⟨-4,0,-4,-2,-2,0,0,12,-4,-4,-4,2,4,-2,-4,-4,-2,false,4,2⟩
+def hSy(H t G L b a:ℤ):Prop:=
+ (2*H<=G->alL.Tj*H<=a) /\
  (G=2*H->4*t<=9*H\/(4*t=10*H/\0<=L)\/11*H<=4*t) /\
- (G=3*H->4*t<=15*H\/(4*t=16*H/\0<=L/\-H<=xT)\/17*H<=4*t) /\
- (G=H->Main solo70 H t L xT yT) /\
- (G=H->7*H<=4*t->(4*t=7*H/\-6*H<=yT)\/8*H<=4*t)
-structure SoloRules70 (P:ℤ)(d:Line53):Prop where
+ (G=3*H->4*t<=15*H\/(4*t=16*H/\0<=L/\-H<=b)\/17*H<=4*t) /\
+ (G=H->ase alL H t L b a) /\
+ (G=H->7*H<=4*t->(4*t=7*H/\-6*H<=a)\/8*H<=4*t)
+structure bOf (P:ℤ)(d:jA):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT:ℤ},
   uba k r e w a H 0 c b v i p T u z L xT->ubJ P H->H∣4*(k-r+w) ->
-  Zero53 k r e w v i->Zero solo70 H (k-r+w) z L xT yT ->
-  0<=d.price k r e w a 0 c b v i p T u z L xT yT 0
- far:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
+  aUU k r e w v i->Zero alL H (k-r+w) z L xT yT ->
+  0<=d.MS k r e w a 0 c b v i p T u z L xT yT 0
+ HZ:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
   uba k r e w a H G c b v i p T u z L xT->ubJ P H->H∣4*(k-r+w) ->
   H<=G->i+v<=e->w<=r->(2*G-i<=r\/2*G+a<=w+r) ->
   (4*(k-r+w)<=H\/(4*(k-r+w)=2*H/\0<=L)\/3*H<=4*(k-r+w)) ->
-  solo70.low*H+solo70.penalty*min 0 (4*(k-r+w))<=yT ->
-  0<=d.price k r e w a G c b v i p T u z L xT yT e
- near:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
+  alL.low*H+alL.penalty*min 0 (4*(k-r+w))<=yT ->
+  0<=d.MS k r e w a G c b v i p T u z L xT yT e
+ KI:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
   uba k r e w a H G c b v i p T u z L xT->ubJ P H ->
   H<=G->i+v<=e->k=r-w->3*w<=2*r+3*i-4*v->(v=1->2<=r)->0<=L -> -H<=xT ->
-  Near solo70 G H a r w i L xT yT->0<=d.price k r e w a G c b v i p T u z L xT yT e
+  aqf alL G H a r w i L xT yT->0<=d.MS k r e w a G c b v i p T u z L xT yT e
  main:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
   uba k r e w a H G c b v i p T u z L xT->ubJ P H->H∣4*(k-r+w) ->
-  High53 k r e w a H G b v i->uBN0 H (k-r+w) G L xT yT ->
-  0<=d.price k r e w a G c b v i p T u z L xT yT e
-theorem uDbM{H G z b t h L S:ℤ}(book:Info solo70 (G/H) b 0 S z)
-  (hH:16<=H)(hb:H*b=4*t)(mg:1<=G/H)(ht:0<=t)
-  (hL0:b%2=0->0<=L)(hh4:4∣b-> -1<=h)(hh1:G=H->0<b->b%4=1->0<=h):
-  uBN0 H t G L (H*h) (H*S):=by
- have tm:=uve hH hb hL0 hh4
- have bt:0<=b:=by by_contra! h';nlinarith only[hb,ht,h',hH]
- have lp:=book
- have seven (eq:G=H)(hi:7*H<=4*t):(4*t=7*H/\ -6*H<=H*S)\/8*H<=4*t:=by
-  have bg:7<=b:=by by_contra! h';nlinarith only[hb,h',hH,hi]
-  rcases eq_or_lt_of_le bg with b7|b8
-  ·have hp:G/H=1:=by rw[eq,Int.ediv_self (by omega:H≠0)]
-   have bb:=lp.m7 hp bg
-   change -4<=S at bb
-   exact Or.inl ⟨by rw[<-b7] at hb;omega,by nlinarith only[bb,hH]⟩
-  exact Or.inr (by nlinarith only[hb,hH,show 8<=b by omega])
- refine⟨?_,fun _=>tm.1,fun _=>tm.2,fun e=>mainCost hH hb ht hL0 hh4 (hh1 e) lp e,
-  seven⟩
- intro ge
- have mt:2<=G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr ge
- nlinarith only[lp.mult mt bt,hH]
-end ubf
-theorem ukf.uDMO{db dt δ bc cash:ℤ}{kind:TerminalSiteKind}{n:TerminalPointNumbers}
-  (mv:ukf db dt δ kind n)(pr:TerminalPointRows kind n)
-  (bc0:0<=bc)(bci:bc<=kind.lowAllowance)(bcz:kind=.zero->bc=0)
-  (so:4*kind.threeCredit-3*kind.lowAllowance+bc<=n.resultantDirection)
-  (pn:0<=cash)(ticket:up7 kind n db dt cash)
+  High53 k r e w a H G b v i->hSy H (k-r+w) G L xT yT ->
+  0<=d.MS k r e w a G c b v i p T u z L xT yT e
+lemma mGc{H G z b t h L S:ℤ}(f:Info alL (G/H) b 0 S z)
+  (a:16<=H)(d:H*b=4*t)(y:1<=G/H)(p:0<=t)
+  (g:b%2=0->0<=L)(j:4∣b-> -1<=h)(l:G=H->0<b->b%4=1->0<=h):
+  hSy H t G L (H*h) (H*S):=by
+ have q:=uve a d g j
+ have s:0<=b:=by by_contra! k;nlinarith only[d,p,k,a]
+ have m:=f
+ have c (eq:G=H)(hi:7*H<=4*t):(4*t=7*H/\ -6*H<=H*S)\/8*H<=4*t:=by
+  have o:7<=b:=by by_contra! k;nlinarith only[d,k,a,hi]
+  rcases eq_or_lt_of_le o with r|x
+  ·have v:G/H=1:=by rw[eq,Int.ediv_self (by omega:H≠0)]
+   have n:=m.m7 v o
+   change -4<=S at n
+   exact Or.inl ⟨by rw[<-r] at d;omega,by nlinarith only[n,a]⟩
+  exact Or.inr (by nlinarith only[d,a,show 8<=b by omega])
+ refine⟨?_,fun _=>q.1,fun _=>q.2,fun e=>a2j a d p g j (l e) m e,
+  c⟩
+ intro u
+ have w:2<=G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr u
+ nlinarith only[m.mult w s,a]
+end jY
+lemma ukf.mnD{db dt δ y cash:ℤ}{f:oY}{n:TerminalPointNumbers}
+  (mv:ukf db dt δ f n)(D:aaH f n)
+  (E:0<=y)(I:y<=f.qW)(U:f=.zero->y=0)
+  (so:4*f.RO-3*f.qW+y<=n.resultantDirection)
+  (pn:0<=cash)(x:up7 f n db dt cash)
   {H b L h c S:ℤ}
-  (hH:16<=H)(h16:16∣H)
-  (hGdiv:H∣n.secondNumerator)(hzdiv:H∣n.secondDenominator)
-  (hc:c=n.secondNumerator-H*((n.secondNumerator/H)%2))
+  (m:16<=H)(Cl:16∣H)
+  (g:H∣n.secondNumerator)(o:H∣n.secondDenominator)
+  (V:c=n.secondNumerator-H*((n.secondNumerator/H)%2))
   (hb:H*b=4*(n.secondDenominator+n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
    (n.secondNumerator-n.firstDirection)))
-  (hL: -H<=L)(hL0:b%2=0->0<=L)(hh: -2<=h)(hh0:n.secondNumerator=0->4∣b->0<=h)
-  (hh4:4∣b-> -1<=h)(hh1:n.secondNumerator=H->0<b->b%4=1->0<=h)
-  (book:Info solo70 (n.secondNumerator/H) b 0 S n.secondDenominator)
-  (pole:n.secondNumerator=0->b= -1 -> -1<=h)
-  (hnear:0<n.secondNumerator ->
+  (hL: -H<=L)(s:b%2=0->0<=L)(hh: -2<=h)(F:n.secondNumerator=0->4∣b->0<=h)
+  (M:4∣b-> -1<=h)(wa:n.secondNumerator=H->0<b->b%4=1->0<=h)
+  (l:Info alL (n.secondNumerator/H) b 0 S n.secondDenominator)
+  (Q:n.secondNumerator=0->b= -1 -> -1<=h)
+  (B:0<n.secondNumerator ->
    0<n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) ->
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial ->
    b=0/\∃ν:ℤ,0<ν /\
     4*min (n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource))
      (n.secondNumerator+n.firstDenominator-n.crossPolynomial)<=H*ν /\
-    H*(ν-ν%2)<=L/\ν-2<=h/\(4<=ν->3<=h)/\Info solo70 (n.secondNumerator/H) b ν S n.secondDenominator)
-  {P:ℤ}{d:Line53}(lev:ubJ P H)(valid:SoloRules70 P d):
-  0<=d.atSite n db dt δ bc kind.threeCredit kind.lowAllowance cash c L (H*h) (H*S):=by
- obtain⟨a,pl,le,ll,lim,eq⟩:=mv.u2f pr bc0 bci bcz so pn ticket
- apply Line53.lift ll le
+    H*(ν-ν%2)<=L/\ν-2<=h/\(4<=ν->3<=h)/\Info alL (n.secondNumerator/H) b ν S n.secondDenominator)
+  {P:ℤ}{d:jA}(u:ubJ P H)(j:bOf P d):
+  0<=d.Sp n db dt δ y f.RO f.qW cash c L (H*h) (H*S):=by
+ obtain⟨a,pl,le,ll,lim,eq⟩:=mv.u2f D E I U so pn x
+ apply jA.lift ll le
  let G:=n.secondNumerator
  let e:=n.finalSource
- let i:=kind.lowAllowance
- let v:=kind.threeCredit
+ let i:=f.qW
+ let v:=f.RO
  let k:=n.determinantRoot-2*db-dt
  let r:=2*n.terminalDenominator+n.finalSource-db-dt-δ+δ%2
  let w:=n.secondNumerator-n.firstDirection+db-δ+δ%2
  have kt:k-r+w=n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+(G-n.firstDirection):=by
   unfold k r w G
   ring
- have bet:H*b=4*(n.secondDenominator+k-r+w):=by
+ have z:H*b=4*(n.secondDenominator+k-r+w):=by
   unfold k r w
   linarith only[hb]
- have hd:=u4U hzdiv bet
- have zn:=pr.second_denominator_nonneg
- obtain⟨cn,hcases,_⟩:=unj H G c hH pr.second_numerator_nonneg hGdiv hc
- have fr:uba k r e w a H G c bc v i cash (2*δ) (δ%2) n.secondDenominator L (H*h):=
-  pl.frame hH h16 hGdiv hc cn bc0 bci zn hL (by nlinarith only[hH,hh]) lim
- change 0<=d.price k r e w a G c bc v i cash (2*δ) (δ%2) n.secondDenominator L (H*h)
+ have W:=u4U o z
+ have zn:=D.second_denominator_nonneg
+ obtain⟨cn,hcases,_⟩:=unj H G c m D.second_numerator_nonneg g V
+ have J:uba k r e w a H G c y v i cash (2*δ) (δ%2) n.secondDenominator L (H*h):=
+  pl.frame m Cl g V cn E I zn hL (by nlinarith only[m,hh]) lim
+ change 0<=d.MS k r e w a G c y v i cash (2*δ) (δ%2) n.secondDenominator L (H*h)
   (H*S) (if 0<G then e else 0)
- rcases hcases with gz|ge
- ·change G=0 at gz
-  have st:=pl.zero gz
-  change Info solo70 (G/H) b 0 S _ at book
-  rw[gz] at fr book ⊢
+ rcases hcases with A|ge
+ ·change G=0 at A
+  have st:=pl.zero A
+  change Info alL (G/H) b 0 S _ at l
+  rw[A] at J l ⊢
   rw[ite_eq_right (lt_irrefl _)]
-  exact valid.zero fr lev hd st (zeroCost _ hH zn hzdiv (by linarith only[bet])
-   hL0 (hh0 gz) (pole gz) book)
- have hg:H<=G:=by clear*-ge hH;omega
- have gp:0<G:=by omega
- have gz:n.secondDenominator=0:=by
-  rcases pr.coprime_second with t|t
-  ·exact(gp.ne' t).elim
+  exact j.zero J u W st (bsS _ m zn o (by linarith only[z])
+   s (F A) (Q A) l)
+ have C:H<=G:=by clear*-ge m;omega
+ have p:0<G:=by omega
+ have A:n.secondDenominator=0:=by
+  rcases D.coprime_second with t|t
+  ·exact(p.ne' t).elim
   exact t
- have ht:H*b=4*(k-r+w):=by linarith only[bet,gz]
- have mg:1<=G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr (by rw[one_mul];exact hg)
- have ie:i+v<=e:=(pl.pos gp).1
- have cp:2*n.crossPolynomial<=r+i:=(pl.pos gp).2
- obtain⟨eq1,eq2⟩:=eq gp
- rw[ite_eq_left gp]
- have far:w<=r->(2*G-i<=r\/2*G+a<=w+r) ->
-   0<=d.price k r e w a G c bc v i cash (2*δ) (δ%2) n.secondDenominator L (H*h) (H*S) e:=by
+ have N:H*b=4*(k-r+w):=by linarith only[z,A]
+ have mg:1<=G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr (by rw[one_mul];exact C)
+ have ie:i+v<=e:=(pl.pos p).1
+ have cp:2*n.crossPolynomial<=r+i:=(pl.pos p).2
+ obtain⟨eq1,eq2⟩:=eq p
+ rw[ite_eq_left p]
+ have HZ:w<=r->(2*G-i<=r\/2*G+a<=w+r) ->
+   0<=d.MS k r e w a G c y v i cash (2*δ) (δ%2) n.secondDenominator L (H*h) (H*S) e:=by
   intro up ca
-  refine valid.far fr lev hd hg ie up ca (uqu (K:=k) (r:=r) (w:=w) hH ht hL0)
-   (farCost (K:=k) (w:=w) (r:=r) hH ht book)
- by_cases gc:G<=n.crossPolynomial
- ·exact far (pl.far gp gc).2 (Or.inl (pl.far gp gc).1)
- have ps:=(ukb pr gp (lt_of_not_ge gc)).2.2.2.1
- by_cases near:0<a+2*G-w-r
- ·have nq:=hnear gp
+  refine j.HZ J u W C ie up ca (uqu (K:=k) (r:=r) (w:=w) m N s)
+   (bG8 (K:=k) (w:=w) (r:=r) m N l)
+ by_cases R:G<=n.crossPolynomial
+ ·exact HZ (pl.HZ p R).2 (Or.inl (pl.HZ p R).1)
+ have ps:=(ukb D p (lt_of_not_ge R)).2.2.2.1
+ by_cases KI:0<a+2*G-w-r
+ ·have nq:=B p
   change n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource)=a+2*G-w-r at eq1
   change 0<n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource)->_ at nq
-  obtain⟨zero,ν,np,nm,ll,xx,xx4,extra⟩:=nq (eq1.symm ▸ near) ps
-  have kw:k=r-w:=by rw[zero,mul_zero] at ht;linarith only[ht]
-  obtain⟨w3,v3⟩:=pl.near gp (lt_of_not_ge gc) kw
+  obtain⟨zero,ν,np,nm,ll,xx,xx4,extra⟩:=nq (eq1.symm ▸ KI) ps
+  have kw:k=r-w:=by rw[zero,mul_zero] at N;linarith only[N]
+  obtain⟨w3,v3⟩:=pl.KI p (lt_of_not_ge R) kw
   have mx:4*(a+2*G-w-r)<=H*ν\/4*G-2*(r+i)<=H*ν:=by
    change 4*min (n.leading+2*G-(G-n.firstDirection)-(2*n.terminalDenominator+n.finalSource))
     (G+n.firstDenominator-n.crossPolynomial)<=H*ν at nm
@@ -152,22 +152,20 @@ theorem ukf.uDMO{db dt δ bc cash:ℤ}{kind:TerminalSiteKind}{n:TerminalPointNum
     exact .inl nm
    rw[hq.1] at nm
    right
-   linarith only[cp,pr.first_denominator_nonneg,nm]
-  have xl: -H<=H*h:=by nlinarith only[hH,hh4 (by rw[zero];exact dvd_zero 4)]
-  have info:=extra
+   linarith only[cp,D.first_denominator_nonneg,nm]
+  have xl: -H<=H*h:=by nlinarith only[m,M (by rw[zero];exact dvd_zero 4)]
+  have O:=extra
   have hs:G=H\/2*H<=G:=by
-   rcases upk hH hGdiv hc hg with q|q|q|q<;>clear*-q hH<;>omega
-  exact valid.near fr lev hg ie kw w3 v3 (hL0 (by rw[zero];decide)) xl
-   (nearCost hH hGdiv hs info zero np mx ll xx xx4)
- by_cases wr:w<=r
- ·exact far wr (Or.inr (by clear*-near;omega))
- obtain⟨wq,w2,w5⟩:=pl.peak (hH.trans hg) (lt_of_not_ge wr) (.inl (le_of_not_gt near))
- have ht0:0<=k-r+w:=by
+   rcases upk m g V C with q|q|q|q<;>clear*-q m<;>omega
+  exact j.KI J u C ie kw w3 v3 (s (by rw[zero];decide)) xl
+   (aNd m g hs O zero np mx ll xx xx4)
+ by_cases T:w<=r
+ ·exact HZ T (Or.inr (by clear*-KI;omega))
+ obtain⟨wq,w2,w5⟩:=pl.amH (m.trans C) (lt_of_not_ge T) (.inl (le_of_not_gt KI))
+ have wb:0<=k-r+w:=by
   have hk: -i<=k:=pl.basic.2.1
   have il:i+v<=1:=pl.low.2.2
   have vn:0<=v:=pl.low.2.1
-  clear*-hk il vn wr
+  clear*-hk il vn T
   omega
- exact valid.main fr lev hd ⟨hg,ie,lt_of_not_ge wr,wq,w2,w5⟩ (uDbM book hH ht mg ht0 hL0 hh4 hh1)
-end ProximityPrize.SubmissionBinaryLower.ube
-end ProofsAuxBudget70
+ exact j.main J u W ⟨C,ie,lt_of_not_ge T,wq,w2,w5⟩ (mGc l m N mg wb s M wa)

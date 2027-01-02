@@ -2,16 +2,16 @@ import ProximityPrize.SubmissionBinaryLower.Jet80
 set_option Elab.async false
 set_option linter.all false
 section UnitRowShape68
-namespace ProximityPrize.SubmissionBinaryLower.ub7
+namespace ProximityPrize.SubmissionBinaryLower.DC
 open Polynomial ubi ubw ucq
-open ucK uck ucz ubo
-open ufW ucV
+open ucK uck ucz DG
+open ufW Fa
 open scoped BigOperators Classical
 section
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open uda udC udH ucT.Weighted
-namespace Price80
+open MX LA KW Fe.Gl
+namespace aS2
 def height(d k:ℕ):ℕ:=
  (24600000000+430140000*d-1048575*k-1940000*(15300-k))/2+1
 def ant(a b c e:ℤ)(k:ℕ):ℤ:=
@@ -69,18 +69,20 @@ theorem u8F(q d:ℕ)(lo:36<=d):
  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
  unfold uji at h
  linarith only[h]
-theorem travel(k:ℕ)(kl:k<=2600) [Fintype K]{ι:Type}{q d:ℕ}(g:Graph K q d)
+theorem bH2(k:ℕ)(kl:k<=2600) [Fintype K]{ι:Type}{q d:ℕ}(g:Graph K q d)
   (W:ℕ)(B:K→ℕ)(A:K[X])(x:ι↪K)(y:ι->K[X])(U:Finset ι)(yd:∀i,(y i).natDegree<=q)
-  (lo:36<=d)(hi:d<=11315)(nz:A≠0)(ad:A.natDegree<=380289)
+  (lo:36<=d)(hi:d<=11650)(nz:A≠0)(ad:A.natDegree<=382597)
   (sz:7000000000<=g.S.card)(room:1000000000000000<=Fintype.card K)
-  (low:1940000<=U.card)(hiU:U.card<=2097152)(wc:W<=24600000000)(edge:1048575*21670<=W)
+  (low:1940000<=U.card)(hiU:U.card<=2097152)(wc:W<=24600000000)(a1I:1048575*21670<=W)
   (F:ContactPoly (Polynomial K))(P:K->K[X])(t:K[X])
   (fd:F.natDegree<=1)(df:contactDeriv F=0)
-  (pa:g.Credit80 k A F x P t 1970 B)
-  (top:ℕ)(tt:top<=430113400*q):
-  Travel (utV q d ⊕ Graph.Tail80 q d k) F x y U g.S P t 2700 21670 1048575 W top 15300 B:=by
- refine g.jet80 k 430140000 2700 1970 21670 1048575 W top 15300 B A (height d) x y U yd
-  ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by decide) pa rfl rfl wc (by decide) lo sz
+  (pa:g.cQY k A F x P t 1970 B)
+  (top:ℕ)(tt:top<=430113400*q)
+  (fh:(F.coeff 1).natDegree≤4) (hm:((F.coeff 1).coeff 4).natDegree≤6000000)
+  (fz:∀i,(((F.coeff 1).coeff 4).coeff i).natDegree≤q*1811):
+  azj (utV q d ⊕ Graph.hYo q d k) F x y U g.S P t 2700 21670 1048575 W top 15300 B:=by
+ refine g.jRh k 430140000 2700 1970 21670 1048575 W top 15300 B A (height d) x y U yd
+  ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by decide) pa rfl rfl wc (by decide) lo sz hi room fh hm fz
  ·omega
  ·intro j hj
   have hc:=Nat.mul_le_mul (show 15300-j<=15300 by omega) hiU
@@ -92,8 +94,8 @@ theorem travel(k:ℕ)(kl:k<=2600) [Fintype K]{ι:Type}{q d:ℕ}(g:Graph K q d)
  have n:=Nat.mul_le_mul_left (15300-j) low
  unfold height
  omega
-end Price80
+end aS2
 end
 end
-end ProximityPrize.SubmissionBinaryLower.ub7
+end ProximityPrize.SubmissionBinaryLower.DC
 end UnitRowShape68

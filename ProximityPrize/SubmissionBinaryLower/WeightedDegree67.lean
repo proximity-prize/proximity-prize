@@ -6,30 +6,27 @@ set_option linter.all false
 set_option maxHeartbeats 4000000
 namespace ProximityPrize.SubmissionBinaryLower
 namespace ukp
-open Polynomial ubi ubw umb ucn
+open Polynomial ubi ubw umb NQ
 open scoped BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 section GlobalBounds
 variable {F:Type*} [Field F]
-noncomputable def wdegBi (wY:ℕ)(f:BiPoly F):ℕ :=
+noncomputable def wdegBi (wY:ℕ)(f:BiPoly F):ℕ:=
  f.support.sup fun j=>(f.coeff j).natDegree+j*wY
-lemma uoe(wY W:ℕ)(f:BiPoly F) :
+lemma uoe(wY W:ℕ)(f:BiPoly F):
   wdegBi wY f<=W↔∀ j i,((f.coeff j).coeff i≠0)->i+j*wY<=W:=by
  unfold wdegBi;rw[Finset.sup_le_iff]
  constructor
- ·intro h j i hnz
-  have hj:j∈f.support:=Polynomial.mem_support_iff.mpr (fun h0=>hnz (by simp[h0]))
-  have hi:i<=(f.coeff j).natDegree:=Polynomial.le_natDegree_of_ne_zero hnz
-  have:=h j hj;omega
- ·intro h j hj
-  have hne:f.coeff j≠0:=Polynomial.mem_support_iff.mp hj
-  have hnz:(f.coeff j).coeff (f.coeff j).natDegree≠0:=Polynomial.leadingCoeff_ne_zero.mpr hne
-  exact h j _ hnz
-lemma uBP9{wY W:ℕ}{Fpoly:ContactPoly F}(hW:wdeg wY Fpoly<=W)(k:ℕ) :
+ ·intro h j i a
+  have b:j∈f.support:=Polynomial.mem_support_iff.mpr (fun d=>a (by simp[d]))
+  have e:i<=(f.coeff j).natDegree:=Polynomial.le_natDegree_of_ne_zero a
+  have:=h j b;omega
+ ·intro h j b
+  have c:f.coeff j≠0:=Polynomial.mem_support_iff.mp b
+  have a:(f.coeff j).coeff (f.coeff j).natDegree≠0:=Polynomial.leadingCoeff_ne_zero.mpr c
+  exact h j _ a
+lemma hTG{wY W:ℕ}{Fpoly:ContactPoly F}(b:wdeg wY Fpoly<=W)(k:ℕ):
   wdegBi wY (Fpoly.coeff k)<=W-k*(wY-1):=by
- rw[uoe];intro j i hnz
- have hle:=(ug4 wY W Fpoly).mp hW k j i hnz
+ rw[uoe];intro j i a
+ have c:=(ug4 wY W Fpoly).mp b k j i a
  omega
-end GlobalBounds
-end ukp
-end ProximityPrize.SubmissionBinaryLower

@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
-open Polynomial ubl ubY ucB ucP
+open Polynomial ubl lY Fl Hv
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 380000
 local notation "K" => BinaryIRSProfile.Field
@@ -11,90 +11,90 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-private theorem nz(u:K[X])(h:u≠0):planeMap u≠0:=
+private lemma nz(u:K[X])(h:u≠0):ji u≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-theorem NativeAlphaData.TerminalData.uAB7{D:ubN}{s:ubh D}
-  {p q:K[X]}{R T:E}{A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}{r:K[X]}
-  (data:A.TerminalData B r)(x:L):
-  let H:=ext ((D.f1.map planeMap).eval (planeValue s))
-  let a:=ext (planeMap (D.gj 2))
-  let M:=ext (planeMap Ndom)
-  let z:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
+lemma CQ.OR.cLB{D:kA}{s:pX D}
+  {p q:K[X]}{R T:E}{A:CQ s p q R T}
+  {B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q}{r:K[X]}
+  (data:A.OR B r)(x:L):
+  let H:=ext ((D.f1.map ji).eval (Ec s))
+  let a:=ext (ji (D.gj 2))
+  let M:=ext (ji jF)
+  let z:=ord x (ext (ji (Kr (C A.eta) B.num B.den)))
   H≠0/\ord x H=ord x a+3*ord x M+z+
-   4*(ord x (ext R)-ord x (ext (planeMap (A.secondG B)))):=by
- have en (u:E)(hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
- have Mn:Ndom≠0:=fun z=>by
-  have h:=udu
+   4*(ord x (ext R)-ord x (ext (ji (A.tA B)))):=by
+ have d (u:E)(hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
+ have o:jF≠0:=fun z=>by
+  have h:=UZ
   rw[z,natDegree_zero] at h
   omega
- let source:=alphaY (C A.eta) B.num B.den
- let a:=ext (planeMap (D.gj 2))
- let M:=ext (planeMap Ndom)
- let g:=ext (planeMap (C A.gamma))
- let Y₀:=ext (planeMap source)
+ let b:=Kr (C A.eta) B.num B.den
+ let a:=ext (ji (D.gj 2))
+ let M:=ext (ji jF)
+ let g:=ext (ji (C A.gamma))
+ let c:=ext (ji b)
  let U:=ext data.direction
- have gn:=en _ (nz _ (C_ne_zero.mpr A.gamma_ne))
- have an:=en _ (nz _ D.ucc)
- have mn:=en _ (nz _ Mn)
- have sn:Y₀≠0:=en _ (nz source (uic B.coprime).ne_zero)
- have un:=en _ data.direction_ne
- have rg:=en _ (nz _ data.secondG_ne)
- have eq:ext ((D.f1.map planeMap).eval (planeValue s))=g^4*a*M^3*Y₀*U^4:=by
-  simpa only [source,Y₀,a,M,g,U,map_mul,map_pow] using congrArg ext data.slope_eq
- have h:=congrArg (ord x) eq
- rw[ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gn) an) (pow_ne_zero 3 mn)) sn)
-   (pow_ne_zero 4 un),ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gn) an) (pow_ne_zero 3 mn)) sn,
-  ord_mul x (mul_ne_zero (pow_ne_zero 4 gn) an) (pow_ne_zero 3 mn),
-  ord_mul x (pow_ne_zero 4 gn) an,ord_pow x gn,ord_pow x mn,ord_pow x un] at h
- have g0:ord x g=0:=uiZ x _
- rw[g0] at h
+ have e:=d _ (nz _ (C_ne_zero.mpr A.gamma_ne))
+ have f:=d _ (nz _ D.GV)
+ have j:=d _ (nz _ o)
+ have l:c≠0:=d _ (nz b (uic B.coprime).ne_zero)
+ have k:=d _ data.direction_ne
+ have v:=d _ (nz _ data.secondG_ne)
+ have m:ext ((D.f1.map ji).eval (Ec s))=g^4*a*M^3*c*U^4:=by
+  simpa only[b,c,a,M,g,U,map_mul,map_pow] using congrArg ext data.slope_eq
+ have h:=congrArg (ord x) m
+ rw[sC x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 e) f) (pow_ne_zero 3 j)) l)
+   (pow_ne_zero 4 k),sC x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 e) f) (pow_ne_zero 3 j)) l,
+  sC x (mul_ne_zero (pow_ne_zero 4 e) f) (pow_ne_zero 3 j),
+  sC x (pow_ne_zero 4 e) f,tI x e,tI x j,tI x k] at h
+ have t:ord x g=0:=uiZ x _
+ rw[t] at h
  simp only[Nat.cast_ofNat,mul_zero,zero_add] at h
- have rh:=congrArg (ord x∘ext) data.R_eq
- simp only[Function.comp_apply,map_mul,ord_mul x rg un] at rh
- refine⟨eq.symm ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gn) an)
-  (pow_ne_zero 3 mn)) sn) (pow_ne_zero 4 un),?_⟩
- change ord x (ext ((D.f1.map planeMap).eval (planeValue s)))=ord x a+3*ord x M+ord x Y₀+
-  4*(ord x (ext R)-ord x (ext (planeMap (A.secondG B))))
- linarith only[h,rh]
-theorem uDiJ
+ have n:=congrArg (ord x∘ext) data.R_eq
+ simp only[Function.comp_apply,map_mul,sC x v k] at n
+ refine⟨m.symm ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 e) f)
+  (pow_ne_zero 3 j)) l) (pow_ne_zero 4 k),?_⟩
+ change ord x (ext ((D.f1.map ji).eval (Ec s)))=ord x a+3*ord x M+ord x c+
+  4*(ord x (ext R)-ord x (ext (ji (A.tA B))))
+ linarith only[h,n]
+lemma mLu
   {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2](x:F)
-  {a b c V H:FractionRing F[X]}(an:a≠0)(bn:b≠0)(vn:V≠0)(hn:H≠0)
-  (eq:H=a*V^4+b*V^2+c)(d:ℤ)(lower:c=0\/d<=ord x c):
+  {a b c V H:FractionRing F[X]}(l:a≠0)(m:b≠0)(h:V≠0)(p:H≠0)
+  (o:H=a*V^4+b*V^2+c)(d:ℤ)(f:c=0\/d<=ord x c):
   min d (min (ord x b+2*ord x V) (ord x H))<=ord x a+4*ord x V:=by
- have aN:a*V^4≠0:=mul_ne_zero an (pow_ne_zero 4 vn)
- have bN:b*V^2≠0:=mul_ne_zero bn (pow_ne_zero 2 vn)
- have rel:a*V^4=(b*V^2+H)+c:=by
-  rw[eq]
+ have j:a*V^4≠0:=mul_ne_zero l (pow_ne_zero 4 h)
+ have n:b*V^2≠0:=mul_ne_zero m (pow_ne_zero 2 h)
+ have g:a*V^4=(b*V^2+H)+c:=by
+  rw[o]
   linear_combination -((b*V^2)+c)*CharTwo.two_eq_zero (R:=FractionRing F[X])
- have low:min d (min (ord x (b*V^2)) (ord x H))<=ord x (a*V^4):=by
+ have k:min d (min (ord x (b*V^2)) (ord x H))<=ord x (a*V^4):=by
   by_cases z:b*V^2+H=0
-  ·rw[rel,z,zero_add] at aN ⊢
-   exact(min_le_left _ _).trans (lower.resolve_left aN)
-  have first:=ulG x bN hn z
-  have bound:=uhn x (rel ▸ aN) (Or.inr first) lower
-  rw[<-rel,min_comm] at bound
-  exact bound
- simpa only [ord_mul x an (pow_ne_zero 4 vn),ord_mul x bn (pow_ne_zero 2 vn),ord_pow x vn,
-  Nat.cast_ofNat] using low
-theorem uDiE
+  ·rw[g,z,zero_add] at j ⊢
+   exact(min_le_left _ _).trans (f.resolve_left j)
+  have first:=ulG x n p z
+  have e:=uhn x (g ▸ j) (Or.inr first) f
+  rw[<-g,min_comm] at e
+  exact e
+ simpa only[sC x l (pow_ne_zero 4 h),sC x m (pow_ne_zero 2 h),tI x h,
+  Nat.cast_ofNat] using k
+lemma mLp
   {F:Type*} [Field F](x:F){R T M:FractionRing F[X]}
-  (Rn:R≠0)(Tn:T≠0)(Mn:M≠0)(me:ord x M=1)
-  (n:ℤ)(lower:n<=ord x (R^4+M*T^4)):
+  (g:R≠0)(d:T≠0)(f:M≠0)(k:ord x M=1)
+  (n:ℤ)(a:n<=ord x (R^4+M*T^4)):
   n<=4*ord x R:=by
- have lhs:=ord_pow x Rn (n:=4)
- have rhs:=ord_mul x Mn (pow_ne_zero 4 Tn)
- rw[ord_pow x Tn,me] at rhs
+ have b:=tI x g (n:=4)
+ have c:=sC x f (pow_ne_zero 4 d)
+ rw[tI x d,k] at c
  have le:ord x (R^4)≠ord x (M*T^4):=by
-  rw[lhs,rhs]
+  rw[b,c]
   push_cast
   omega
- rcases lt_or_gt_of_ne le with lo|hi
- ·have e:=(uiJ x (pow_ne_zero 4 Rn) (mul_ne_zero Mn (pow_ne_zero 4 Tn)) lo).2
-  rw[e,lhs] at lower
-  exact lower
- ·have e:=(uiJ x (mul_ne_zero Mn (pow_ne_zero 4 Tn)) (pow_ne_zero 4 Rn) hi).2
+ rcases lt_or_gt_of_ne le with j|h
+ ·have e:=(uiJ x (pow_ne_zero 4 g) (mul_ne_zero f (pow_ne_zero 4 d)) j).2
+  rw[e,b] at a
+  exact a
+ ·have e:=(uiJ x (mul_ne_zero f (pow_ne_zero 4 d)) (pow_ne_zero 4 g) h).2
   rw[add_comm] at e
-  rw[e] at lower
-  rw[lhs] at hi
-  exact lower.trans hi.le
+  rw[e] at a
+  rw[b] at h
+  exact a.trans h.le

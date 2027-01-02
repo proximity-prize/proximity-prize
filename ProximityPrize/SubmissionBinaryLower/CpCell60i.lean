@@ -2,11 +2,11 @@ import ProximityPrize.SubmissionBinaryLower.CpTree60iPart5
 import ProximityPrize.SubmissionBinaryLower.CpPrior60
 set_option Elab.async false
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.KV
 section
 set_option maxRecDepth 11000
 set_option maxHeartbeats 11000000 in
-theorem tree_i{k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD rE rF:ℤ}
+lemma jde{k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD rE rF:ℤ}
  (d3:0<=i)
  (j:0<=b)
  (F0:0<=i-b)
@@ -101,7 +101,7 @@ theorem tree_i{k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD r
  (g4:0<=-4-4*R\/0<=4*R)
  (a9:0<=-k\/0<=-2+k)
  (f7:0<=-xr\/0<=-2+xr)
- (a8:0<=-k+2*a\/0<=-4+k-2*a)
+ (O:0<=-k+2*a\/0<=-4+k-2*a)
  (k9:0<=-l+o\/0<=-2+l-o)
  (c8:0<=yy-g\/0<=-2-yy+g)
  (m3:0<=-l\/0<=-1+l)
@@ -331,134 +331,134 @@ theorem tree_i{k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD r
  (w9:0<=4+3*yy-R+T-3*g+2*zz+3*rA\/0<=-8-3*yy+R-T+3*g-2*zz-3*rA):0<=21*k-13*l-6*s+11*a+24*d-13*o-7*z+70*i+36*yy-2*R+4*H+2*T+18*v+4*w:=by
  by_contra! he
  have c:21*k-13*l-6*s+11*a+24*d-13*o-7*z+70*i+36*yy-2*R+4*H+2*T+18*v+4*w<=-1:=by clear*-he;omega
- obtain a8|a8:=a8
+ obtain O|O:=O
  ·obtain b8|b8:=b8
   ·rcases K with K|K
    ·rcases W with W|W
-    ·exact uBXg c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 h0 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 a8 c8 m3 m2 b6 p3 e6 b3 d6 h6 k0 b7 l3 l1 e1 j8 h7 u m7 q9 m4 g1 l2 b4 g6 h4 a7 f1 n2 l8 d7 k4 c3 h8 e3 n P e8 j4 j9 w7 x2 z6 k2 m5 s8 q7 f2 f3 q4 r1 u4 r8 j6 n4 m6 t7
-    ·exact uBXh c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U k6 K a1 e5 f6 A f a4 Xh c9 W D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 h0 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 a8 k9 c8 b6 k5 n7 e6 b3 d6 h6 g9 n5 k0 b7 l3 l1 e1 j8 h7 u q8 m4 g1 l2 b4 g6 h2 h4 a7 f1 d7 k8 l6 k4 c3 h8 e3 n3 n P e8 j4 m0 w5 C7 m5 s4 u3 f0 q7 f2 f3 u5 n4 r3 m6 u6 A6
-   ·exact uBXi c d3 j F0 x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y h3 b8 J b9 g7 g0 g3 G j2 a6 s2 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 t3 n1 e0 f8 d2 e9 g4 a9 f7 a8 c8 m3 m2 b6 k5 p3 n7 e6 b3 d6 r5 h6 g9 n5 k0 b7 l3 l1 e1 j8 h7 q2 u q8 q9 g1 l2 s6 b4 g6 h2 h4 a7 f1 B2 d7 m9 k8 p7 k4 c3 h8 e3 n3 n P e8 j4 m0 j1 l7 w8 v8 l4 r0 j5 w0 C9 k2 r7 f0 q7 f2 f3 q4 t0 j6 r3 m6 t8 t9 E4 E5
+    ·exact lkM c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 h0 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 O c8 m3 m2 b6 p3 e6 b3 d6 h6 k0 b7 l3 l1 e1 j8 h7 u m7 q9 m4 g1 l2 b4 g6 h4 a7 f1 n2 l8 d7 k4 c3 h8 e3 n P e8 j4 j9 w7 x2 z6 k2 m5 s8 q7 f2 f3 q4 r1 u4 r8 j6 n4 m6 t7
+    ·exact lkN c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U k6 K a1 e5 f6 A f a4 Xh c9 W D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 h0 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 O k9 c8 b6 k5 n7 e6 b3 d6 h6 g9 n5 k0 b7 l3 l1 e1 j8 h7 u q8 m4 g1 l2 b4 g6 h2 h4 a7 f1 d7 k8 l6 k4 c3 h8 e3 n3 n P e8 j4 m0 w5 C7 m5 s4 u3 f0 q7 f2 f3 u5 n4 r3 m6 u6 A6
+   ·exact lkO c d3 j F0 x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y h3 b8 J b9 g7 g0 g3 G j2 a6 s2 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 t3 n1 e0 f8 d2 e9 g4 a9 f7 O c8 m3 m2 b6 k5 p3 n7 e6 b3 d6 r5 h6 g9 n5 k0 b7 l3 l1 e1 j8 h7 q2 u q8 q9 g1 l2 s6 b4 g6 h2 h4 a7 f1 B2 d7 m9 k8 p7 k4 c3 h8 e3 n3 n P e8 j4 m0 j1 l7 w8 v8 l4 r0 j5 w0 C9 k2 r7 f0 q7 f2 f3 q4 t0 j6 r3 m6 t8 t9 E4 E5
   ·rcases K with K|K
    ·rcases W with W|W
-    ·exact uBXj c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y h3 b8 h5 J b9 g7 g0 g3 G j2 a6 S V h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 a8 k9 c8 m3 b6 k5 e6 b3 d6 h6 g9 n5 k0 b7 j8 h7 u q8 l2 b4 g6 h2 h4 t5 a7 f1 B1 n2 d7 m9 p7 k4 c3 h8 e3 n P e8 j4 j9 B6 l4 v9 k2 m5 t6 p8 f0 k1 f2 f3 y6 r9 j6 D3 x4
-    ·exact uBXk c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 g4 a9 f7 a8 k9 c8 m2 b6 k5 p3 n7 e6 b3 d6 r5 h6 k0 b7 l3 l1 e1 j8 h7 q2 u m7 m4 g1 l2 s6 b4 g6 h2 h4 a7 f1 n2 d7 m9 l6 p7 p5 k4 c3 h8 e3 n3 n P e8 m0 q3 j1 B5 j9 j5 k2 m5 t6 p8 f0 k1 f2 f3 r1 s7 u5 r8 j6 A4 A5 n4 m6 D6 t7 v2 D8 D9 w2 y2
+    ·exact lkP c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y h3 b8 h5 J b9 g7 g0 g3 G j2 a6 S V h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 O k9 c8 m3 b6 k5 e6 b3 d6 h6 g9 n5 k0 b7 j8 h7 u q8 l2 b4 g6 h2 h4 t5 a7 f1 B1 n2 d7 m9 p7 k4 c3 h8 e3 n P e8 j4 j9 B6 l4 v9 k2 m5 t6 p8 f0 k1 f2 f3 y6 r9 j6 D3 x4
+    ·exact lkQ c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 g4 a9 f7 O k9 c8 m2 b6 k5 p3 n7 e6 b3 d6 r5 h6 k0 b7 l3 l1 e1 j8 h7 q2 u m7 m4 g1 l2 s6 b4 g6 h2 h4 a7 f1 n2 d7 m9 l6 p7 p5 k4 c3 h8 e3 n3 n P e8 m0 q3 j1 B5 j9 j5 k2 m5 t6 p8 f0 k1 f2 f3 r1 s7 u5 r8 j6 A4 A5 n4 m6 D6 t7 v2 D8 D9 w2 y2
    ·rcases W with W|W
-    ·exact uBXl c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 d4 c1 c7 y h3 b8 J b9 h0 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 a8 c8 m3 m2 b6 k5 p3 n7 e6 b3 d6 h6 g9 n5 k0 b7 l3 e1 j8 h7 u m7 q9 m4 g1 l2 b4 g6 h2 h4 a7 f1 n2 d7 m9 k4 c3 h8 e3 n P e8 j4 m0 q3 j9 C0 r0 j5 k2 f0 k7 f3 q4 D2 u4 s7 j6 n4 w1
+    ·exact lkR c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 d4 c1 c7 y h3 b8 J b9 h0 g7 g0 g3 G j2 a6 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 e0 f8 d2 e9 g4 a9 f7 O c8 m3 m2 b6 k5 p3 n7 e6 b3 d6 h6 g9 n5 k0 b7 l3 e1 j8 h7 u m7 q9 m4 g1 l2 b4 g6 h2 h4 a7 f1 n2 d7 m9 k4 c3 h8 e3 n P e8 j4 m0 q3 j9 C0 r0 j5 k2 f0 k7 f3 q4 D2 u4 s7 j6 n4 w1
     ·rcases r with r|r
-     ·exact uBXm c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 g7 g0 g3 G j2 a6 s2 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 t3 n1 e0 f8 d2 e9 g4 a9 f7 a8 k9 c8 m2 b6 k5 n7 e6 b3 d6 r5 h6 g9 n5 k0 v7 b7 l3 l1 e1 j8 h7 q2 u m4 g1 b4 g6 h2 h4 s0 a7 f1 n2 y4 d7 k8 l6 p5 k4 c3 h8 e3 n3 n P e8 j4 m0 q3 B3 l7 j9 l4 k2 x8 f0 k1 f2 f3 t0 j6 m6 t8 v3 v4 E0
-     ·exact uBXn c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y h3 b8 h5 J b9 g7 g0 g3 G j2 a6 S V j3 a3 r k3 g8 a0 g2 e0 f8 d2 e9 g4 a9 f7 a8 k9 c8 m3 m2 b6 p3 e6 b3 d6 h6 g9 n5 k0 b7 l3 l1 e1 j8 h7 u m7 q9 m4 g1 l2 b4 g6 h2 h4 s0 a7 f1 d7 k8 p7 c3 h8 e3 n P e8 j4 m0 j9 f0 f2 j6
- ·exact uBXo c d3 j F0 x b1 B N d8 b5 I d0 b0 e4 d5 C g5 p a2 E t d9 b2 q c5 q6 f9 h1 L U k6 K a1 e5 f6 A f Xh W j7 c0 M c2 h Q a5 F c4 d4 c1 y h3 J b9 h0 g7 g0 g3 G j2 a6 s2 S V l9 h9 c6 j3 a3 r k3 g8 a0 g2 t3 n1 a8 c8 m2 b6 b3 g9 u m7 m1 m4 g1 h4 f1 d7 k8 l6 c3 n P e8 j4 j1 l7 j9 w8 B8 B9 C1 l5 r0 j5 y5 C8 r7 A1 A2 s4 f0 k7 A3 k1 q7 v1 j6 r3 m6 n6 p6 q5 D7 u8 x9 y7 w3 t1 p2 E1 E3 p1 p9 u0 y8 y9 u9 x0 y0 y1 E6 q0 u1 E9 v5 y3 p4 w6 n9 x1 z0 s1 z1 w4 n0 u7 l0 D5 A9 v6 t4 v0 B0 n8 x5 q1 m8 r2 r6 B4 B7 z3 p0 z4 C3 x3 z9 A0 D0 D1 s3 s9 s5 D4 A7 E2 A8 t2 E7 E8 r4 x6 z2 x7 z5 C2 C4 u2 C5 z7 C6 z8 w9
+     ·exact lkS c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y b8 h5 J b9 g7 g0 g3 G j2 a6 s2 S V l9 h9 c6 j3 a3 r k3 g8 f5 a0 g2 t3 n1 e0 f8 d2 e9 g4 a9 f7 O k9 c8 m2 b6 k5 n7 e6 b3 d6 r5 h6 g9 n5 k0 v7 b7 l3 l1 e1 j8 h7 q2 u m4 g1 b4 g6 h2 h4 s0 a7 f1 n2 y4 d7 k8 l6 p5 k4 c3 h8 e3 n3 n P e8 j4 m0 q3 B3 l7 j9 l4 k2 x8 f0 k1 f2 f3 t0 j6 m6 t8 v3 v4 E0
+     ·exact lkT c d3 j x b1 B N d8 b5 I d0 b0 e4 d5 C d1 g5 p a2 E e2 t d9 b2 q c5 q6 f9 h1 L e7 U K a1 e5 j0 f6 A f a4 Xh c9 W j7 D c0 M c2 h Q a5 F c4 f4 d4 c1 c7 y h3 b8 h5 J b9 g7 g0 g3 G j2 a6 S V j3 a3 r k3 g8 a0 g2 e0 f8 d2 e9 g4 a9 f7 O k9 c8 m3 m2 b6 p3 e6 b3 d6 h6 g9 n5 k0 b7 l3 l1 e1 j8 h7 u m7 q9 m4 g1 l2 b4 g6 h2 h4 s0 a7 f1 d7 k8 p7 c3 h8 e3 n P e8 j4 m0 j9 f0 f2 j6
+ ·exact lkU c d3 j F0 x b1 B N d8 b5 I d0 b0 e4 d5 C g5 p a2 E t d9 b2 q c5 q6 f9 h1 L U k6 K a1 e5 f6 A f Xh W j7 c0 M c2 h Q a5 F c4 d4 c1 y h3 J b9 h0 g7 g0 g3 G j2 a6 s2 S V l9 h9 c6 j3 a3 r k3 g8 a0 g2 t3 n1 O c8 m2 b6 b3 g9 u m7 m1 m4 g1 h4 f1 d7 k8 l6 c3 n P e8 j4 j1 l7 j9 w8 B8 B9 C1 l5 r0 j5 y5 C8 r7 A1 A2 s4 f0 k7 A3 k1 q7 v1 j6 r3 m6 n6 p6 q5 D7 u8 x9 y7 w3 t1 p2 E1 E3 p1 p9 u0 y8 y9 u9 x0 y0 y1 E6 q0 u1 E9 v5 y3 p4 w6 n9 x1 z0 s1 z1 w4 n0 u7 l0 D5 A9 v6 t4 v0 B0 n8 x5 q1 m8 r2 r6 B4 B7 z3 p0 z4 C3 x3 z9 A0 D0 D1 s3 s9 s5 D4 A7 E2 A8 t2 E7 E8 r4 x6 z2 x7 z5 C2 C4 u2 C5 z7 C6 z8 w9
 end
 section
 set_option maxRecDepth 9200
 set_option maxHeartbeats 13524000
-open ucs
+open O5
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
-theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)(pr:Prior .ha k l s a d o i b yy P R H T v):
+lemma eOS(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)(pr:aaj .ha k l s a d o i b yy P R H T v):
  0<=grade .ha k l s a d o (a%2) i b yy P R H T v w:=by
- have r0:=r.data.site
+ have j:=r.data.site
  have r3:=r.bs
- have r5:=r.data.leading
- have r6:=r.data.middle
- have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
+ have q:=r.data.leading
+ have N:=r.data.middle
+ have B:=r.data.factor
+ have A:=r.data.wronskian
+ have O:=r.data.plane
+ have t:=r.data.plane_upper
+ have C:=r.data.determinant
+ have D:=r.data.OU
+ have u:=r.data.source
+ have n:=r.data.second_source
+ have S:=r.data.denominator
+ have c:=r.data.second_factor
+ have E:=r.data.second_wronskian
+ have U:=r.data.polar
+ have G:=r.data.polar_lower
+ have wj:=r.data.leading_odd
+ have I:=r.data.quartic
+ have V:=r.data.GW
+ have K:=r.data.second_companion
+ have p:=r.data.parity37
+ have L:=r.g0
+ have wk:=r.g1
+ have F:=r.node
+ have x:=r.par
+ have wa:=r.s0
+ have M:=r.ke
+ have wl:=r.lI
+ have wb:=r.h0
+ have wc:=r.hc
+ have wd:=r.tp
+ have wf:=r.ro
+ have wm:=r.one
+ have wg:=r.sharp
+ have wh:=r.sharper
  have tr:=r.tr
  have red:=r.red
- have yr0:=r.yr
+ have wi:=r.yr
  have hh:=r.hh
  have la:=r.large
  obtain⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
- obtain⟨J,W,je,we,op⟩:=loc_old r.raw rfl
- simp only[Tag.route,Route.point] at op
+ obtain⟨J,W,je,we,op⟩:=ahE r.raw rfl
+ simp only[Tag.FL,VG.DJ] at op
  obtain⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
  obtain⟨pa,pc⟩:=old₁ true
  obtain⟨pb,pd⟩:=old₁ false
- simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
- have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,uey] at pe
+ simp only[Tag.FL,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
+ have pe:=old₂ (by simp[Tag.FL])
+ simp only[Tag.FL,uey] at pe
  obtain⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
  have he:=spec.new
  simp only[Tag.extra] at he
  obtain⟨⟨na,nb,nc,nd,ne,nf⟩,⟨ng,nh,ni,nj,nk⟩,nl⟩:=he
  subst zd
- clear*-eu ex ey ez hh je la na nb nc nd ne nf nh ni nl op pa pb pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r26 r27 r29 r3 r30 r31 r32 r34 r35 r38 r39 r41 r42 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tr tu tw tx ty tz we yr0
- refine tree_i (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear*-r0;omega
+ clear*-eu ex ey ez hh je la na nb nc nd ne nf nh ni nl op pa pb pc pd pe previous j t C D u n S c E U G I V K p L F r3 x wa M wb wc wd wf wg wh r43 r44 r45 r47 q N B A O red tr tu tw tx ty tz we wi
+ refine jde (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ ·clear*-j;omega
  ·clear*-r3;omega
  ·clear*-r3;omega
- ·clear*-r0;omega
- ·clear*-r0;omega
- ·clear*-r34;omega
- ·clear*-r35;omega
+ ·clear*-j;omega
+ ·clear*-j;omega
+ ·clear*-wb;omega
+ ·clear*-wc;omega
  ·clear*-hh;omega
- ·clear*-r5;omega
- ·clear*-r5;omega
+ ·clear*-q;omega
+ ·clear*-q;omega
  ·clear*-;omega
  ·clear*-;omega
- ·clear*-r9;omega
- ·clear*-r10 r8;omega
- ·clear*-r11;omega
- ·clear*-r11 r9;omega
- ·clear*-r15 r18;omega
- ·clear*-r15 r18;omega
- ·clear*-r18 r44 r6 r7;omega
- ·clear*-r27;omega
- ·clear*-r31;omega
- ·clear*-r17;omega
- ·clear*-yr0;omega
+ ·clear*-O;omega
+ ·clear*-t A;omega
+ ·clear*-C;omega
+ ·clear*-C O;omega
+ ·clear*-n c;omega
+ ·clear*-n c;omega
+ ·clear*-c r44 N B;omega
+ ·clear*-L;omega
+ ·clear*-wa;omega
+ ·clear*-S;omega
+ ·clear*-wi;omega
  ·clear*-red;omega
  ·clear*-r45;omega
  ·clear*-r47;omega
- ·clear*-r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear*-r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear*-r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear*-r38;omega
- ·clear*-r39;omega
- ·clear*-r24;omega
- ·clear*-r18 r23 r44 r7;omega
- ·clear*-r18 r23 r44 r6 r7 r9;omega
- ·clear*-r12 r8;omega
- ·clear*-r10 r12 r8 r9;omega
- ·clear*-r21 r8;omega
- ·clear*-r10 r21 r8 r9;omega
- ·clear*-r20 r8;omega
- ·clear*-r0 r18 r27 r29 r43 r44 r7;omega
- ·clear*-r0 r26 r5;omega
- ·clear*-r18 r25 r43;omega
- ·clear*-r18 r25 r43;omega
- ·clear*-r18 r19 r41 r43 r8;omega
- ·clear*-r18 r19 r42 r43;omega
- ·clear*-r8 tr;omega
+ ·clear*-j u n c r44 q N B;omega
+ ·clear*-j u n c r44 q N B;omega
+ ·clear*-j u n c r44 q N B;omega
+ ·clear*-wd;omega
+ ·clear*-wf;omega
+ ·clear*-V;omega
+ ·clear*-c I r44 B;omega
+ ·clear*-c I r44 N B O;omega
+ ·clear*-D A;omega
+ ·clear*-t D A O;omega
+ ·clear*-G A;omega
+ ·clear*-t G A O;omega
+ ·clear*-U A;omega
+ ·clear*-j c L F r43 r44 B;omega
+ ·clear*-j p q;omega
+ ·clear*-c K r43;omega
+ ·clear*-c K r43;omega
+ ·clear*-c E wg r43 A;omega
+ ·clear*-c E wh r43;omega
+ ·clear*-A tr;omega
  ·clear*-ex;omega
  ·clear*-ex;omega
  ·clear*-ey;omega
@@ -505,10 +505,10 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-nd;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
- ·clear*-r32;omega
+ ·clear*-M;omega
  ·clear*-ex ey je op we;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear*-r18 r30;omega
+ ·clear*-c x;omega
  ·clear*-ex ey je op we;omega
  ·clear*-;omega
  ·clear*-;omega
@@ -527,7 +527,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear*-na nb nc nd ne nf;omega
- ·clear*-r18 r30;omega
+ ·clear*-c x;omega
  ·clear*-;omega
  ·clear*-;omega
  ·clear*-;omega
@@ -562,7 +562,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-na nb nc nd ne nf;omega
- ·clear*-r32;omega
+ ·clear*-M;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear*-na nb nc nd ne nf;omega
@@ -587,7 +587,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
- ·clear*-r18 r30;omega
+ ·clear*-c x;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
@@ -595,7 +595,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear*-r0 r26 r5;omega
+ ·clear*-j p q;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
@@ -652,7 +652,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
- ·clear*-r0 r26 r5;omega
+ ·clear*-j p q;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
@@ -665,7 +665,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
- ·clear*-r0 r26 r5;omega
+ ·clear*-j p q;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
@@ -677,7 +677,7 @@ theorem row_i(r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear*-r0 r26 r5;omega
+ ·clear*-j p q;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-ex ey je na nb nc nd ne nf op we;omega
  ·clear*-na nb nc nd ne nf;omega

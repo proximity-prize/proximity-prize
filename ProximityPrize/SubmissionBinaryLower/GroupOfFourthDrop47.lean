@@ -8,7 +8,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5500
-structure Caps (t l v D u T e:ℤ):Prop where
+structure a0k (t l v D u T e:ℤ):Prop where
  t0:0<=t
  l0:0<=l
  v0:0<=v
@@ -16,7 +16,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0<=u
  T0:0<=T
  high:3*v<=e
- short:1000*t+1278*l<=318991000+1210*v
+ short:1000*t+1278*l<=319555000+1210*v
  syz:D+2*(l+u)+T<=2*t+4*l-4*v-5
  raw:e<=3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -27,7 +27,7 @@ structure Site (d h e n l u a r A B y s:ℤ):Prop where
  node:0<=n/\n<=1
  low:0<=l
  off:0<=u
- disj:l+u<=n
+ ckf:l+u<=n
  a0:0<=a
  r0:0<=r
  A0:0<=A
@@ -36,29 +36,29 @@ structure Site (d h e n l u a r A B y s:ℤ):Prop where
  value:4*A=e+3*n+2*h-y
  common:0< d->r<=1
  offR:0< u->0< d->r=0
- pole:0< d->a<2*(d-r)->y=a+4*(r-d)
+ OY:0< d->a<2*(d-r)->y=a+4*(r-d)
  out:u=1->d=0->a=0->y=0
  odd:0< d->r=1->1<=a
  even:0< d->r=0->a≠1
  op:2*a-2+n-4*(n-u-l)<=e
  s0:0<=s
- marked:n=1->l=0->1<=a->1<=s
+ aZL:n=1->l=0->1<=a->1<=s
 variable {F:Type*} [Field F]
 local notation "K" => BinaryIRSProfile.Field
 noncomputable def mult (x:F)(p:F[X]):ℤ:=p.rootMultiplicity x
-theorem uABH(x:F)(p:F[X]):0<=mult x p:=Int.natCast_nonneg _
-theorem mult_ord(x:F)(p:F[X]) :
+theorem cLJ(x:F)(p:F[X]):0<=mult x p:=Int.natCast_nonneg _
+theorem cRM(x:F)(p:F[X]) :
   mult x p=ord x (algebraMap F[X] (FractionRing F[X]) p) :=
  (ord_algebraMap x p).symm
-theorem mult_mul(x:F){p q:F[X]}(pn:p≠0)(qn:q≠0) :
+theorem aS0(x:F){p q:F[X]}(pn:p≠0)(qn:q≠0) :
   mult x (p*q)=mult x p+mult x q:=by
  simp only[mult,rootMultiplicity_mul (mul_ne_zero pn qn),Nat.cast_add]
-theorem mult_pow(x:F){p:F[X]}(pn:p≠0)(k:ℕ) :
+theorem bO0(x:F){p:F[X]}(pn:p≠0)(k:ℕ) :
   mult x (p^k)=k*mult x p:=by
- rw[mult_ord,map_pow,ord_pow x ((map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr pn) k,<- mult_ord]
-theorem mult_C(x c:F):mult x (C c)=0:=by
+ rw[cRM,map_pow,tI x ((map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr pn) k,<- cRM]
+theorem gar(x c:F):mult x (C c)=0:=by
  simp[mult,rootMultiplicity_C]
-theorem uA9H(x:F){p q r:F[X]}(pn:p≠0)(qn:q≠0)(rn:r≠0)
+theorem hBC(x:F){p q r:F[X]}(pn:p≠0)(qn:q≠0)(rn:r≠0)
   (eq:p=q+r) :
   min (mult x q) (mult x r)<=mult x p /\
   (mult x q≠mult x r->mult x p=min (mult x q) (mult x r)):=by
@@ -66,34 +66,34 @@ theorem uA9H(x:F){p q r:F[X]}(pn:p≠0)(qn:q≠0)(rn:r≠0)
  have nz (a:F[X])(h:a≠0):f a≠0 :=
   (map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr h
  have eg:f p=f q+f r:=by rw[eq,map_add]
- rw[mult_ord,mult_ord,mult_ord]
+ rw[cRM,cRM,cRM]
  change min (ord x (f q)) (ord x (f r))<=ord x (f p)/\_
  have lt:=u44 x (nz _ qn) (nz _ rn) (nz _ pn) eg.symm
  dsimp only[f] at lt ⊢
  omega
-namespace Caps
+namespace a0k
 variable {t l v D u T e:ℤ}
-private theorem unpack(b:Caps t l v D u T e) :
+private theorem unpack(b:a0k t l v D u T e) :
   0<=t/\0<=l/\0<=v/\0<=D/\0<=u/\0<=T/\3*v<=e /\
-  1000*t+1278*l<=318991000+1210*v/\D+2*(l+u)+T<=2*t+4*l-4*v-5 /\
+  1000*t+1278*l<=319555000+1210*v/\D+2*(l+u)+T<=2*t+4*l-4*v-5 /\
   e<=3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
-theorem smallWr(b:Caps t l v D u T e)
-  (wr:1000*t+1275*l<=319110000+1200*v)
+theorem iYQ(b:a0k t l v D u T e)
+  (wr:1000*t+1275*l<=319678000+1200*v)
   (_top:2*T<=t+l){g j p:ℤ}
   (dg:g<=t+l-2*T)(dj:j<=D+2*(l+u)+2*t-1048576)
   (dp:2*p<=max (t+2*g+e) (2*t+2*l+2*j)):p<D+2*u+2*v:=by
  have:=unpack b
  omega
-theorem uD2C(b:Caps t l v D u T e)
-  (sh63:1000*t+1266*l<=319387000+1186*v){a h:ℤ}
-  (cross:1000*t+1177*l<=293504000+1094*v+83*e)
+theorem mf9(b:a0k t l v D u T e)
+  (sh63:1000*t+1266*l<=319953000+1186*v){a h:ℤ}
+  (ab7:1000*t+1177*l<=294074000+1094*v+83*e)
   (ad:a<=t)(ee:e<=2*a+t-2097156+2*(D+2*(l+u)+T))
   (hd:D+2*u+2*v<=h)(hh:2*h<=a+e) :
   0< T/\t< a+2*T/\3*2097152+2*t-5-T<2*a+4*1048575+4*T:=by
  have:=unpack b
  omega
-end Caps
+end a0k
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
@@ -106,10 +106,10 @@ namespace Site
 variable {d h e n l u a r A B y s:ℤ}
 theorem first(p:Site d h e n l u a r A B y s)(w:ℤ)
   (wn:0<=w)(lo:A+B-1<=w):d+2*u<=2*w:=by
- obtain⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,_,_,_,_,_⟩:=p
+ obtain⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,OY,out,_,_,_,_,_⟩:=p
  by_cases dd:0< d
  ·have c:=co dd
-  specialize pole dd
+  specialize OY dd
   have rr:0< u->r=0:=fun h=>off h dd
   clear co off out
   omega
@@ -123,7 +123,7 @@ section
 local notation (priority:=high) "X" => Polynomial.X
 section CharTwoHasse
 variable {F:Type*} [Field F] [CharP F 2]
-private lemma uAPs(n:ℕ)(f:ℕ->F[X]) :
+private lemma drz(n:ℕ)(f:ℕ->F[X]) :
   (∑ ij∈_root_.Finset.HasAntidiagonal.antidiagonal n,f ij.1*f ij.2) =
    if n % 2=0 then (f (n/2))^2 else 0:=by
  classical
@@ -200,14 +200,14 @@ private lemma uAPs(n:ℕ)(f:ℕ->F[X]) :
 theorem uw0(k:ℕ)(p:F[X]) :
   hasseDeriv (2*k) (p^2)=(hasseDeriv k p)^2:=by
  rw[sq,hasseDeriv_mul]
- have h:=uAPs (2*k) (fun i=>hasseDeriv i p)
+ have h:=drz (2*k) (fun i=>hasseDeriv i p)
  rw[h]
  have hev:(2*k) % 2=0:=by omega
  rw[ite_eq_left hev,Nat.mul_div_cancel_left k (by decide:0<2)]
-theorem uAFm(k:ℕ)(p:F[X]) :
+theorem diF(k:ℕ)(p:F[X]) :
   hasseDeriv (2*k+1) (p^2)=0:=by
  rw[sq,hasseDeriv_mul]
- have h:=uAPs (2*k+1) (fun i=>hasseDeriv i p)
+ have h:=drz (2*k+1) (fun i=>hasseDeriv i p)
  rw[h]
  have hodd:(2*k+1) % 2≠0:=by omega
  rw[ite_eq_right hodd]
@@ -239,9 +239,9 @@ theorem unl(m n:ℕ)(h:¬ (2^m∣n))(p:F[X]) :
     exact⟨q,by ring⟩
    rw[ih k hnd,zero_pow (by decide)]
   ·obtain⟨k,rfl⟩:∃ k,n=2*k+1:=⟨n/2,by omega⟩
-   exact uAFm k _
+   exact diF k _
 omit [CharP F 2] in
-theorem uAGd(k:ℕ)(p:F[X]) :
+theorem di7(k:ℕ)(p:F[X]) :
   (hasseDeriv k p).natDegree<=p.natDegree-k:=by
  apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
  intro n hn
@@ -251,8 +251,8 @@ theorem uAGd(k:ℕ)(p:F[X]) :
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le(k:ℕ)(p:F[X]) :
   (hasseDeriv k p).natDegree<=p.natDegree :=
- (uAGd k p).trans (Nat.sub_le _ _)
-theorem uAhA(r m:ℕ)(hm:0 < m) :
+ (di7 k p).trans (Nat.sub_le _ _)
+theorem fs6(r m:ℕ)(hm:0 < m) :
   hasseDeriv m ((X:F[X])^(2^r))=if m=2^r then 1 else 0:=by
  by_cases heq:m=2^r
  ·subst heq
@@ -271,15 +271,15 @@ theorem uAhA(r m:ℕ)(hm:0 < m) :
     omega
    exact hasseDeriv_eq_zero_of_lt_natDegree _ _ hgt
 theorem u7Q(M:F[X])
-  (hlin:∀ n:ℕ,M.coeff n≠0 -> ∃ r:ℕ,n=2^r)(m:ℕ)(hm:0 < m) :
+  (bbd:∀ n:ℕ,M.coeff n≠0 -> ∃ r:ℕ,n=2^r)(m:ℕ)(hm:0 < m) :
   hasseDeriv m M=C (M.coeff m):=by
  conv_lhs=>rw[M.as_sum_support_C_mul_X_pow]
  rw[map_sum]
  have hterm:∀ n∈M.support,
    hasseDeriv m (C (M.coeff n)*(X:F[X])^n)=if m=n then C (M.coeff n) else 0:=by
   intro n hn
-  obtain⟨r,rfl⟩:=hlin n (mem_support_iff.mp hn)
-  rw[<- smul_eq_C_mul,map_smul,uAhA r m hm]
+  obtain⟨r,rfl⟩:=bbd n (mem_support_iff.mp hn)
+  rw[<- smul_eq_C_mul,map_smul,fs6 r m hm]
   split_ifs with h
   ·rw[smul_eq_C_mul,mul_one]
   ·rw[smul_zero]
@@ -295,15 +295,15 @@ theorem u7Q(M:F[X])
    have hne:m≠n:=fun h=>hmem (h ▸ hn)
    simp[hne]
 theorem u2G(M:F[X])
-  (hlin:∀ n:ℕ,M.coeff n≠0 -> ∃ r:ℕ,n=2^r)(m:ℕ)(hm:0 < m) :
+  (bbd:∀ n:ℕ,M.coeff n≠0 -> ∃ r:ℕ,n=2^r)(m:ℕ)(hm:0 < m) :
   (hasseDeriv m M).natDegree<=0:=by
- rw[u7Q M hlin m hm,natDegree_C]
-noncomputable def hasseD (i:ℕ)(J E:F[X]):F[X] :=
+ rw[u7Q M bbd m hm,natDegree_C]
+noncomputable def Ny (i:ℕ)(J E:F[X]):F[X] :=
  E*hasseDeriv i J+J*hasseDeriv i E
-theorem uAAy(M J E source:F[X])(m i:ℕ) :
+theorem b9O(M J E source:F[X])(m i:ℕ) :
   let ℓ:=2^m
   J^ℓ=M*E^ℓ+source ->
-  (hasseD i J E)^ℓ =
+  (Ny i J E)^ℓ =
    (E^ℓ*hasseDeriv (i*ℓ) source+(hasseDeriv i E)^ℓ*source) +
    E^ℓ*(∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E)^ℓ):=by
  intro ℓ hloc
@@ -359,8 +359,8 @@ theorem uAAy(M J E source:F[X])(m i:ℕ) :
     rw[_root_.Finset.HasAntidiagonal.mem_antidiagonal] at ha
     obtain⟨q,hqle,h2eq,h1eq⟩:=hstep_dvd ij.1 ij.2 ha hd
     have hdiv:ij.1/ℓ=i-q:=by rw[h1eq,Nat.mul_div_cancel _ hℓpos]
-    have hsub:i-(i-q)=q:=by omega
-    rw[hdiv,hsub,<- h1eq,h2eq,uyv m q E]
+    have a3M:i-(i-q)=q:=by omega
+    rw[hdiv,a3M,<- h1eq,h2eq,uyv m q E]
   ·intro ij hij hne
    by_contra hnd
    exact hne (hzero ij hij hnd)
@@ -377,22 +377,22 @@ theorem uAAy(M J E source:F[X])(m i:ℕ) :
   ·intro k hk;rw[Finset.mem_Icc] at hk;exact⟨k-1,Finset.mem_range.mpr (by omega),by omega⟩
   ·intro k _;rfl
  rw[hprod,hsplit_sum] at h1
- have hDpow:(hasseD i J E)^ℓ =
+ have hDpow:(Ny i J E)^ℓ =
    E^ℓ*(hasseDeriv i J)^ℓ+(hasseDeriv i E)^ℓ*J^ℓ:=by
-  unfold hasseD
+  unfold Ny
   rw[add_pow_char_pow _ _ 2 m,mul_pow,mul_pow,mul_comm (J^ℓ)]
  rw[hDpow,h1,hloc]
  linear_combination
   CharTwo.two_eq_zero (R:=F[X])*(M*E^ℓ*(hasseDeriv i E)^ℓ)
-theorem uAg8(M J E source:F[X])(j i:ℕ)
-  (hlin:∀ n:ℕ,M.coeff n≠0 -> ∃ r:ℕ,n=2^r)
+theorem eiJ(M J E source:F[X])(j i:ℕ)
+  (bbd:∀ n:ℕ,M.coeff n≠0 -> ∃ r:ℕ,n=2^r)
   (hloc:J^(2^(j+2))=M*E^(2^(j+2))+source) :
-  4*(2^j*(hasseD i J E).natDegree)<=max (8*(2^j*E.natDegree)) (4*(2^j*E.natDegree)+source.natDegree):=by
+  4*(2^j*(Ny i J E).natDegree)<=max (8*(2^j*E.natDegree)) (4*(2^j*E.natDegree)+source.natDegree):=by
  let ℓ:=2^(j+2)
  have hℓ:ℓ=4*2^j:=by unfold ℓ;rw[pow_add];ring
- have hid:=uAAy M J E source (j+2) i hloc
- change (hasseD i J E)^ℓ=_ at hid
- have hdeg_lhs:((hasseD i J E)^ℓ).natDegree=ℓ*(hasseD i J E).natDegree :=
+ have hid:=b9O M J E source (j+2) i hloc
+ change (Ny i J E)^ℓ=_ at hid
+ have hdeg_lhs:((Ny i J E)^ℓ).natDegree=ℓ*(Ny i J E).natDegree :=
   natDegree_pow _ _
  have hdeg1:(E^ℓ*hasseDeriv (i*ℓ) source).natDegree<=ℓ*E.natDegree+source.natDegree:=by
   calc
@@ -400,7 +400,7 @@ theorem uAg8(M J E source:F[X])(j i:ℕ)
     <= (E^ℓ).natDegree+(hasseDeriv (i*ℓ) source).natDegree:=natDegree_mul_le
    _<=ℓ*E.natDegree+source.natDegree:=by
      rw[natDegree_pow];exact Nat.add_le_add_left (natDegree_hasseDeriv_le _ _) _
- have hdeg2:((hasseDeriv i E)^ℓ*source).natDegree<=ℓ*E.natDegree+source.natDegree:=by
+ have dLV:((hasseDeriv i E)^ℓ*source).natDegree<=ℓ*E.natDegree+source.natDegree:=by
   calc
    ((hasseDeriv i E)^ℓ*source).natDegree
     <= ((hasseDeriv i E)^ℓ).natDegree+source.natDegree:=natDegree_mul_le
@@ -414,7 +414,7 @@ theorem uAg8(M J E source:F[X])(j i:ℕ)
   intro k hk
   have hk1:1<=k:=(Finset.mem_Icc.mp hk).1
   have hpos:0<k*ℓ:=Nat.mul_pos (by omega) (by positivity)
-  have hM0:=u2G M hlin (k*ℓ) hpos
+  have hM0:=u2G M bbd (k*ℓ) hpos
   calc
    (hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E)^ℓ).natDegree
     <= (hasseDeriv (k*ℓ) M).natDegree+((hasseDeriv (i-k) E)^ℓ).natDegree:=natDegree_mul_le
@@ -432,14 +432,14 @@ theorem uAg8(M J E source:F[X])(j i:ℕ)
    _<=ℓ*E.natDegree+ℓ*E.natDegree:=by
      rw[natDegree_pow];exact Nat.add_le_add_left hdeg_sum _
    _=2*(ℓ*E.natDegree):=by ring
- have htot:((hasseD i J E)^ℓ).natDegree<=max (2*(ℓ*E.natDegree)) (ℓ*E.natDegree+source.natDegree):=by
+ have htot:((Ny i J E)^ℓ).natDegree<=max (2*(ℓ*E.natDegree)) (ℓ*E.natDegree+source.natDegree):=by
   rw[hid]
   refine(natDegree_add_le _ _).trans ?_
   have ha:=(natDegree_add_le (E^ℓ*hasseDeriv (i*ℓ) source)
-   ((hasseDeriv i E)^ℓ*source)).trans (max_le hdeg1 hdeg2)
+   ((hasseDeriv i E)^ℓ*source)).trans (max_le hdeg1 dLV)
   exact max_le (ha.trans (by omega)) (hdeg3.trans (by omega))
  rw[hdeg_lhs,hℓ] at htot
- have hl1:4*(2^j*(hasseD i J E).natDegree)=4*2^j*(hasseD i J E).natDegree:=by ring
+ have hl1:4*(2^j*(Ny i J E).natDegree)=4*2^j*(Ny i J E).natDegree:=by ring
  have hl3:4*(2^j*E.natDegree)=4*2^j*E.natDegree:=by ring
  have hl2:8*(2^j*E.natDegree)=2*(4*2^j*E.natDegree):=by ring
  omega
@@ -468,7 +468,7 @@ theorem u2a(P U:F[X])(k i:ℕ)(hi:i<=2^k) :
   rw[unl k (a+1)
    (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)),zero_mul]
 theorem u7w(x:F)(J E:F[X])(hn:J≠0)(hu:E.eval x≠0)
-  (k:ℕ)(hd:2^k∣J.rootMultiplicity x)(hz:hasseD (2^k) J E=0) :
+  (k:ℕ)(hd:2^k∣J.rootMultiplicity x)(hz:Ny (2^k) J E=0) :
   2^(k+1)∣J.rootMultiplicity x:=by
  obtain⟨U,hU⟩:=pow_rootMultiplicity_dvd J x
  have hu':U.eval x≠0:=by
@@ -504,7 +504,7 @@ theorem u7w(x:F)(J E:F[X])(hn:J≠0)(hu:E.eval x≠0)
  have hlt:2^k<2^(k+1):=by
   have hp:0<2^k:=by positivity
   rw[pow_succ];omega
- unfold hasseD at hz
+ unfold Ny at hz
  rw[heq,u2a _ _ (k+1) _ hlt.le,ite_eq_right hlt.ne,add_zero,
   u2a _ _ k _ le_rfl,ite_eq_left rfl] at hz
  have ht:T.derivative=1:=by simp[T]
@@ -513,8 +513,8 @@ theorem u7w(x:F)(J E:F[X])(hn:J≠0)(hu:E.eval x≠0)
  have hp:2^k≠0:=by positivity
  have hx:=congrArg (eval x) hcancel
  simp[T,eval_mul,eval_pow,eval_add,eval_sub,zero_pow hp,hu,hu'] at hx
-theorem uAV1(x:F)(J E:F[X])(hn:J≠0)(hu:E.eval x≠0)
-  (k:ℕ)(hz:∀ i:ℕ,i<k->hasseD (2^i) J E=0) :
+theorem ekR(x:F)(J E:F[X])(hn:J≠0)(hu:E.eval x≠0)
+  (k:ℕ)(hz:∀ i:ℕ,i<k->Ny (2^i) J E=0) :
   2^k∣J.rootMultiplicity x:=by
  induction k with
  | zero=>simp
@@ -559,13 +559,13 @@ namespace Site
 variable {d h e n l u a r A B y s v:ℤ}
 def u3k(B u e n a v:ℤ):Prop:=
  v=0\/(v=1/\1<=B/\3+u<=e/\n=1/\1<=a)
-theorem uASW(p:Site d h e n l u a r A B y s)
+theorem eeb(p:Site d h e n l u a r A B y s)
   (tr:u3k B u e n a v):
   5*(d+2*u)+10*v<=4*A+4*e+2*s:=by
- obtain⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
+ obtain⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,OY,out,odd,ev,op,sn,mk⟩:=p
  by_cases dd:0<d
  ·have c:=co dd
-  specialize pole dd
+  specialize OY dd
   specialize odd dd
   specialize ev dd
   have rr:0<u->r=0:=fun h=>off h dd
@@ -581,68 +581,68 @@ theorem uASW(p:Site d h e n l u a r A B y s)
 end Site
 end
 section
-open Polynomial ubl ucP
+open Polynomial ubl Hv
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 5500
-attribute [local irreducible] Ndom
+attribute [local irreducible] jF
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 local notation "K" => BinaryIRSProfile.Field
-private theorem caps66{t l v D u T e A s:ℤ}
- (b:Caps t l v D u T e)
+private theorem i42{t l v D u T e A s:ℤ}
+ (b:a0k t l v D u T e)
  (da:4*A+3*T<=2*D+4*(l+u)+4*t)
- (mark:26*t+30*l+2*s<=8388648+30*v):
+ (HO:26*t+30*l+2*s<=8388648+30*v):
  4*A+4*e+2*s<5*(D+2*u)+10*v:=by
  obtain⟨t0,l0,v0,D0,u0,T0,h,sh,y,r⟩:=b
- linarith only[y,r,da,mark]
+ linarith only[y,r,da,HO]
 omit [CharP F 2] [IsAlgClosed F] in
-private theorem sum_bound(P:F[X])(s:Finset F):
+private theorem bmq(P:F[X])(s:Finset F):
   (∑ x∈s,mult x P)<=(P.natDegree:ℤ):=by
  simpa only [mult,Nat.cast_sum] using
   (Int.ofNat_le.mpr (uj9 P s))
 omit [CharP F 2] in
-private theorem sum_exact(P:F[X])(s:Finset F)(ss:P.roots.toFinset⊆s):
+private theorem cch(P:F[X])(s:Finset F)(ss:P.roots.toFinset⊆s):
   (∑ x∈s,mult x P)=(P.natDegree:ℤ):=by
  simpa only [mult,Nat.cast_sum] using
   congrArg (fun n:ℕ=>(n:ℤ)) (ujo P s ss)
 omit [Field F] [CharP F 2] [IsAlgClosed F] in
-private theorem sum_mark(marked s:Finset F):
-  (∑ x∈s,(if x∈marked then 1 else 0:ℤ))<=(marked.card:ℤ):=by
+private theorem bdj(aZL s:Finset F):
+  (∑ x∈s,(if x∈aZL then 1 else 0:ℤ))<=(aZL.card:ℤ):=by
  rw[<- Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
- have ss:(s.filter fun x=>x∈marked)⊆marked:=fun x hx=>(Finset.mem_filter.mp hx).2
+ have ss:(s.filter fun x=>x∈aZL)⊆aZL:=fun x hx=>(Finset.mem_filter.mp hx).2
  have sm':=Finset.card_le_card ss
  omega
 set_option maxHeartbeats 1950000 in
-theorem impossible(i:K →+* F)(δ L O E a A B:F[X])(μ:F)(marked:Finset F)
+theorem impossible(i:K →+* F)(δ L O E a A B:F[X])(μ:F)(aZL:Finset F)
   (an:A≠0)(bn:B≠0)(aa:a≠0)(en:E≠0)(mn:μ≠0)
-  (pell:C μ*a*E=A^4+Ndom.map i*B^4)
+  (pell:C μ*a*E=A^4+jF.map i*B^4)
   {t v T:ℤ}
-  (cap:Caps t L.natDegree v δ.natDegree O.natDegree T E.natDegree)
+  (cap:a0k t L.natDegree v δ.natDegree O.natDegree T E.natDegree)
   (top:2*T<=t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)<=t)
   (upper:4*(A.natDegree:ℤ)+3*T<=2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:26*t+30*(L.natDegree:ℤ)+2*(marked.card:ℤ)<=8388648+30*v)
+  (HO:26*t+30*(L.natDegree:ℤ)+2*(aZL.card:ℤ)<=8388648+30*v)
   (P:F[X])(degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P->mult x P=1/\1<=mult x B /\
-   3+mult x O<=mult x E/\mult x (Ndom.map i)=1/\1<=mult x a)
-  (sites: ∀ x:F,∃ h r y:ℤ,
-   Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
-    (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
+   3+mult x O<=mult x E/\mult x (jF.map i)=1/\1<=mult x a)
+  (GA: ∀ x:F,∃ h r y:ℤ,
+   Site (mult x δ) h (mult x E) (mult x (jF.map i)) (mult x L)
+    (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈aZL then 1 else 0)):
   False:=by
- have bound:=caps66 cap upper mark
+ have bound:=i42 cap upper HO
  let s:=δ.roots.toFinset∪O.roots.toFinset∪P.roots.toFinset
- have ds:=sum_exact δ s (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
- have os:=sum_exact O s (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left)
- have ps:=sum_exact P s Finset.subset_union_right
- have es:=sum_bound E s
- have ms:=sum_mark marked s
- have su:=sum_bound A s
+ have ds:=cch δ s (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
+ have os:=cch O s (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left)
+ have ps:=cch P s Finset.subset_union_right
+ have es:=bmq E s
+ have ms:=bdj aZL s
+ have su:=bmq A s
  have est (x:F)(_:x∈s):
    5*(mult x δ+2*mult x O)+10*mult x P <=
-    4*mult x A+4*mult x E+2*(if x∈marked then 1 else 0:ℤ):=by
-  obtain⟨h,r,y,p⟩:=sites x
-  exact p.uASW ((uABH x P).eq_or_lt.imp Eq.symm (triple x))
+    4*mult x A+4*mult x E+2*(if x∈aZL then 1 else 0:ℤ):=by
+  obtain⟨h,r,y,p⟩:=GA x
+  exact p.eeb ((cLJ x P).eq_or_lt.imp Eq.symm (triple x))
  have h:=Finset.sum_le_sum est
  simp only[Finset.sum_add_distrib,<- Finset.mul_sum,ds,os,ps,degP] at h
  omega

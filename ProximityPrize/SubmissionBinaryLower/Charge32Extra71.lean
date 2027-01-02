@@ -2,61 +2,59 @@ import ProximityPrize.SubmissionBinaryLower.MassCancelG69
 set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 1800000
-namespace ProximityPrize.SubmissionBinaryLower.ucG
-open ucw Polynomial
+namespace ProximityPrize.SubmissionBinaryLower.DE
+open Fq Polynomial
 open scoped Classical BigOperators
 noncomputable section
-open ubl ubY ucB ubQ ube
+open ubl lY Fl ubQ jZ
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "jK" => (algebraMap K L)
 local notation "emb" => (algebraMap BF64 K)
-attribute [local irreducible] Ndom
-variable {D:ubN}{s:ubh D}{p q:K[X]}{R T:E}
-theorem uASU
-  (flat71:∀ {S:Source K}{a:K[X]},Frame S 128 16384 (linear emb high5) (linear emb low5) a ->
-    S.e.natDegree=0->S.U.natDegree=2048->Cut S 1800\/S.J.derivative.natDegree=0)
-  (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (j:ℕ)(J e:K[X])(Jn:J≠0)(en:e≠0)(df:(J*e).derivative≠0)
-  (gd:A.secondG B=J^(2^j))(ed:B.den=e^(2^j))
+attribute [local irreducible] jF
+variable {D:kA}{s:pX D}{p q:K[X]}{R T:E}
+lemma eea
+  (d:∀ {S:Source K}{a:K[X]},Frame S 128 16384 (linear emb Kl) (linear emb Cz) a ->
+    S.e.natDegree=0->S.U.natDegree=2048->Pb S 1800\/S.J.derivative.natDegree=0)
+  (A:CQ s p q R T)
+  (B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q)
+  (j:ℕ)(J e:K[X])(n:J≠0)(r:e≠0)(v:(J*e).derivative≠0)
+  (y:A.tA B=J^(2^j))(o:B.den=e^(2^j))
   (num:2^j*J.natDegree=524288+B.den.natDegree)
-  (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
+  (b:Finset L):
+  let U:=Kr (C A.eta) B.num B.den
   ((2^j:ℕ):ℤ)=32->(U.natDegree:ℤ)=2048->(B.den.natDegree:ℤ)=0 ->
-  Mass (A.secondG B) U sites<=1800\/(∑ x∈sites,uf0 j J x)<=0:=by
- intro U hj hy hz
- have hp:j=5:=Nat.pow_right_injective (by decide:2>(1:ℕ))
+  Sw (A.tA B) U b<=1800\/(∑ x∈b,uf0 j J x)<=0:=by
+ intro U H N D
+ have I:j=5:=Nat.pow_right_injective (by decide:2>(1:ℕ))
     (show (2:ℕ)^j=2^5 by norm_num;omega)
  subst j
- obtain⟨S,a,f,ej,_,dy,sep,dz,bound⟩:=uAHP A B 5 J e Jn en gd ed num sites low5 high5 16384
-   (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
+ obtain⟨S,a,f,ej,_,dy,sep,dz,bound⟩:=bNk A B 5 J e n r y o num b Cz Kl 16384
+   (by decide) (Kt emb Cz 6 unQ.1 unQ.2) aHq
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
- rcases flat71 f (by omega) (by omega) with cut|deg
+ change ∀ M:ℕ,Witness S M->Sw (A.tA B) U b<=(M:ℤ) at bound
+ rcases d f (by omega) (by omega) with m|l
  ·left
-  exact bound 1800 (f.witness cut)
+  exact bound 1800 (f.witness m)
  right
- rw[ej] at deg
- have he:e.natDegree=0:=by rw[ed,natDegree_pow] at hz;omega
- have dd:(J*e).derivative.natDegree=0:=by
-  rw[eq_C_of_natDegree_eq_zero he,derivative_mul,derivative_C,mul_zero,add_zero]
+ rw[ej] at l
+ have z:e.natDegree=0:=by rw[o,natDegree_pow] at D;omega
+ have u:(J*e).derivative.natDegree=0:=by
+  rw[eq_C_of_natDegree_eq_zero z,derivative_mul,derivative_C,mul_zero,add_zero]
   have h:=natDegree_mul_le (p:=J.derivative) (q:=C (e.coeff 0))
-  rw[deg,natDegree_C] at h
+  rw[l,natDegree_C] at h
   exact Nat.eq_zero_of_le_zero h
- have hjK:Function.Injective jK:=(algebraMap K L).injective
- have J0:=(Polynomial.map_ne_zero_iff hjK).mpr Jn
- have e0:=(Polynomial.map_ne_zero_iff hjK).mpr en
- have diff:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
+ have g:Function.Injective jK:=(algebraMap K L).injective
+ have t:=(Polynomial.map_ne_zero_iff g).mpr n
+ have w:=(Polynomial.map_ne_zero_iff g).mpr r
+ have k:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
   rw[<- Polynomial.map_mul,derivative_map]
- have nz:(J.map jK*e.map jK).derivative≠0:=by
-  rw[diff];exact(Polynomial.map_ne_zero_iff hjK).mpr df
- have hmass:=uAd5 (J.map jK) (e.map jK) J0 e0 nz sites
- rw[diff,natDegree_map_eq_of_injective hjK,dd,Nat.cast_zero] at hmass
+ have G:(J.map jK*e.map jK).derivative≠0:=by
+  rw[k];exact(Polynomial.map_ne_zero_iff g).mpr v
+ have c:=cNf (J.map jK) (e.map jK) t w G b
+ rw[k,natDegree_map_eq_of_injective g,u,Nat.cast_zero] at c
  unfold uf0
  rw[<- Finset.mul_sum]
- exact mul_nonpos_of_nonneg_of_nonpos (by positivity) hmass
-end
-end ProximityPrize.SubmissionBinaryLower.ucG
+ exact mul_nonpos_of_nonneg_of_nonpos (by positivity) c

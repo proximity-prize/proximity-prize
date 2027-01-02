@@ -5,754 +5,754 @@ set_option linter.all false
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5500
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
-theorem uBTY (o g a h yy m k P Q loss R T th ep pb pa g1 zz e2 wp Z Pi zd:ℤ)
-  (h0:(a≥0))
-  (h1:(h≥0))
+lemma lhr (o g a h yy m k P Q Di R T th ep pb pa N zz e2 wp Z v zd:ℤ)
+  (h0:(a>=0))
+  (h1:(h>=0))
   (h2:((a+h)=((2*o)+yy)))
   (h3:(th=(o+(2*g))))
-  (h4:(m≥0))
-  (h5:(m≤(2*th)))
+  (h4:(m>=0))
+  (h5:(m<=(2*th)))
   (h6:(ep=((m+1)/2)))
-  (h7:(k≥((2*ep)-0)))
-  (h8:(loss≤((max 0 ((2*m)-th))+0)))
-  (h9:((yy=0)∨(yy=1)))
-  (h10:((zz=0)∨(zz=1)))
-  (h11:(zd≥0))
-  (h12:(o=((2*e2)+zz)))
-  (h13:(Q=(e2+(2*g1))))
-  (h14:(pb=(((max 0 (th-ep-h-0))+1)/2)))
-  (h15:(pa=(((max 0 (th-ep-a))+1)/2)))
-  (h16:((ep>(th-m))→((th-m-0-a)=(2*R))))
-  (h17:(Q≥((o+g)-a-R-pa)))
-  (h18:(wp≥0))
-  (h19:(P=(e2+(2*wp))))
-  (h20:(P≥(g-0-R-pb)))
-  (h21:(Pi=(max a (max ((4*m)-1) (((2*m)+a)-h)))))
-  (h22:((4*T)≥(-(Pi+1))))
-  (h23:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi-(4*zd)) (-(zz+(4*T))))))))
-  :(((2*loss)+(2*Z))≤((4*k)+P+e2+0)):=by
- by_cases branch0:(ep>(th-m))
- ·have premise0:=h16 branch0
-  clear h16
-  by_cases branch1:(Z>0)
-  ·obtain ⟨premise1_0,premise1_1⟩:=h23 branch1
-   clear h23
-   by_cases branch2:(0≤((2*m)-th))
-   ·rw[max_eq_right branch2] at h8
-    by_cases branch3:(0≤(th-ep-h-0))
-    ·rw[max_eq_right branch3] at h14
-     by_cases branch4:(0≤(th-ep-a))
-     ·rw[max_eq_right branch4] at h15
-      by_cases branch5:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch5] at h21
-       clear * - branch5 branch4 branch0 h1 h0
+  (h7:(k>=((2*ep)-0)))
+  (h8:(Di<=((max 0 ((2*m)-th))+0)))
+  (h9:((yy=0)\/(yy=1)))
+  (rR:((zz=0)\/(zz=1)))
+  (lW:(zd>=0))
+  (qG:(o=((2*e2)+zz)))
+  (DW:(Q=(e2+(2*N))))
+  (BO:(pb=(((max 0 (th-ep-h-0))+1)/2)))
+  (Gh:(pa=(((max 0 (th-ep-a))+1)/2)))
+  (Cl:((ep>(th-m))->((th-m-0-a)=(2*R))))
+  (mD:(Q>=((o+g)-a-R-pa)))
+  (lO:(wp>=0))
+  (sU:(P=(e2+(2*wp))))
+  (tV:(P>=(g-0-R-pb)))
+  (lJ:(v=(max a (max ((4*m)-1) (((2*m)+a)-h)))))
+  (BT:((4*T)>=(-(v+1))))
+  (My:((Z>0)->((Z<=(max (-(zd+R)) (-(N+T))))/\((4*Z)<=(max (v-(4*zd)) (-(zz+(4*T))))))))
+  :(((2*Di)+(2*Z))<=((4*k)+P+e2+0)):=by
+ by_cases e:(ep>(th-m))
+ ·have n:=Cl e
+  clear Cl
+  by_cases O:(Z>0)
+  ·obtain⟨j,f⟩:=My O
+   clear My
+   by_cases wU:(0<=((2*m)-th))
+   ·rw[max_eq_right wU] at h8
+    by_cases z:(0<=(th-ep-h-0))
+    ·rw[max_eq_right z] at BO
+     by_cases J:(0<=(th-ep-a))
+     ·rw[max_eq_right J] at Gh
+      by_cases wV:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right wV] at lJ
+       clear*-wV J e h1 h0
        omega
-      ·rw[max_eq_left (le_of_not_ge branch5)] at h21
-       by_cases branch6:(a≤((4*m)-1))
-       ·rw[max_eq_right branch6] at h21
-        by_cases branch7:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch7] at premise1_0
-         clear * - premise1_0 premise0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3 h1 h0
+      ·rw[max_eq_left (le_of_not_ge wV)] at lJ
+       by_cases wW:(a<=((4*m)-1))
+       ·rw[max_eq_right wW] at lJ
+        by_cases xW:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xW] at j
+         clear*-j n BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3 h1 h0
          omega
-        ·rw[max_eq_left (le_of_not_ge branch7)] at premise1_0
-         clear * - branch4 premise1_0 branch1 premise0 h20 h14 h12 h11 h10 h8 h7 h6 h3 h1 h0
+        ·rw[max_eq_left (le_of_not_ge xW)] at j
+         clear*-J j O n tV BO qG lW rR h8 h7 h6 h3 h1 h0
          omega
-       ·rw[max_eq_left (le_of_not_ge branch6)] at h21
-        clear * - branch6 branch4 branch3 branch0 h1
+       ·rw[max_eq_left (le_of_not_ge wW)] at lJ
+        clear*-wW J z e h1
         omega
-     ·rw[max_eq_left (le_of_not_ge branch4)] at h15
-      by_cases branch8:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch8] at h21
-       by_cases branch9:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch9] at h21
-        by_cases branch10:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch10] at premise1_0
-         by_cases branch11:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch11] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3 h1
+     ·rw[max_eq_left (le_of_not_ge J)] at Gh
+      by_cases X:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right X] at lJ
+       by_cases wX:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right wX] at lJ
+        by_cases Y:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right Y] at j
+         by_cases wY:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wY] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch11)] at premise1_1
-          clear * - branch10 premise1_1 premise0 branch0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3 h1
+         ·rw[max_eq_left (le_of_not_ge wY)] at f
+          clear*-Y f n e BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3 h1
           omega
-        ·rw[max_eq_left (le_of_not_ge branch10)] at premise1_0
-         by_cases branch12:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch12] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3 h1
+        ·rw[max_eq_left (le_of_not_ge Y)] at j
+         by_cases wZ:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wZ] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch12)] at premise1_1
-          clear * - branch3 premise1_1 premise0 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3 h1
+         ·rw[max_eq_left (le_of_not_ge wZ)] at f
+          clear*-z f n e lJ tV BO qG lW rR h8 h7 h6 h3 h1
           omega
-       ·rw[max_eq_left (le_of_not_ge branch9)] at h21
-        clear * - branch9 branch3 branch0 h1
+       ·rw[max_eq_left (le_of_not_ge wX)] at lJ
+        clear*-wX z e h1
         omega
-      ·rw[max_eq_left (le_of_not_ge branch8)] at h21
-       by_cases branch13:(a≤((4*m)-1))
-       ·rw[max_eq_right branch13] at h21
-        by_cases branch14:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch14] at premise1_0
-         clear * - premise1_0 premise0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3 h1
+      ·rw[max_eq_left (le_of_not_ge X)] at lJ
+       by_cases i:(a<=((4*m)-1))
+       ·rw[max_eq_right i] at lJ
+        by_cases w0:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right w0] at j
+         clear*-j n BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3 h1
          omega
-        ·rw[max_eq_left (le_of_not_ge branch14)] at premise1_0
-         clear * - branch8 premise1_0 premise0 h20 h14 h12 h11 h10 h8 h7 h6 h5 h3
+        ·rw[max_eq_left (le_of_not_ge w0)] at j
+         clear*-X j n tV BO qG lW rR h8 h7 h6 h5 h3
          omega
-       ·rw[max_eq_left (le_of_not_ge branch13)] at h21
-        clear * - branch13 branch8 branch4 branch3 branch0
+       ·rw[max_eq_left (le_of_not_ge i)] at lJ
+        clear*-i X J z e
         omega
-    ·rw[max_eq_left (le_of_not_ge branch3)] at h14
-     by_cases branch15:(0≤(th-ep-a))
-     ·rw[max_eq_right branch15] at h15
-      by_cases branch16:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch16] at h21
-       clear * - branch16 branch15 branch3 branch0 h0
+    ·rw[max_eq_left (le_of_not_ge z)] at BO
+     by_cases D:(0<=(th-ep-a))
+     ·rw[max_eq_right D] at Gh
+      by_cases F:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right F] at lJ
+       clear*-F D z e h0
        omega
-      ·rw[max_eq_left (le_of_not_ge branch16)] at h21
-       by_cases branch17:(a≤((4*m)-1))
-       ·rw[max_eq_right branch17] at h21
-        by_cases branch18:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch18] at premise1_0
-         clear * - premise1_0 premise0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3 h0
+      ·rw[max_eq_left (le_of_not_ge F)] at lJ
+       by_cases wa:(a<=((4*m)-1))
+       ·rw[max_eq_right wa] at lJ
+        by_cases w1:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right w1] at j
+         clear*-j n BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3 h0
          omega
-        ·rw[max_eq_left (le_of_not_ge branch18)] at premise1_0
-         clear * - branch15 premise1_0 branch1 premise0 h20 h14 h12 h11 h10 h8 h7 h6 h3 h0
+        ·rw[max_eq_left (le_of_not_ge w1)] at j
+         clear*-D j O n tV BO qG lW rR h8 h7 h6 h3 h0
          omega
-       ·rw[max_eq_left (le_of_not_ge branch17)] at h21
-        clear * - branch17 branch15 branch0 h0
+       ·rw[max_eq_left (le_of_not_ge wa)] at lJ
+        clear*-wa D e h0
         omega
-     ·rw[max_eq_left (le_of_not_ge branch15)] at h15
-      by_cases branch19:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch19] at h21
-       by_cases branch20:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch20] at h21
-        by_cases branch21:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch21] at premise1_0
-         by_cases branch22:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch22] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3 h1
+     ·rw[max_eq_left (le_of_not_ge D)] at Gh
+      by_cases wb:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right wb] at lJ
+       by_cases w2:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right w2] at lJ
+        by_cases wc:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wc] at j
+         by_cases w3:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right w3] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch22)] at premise1_1
-          clear * - branch21 branch3 premise1_1 premise0 branch0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3
+         ·rw[max_eq_left (le_of_not_ge w3)] at f
+          clear*-wc z f n e BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3
           omega
-        ·rw[max_eq_left (le_of_not_ge branch21)] at premise1_0
-         by_cases branch23:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch23] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3 h1
+        ·rw[max_eq_left (le_of_not_ge wc)] at j
+         by_cases w4:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right w4] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch23)] at premise1_1
-          clear * - branch3 premise1_1 premise0 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h5 h3
+         ·rw[max_eq_left (le_of_not_ge w4)] at f
+          clear*-z f n e lJ tV BO qG lW rR h8 h7 h6 h5 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch20)] at h21
-        by_cases branch24:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch24] at premise1_0
-         by_cases branch25:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch25] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3
+       ·rw[max_eq_left (le_of_not_ge w2)] at lJ
+        by_cases wd:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wd] at j
+         by_cases w5:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right w5] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch25)] at premise1_1
-          clear * - branch24 premise1_1 premise0 branch0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3
+         ·rw[max_eq_left (le_of_not_ge w5)] at f
+          clear*-wd f n e BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3
           omega
-        ·rw[max_eq_left (le_of_not_ge branch24)] at premise1_0
-         by_cases branch26:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch26] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3
+        ·rw[max_eq_left (le_of_not_ge wd)] at j
+         by_cases w6:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right w6] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch26)] at premise1_1
-          clear * - premise1_1 premise0 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h5 h3
+         ·rw[max_eq_left (le_of_not_ge w6)] at f
+          clear*-f n e lJ tV BO qG lW rR h8 h7 h6 h5 h3
           omega
-      ·rw[max_eq_left (le_of_not_ge branch19)] at h21
-       by_cases branch27:(a≤((4*m)-1))
-       ·rw[max_eq_right branch27] at h21
-        by_cases branch28:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch28] at premise1_0
-         clear * - premise1_0 premise0 h22 h21 h20 h17 h15 h14 h13 h8 h7 h6 h5 h3
+      ·rw[max_eq_left (le_of_not_ge wb)] at lJ
+       by_cases w7:(a<=((4*m)-1))
+       ·rw[max_eq_right w7] at lJ
+        by_cases w8:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right w8] at j
+         clear*-j n BT lJ tV mD Gh BO DW h8 h7 h6 h5 h3
          omega
-        ·rw[max_eq_left (le_of_not_ge branch28)] at premise1_0
-         by_cases branch29:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch29] at premise1_1
-          clear * - branch29 branch15 premise1_1 premise1_0 premise0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3
+        ·rw[max_eq_left (le_of_not_ge w8)] at j
+         by_cases we:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right we] at f
+          clear*-we D f j n BT lJ tV BO qG h8 h7 h6 h5 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch29)] at premise1_1
-          clear * - premise1_1 premise1_0 branch1 h21 h20 h14 h12 h11 h10 h8 h7 h6 h5 h3
+         ·rw[max_eq_left (le_of_not_ge we)] at f
+          clear*-f j O lJ tV BO qG lW rR h8 h7 h6 h5 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch27)] at h21
-        by_cases branch30:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch30] at premise1_0
-         clear * - branch19 premise1_0 premise0 branch0 h22 h21 h19 h18 h17 h15 h13 h12 h10 h9 h8 h7 h6 h5 h3 h2
+       ·rw[max_eq_left (le_of_not_ge w7)] at lJ
+        by_cases w9:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right w9] at j
+         clear*-wb j n e BT lJ sU lO mD Gh DW qG rR h9 h8 h7 h6 h5 h3 h2
          omega
-        ·rw[max_eq_left (le_of_not_ge branch30)] at premise1_0
-         by_cases branch31:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch31] at premise1_1
-          clear * - premise1_1 premise0 branch0 h22 h21 h20 h14 h12 h8 h7 h6 h5 h3
+        ·rw[max_eq_left (le_of_not_ge w9)] at j
+         by_cases xa:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xa] at f
+          clear*-f n e BT lJ tV BO qG h8 h7 h6 h5 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch31)] at premise1_1
-          clear * - premise1_1 premise0 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h5 h3
+         ·rw[max_eq_left (le_of_not_ge xa)] at f
+          clear*-f n e lJ tV BO qG lW rR h8 h7 h6 h5 h3
           omega
-   ·rw[max_eq_left (le_of_not_ge branch2)] at h8
-    clear * - branch2 branch0 h6 h5
+   ·rw[max_eq_left (le_of_not_ge wU)] at h8
+    clear*-wU e h6 h5
     omega
-  ·clear h23
-   by_cases branch32:(0≤((2*m)-th))
-   ·rw[max_eq_right branch32] at h8
-    clear * - branch1 branch0 h19 h18 h12 h10 h9 h8 h7 h6 h5 h2 h1 h0
+  ·clear My
+   by_cases wf:(0<=((2*m)-th))
+   ·rw[max_eq_right wf] at h8
+    clear*-O e sU lO qG rR h9 h8 h7 h6 h5 h2 h1 h0
     omega
-   ·rw[max_eq_left (le_of_not_ge branch32)] at h8
-    clear * - branch32 branch0 h6 h5
+   ·rw[max_eq_left (le_of_not_ge wf)] at h8
+    clear*-wf e h6 h5
     omega
- ·clear h16
-  by_cases branch33:(Z>0)
-  ·obtain ⟨premise33_0,premise33_1⟩:=h23 branch33
-   clear h23
-   by_cases branch34:(0≤((2*m)-th))
-   ·rw[max_eq_right branch34] at h8
-    by_cases branch35:(0≤(th-ep-h-0))
-    ·rw[max_eq_right branch35] at h14
-     by_cases branch36:(0≤(th-ep-a))
-     ·rw[max_eq_right branch36] at h15
-      by_cases branch37:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch37] at h21
-       by_cases branch38:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch38] at h21
-        by_cases branch39:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch39] at premise33_0
-         by_cases branch40:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch40] at premise33_1
-          clear * - branch36 premise33_1 branch33 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2 h1
+ ·clear Cl
+  by_cases d:(Z>0)
+  ·obtain⟨c,b⟩:=My d
+   clear My
+   by_cases l:(0<=((2*m)-th))
+   ·rw[max_eq_right l] at h8
+    by_cases p:(0<=(th-ep-h-0))
+    ·rw[max_eq_right p] at BO
+     by_cases u:(0<=(th-ep-a))
+     ·rw[max_eq_right u] at Gh
+      by_cases wg:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right wg] at lJ
+       by_cases wh:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right wh] at lJ
+        by_cases xb:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xb] at c
+         by_cases xc:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xc] at b
+          clear*-u b d e BT lJ sU lO qG rR h9 h8 h7 h6 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch40)] at premise33_1
-          clear * - branch36 premise33_1 branch33 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2 h1
+         ·rw[max_eq_left (le_of_not_ge xc)] at b
+          clear*-u b d e lJ sU lO qG lW rR h9 h8 h7 h6 h2 h1
           omega
-        ·rw[max_eq_left (le_of_not_ge branch39)] at premise33_0
-         by_cases branch41:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch41] at premise33_1
-          clear * - branch36 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3 h1 h0
+        ·rw[max_eq_left (le_of_not_ge xb)] at c
+         by_cases xd:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xd] at b
+          clear*-u b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3 h1 h0
           omega
-         ·rw[max_eq_left (le_of_not_ge branch41)] at premise33_1
-          clear * - branch36 premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3 h1 h0
+         ·rw[max_eq_left (le_of_not_ge xd)] at b
+          clear*-u b c d lJ tV BO qG lW rR h8 h7 h6 h3 h1 h0
           omega
-       ·rw[max_eq_left (le_of_not_ge branch38)] at h21
-        clear * - branch38 branch35 branch34 h6 h4
+       ·rw[max_eq_left (le_of_not_ge wh)] at lJ
+        clear*-wh p l h6 h4
         omega
-      ·rw[max_eq_left (le_of_not_ge branch37)] at h21
-       by_cases branch42:(a≤((4*m)-1))
-       ·rw[max_eq_right branch42] at h21
-        by_cases branch43:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch43] at premise33_0
-         by_cases branch44:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch44] at premise33_1
-          clear * - premise33_1 branch33 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2 h1 h0
+      ·rw[max_eq_left (le_of_not_ge wg)] at lJ
+       by_cases wi:(a<=((4*m)-1))
+       ·rw[max_eq_right wi] at lJ
+        by_cases xe:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xe] at c
+         by_cases xf:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xf] at b
+          clear*-b d e BT lJ sU lO qG rR h9 h8 h7 h6 h2 h1 h0
           omega
-         ·rw[max_eq_left (le_of_not_ge branch44)] at premise33_1
-          clear * - premise33_1 branch33 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2 h1 h0
+         ·rw[max_eq_left (le_of_not_ge xf)] at b
+          clear*-b d e lJ sU lO qG lW rR h9 h8 h7 h6 h2 h1 h0
           omega
-        ·rw[max_eq_left (le_of_not_ge branch43)] at premise33_0
-         by_cases branch45:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch45] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h3 h1
+        ·rw[max_eq_left (le_of_not_ge xe)] at c
+         by_cases xg:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xg] at b
+          clear*-b c d e BT lJ tV BO qG lW h8 h7 h6 h5 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch45)] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3 h1
+         ·rw[max_eq_left (le_of_not_ge xg)] at b
+          clear*-b c d e lJ tV BO qG lW rR h8 h7 h6 h3 h1
           omega
-       ·rw[max_eq_left (le_of_not_ge branch42)] at h21
-        clear * - branch42 branch37 branch35 branch34 h6 h0
+       ·rw[max_eq_left (le_of_not_ge wi)] at lJ
+        clear*-wi wg p l h6 h0
         omega
-     ·rw[max_eq_left (le_of_not_ge branch36)] at h15
-      by_cases branch46:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch46] at h21
-       by_cases branch47:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch47] at h21
-        by_cases branch48:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch48] at premise33_0
-         by_cases branch49:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch49] at premise33_1
-          clear * - premise33_1 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+     ·rw[max_eq_left (le_of_not_ge u)] at Gh
+      by_cases E:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right E] at lJ
+       by_cases wj:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right wj] at lJ
+        by_cases xh:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xh] at c
+         by_cases xi:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xi] at b
+          clear*-b e BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch49)] at premise33_1
-          clear * - premise33_1 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2 h1
+         ·rw[max_eq_left (le_of_not_ge xi)] at b
+          clear*-b e lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2 h1
           omega
-        ·rw[max_eq_left (le_of_not_ge branch48)] at premise33_0
-         by_cases branch50:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch50] at premise33_1
-          clear * - premise33_1 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+        ·rw[max_eq_left (le_of_not_ge xh)] at c
+         by_cases xj:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xj] at b
+          clear*-b e BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch50)] at premise33_1
-          clear * - premise33_1 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2 h1
+         ·rw[max_eq_left (le_of_not_ge xj)] at b
+          clear*-b e lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2 h1
           omega
-       ·rw[max_eq_left (le_of_not_ge branch47)] at h21
-        clear * - branch47 branch35 branch34 h6 h4
+       ·rw[max_eq_left (le_of_not_ge wj)] at lJ
+        clear*-wj p l h6 h4
         omega
-      ·rw[max_eq_left (le_of_not_ge branch46)] at h21
-       by_cases branch51:(a≤((4*m)-1))
-       ·rw[max_eq_right branch51] at h21
-        by_cases branch52:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch52] at premise33_0
-         by_cases branch53:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch53] at premise33_1
-          clear * - branch46 branch36 branch35 premise33_1 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2
+      ·rw[max_eq_left (le_of_not_ge E)] at lJ
+       by_cases wk:(a<=((4*m)-1))
+       ·rw[max_eq_right wk] at lJ
+        by_cases xk:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xk] at c
+         by_cases xl:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xl] at b
+          clear*-E u p b e BT lJ sU lO qG rR h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch53)] at premise33_1
-          clear * - branch46 branch36 branch35 premise33_1 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge xl)] at b
+          clear*-E u p b e lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch52)] at premise33_0
-         by_cases branch54:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch54] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h3 h1
+        ·rw[max_eq_left (le_of_not_ge xk)] at c
+         by_cases xm:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xm] at b
+          clear*-b c d e BT lJ tV BO qG lW h8 h7 h6 h5 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch54)] at premise33_1
-          clear * - branch46 branch36 branch35 premise33_1 premise33_0 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge xm)] at b
+          clear*-E u p b c e lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch51)] at h21
-        clear * - branch51 branch46 branch36 branch35 branch34 h6
+       ·rw[max_eq_left (le_of_not_ge wk)] at lJ
+        clear*-wk E u p l h6
         omega
-    ·rw[max_eq_left (le_of_not_ge branch35)] at h14
-     by_cases branch55:(0≤(th-ep-a))
-     ·rw[max_eq_right branch55] at h15
-      by_cases branch56:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch56] at h21
-       by_cases branch57:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch57] at h21
-        clear * - branch57 branch56 branch55 branch35 branch0
+    ·rw[max_eq_left (le_of_not_ge p)] at BO
+     by_cases s:(0<=(th-ep-a))
+     ·rw[max_eq_right s] at Gh
+      by_cases G:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right G] at lJ
+       by_cases wl:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right wl] at lJ
+        clear*-wl G s p e
         omega
-       ·rw[max_eq_left (le_of_not_ge branch57)] at h21
-        by_cases branch58:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch58] at premise33_0
-         by_cases branch59:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch59] at premise33_1
-          clear * - branch56 branch55 branch35 branch34 premise33_1 branch33 h22 h21 h10 h6
+       ·rw[max_eq_left (le_of_not_ge wl)] at lJ
+        by_cases xn:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xn] at c
+         by_cases xo:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xo] at b
+          clear*-G s p l b d BT lJ rR h6
           omega
-         ·rw[max_eq_left (le_of_not_ge branch59)] at premise33_1
-          clear * - branch56 branch55 branch35 branch34 premise33_1 branch33 h21 h11 h6
+         ·rw[max_eq_left (le_of_not_ge xo)] at b
+          clear*-G s p l b d lJ lW h6
           omega
-        ·rw[max_eq_left (le_of_not_ge branch58)] at premise33_0
-         by_cases branch60:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch60] at premise33_1
-          clear * - branch55 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h4 h3
+        ·rw[max_eq_left (le_of_not_ge xn)] at c
+         by_cases xp:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xp] at b
+          clear*-s b c d BT lJ tV BO qG lW h8 h7 h6 h5 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch60)] at premise33_1
-          clear * - branch56 branch55 branch35 branch34 premise33_1 branch33 h21 h11 h6
+         ·rw[max_eq_left (le_of_not_ge xp)] at b
+          clear*-G s p l b d lJ lW h6
           omega
-      ·rw[max_eq_left (le_of_not_ge branch56)] at h21
-       by_cases branch61:(a≤((4*m)-1))
-       ·rw[max_eq_right branch61] at h21
-        by_cases branch62:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch62] at premise33_0
-         by_cases branch63:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch63] at premise33_1
-          clear * - branch35 premise33_1 branch33 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2 h0
+      ·rw[max_eq_left (le_of_not_ge G)] at lJ
+       by_cases K:(a<=((4*m)-1))
+       ·rw[max_eq_right K] at lJ
+        by_cases xq:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xq] at c
+         by_cases xr:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xr] at b
+          clear*-p b d e BT lJ sU lO qG rR h9 h8 h7 h6 h2 h0
           omega
-         ·rw[max_eq_left (le_of_not_ge branch63)] at premise33_1
-          clear * - branch35 premise33_1 branch33 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2 h0
+         ·rw[max_eq_left (le_of_not_ge xr)] at b
+          clear*-p b d e lJ sU lO qG lW rR h9 h8 h7 h6 h2 h0
           omega
-        ·rw[max_eq_left (le_of_not_ge branch62)] at premise33_0
-         by_cases branch64:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch64] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h3
+        ·rw[max_eq_left (le_of_not_ge xq)] at c
+         by_cases xs:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xs] at b
+          clear*-b c d e BT lJ tV BO qG lW h8 h7 h6 h5 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch64)] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge xs)] at b
+          clear*-b c d e lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch61)] at h21
-        by_cases branch65:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch65] at premise33_0
-         by_cases branch66:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch66] at premise33_1
-          clear * - branch61 branch55 branch34 premise33_1 branch33 h22 h21 h10 h6
+       ·rw[max_eq_left (le_of_not_ge K)] at lJ
+        by_cases xt:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xt] at c
+         by_cases xu:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xu] at b
+          clear*-K s l b d BT lJ rR h6
           omega
-         ·rw[max_eq_left (le_of_not_ge branch66)] at premise33_1
-          clear * - branch61 branch55 branch34 premise33_1 branch33 h21 h11 h6
+         ·rw[max_eq_left (le_of_not_ge xu)] at b
+          clear*-K s l b d lJ lW h6
           omega
-        ·rw[max_eq_left (le_of_not_ge branch65)] at premise33_0
-         by_cases branch67:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch67] at premise33_1
-          clear * - branch55 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h4 h3
+        ·rw[max_eq_left (le_of_not_ge xt)] at c
+         by_cases xv:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xv] at b
+          clear*-s b c d BT lJ tV BO qG lW h8 h7 h6 h5 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch67)] at premise33_1
-          clear * - branch61 branch55 branch34 premise33_1 branch33 h21 h11 h6
+         ·rw[max_eq_left (le_of_not_ge xv)] at b
+          clear*-K s l b d lJ lW h6
           omega
-     ·rw[max_eq_left (le_of_not_ge branch55)] at h15
-      by_cases branch68:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch68] at h21
-       by_cases branch69:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch69] at h21
-        by_cases branch70:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch70] at premise33_0
-         by_cases branch71:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch71] at premise33_1
-          clear * - branch69 branch35 premise33_1 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2
+     ·rw[max_eq_left (le_of_not_ge s)] at Gh
+      by_cases H:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right H] at lJ
+       by_cases x:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right x] at lJ
+        by_cases xw:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xw] at c
+         by_cases xx:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xx] at b
+          clear*-x p b e BT lJ sU lO qG rR h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch71)] at premise33_1
-          clear * - branch69 branch35 premise33_1 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge xx)] at b
+          clear*-x p b e lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch70)] at premise33_0
-         by_cases branch72:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch72] at premise33_1
-          clear * - branch69 branch35 premise33_1 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2
+        ·rw[max_eq_left (le_of_not_ge xw)] at c
+         by_cases xy:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xy] at b
+          clear*-x p b e BT lJ sU lO qG rR h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch72)] at premise33_1
-          clear * - branch69 branch35 premise33_1 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge xy)] at b
+          clear*-x p b e lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-       ·rw[max_eq_left (le_of_not_ge branch69)] at h21
-        by_cases branch73:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch73] at premise33_0
-         by_cases branch74:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch74] at premise33_1
-          clear * - branch69 branch34 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h5 h2
+       ·rw[max_eq_left (le_of_not_ge x)] at lJ
+        by_cases xz:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xz] at c
+         by_cases xA:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xA] at b
+          clear*-x l b BT lJ sU lO qG rR h9 h8 h7 h6 h5 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch74)] at premise33_1
-          clear * - branch35 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h5 h4 h2
+         ·rw[max_eq_left (le_of_not_ge xA)] at b
+          clear*-p b lJ sU lO qG lW rR h9 h8 h7 h6 h5 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch73)] at premise33_0
-         by_cases branch75:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch75] at premise33_1
-          clear * - branch69 branch34 premise33_1 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2
+        ·rw[max_eq_left (le_of_not_ge xz)] at c
+         by_cases xB:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xB] at b
+          clear*-x l b e BT lJ sU lO qG rR h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch75)] at premise33_1
-          clear * - branch35 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h5 h4 h2
+         ·rw[max_eq_left (le_of_not_ge xB)] at b
+          clear*-p b lJ sU lO qG lW rR h9 h8 h7 h6 h5 h4 h2
           omega
-      ·rw[max_eq_left (le_of_not_ge branch68)] at h21
-       by_cases branch76:(a≤((4*m)-1))
-       ·rw[max_eq_right branch76] at h21
-        by_cases branch77:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch77] at premise33_0
-         by_cases branch78:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch78] at premise33_1
-          clear * - premise33_1 branch33 branch0 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2 h1 h0
+      ·rw[max_eq_left (le_of_not_ge H)] at lJ
+       by_cases xC:(a<=((4*m)-1))
+       ·rw[max_eq_right xC] at lJ
+        by_cases xD:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xD] at c
+         by_cases xE:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xE] at b
+          clear*-b d e BT lJ sU lO qG rR h9 h8 h7 h6 h2 h1 h0
           omega
-         ·rw[max_eq_left (le_of_not_ge branch78)] at premise33_1
-          clear * - branch55 branch35 premise33_1 branch33 branch0 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge xE)] at b
+          clear*-s p b d e lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch77)] at premise33_0
-         by_cases branch79:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch79] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h3
+        ·rw[max_eq_left (le_of_not_ge xD)] at c
+         by_cases xF:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xF] at b
+          clear*-b c d e BT lJ tV BO qG lW h8 h7 h6 h5 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch79)] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 branch0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge xF)] at b
+          clear*-b c d e lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch76)] at h21
-        by_cases branch80:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch80] at premise33_0
-         by_cases branch81:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch81] at premise33_1
-          clear * - branch68 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h5 h2
+       ·rw[max_eq_left (le_of_not_ge xC)] at lJ
+        by_cases xG:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xG] at c
+         by_cases xH:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xH] at b
+          clear*-H b d BT lJ sU lO qG h9 h8 h7 h6 h5 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch81)] at premise33_1
-          clear * - branch68 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h5 h2
+         ·rw[max_eq_left (le_of_not_ge xH)] at b
+          clear*-H b d lJ sU lO qG lW rR h9 h8 h7 h6 h5 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch80)] at premise33_0
-         by_cases branch82:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch82] at premise33_1
-          clear * - branch68 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h5 h2
+        ·rw[max_eq_left (le_of_not_ge xG)] at c
+         by_cases xI:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xI] at b
+          clear*-H b d BT lJ sU lO qG h9 h8 h7 h6 h5 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch82)] at premise33_1
-          clear * - branch68 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h5 h2
+         ·rw[max_eq_left (le_of_not_ge xI)] at b
+          clear*-H b d lJ sU lO qG lW rR h9 h8 h7 h6 h5 h2
           omega
-   ·rw[max_eq_left (le_of_not_ge branch34)] at h8
-    by_cases branch83:(0≤(th-ep-h-0))
-    ·rw[max_eq_right branch83] at h14
-     by_cases branch84:(0≤(th-ep-a))
-     ·rw[max_eq_right branch84] at h15
-      by_cases branch85:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch85] at h21
-       by_cases branch86:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch86] at h21
-        by_cases branch87:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch87] at premise33_0
-         by_cases branch88:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch88] at premise33_1
-          clear * - premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+   ·rw[max_eq_left (le_of_not_ge l)] at h8
+    by_cases q:(0<=(th-ep-h-0))
+    ·rw[max_eq_right q] at BO
+     by_cases y:(0<=(th-ep-a))
+     ·rw[max_eq_right y] at Gh
+      by_cases C:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right C] at lJ
+       by_cases L:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right L] at lJ
+        by_cases xJ:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xJ] at c
+         by_cases xK:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xK] at b
+          clear*-b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch88)] at premise33_1
-          clear * - premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2 h1
+         ·rw[max_eq_left (le_of_not_ge xK)] at b
+          clear*-b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2 h1
           omega
-        ·rw[max_eq_left (le_of_not_ge branch87)] at premise33_0
-         by_cases branch89:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch89] at premise33_1
-          clear * - premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+        ·rw[max_eq_left (le_of_not_ge xJ)] at c
+         by_cases xL:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xL] at b
+          clear*-b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch89)] at premise33_1
-          clear * - premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2 h1
+         ·rw[max_eq_left (le_of_not_ge xL)] at b
+          clear*-b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2 h1
           omega
-       ·rw[max_eq_left (le_of_not_ge branch86)] at h21
-        by_cases branch90:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch90] at premise33_0
-         by_cases branch91:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch91] at premise33_1
-          clear * - premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+       ·rw[max_eq_left (le_of_not_ge L)] at lJ
+        by_cases xM:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xM] at c
+         by_cases xN:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xN] at b
+          clear*-b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch91)] at premise33_1
-          clear * - branch86 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge xN)] at b
+          clear*-L b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch90)] at premise33_0
-         by_cases branch92:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch92] at premise33_1
-          clear * - branch86 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2
+        ·rw[max_eq_left (le_of_not_ge xM)] at c
+         by_cases xO:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xO] at b
+          clear*-L b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch92)] at premise33_1
-          clear * - branch86 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge xO)] at b
+          clear*-L b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-      ·rw[max_eq_left (le_of_not_ge branch85)] at h21
-       by_cases branch93:(a≤((4*m)-1))
-       ·rw[max_eq_right branch93] at h21
-        by_cases branch94:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch94] at premise33_0
-         by_cases branch95:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch95] at premise33_1
-          clear * - branch85 premise33_1 branch33 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2 h0
+      ·rw[max_eq_left (le_of_not_ge C)] at lJ
+       by_cases xP:(a<=((4*m)-1))
+       ·rw[max_eq_right xP] at lJ
+        by_cases xQ:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xQ] at c
+         by_cases xR:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xR] at b
+          clear*-C b d BT lJ sU lO qG rR h9 h8 h7 h6 h2 h0
           omega
-         ·rw[max_eq_left (le_of_not_ge branch95)] at premise33_1
-          clear * - premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2 h1 h0
+         ·rw[max_eq_left (le_of_not_ge xR)] at b
+          clear*-b d lJ sU lO qG lW rR h9 h8 h7 h6 h2 h1 h0
           omega
-        ·rw[max_eq_left (le_of_not_ge branch94)] at premise33_0
-         by_cases branch96:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch96] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3 h1
+        ·rw[max_eq_left (le_of_not_ge xQ)] at c
+         by_cases xS:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xS] at b
+          clear*-b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch96)] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3 h1
+         ·rw[max_eq_left (le_of_not_ge xS)] at b
+          clear*-b c d lJ tV BO qG lW rR h8 h7 h6 h3 h1
           omega
-       ·rw[max_eq_left (le_of_not_ge branch93)] at h21
-        by_cases branch97:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch97] at premise33_0
-         by_cases branch98:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch98] at premise33_1
-          clear * - branch85 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h4 h2
+       ·rw[max_eq_left (le_of_not_ge xP)] at lJ
+        by_cases xT:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right xT] at c
+         by_cases xU:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xU] at b
+          clear*-C b d BT lJ sU lO qG h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch98)] at premise33_1
-          clear * - branch85 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge xU)] at b
+          clear*-C b d lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch97)] at premise33_0
-         by_cases branch99:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch99] at premise33_1
-          clear * - branch85 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3
+        ·rw[max_eq_left (le_of_not_ge xT)] at c
+         by_cases xV:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right xV] at b
+          clear*-C b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch99)] at premise33_1
-          clear * - branch85 premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h4 h3
+         ·rw[max_eq_left (le_of_not_ge xV)] at b
+          clear*-C b c d lJ tV BO qG lW rR h8 h7 h6 h4 h3
           omega
-     ·rw[max_eq_left (le_of_not_ge branch84)] at h15
-      by_cases branch100:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch100] at h21
-       by_cases branch101:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch101] at h21
-        by_cases branch102:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch102] at premise33_0
-         by_cases branch103:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch103] at premise33_1
-          clear * - premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+     ·rw[max_eq_left (le_of_not_ge y)] at Gh
+      by_cases t:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right t] at lJ
+       by_cases A:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right A] at lJ
+        by_cases wm:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wm] at c
+         by_cases wn:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wn] at b
+          clear*-b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch103)] at premise33_1
-          clear * - premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2 h1
+         ·rw[max_eq_left (le_of_not_ge wn)] at b
+          clear*-b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2 h1
           omega
-        ·rw[max_eq_left (le_of_not_ge branch102)] at premise33_0
-         by_cases branch104:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch104] at premise33_1
-          clear * - premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1
+        ·rw[max_eq_left (le_of_not_ge wm)] at c
+         by_cases wo:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wo] at b
+          clear*-b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch104)] at premise33_1
-          clear * - premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2 h1
+         ·rw[max_eq_left (le_of_not_ge wo)] at b
+          clear*-b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2 h1
           omega
-       ·rw[max_eq_left (le_of_not_ge branch101)] at h21
-        by_cases branch105:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch105] at premise33_0
-         by_cases branch106:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch106] at premise33_1
-          clear * - branch101 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2
+       ·rw[max_eq_left (le_of_not_ge A)] at lJ
+        by_cases wq:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wq] at c
+         by_cases wr:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wr] at b
+          clear*-A b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch106)] at premise33_1
-          clear * - branch101 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wr)] at b
+          clear*-A b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch105)] at premise33_0
-         by_cases branch107:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch107] at premise33_1
-          clear * - branch101 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2
+        ·rw[max_eq_left (le_of_not_ge wq)] at c
+         by_cases ws:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right ws] at b
+          clear*-A b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch107)] at premise33_1
-          clear * - branch101 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge ws)] at b
+          clear*-A b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-      ·rw[max_eq_left (le_of_not_ge branch100)] at h21
-       by_cases branch108:(a≤((4*m)-1))
-       ·rw[max_eq_right branch108] at h21
-        by_cases branch109:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch109] at premise33_0
-         by_cases branch110:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch110] at premise33_1
-          clear * - branch100 branch84 branch83 branch34 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h2
+      ·rw[max_eq_left (le_of_not_ge t)] at lJ
+       by_cases M:(a<=((4*m)-1))
+       ·rw[max_eq_right M] at lJ
+        by_cases wt:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wt] at c
+         by_cases wu:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wu] at b
+          clear*-t y q l b d BT lJ sU lO qG h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch110)] at premise33_1
-          clear * - branch100 branch84 branch83 branch34 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge wu)] at b
+          clear*-t y q l b lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch109)] at premise33_0
-         by_cases branch111:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch111] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3 h1
+        ·rw[max_eq_left (le_of_not_ge wt)] at c
+         by_cases wv:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wv] at b
+          clear*-b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3 h1
           omega
-         ·rw[max_eq_left (le_of_not_ge branch111)] at premise33_1
-          clear * - branch100 branch84 branch83 branch34 premise33_1 premise33_0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge wv)] at b
+          clear*-t y q l b c lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch108)] at h21
-        by_cases branch112:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch112] at premise33_0
-         by_cases branch113:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch113] at premise33_1
-          clear * - branch100 branch84 branch83 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h2
+       ·rw[max_eq_left (le_of_not_ge M)] at lJ
+        by_cases ww:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right ww] at c
+         by_cases wx:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wx] at b
+          clear*-t y q b d BT lJ sU lO qG h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch113)] at premise33_1
-          clear * - branch108 branch100 branch84 branch83 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge wx)] at b
+          clear*-M t y q b lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch112)] at premise33_0
-         by_cases branch114:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch114] at premise33_1
-          clear * - branch100 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3
+        ·rw[max_eq_left (le_of_not_ge ww)] at c
+         by_cases wy:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wy] at b
+          clear*-t b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch114)] at premise33_1
-          clear * - branch108 branch100 branch84 branch83 premise33_1 premise33_0 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge wy)] at b
+          clear*-M t y q b c lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-    ·rw[max_eq_left (le_of_not_ge branch83)] at h14
-     by_cases branch115:(0≤(th-ep-a))
-     ·rw[max_eq_right branch115] at h15
-      by_cases branch116:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch116] at h21
-       by_cases branch117:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch117] at h21
-        clear * - branch117 branch116 branch115 branch83 branch34 h6
+    ·rw[max_eq_left (le_of_not_ge q)] at BO
+     by_cases r:(0<=(th-ep-a))
+     ·rw[max_eq_right r] at Gh
+      by_cases I:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right I] at lJ
+       by_cases S:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right S] at lJ
+        clear*-S I r q l h6
         omega
-       ·rw[max_eq_left (le_of_not_ge branch117)] at h21
-        by_cases branch118:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch118] at premise33_0
-         by_cases branch119:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch119] at premise33_1
-          clear * - branch115 branch83 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h4 h2
+       ·rw[max_eq_left (le_of_not_ge S)] at lJ
+        by_cases wz:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wz] at c
+         by_cases wA:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wA] at b
+          clear*-r q b d BT lJ sU lO qG h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch119)] at premise33_1
-          clear * - branch115 branch83 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wA)] at b
+          clear*-r q b d lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch118)] at premise33_0
-         by_cases branch120:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch120] at premise33_1
-          clear * - branch115 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3
+        ·rw[max_eq_left (le_of_not_ge wz)] at c
+         by_cases wB:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wB] at b
+          clear*-r b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch120)] at premise33_1
-          clear * - branch115 premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h4 h3
+         ·rw[max_eq_left (le_of_not_ge wB)] at b
+          clear*-r b c d lJ tV BO qG lW rR h8 h7 h6 h4 h3
           omega
-      ·rw[max_eq_left (le_of_not_ge branch116)] at h21
-       by_cases branch121:(a≤((4*m)-1))
-       ·rw[max_eq_right branch121] at h21
-        by_cases branch122:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch122] at premise33_0
-         by_cases branch123:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch123] at premise33_1
-          clear * - branch121 branch83 branch34 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h2 h0
+      ·rw[max_eq_left (le_of_not_ge I)] at lJ
+       by_cases U:(a<=((4*m)-1))
+       ·rw[max_eq_right U] at lJ
+        by_cases wC:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wC] at c
+         by_cases wD:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wD] at b
+          clear*-U q l b d BT lJ sU lO qG h9 h8 h7 h6 h2 h0
           omega
-         ·rw[max_eq_left (le_of_not_ge branch123)] at premise33_1
-          clear * - branch83 branch34 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2 h0
+         ·rw[max_eq_left (le_of_not_ge wD)] at b
+          clear*-q l b d lJ sU lO qG lW rR h9 h8 h7 h6 h2 h0
           omega
-        ·rw[max_eq_left (le_of_not_ge branch122)] at premise33_0
-         by_cases branch124:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch124] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h4 h3
+        ·rw[max_eq_left (le_of_not_ge wC)] at c
+         by_cases wE:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wE] at b
+          clear*-b c d BT lJ tV BO qG lW h8 h7 h6 h5 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch124)] at premise33_1
-          clear * - branch34 premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge wE)] at b
+          clear*-l b c d lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch121)] at h21
-        by_cases branch125:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch125] at premise33_0
-         by_cases branch126:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch126] at premise33_1
-          clear * - branch116 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h4 h2
+       ·rw[max_eq_left (le_of_not_ge U)] at lJ
+        by_cases wF:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wF] at c
+         by_cases wG:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wG] at b
+          clear*-I b d BT lJ sU lO qG h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch126)] at premise33_1
-          clear * - branch116 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wG)] at b
+          clear*-I b d lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch125)] at premise33_0
-         by_cases branch127:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch127] at premise33_1
-          clear * - branch115 premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h4 h3
+        ·rw[max_eq_left (le_of_not_ge wF)] at c
+         by_cases wH:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wH] at b
+          clear*-r b c d BT lJ tV BO qG lW h8 h7 h6 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch127)] at premise33_1
-          clear * - branch115 premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h4 h3
+         ·rw[max_eq_left (le_of_not_ge wH)] at b
+          clear*-r b c d lJ tV BO qG lW rR h8 h7 h6 h4 h3
           omega
-     ·rw[max_eq_left (le_of_not_ge branch115)] at h15
-      by_cases branch128:(((4*m)-1)≤(((2*m)+a)-h))
-      ·rw[max_eq_right branch128] at h21
-       by_cases branch129:(a≤(((2*m)+a)-h))
-       ·rw[max_eq_right branch129] at h21
-        by_cases branch130:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch130] at premise33_0
-         by_cases branch131:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch131] at premise33_1
-          clear * - branch129 branch83 branch34 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2
+     ·rw[max_eq_left (le_of_not_ge r)] at Gh
+      by_cases w:(((4*m)-1)<=(((2*m)+a)-h))
+      ·rw[max_eq_right w] at lJ
+       by_cases B:(a<=(((2*m)+a)-h))
+       ·rw[max_eq_right B] at lJ
+        by_cases wI:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wI] at c
+         by_cases wJ:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wJ] at b
+          clear*-B q l b BT lJ sU lO qG rR h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch131)] at premise33_1
-          clear * - branch129 branch83 branch34 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge wJ)] at b
+          clear*-B q l b lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch130)] at premise33_0
-         by_cases branch132:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch132] at premise33_1
-          clear * - branch129 branch83 branch34 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h2
+        ·rw[max_eq_left (le_of_not_ge wI)] at c
+         by_cases wK:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wK] at b
+          clear*-B q l b BT lJ sU lO qG rR h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch132)] at premise33_1
-          clear * - branch129 branch83 branch34 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge wK)] at b
+          clear*-B q l b lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-       ·rw[max_eq_left (le_of_not_ge branch129)] at h21
-        by_cases branch133:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch133] at premise33_0
-         by_cases branch134:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch134] at premise33_1
-          clear * - branch83 branch34 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2
+       ·rw[max_eq_left (le_of_not_ge B)] at lJ
+        by_cases wL:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wL] at c
+         by_cases wM:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wM] at b
+          clear*-q l b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch134)] at premise33_1
-          clear * - branch83 branch34 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wM)] at b
+          clear*-q l b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch133)] at premise33_0
-         by_cases branch135:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch135] at premise33_1
-          clear * - branch83 branch34 premise33_1 h22 h21 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2
+        ·rw[max_eq_left (le_of_not_ge wL)] at c
+         by_cases wN:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wN] at b
+          clear*-q l b BT lJ sU lO qG rR h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch135)] at premise33_1
-          clear * - branch83 branch34 premise33_1 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wN)] at b
+          clear*-q l b lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-      ·rw[max_eq_left (le_of_not_ge branch128)] at h21
-       by_cases branch136:(a≤((4*m)-1))
-       ·rw[max_eq_right branch136] at h21
-        by_cases branch137:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch137] at premise33_0
-         by_cases branch138:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch138] at premise33_1
-          clear * - branch136 branch128 branch115 branch34 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h2
+      ·rw[max_eq_left (le_of_not_ge w)] at lJ
+       by_cases V:(a<=((4*m)-1))
+       ·rw[max_eq_right V] at lJ
+        by_cases wO:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wO] at c
+         by_cases wP:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wP] at b
+          clear*-V w r l b d BT lJ sU lO qG h9 h8 h7 h6 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch138)] at premise33_1
-          clear * - branch115 branch83 branch34 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h2
+         ·rw[max_eq_left (le_of_not_ge wP)] at b
+          clear*-r q l b d lJ sU lO qG lW rR h9 h8 h7 h6 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch137)] at premise33_0
-         by_cases branch139:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch139] at premise33_1
-          clear * - premise33_1 premise33_0 branch33 h22 h21 h20 h14 h12 h11 h8 h7 h6 h5 h4 h3
+        ·rw[max_eq_left (le_of_not_ge wO)] at c
+         by_cases wQ:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wQ] at b
+          clear*-b c d BT lJ tV BO qG lW h8 h7 h6 h5 h4 h3
           omega
-         ·rw[max_eq_left (le_of_not_ge branch139)] at premise33_1
-          clear * - branch34 premise33_1 premise33_0 branch33 h21 h20 h14 h12 h11 h10 h8 h7 h6 h3
+         ·rw[max_eq_left (le_of_not_ge wQ)] at b
+          clear*-l b c d lJ tV BO qG lW rR h8 h7 h6 h3
           omega
-       ·rw[max_eq_left (le_of_not_ge branch136)] at h21
-        by_cases branch140:((-(zd+R))≤(-(g1+T)))
-        ·rw[max_eq_right branch140] at premise33_0
-         by_cases branch141:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch141] at premise33_1
-          clear * - branch128 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h4 h2
+       ·rw[max_eq_left (le_of_not_ge V)] at lJ
+        by_cases wR:((-(zd+R))<=(-(N+T)))
+        ·rw[max_eq_right wR] at c
+         by_cases wS:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wS] at b
+          clear*-w b d BT lJ sU lO qG h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch141)] at premise33_1
-          clear * - branch128 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wS)] at b
+          clear*-w b d lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-        ·rw[max_eq_left (le_of_not_ge branch140)] at premise33_0
-         by_cases branch142:((Pi-(4*zd))≤(-(zz+(4*T))))
-         ·rw[max_eq_right branch142] at premise33_1
-          clear * - branch128 premise33_1 branch33 h22 h21 h19 h18 h12 h9 h8 h7 h6 h4 h2
+        ·rw[max_eq_left (le_of_not_ge wR)] at c
+         by_cases wT:((v-(4*zd))<=(-(zz+(4*T))))
+         ·rw[max_eq_right wT] at b
+          clear*-w b d BT lJ sU lO qG h9 h8 h7 h6 h4 h2
           omega
-         ·rw[max_eq_left (le_of_not_ge branch142)] at premise33_1
-          clear * - branch128 premise33_1 branch33 h21 h19 h18 h12 h11 h10 h9 h8 h7 h6 h4 h2
+         ·rw[max_eq_left (le_of_not_ge wT)] at b
+          clear*-w b d lJ sU lO qG lW rR h9 h8 h7 h6 h4 h2
           omega
-  ·clear h23
-   by_cases branch143:(0≤((2*m)-th))
-   ·rw[max_eq_right branch143] at h8
-    clear * - branch143 branch33 h19 h18 h12 h10 h9 h8 h7 h6 h5 h2 h1 h0
+  ·clear My
+   by_cases W:(0<=((2*m)-th))
+   ·rw[max_eq_right W] at h8
+    clear*-W d sU lO qG rR h9 h8 h7 h6 h5 h2 h1 h0
     omega
-   ·rw[max_eq_left (le_of_not_ge branch143)] at h8
-    clear * - branch33 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1 h0
+   ·rw[max_eq_left (le_of_not_ge W)] at h8
+    clear*-d sU lO qG rR h9 h8 h7 h6 h4 h2 h1 h0
     omega

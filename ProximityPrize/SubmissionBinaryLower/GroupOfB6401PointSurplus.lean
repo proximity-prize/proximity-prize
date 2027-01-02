@@ -13,529 +13,529 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-theorem u9F(wY s:ℕ)(hwY:2<=wY):udw wY 0 s=1:=by
+lemma u9F(wY s:ℕ)(g:2<=wY):udw wY 0 s=1:=by
  unfold udw
  rw[Finset.sum_eq_single 0]
  ·rw[Finset.sum_eq_single 0]
   ·simp
-  ·intro r hr hne
-   have hr1:r=1:=by have:=Finset.mem_range.mp hr;omega
-   subst hr1;simp only[zero_mul,one_mul,zero_add]
-   split_ifs with h1 h2
+  ·intro r f a
+   have b:r=1:=by have:=Finset.mem_range.mp f;omega
+   subst b;simp only[zero_mul,one_mul,zero_add]
+   split_ifs with d e
    ·omega
    ·rfl
    ·rfl
   ·intro h;exact absurd (Finset.mem_range.mpr (by omega)) h
- ·intro k hk hne
+ ·intro k j a
   apply Finset.sum_eq_zero;intro r _
-  have hpos:0<k*(wY-1)+r*wY:=by
-   have:0<k*(wY-1):=Nat.mul_pos (Nat.pos_of_ne_zero hne) (by omega)
+  have c:0<k*(wY-1)+r*wY:=by
+   have:0<k*(wY-1):=Nat.mul_pos (Nat.pos_of_ne_zero a) (by omega)
    omega
   dsimp only
-  split_ifs with h1 h2
+  split_ifs with d e
   ·omega
   ·rfl
   ·rfl
  ·intro h;exact absurd (Finset.mem_range.mpr (Nat.succ_pos s)) h
-theorem uACd(wY s:ℕ)(hwY:0<wY){W1 W2:ℕ}(h:W1<=W2) :
-  udw wY W1 s<=udw wY W2 s:=by
- rw[<- u6Q wY W1 s hwY,<- u6Q wY W2 s hwY]
+lemma bNf(wY s:ℕ)(c:0<wY){d e:ℕ}(h:d<=e):
+  udw wY d s<=udw wY e s:=by
+ rw[<- u6Q wY d s c,<- u6Q wY e s c]
  apply Finset.card_le_card
  intro⟨k,r,b,a⟩ he
- have hm:=(uew wY W1 s hwY k r b a).mp he
- exact(uew wY W2 s hwY k r b a).mpr ⟨hm.1,hm.2.1,hm.2.2.trans h⟩
-theorem uAna(wY W s:ℕ)(hwY:0<wY) :
+ have f:=(uew wY d s c k r b a).mp he
+ exact(uew wY e s c k r b a).mpr ⟨f.1,f.2.1,f.2.2.trans h⟩
+lemma fwU(wY W s:ℕ)(d:0<wY):
   yWeightSum wY W s<=(udw wY W s-1)*(W/wY):=by
  unfold yWeightSum
- have h0_mem:(0,0,0,0)∈ulV wY W s :=
-  (uew wY W s hwY 0 0 0 0).mpr ⟨by omega,by omega,by simp⟩
- rw[<- Finset.add_sum_erase _ _ h0_mem]
+ have c:(0,0,0,0)∈ulV wY W s:=
+  (uew wY W s d 0 0 0 0).mpr ⟨by omega,by omega,by simp⟩
+ rw[<- Finset.add_sum_erase _ _ c]
  simp only[Nat.mul_zero,Nat.add_zero,zero_add]
  calc
   ∑ e∈(ulV wY W s).erase (0,0,0,0),(2*e.2.2.1+e.2.1)
    <= ∑ _e∈(ulV wY W s).erase (0,0,0,0),(W/wY):=by
     apply Finset.sum_le_sum;intro⟨k,r,b,a⟩ he
-    have hm:=(uew wY W s hwY k r b a).mp (Finset.mem_of_mem_erase he)
-    have hmul:(2*b+r)*wY<=W:=by nlinarith [hm.2.2]
-    exact(Nat.le_div_iff_mul_le hwY).mpr hmul
+    have g:=(uew wY W s d k r b a).mp (Finset.mem_of_mem_erase he)
+    have f:(2*b+r)*wY<=W:=by nlinarith [g.2.2]
+    exact(Nat.le_div_iff_mul_le d).mpr f
   _=((ulV wY W s).erase (0,0,0,0)).card*(W/wY):=by
     rw[Finset.sum_const,smul_eq_mul]
   _=(udw wY W s-1)*(W/wY):=by
-    rw[Finset.card_erase_of_mem h0_mem,u6Q wY W s hwY]
-theorem uAeC{F ι:Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
+    rw[Finset.card_erase_of_mem c,u6Q wY W s d]
+lemma fqV{F ι:Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
   (x:ι ↪ F)(y:ι->Polynomial F){dy wY W_F d D_ZF m s W D_Z':ℕ}
-  (hwY:2<=wY)(hd:d<=s)(hW:W<W_F)(hDZ:D_ZF<=D_Z')
-  (hD_ge:dy*(W/wY)<=D_Z')
+  (xb:2<=wY)(hd:d<=s)(hW:W<W_F)(xt:D_ZF<=D_Z')
+  (wi:dy*(W/wY)<=D_Z')
   (hy:∀ i,(y i).natDegree<=dy)
-  (f_coord:KerDIdx wY W_F d->Polynomial F)
-  (hf_wYZ:wYZ dy (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1)<=D_ZF)
-  (hFne:(∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1)≠0)
-  (hFwdeg:wdeg wY (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1)=W_F)
+  (f:KerDIdx wY W_F d->Polynomial F)
+  (ww:wYZ dy (∑ e:KerDIdx wY W_F d,cC (f e)*ucS e.1)<=D_ZF)
+  (wU:(∑ e:KerDIdx wY W_F d,cC (f e)*ucS e.1)≠0)
+  (wt:wdeg wY (∑ e:KerDIdx wY W_F d,cC (f e)*ucS e.1)=W_F)
   (k:ι->ℕ)
-  (hk_exact:∀ i,
-   let Fi := ∑ e:KerDIdx wY W_F d,locC (f_coord e)*udF (C (x i)) (y i) e.1
-   k i<=m/\(k i < m->twOrdGE Fi (k i)/\∃ p q,p+q=k i/\twCoeff Fi p q≠0))
-  (hsurplus :
+  (N:∀ i,
+   let Fi:= ∑ e:KerDIdx wY W_F d,locC (f e)*udF (C (x i)) (y i) e.1
+   k i<=m/\(k i < m->twOrdGE Fi (k i)/\∃ p q,p+q=k i/\acO Fi p q≠0))
+  (wg:
    Fintype.card ι*rankKerD m s*(D_Z'+1) +
     dy*(udw wY W s-udw wY (W-W_F) (s-d))*(W/wY) <
    (udw wY W s-udw wY (W-W_F) (s-d))*(D_Z'+1) +
-   (∑ i:ι,rankKerD (m-k i) (s-d))*(D_Z'-D_ZF+1)) :
+   (∑ i:ι,rankKerD (m-k i) (s-d))*(D_Z'-D_ZF+1)):
   ∃ G:ContactPoly (Polynomial F),
    G≠0/\contactDeriv G=0/\G.natDegree<=s/\wdeg wY G<=W /\
    wYZ dy G<=D_Z' /\
-   (∀ k' j' i',(((G.coeff k').coeff j').coeff i').natDegree<=D_Z') /\
+   (∀ I M K,(((G.coeff I).coeff M).coeff K).natDegree<=D_Z') /\
    (¬ ∃ Q':ContactPoly (RatFunc F),
     G.map (Polynomial.mapRingHom (Polynomial.mapRingHom (algebraMap (Polynomial F) (RatFunc F)))) =
-    (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1).map
+    (∑ e:KerDIdx wY W_F d,cC (f e)*ucS e.1).map
      (Polynomial.mapRingHom (Polynomial.mapRingHom (algebraMap (Polynomial F) (RatFunc F))))*Q') /\
    (∀ (A:ℕ),W<2*A*m -> ∀ (z:F)(P:Polynomial F),
     P.natDegree<=wY ->
     ∀ (Az:Finset ι),A<=Az.card ->
     (∀ i∈Az,P.eval (x i)=(y i).eval z) ->
-    evalContact (ubu (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1) z) P=0 ->
+    evalContact (ubu (∑ e:KerDIdx wY W_F d,cC (f e)*ucS e.1) z) P=0 ->
     evalContact (ubu G z) P=0) /\
    (∃ (g_coord:KerDIdx wY W s->Polynomial F)
-     (v_coord:∀ i:ι,LocalBasisIdx (m-k i) (s-d)->Polynomial F),
+     (v_coord:∀ i:ι,IL (m-k i) (s-d)->Polynomial F),
     G = ∑ e:KerDIdx wY W s,cC (g_coord e)*ucS e.1 /\
     ∀ i:ι,twOrdGE
      ((∑ e:KerDIdx wY W s,locC (g_coord e)*udF (C (x i)) (y i) e.1) -
-      (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-      (∑ b:LocalBasisIdx (m-k i) (s-d),locC (v_coord i b)*udE b.1)) m):=by
+      (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+      (∑ b:IL (m-k i) (s-d),locC (v_coord i b)*SI b.1)) m):=by
  classical
- have hwY1:1<=wY:=by omega
- have hwYpos:0<wY:=by omega
- let Fpoly:ContactPoly (Polynomial F) := ∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1
- let alg:Polynomial F →+* RatFunc F:=algebraMap (Polynomial F) (RatFunc F)
- let liftC:ContactPoly (Polynomial F) →+* ContactPoly (RatFunc F) :=
-  Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.mapRingHom alg))
- let cap (e:KerDIdx wY W s):ℕ:=D_Z'+1-dy*(2*e.1.2.2.1+e.1.2.1)
- have hbr_le:∀ e:KerDIdx wY W s,dy*(2*e.1.2.2.1+e.1.2.1)<=dy*(W/wY):=by
-  intro⟨⟨k',r,b,a⟩,he⟩
-  have hmem:=(uew wY W s hwYpos k' r b a).mp he
-  have h1:(2*b+r)*wY<=W:=by nlinarith [hmem.2.2]
-  exact Nat.mul_le_mul_left dy ((Nat.le_div_iff_mul_le hwYpos).mpr h1)
- let I_G:=Σ e:KerDIdx wY W s,Fin (cap e)
- let I_V:=(Σ i:ι,LocalBasisIdx (m-k i) (s-d))×Fin (D_Z'-D_ZF+1)
- let I_all:=I_G ⊕ I_V
- let J_all:=ι×LocalBasisIdx m s×Fin (D_Z'+1)
- let gPoly (u:I_all->F)(e:KerDIdx wY W s):Polynomial F :=
-  ∑ t:Fin (cap e),Polynomial.C (u (Sum.inl ⟨e,t⟩))*(Polynomial.X:Polynomial F)^t.val
- let vPoly (u:I_all->F)(i:ι)(b:LocalBasisIdx (m-k i) (s-d)):Polynomial F :=
+ have R:1<=wY:=by omega
+ have n:0<wY:=by omega
+ let D:ContactPoly (Polynomial F):= ∑ e:KerDIdx wY W_F d,cC (f e)*ucS e.1
+ let xg:Polynomial F →+* RatFunc F:=algebraMap (Polynomial F) (RatFunc F)
+ let v:ContactPoly (Polynomial F) →+* ContactPoly (RatFunc F):=
+  Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.mapRingHom xg))
+ let wr (e:KerDIdx wY W s):ℕ:=D_Z'+1-dy*(2*e.1.2.2.1+e.1.2.1)
+ have wb:∀ e:KerDIdx wY W s,dy*(2*e.1.2.2.1+e.1.2.1)<=dy*(W/wY):=by
+  intro⟨⟨I,r,b,a⟩,he⟩
+  have O:=(uew wY W s n I r b a).mp he
+  have h1:(2*b+r)*wY<=W:=by nlinarith [O.2.2]
+  exact Nat.mul_le_mul_left dy ((Nat.le_div_iff_mul_le n).mpr h1)
+ let wh:=Σ e:KerDIdx wY W s,Fin (wr e)
+ let wP:=(Σ i:ι,IL (m-k i) (s-d))×Fin (D_Z'-D_ZF+1)
+ let J:=wh ⊕ wP
+ let S:=ι×IL m s×Fin (D_Z'+1)
+ let g (u:J->F)(e:KerDIdx wY W s):Polynomial F:=
+  ∑ t:Fin (wr e),Polynomial.C (u (Sum.inl ⟨e,t⟩))*(Polynomial.X:Polynomial F)^t.val
+ let l (u:J->F)(i:ι)(b:IL (m-k i) (s-d)):Polynomial F:=
   ∑ t:Fin (D_Z'-D_ZF+1),Polynomial.C (u (Sum.inr (⟨i,b⟩,t)))*(Polynomial.X:Polynomial F)^t.val
- let L:(I_all->F)→ₗ[F] (J_all->F) :=
+ let L:(J->F)→ₗ[F] (S->F):=
   {toFun:=fun u j =>
-    let(i,idx,t):=j
-    ((∑ e:KerDIdx wY W s,gPoly u e*ugP m s (C (x i)) (y i) e.1 idx) -
-     (∑ b:LocalBasisIdx (m-k i) (s-d),vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)).coeff t.val
+    let(i,o,t):=j
+    ((∑ e:KerDIdx wY W s,g u e*ugP m s (C (x i)) (y i) e.1 o) -
+     (∑ b:IL (m-k i) (s-d),l u i b*uhA (C (x i)) (y i) f b.1 o)).coeff t.val
    map_add':=by
-    intro u1 u2;funext ⟨i,idx,t⟩
-    have hg:∀ e,gPoly (u1+u2) e=gPoly u1 e+gPoly u2 e:=fun e=>by
-     dsimp[gPoly];simp[add_mul,Finset.sum_add_distrib]
-    have hv:∀ b,vPoly (u1+u2) i b=vPoly u1 i b+vPoly u2 i b:=fun b=>by
-     dsimp[vPoly];simp[add_mul,Finset.sum_add_distrib]
+    intro u1 u2;funext ⟨i,o,t⟩
+    have hg:∀ e,g (u1+u2) e=g u1 e+g u2 e:=fun e=>by
+     dsimp[g];simp[add_mul,Finset.sum_add_distrib]
+    have hv:∀ b,l (u1+u2) i b=l u1 i b+l u2 i b:=fun b=>by
+     dsimp[l];simp[add_mul,Finset.sum_add_distrib]
     simp only[hg,hv,add_mul,Finset.sum_add_distrib,coeff_sub,coeff_add,Pi.add_apply];ring
    map_smul':=by
-    intro a u;funext ⟨i,idx,t⟩
-    have hg:∀ e,gPoly (a • u) e=C a*gPoly u e:=fun e=>by
-     dsimp[gPoly];simp[Finset.mul_sum,mul_assoc]
-    have hv:∀ b,vPoly (a • u) i b=C a*vPoly u i b:=fun b=>by
-     dsimp[vPoly];simp[Finset.mul_sum,mul_assoc]
+    intro a u;funext ⟨i,o,t⟩
+    have hg:∀ e,g (a • u) e=C a*g u e:=fun e=>by
+     dsimp[g];simp[Finset.mul_sum,mul_assoc]
+    have hv:∀ b,l (a • u) i b=C a*l u i b:=fun b=>by
+     dsimp[l];simp[Finset.mul_sum,mul_assoc]
     simp only[hg,hv,mul_assoc,<- Finset.mul_sum,<- mul_sub,coeff_C_mul,Pi.smul_apply,
      smul_eq_mul,RingHom.id_apply]}
- have hcard:Fintype.card J_all<Fintype.card I_all:=by
-  have hsub0:W-W_F=0:=by omega
-  rw[hsub0,u9F wY (s-d) hwY] at hsurplus
-  have hv_ge1:1<=udw wY W s:=by
-   have:=uACd wY s hwYpos (Nat.zero_le W)
-   rwa [u9F wY s hwY] at this
-  have hIG_eq:Fintype.card I_G+dy*yWeightSum wY W s=udw wY W s*(D_Z'+1):=by
-   have h1:Fintype.card I_G = ∑ e:KerDIdx wY W s,(D_Z'+1-dy*(2*e.1.2.2.1+e.1.2.1)):=by
-    simp only[I_G,Fintype.card_sigma,Fintype.card_fin,cap]
+ have wG:Fintype.card S<Fintype.card J:=by
+  have wN:W-W_F=0:=by omega
+  rw[wN,u9F wY (s-d) xb] at wg
+  have xe:1<=udw wY W s:=by
+   have:=bNf wY s n (Nat.zero_le W)
+   rwa [u9F wY s xb] at this
+  have xc:Fintype.card wh+dy*yWeightSum wY W s=udw wY W s*(D_Z'+1):=by
+   have h1:Fintype.card wh = ∑ e:KerDIdx wY W s,(D_Z'+1-dy*(2*e.1.2.2.1+e.1.2.1)):=by
+    simp only[wh,Fintype.card_sigma,Fintype.card_fin,wr]
    have h2:dy*yWeightSum wY W s = ∑ e:KerDIdx wY W s,dy*(2*e.1.2.2.1+e.1.2.1):=by
     unfold yWeightSum;rw[Finset.mul_sum]
     symm
     exact Finset.sum_attach (ulV wY W s) (fun e=>dy*(2*e.2.2.1+e.2.1))
    rw[h1,h2,<- Finset.sum_add_distrib]
-   have hterm:∀ e:KerDIdx wY W s,
+   have wO:∀ e:KerDIdx wY W s,
      (D_Z'+1-dy*(2*e.1.2.2.1+e.1.2.1))+dy*(2*e.1.2.2.1+e.1.2.1)=D_Z'+1:=by
-    intro e;have:=(hbr_le e).trans hD_ge;omega
-   simp_rw[hterm,Finset.sum_const,Finset.card_univ,smul_eq_mul,u3u wY W s hwYpos]
-  have hyw_le:dy*yWeightSum wY W s<=dy*(udw wY W s-1)*(W/wY):=by
-   have:=Nat.mul_le_mul_left dy (uAna wY W s hwYpos)
+    intro e;have:=(wb e).trans wi;omega
+   simp_rw[wO,Finset.sum_const,Finset.card_univ,smul_eq_mul,u3u wY W s n]
+  have xf:dy*yWeightSum wY W s<=dy*(udw wY W s-1)*(W/wY):=by
+   have:=Nat.mul_le_mul_left dy (fwU wY W s n)
    calc
     dy*yWeightSum wY W s<=dy*((udw wY W s-1)*(W/wY)):=this
     _=dy*(udw wY W s-1)*(W/wY):=by ring
-  have hIG_ge:(udw wY W s-1)*(D_Z'+1) <=
-    Fintype.card I_G+dy*(udw wY W s-1)*(W/wY):=by
-   have h1:(udw wY W s-1)*(D_Z'+1)<=udw wY W s*(D_Z'+1) :=
+  have xd:(udw wY W s-1)*(D_Z'+1) <=
+    Fintype.card wh+dy*(udw wY W s-1)*(W/wY):=by
+   have h1:(udw wY W s-1)*(D_Z'+1)<=udw wY W s*(D_Z'+1):=
     Nat.mul_le_mul_right _ (Nat.sub_le _ _)
    omega
-  simp only[I_all,I_V,J_all,Fintype.card_sum,Fintype.card_prod,Fintype.card_sigma,
+  simp only[J,wP,S,Fintype.card_sum,Fintype.card_prod,Fintype.card_sigma,
    Fintype.card_fin,u3v]
   have hJ:Fintype.card ι*(rankKerD m s*(D_Z'+1))=Fintype.card ι*rankKerD m s*(D_Z'+1):=by ring
   omega
- obtain⟨u,hu_ne,hLu⟩:=uAAg L hcard
- let G:ContactPoly (Polynomial F) := ∑ e:KerDIdx wY W s,cC (gPoly u e)*ucS e.1
- have hg_wtd:∀ e:KerDIdx wY W s,(gPoly u e).natDegree+dy*(2*e.1.2.2.1+e.1.2.1)<=D_Z':=by
+ obtain⟨u,hu_ne,hLu⟩:=cLo L wG
+ let G:ContactPoly (Polynomial F):= ∑ e:KerDIdx wY W s,cC (g u e)*ucS e.1
+ have wc:∀ e:KerDIdx wY W s,(g u e).natDegree+dy*(2*e.1.2.2.1+e.1.2.1)<=D_Z':=by
   intro e
-  have hle:=(hbr_le e).trans hD_ge
-  have hdeg:(gPoly u e).natDegree<=D_Z'-dy*(2*e.1.2.2.1+e.1.2.1):=by
-   dsimp[gPoly]
+  have xn:=(wb e).trans wi
+  have w1:(g u e).natDegree<=D_Z'-dy*(2*e.1.2.2.1+e.1.2.1):=by
+   dsimp[g]
    refine(natDegree_sum_le _ _).trans (Finset.sup_le fun t _ => ?_)
-   have ht:=t.isLt;dsimp[cap] at ht
+   have ht:=t.isLt;dsimp[wr] at ht
    exact(natDegree_C_mul_X_pow_le _ _).trans (by omega)
   omega
- have hf_wtd_ne:=uAAP hwYpos f_coord hf_wYZ
- have hlocal_van:∀ i:ι,
-   twOrdGE ((∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) -
-    (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-    (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1)) m:=by
+ have wa:=cLd n f ww
+ have H:∀ i:ι,
+   twOrdGE ((∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) -
+    (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+    (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1)) m:=by
   intro i
-  have hNF_zero:∀ idx:LocalBasisIdx m s,
-    (∑ e:KerDIdx wY W s,gPoly u e*ugP m s (C (x i)) (y i) e.1 idx) -
-    (∑ b:LocalBasisIdx (m-k i) (s-d),vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)=0:=by
-   intro idx
-   have hdeg1:(∑ e:KerDIdx wY W s,gPoly u e*ugP m s (C (x i)) (y i) e.1 idx).natDegree<=D_Z':=by
+  have wf:∀ o:IL m s,
+    (∑ e:KerDIdx wY W s,g u e*ugP m s (C (x i)) (y i) e.1 o) -
+    (∑ b:IL (m-k i) (s-d),l u i b*uhA (C (x i)) (y i) f b.1 o)=0:=by
+   intro o
+   have wI:(∑ e:KerDIdx wY W s,g u e*ugP m s (C (x i)) (y i) e.1 o).natDegree<=D_Z':=by
     refine(natDegree_sum_le _ _).trans (Finset.sup_le fun e _=>natDegree_mul_le.trans ?_)
-    have h1:=hg_wtd e
-    have h2:=uAVa hwY1 (x i) (y i) (hy i) e idx
+    have h1:=wc e
+    have h2:=egW R (x i) (y i) (hy i) e o
     omega
-   have hdeg2:(∑ b:LocalBasisIdx (m-k i) (s-d),
-     vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx).natDegree<=D_Z':=by
+   have wJ:(∑ b:IL (m-k i) (s-d),
+     l u i b*uhA (C (x i)) (y i) f b.1 o).natDegree<=D_Z':=by
     refine(natDegree_sum_le _ _).trans (Finset.sup_le fun b _=>natDegree_mul_le.trans ?_)
-    have hv:(vPoly u i b).natDegree<=D_Z'-D_ZF :=
+    have hv:(l u i b).natDegree<=D_Z'-D_ZF:=
      (natDegree_sum_le _ _).trans (Finset.sup_le fun t _ =>
       (natDegree_C_mul_X_pow_le _ _).trans (Nat.lt_succ_iff.mp t.isLt))
-    have hnf:=uAif hwY1 (x i) (y i) (hy i) f_coord hf_wtd_ne b.1 idx
+    have xv:=ft3 R (x i) (y i) (hy i) f wa b.1 o
     omega
-   have hdeg:=(natDegree_sub_le _ _).trans (max_le hdeg1 hdeg2)
+   have w1:=(natDegree_sub_le _ _).trans (max_le wI wJ)
    ext t;rw[coeff_zero]
    by_cases ht:t<D_Z'+1
-   ·exact congrFun hLu (i,idx,⟨t,ht⟩)
+   ·exact congrFun hLu (i,o,⟨t,ht⟩)
    ·exact coeff_eq_zero_of_natDegree_lt (by omega)
-  have h1:twOrdGE ((∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) -
-    ∑ idx:LocalBasisIdx m s,locC (∑ e:KerDIdx wY W s,gPoly u e*ugP m s (C (x i)) (y i) e.1 idx) *
-     udE idx.1) m:=by
-   have hrew:(∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) -
-     ∑ idx:LocalBasisIdx m s,locC (∑ e:KerDIdx wY W s,gPoly u e*ugP m s (C (x i)) (y i) e.1 idx) *
-      udE idx.1 =
-     ∑ e:KerDIdx wY W s,locC (gPoly u e) *
+  have h1:twOrdGE ((∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) -
+    ∑ o:IL m s,locC (∑ e:KerDIdx wY W s,g u e*ugP m s (C (x i)) (y i) e.1 o) *
+     SI o.1) m:=by
+   have wq:(∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) -
+     ∑ o:IL m s,locC (∑ e:KerDIdx wY W s,g u e*ugP m s (C (x i)) (y i) e.1 o) *
+      SI o.1 =
+     ∑ e:KerDIdx wY W s,locC (g u e) *
       (udF (C (x i)) (y i) e.1 -
-       ∑ idx:LocalBasisIdx m s,locC (ugP m s (C (x i)) (y i) e.1 idx)*udE idx.1):=by
+       ∑ o:IL m s,locC (ugP m s (C (x i)) (y i) e.1 o)*SI o.1):=by
     simp_rw[locC,map_sum,Finset.sum_mul]
     rw[Finset.sum_comm,<- Finset.sum_sub_distrib (G:=LocalPoly (Polynomial F))]
     apply Finset.sum_congr rfl;intro e _
-    have hms:∀ a b c:LocalPoly (Polynomial F),a*(b-c)=a*b-a*c:=fun a b c =>
+    have wK:∀ a b c:LocalPoly (Polynomial F),a*(b-c)=a*b-a*c:=fun a b c =>
      eq_sub_of_add_eq (G:=LocalPoly (Polynomial F)) (by rw[<- mul_add,sub_add_cancel (G:=LocalPoly (Polynomial F))])
-    rw[hms];congr 1
-    refine(Finset.sum_congr rfl fun idx _ => ?_).trans (Finset.mul_sum _ _ _).symm
+    rw[wK];congr 1
+    refine(Finset.sum_congr rfl fun o _ => ?_).trans (Finset.mul_sum _ _ _).symm
     simp only[map_mul,mul_assoc]
-   rw[hrew];apply upx;intro e _
-   have hmem:=(uew wY W s hwYpos e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
+   rw[wq];apply upx;intro e _
+   have O:=(uew wY W s n e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
    simpa using ulc (unY _)
-    (u1I m s (C (x i)) (y i) e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2 hmem.1 hmem.2.1)
-  have h2:twOrdGE ((∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-    (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1) -
-    ∑ idx:LocalBasisIdx m s,locC (∑ b:LocalBasisIdx (m-k i) (s-d),
-     vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1) m:=by
-   have hrew:(∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-     (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1) -
-     ∑ idx:LocalBasisIdx m s,locC (∑ b:LocalBasisIdx (m-k i) (s-d),
-      vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1 =
-     ∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b) *
-      ((∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1)*udE b.1 -
-       ∑ idx:LocalBasisIdx m s,locC (uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1):=by
-    have h2a:(∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-      (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1) =
-      ∑ b:LocalBasisIdx (m-k i) (s-d),
-       (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-       (locC (vPoly u i b)*udE b.1):=Finset.mul_sum _ _ _
-    have h2b:(∑ idx:LocalBasisIdx m s,locC (∑ b:LocalBasisIdx (m-k i) (s-d),
-       vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1) =
-      ∑ b:LocalBasisIdx (m-k i) (s-d), ∑ idx:LocalBasisIdx m s,
-       locC (vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1:=by
-     trans∑idx:LocalBasisIdx m s, ∑ b:LocalBasisIdx (m-k i) (s-d),
-       locC (vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1
-     ·apply Finset.sum_congr rfl;intro idx _;unfold locC;simp only[map_sum,Finset.sum_mul]
+    (u1I m s (C (x i)) (y i) e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2 O.1 O.2.1)
+  have h2:twOrdGE ((∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+    (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1) -
+    ∑ o:IL m s,locC (∑ b:IL (m-k i) (s-d),
+     l u i b*uhA (C (x i)) (y i) f b.1 o)*SI o.1) m:=by
+   have wq:(∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+     (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1) -
+     ∑ o:IL m s,locC (∑ b:IL (m-k i) (s-d),
+      l u i b*uhA (C (x i)) (y i) f b.1 o)*SI o.1 =
+     ∑ b:IL (m-k i) (s-d),locC (l u i b) *
+      ((∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1)*SI b.1 -
+       ∑ o:IL m s,locC (uhA (C (x i)) (y i) f b.1 o)*SI o.1):=by
+    have xh:(∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+      (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1) =
+      ∑ b:IL (m-k i) (s-d),
+       (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+       (locC (l u i b)*SI b.1):=Finset.mul_sum _ _ _
+    have xi:(∑ o:IL m s,locC (∑ b:IL (m-k i) (s-d),
+       l u i b*uhA (C (x i)) (y i) f b.1 o)*SI o.1) =
+      ∑ b:IL (m-k i) (s-d), ∑ o:IL m s,
+       locC (l u i b*uhA (C (x i)) (y i) f b.1 o)*SI o.1:=by
+     trans∑o:IL m s, ∑ b:IL (m-k i) (s-d),
+       locC (l u i b*uhA (C (x i)) (y i) f b.1 o)*SI o.1
+     ·apply Finset.sum_congr rfl;intro o _;unfold locC;simp only[map_sum,Finset.sum_mul]
      ·exact Finset.sum_comm
-    rw[h2a,h2b,<- Finset.sum_sub_distrib (G:=LocalPoly (Polynomial F))]
+    rw[xh,xi,<- Finset.sum_sub_distrib (G:=LocalPoly (Polynomial F))]
     apply Finset.sum_congr rfl;intro b _
-    have hms:∀ a b' c:LocalPoly (Polynomial F),a*(b'-c)=a*b'-a*c:=fun a b' c =>
+    have wK:∀ a b' c:LocalPoly (Polynomial F),a*(b'-c)=a*b'-a*c:=fun a b' c =>
      eq_sub_of_add_eq (G:=LocalPoly (Polynomial F)) (by rw[<- mul_add,sub_add_cancel (G:=LocalPoly (Polynomial F))])
-    rw[hms]
-    refine congrArg₂ (· - ·) (by rw[<- mul_assoc,mul_comm _ (locC (vPoly u i b)),mul_assoc]) ?_
-    refine(Finset.sum_congr rfl fun idx _ => ?_).trans (Finset.mul_sum _ _ _).symm
+    rw[wK]
+    refine congrArg₂ (· - ·) (by rw[<- mul_assoc,mul_comm _ (locC (l u i b)),mul_assoc]) ?_
+    refine(Finset.sum_congr rfl fun o _ => ?_).trans (Finset.mul_sum _ _ _).symm
     unfold locC;simp only[map_mul,mul_assoc]
-   rw[hrew];apply upx;intro b _
+   rw[wq];apply upx;intro b _
    have hb:=((ujg (m-k i) (s-d) b.1.1 b.1.2.1 b.1.2.2.1 b.1.2.2.2).mp b.2).1
    simpa using ulc (unY _)
-    (uACZ hwYpos hd (C (x i)) (y i) f_coord b.1 hb)
-  have hNF_eq:(∑ idx:LocalBasisIdx m s,locC (∑ e:KerDIdx wY W s,
-    gPoly u e*ugP m s (C (x i)) (y i) e.1 idx)*udE idx.1) =
-    ∑ idx:LocalBasisIdx m s,locC (∑ b:LocalBasisIdx (m-k i) (s-d),
-     vPoly u i b*uhA (C (x i)) (y i) f_coord b.1 idx)*udE idx.1:=by
-   apply Finset.sum_congr rfl;intro idx _;rw[sub_eq_zero.mp (hNF_zero idx)]
-  have hcomb:=uxQ h1 h2
-  rwa [hNF_eq,sub_sub_sub_cancel_right] at hcomb
- have hGne:G≠0:=by
-  intro hG0
-  have hg0:∀ e:KerDIdx wY W s,gPoly u e=0:=by
-   intro⟨⟨k',r,b,a⟩,he⟩
-   have hr:=((uew wY W s hwYpos k' r b a).mp he).1
+    (cMv n hd (C (x i)) (y i) f b.1 hb)
+  have wu:(∑ o:IL m s,locC (∑ e:KerDIdx wY W s,
+    g u e*ugP m s (C (x i)) (y i) e.1 o)*SI o.1) =
+    ∑ o:IL m s,locC (∑ b:IL (m-k i) (s-d),
+     l u i b*uhA (C (x i)) (y i) f b.1 o)*SI o.1:=by
+   apply Finset.sum_congr rfl;intro o _;rw[sub_eq_zero.mp (wf o)]
+  have wH:=uxQ h1 h2
+  rwa [wu,sub_sub_sub_cancel_right] at wH
+ have wy:G≠0:=by
+  intro wW
+  have w3:∀ e:KerDIdx wY W s,g u e=0:=by
+   intro⟨⟨I,r,b,a⟩,he⟩
+   have hr:=((uew wY W s n I r b a).mp he).1
    rcases(show r=0\/r=1 by omega) with rfl | rfl
-   ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff k').coeff (2*b)).coeff (2*a)) hG0
-    dsimp only[G] at h;rw[uha hwYpos,coeff_zero,coeff_zero,coeff_zero] at h
+   ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff I).coeff (2*b)).coeff (2*a)) wW
+    dsimp only[G] at h;rw[uha n,coeff_zero,coeff_zero,coeff_zero] at h
     simpa [he] using h
-   ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff k').coeff (2*b+1)).coeff (2*a)) hG0
-    dsimp only[G] at h;rw[uha hwYpos,coeff_zero,coeff_zero,coeff_zero] at h
+   ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff I).coeff (2*b+1)).coeff (2*a)) wW
+    dsimp only[G] at h;rw[uha n,coeff_zero,coeff_zero,coeff_zero] at h
     have h1:(2*b+1) % 2=1:=by omega
     have h2:(2*a) % 2=0:=by omega
     have h3:(2*b+1)/2=b:=by omega
     have h4:(2*a)/2=a:=by omega
     simpa [h1,h2,h3,h4,he] using h
-  have hv0:∀ i:ι,∀ b:LocalBasisIdx (m-k i) (s-d),vPoly u i b=0:=by
+  have xs:∀ i:ι,∀ b:IL (m-k i) (s-d),l u i b=0:=by
    intro i
-   by_cases hkm:k i < m
-   ·have hloc:=hlocal_van i
-    simp only[hg0,locC,map_zero,zero_mul,Finset.sum_const_zero,zero_sub] at hloc
-    have hneg:twOrdGE ((∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-      (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1)) m:=by
-     intro p q hpq;have:=hloc p q hpq
-     unfold twCoeff at this ⊢;rw[coeff_sub,coeff_sub,coeff_zero,coeff_zero] at this
+   by_cases w4:k i < m
+   ·have wz:=H i
+    simp only[w3,locC,map_zero,zero_mul,Finset.sum_const_zero,zero_sub] at wz
+    have w7:twOrdGE ((∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+      (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1)) m:=by
+     intro p q xr;have:=wz p q xr
+     unfold acO at this ⊢;rw[coeff_sub,coeff_sub,coeff_zero,coeff_zero] at this
      exact(sub_eq_zero.mp this).symm
-    have hVvan:twOrdGE (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1) (m-k i):=by
-     by_contra hnot
-     have hSpec:=(hk_exact i).2 hkm
-     have hfail:=uAGt hSpec.1 hSpec.2 hnot
-     rw[Nat.add_sub_cancel' (le_of_lt hkm)] at hfail
-     exact hfail hneg
-    exact u4l (m-k i) (s-d) (vPoly u i) hVvan
+    have wF:twOrdGE (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1) (m-k i):=by
+     by_contra w8
+     have wj:=(N i).2 w4
+     have wk:=djk wj.1 wj.2 w8
+     rw[Nat.add_sub_cancel' (le_of_lt w4)] at wk
+     exact wk w7
+    exact u4l (m-k i) (s-d) (l u i) wF
    ·intro b;exfalso
-    have hle:=(hk_exact i).1
+    have xn:=(N i).1
     have h0:m-k i=0:=by omega
-    have hlt:=((ujg (m-k i) (s-d) b.1.1 b.1.2.1 b.1.2.2.1 b.1.2.2.2).mp b.2).2.1
+    have xu:=((ujg (m-k i) (s-d) b.1.1 b.1.2.1 b.1.2.2.1 b.1.2.2.2).mp b.2).2.1
     omega
   apply hu_ne;funext x'
   rcases x' with ⟨e,t⟩ | ⟨⟨i,b⟩,t⟩
-  ·have hc:=hg0 e;dsimp only[gPoly] at hc
+  ·have hc:=w3 e;dsimp only[g] at hc
    have ht:=congrArg (fun p:Polynomial F=>p.coeff t.val) hc
    rw[udi,coeff_zero,Finset.sum_eq_single t] at ht
    ·simpa [coeff_C_mul,coeff_X_pow] using ht
-   ·intro t' _ hne;have:t'.val≠t.val:=fun h=>hne (Fin.ext h)
+   ·intro t' _ wL;have:t'.val≠t.val:=fun h=>wL (Fin.ext h)
     simp[coeff_C_mul,coeff_X_pow,this.symm]
    ·intro h;exact absurd (Finset.mem_univ _) h
-  ·have hc:=hv0 i b;dsimp only[vPoly] at hc
+  ·have hc:=xs i b;dsimp only[l] at hc
    have ht:=congrArg (fun p:Polynomial F=>p.coeff t.val) hc
    rw[udi,coeff_zero,Finset.sum_eq_single t] at ht
    ·simpa [coeff_C_mul,coeff_X_pow] using ht
-   ·intro t' _ hne;have:t'.val≠t.val:=fun h=>hne (Fin.ext h)
+   ·intro t' _ wL;have:t'.val≠t.val:=fun h=>wL (Fin.ext h)
     simp[coeff_C_mul,coeff_X_pow,this.symm]
    ·intro h;exact absurd (Finset.mem_univ _) h
- have hGmem:contactDeriv G=0/\G.natDegree<=s/\wdeg wY G<=W:=by
-  refine(upr hwY1 G).mpr ⟨gPoly u,rfl, ?_⟩
-  intro c' hc';funext ⟨⟨k',r,b,a⟩,he⟩
-  have hr:=((uew wY W s hwYpos k' r b a).mp he).1
+ have Q:contactDeriv G=0/\G.natDegree<=s/\wdeg wY G<=W:=by
+  refine(upr R G).mpr ⟨g u,rfl, ?_⟩
+  intro c' w0;funext ⟨⟨I,r,b,a⟩,he⟩
+  have hr:=((uew wY W s n I r b a).mp he).1
   rcases(show r=0\/r=1 by omega) with rfl | rfl
-  ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff k').coeff (2*b)).coeff (2*a)) hc'
-   dsimp only[G] at h;rw[uha hwYpos,uha hwYpos] at h
+  ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff I).coeff (2*b)).coeff (2*a)) w0
+   dsimp only[G] at h;rw[uha n,uha n] at h
    simpa [he] using h.symm
-  ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff k').coeff (2*b+1)).coeff (2*a)) hc'
-   dsimp only[G] at h;rw[uha hwYpos,uha hwYpos] at h
+  ·have h:=congrArg (fun P:ContactPoly (Polynomial F)=>((P.coeff I).coeff (2*b+1)).coeff (2*a)) w0
+   dsimp only[G] at h;rw[uha n,uha n] at h
    have h1:(2*b+1) % 2=1:=by omega
    have h2:(2*a) % 2=0:=by omega
    have h3:(2*b+1)/2=b:=by omega
    have h4:(2*a)/2=a:=by omega
    simpa [h1,h2,h3,h4,he] using h.symm
- have hwG:wYZ dy G<=D_Z':=u9H hwYpos (gPoly u) (fun e _=>hg_wtd e)
- refine⟨G,hGne,hGmem.1,hGmem.2.1,hGmem.2.2,hwG,unG hwG, ?_, ?_,⟨gPoly u,vPoly u,rfl,hlocal_van⟩⟩
+ have xa:wYZ dy G<=D_Z':=u9H n (g u) (fun e _=>wc e)
+ refine⟨G,wy,Q.1,Q.2.1,Q.2.2,xa,unG xa, ?_, ?_,⟨g u,l u,rfl,H⟩⟩
  ·
   rintro⟨Q',hQ'0⟩
-  have hQ':liftC G=liftC Fpoly*Q':=hQ'0
-  have hinj:=IsFractionRing.injective (Polynomial F) (RatFunc F)
-  have hGne_rat:liftC G≠0:=by
-   intro h0;apply hGne
-   refine Polynomial.ext fun k'=>Polynomial.ext fun j'=>Polynomial.ext fun i' => ?_
-   have h:=congrArg (fun P:ContactPoly (RatFunc F)=>((P.coeff k').coeff j').coeff i') h0
-   simp only[liftC,coe_mapRingHom,coeff_map,coeff_zero] at h
-   exact hinj (by simp only[coeff_zero,map_zero];exact h)
-  have hFne_rat:liftC Fpoly≠0:=by
-   intro h0;apply hFne
-   refine Polynomial.ext fun k'=>Polynomial.ext fun j'=>Polynomial.ext fun i' => ?_
-   have h:=congrArg (fun P:ContactPoly (RatFunc F)=>((P.coeff k').coeff j').coeff i') h0
-   simp only[liftC,coe_mapRingHom,coeff_map,coeff_zero] at h
-   exact hinj (by simp only[coeff_zero,map_zero];exact h)
-  have hQ'ne:Q'≠0:=by intro h0;rw[h0,mul_zero] at hQ';exact hGne_rat hQ'
-  have hGw_rat:wdeg wY (liftC G)<=W:=by
-   rw[ug4];intro k' j' i' hnz
-   simp only[liftC,coe_mapRingHom,coeff_map] at hnz
-   have hnz':((G.coeff k').coeff j').coeff i'≠0:=fun h0=>hnz (by rw[h0,map_zero])
-   exact(ug4 wY W G).mp hGmem.2.2 k' j' i' hnz'
-  have hFw_rat:W_F<=wdeg wY (liftC Fpoly):=by
-   rw[<- hFwdeg,ug4];intro k' j' i' hnz
-   have hnz':(((liftC Fpoly).coeff k').coeff j').coeff i'≠0:=by
-    simp only[liftC,coe_mapRingHom,coeff_map];intro h0;exact hnz (hinj (by rw[map_zero];exact h0))
-   exact(ug4 wY (wdeg wY (liftC Fpoly)) (liftC Fpoly)).mp le_rfl k' j' i' hnz'
-  have hmul:=wdeg_mul wY hFne_rat hQ'ne
-  rw[<- hQ'] at hmul
+  have wD:v G=v D*Q':=hQ'0
+  have wm:=IsFractionRing.injective (Polynomial F) (RatFunc F)
+  have we:v G≠0:=by
+   intro h0;apply wy
+   refine Polynomial.ext fun I=>Polynomial.ext fun M=>Polynomial.ext fun K => ?_
+   have h:=congrArg (fun P:ContactPoly (RatFunc F)=>((P.coeff I).coeff M).coeff K) h0
+   simp only[v,coe_mapRingHom,coeff_map,coeff_zero] at h
+   exact wm (by simp only[coeff_zero,map_zero];exact h)
+  have wd:v D≠0:=by
+   intro h0;apply wU
+   refine Polynomial.ext fun I=>Polynomial.ext fun M=>Polynomial.ext fun K => ?_
+   have h:=congrArg (fun P:ContactPoly (RatFunc F)=>((P.coeff I).coeff M).coeff K) h0
+   simp only[v,coe_mapRingHom,coeff_map,coeff_zero] at h
+   exact wm (by simp only[coeff_zero,map_zero];exact h)
+  have wE:Q'≠0:=by intro h0;rw[h0,mul_zero] at wD;exact we wD
+  have wX:wdeg wY (v G)<=W:=by
+   rw[ug4];intro I M K B
+   simp only[v,coe_mapRingHom,coeff_map] at B
+   have wp:((G.coeff I).coeff M).coeff K≠0:=fun h0=>B (by rw[h0,map_zero])
+   exact(ug4 wY W G).mp Q.2.2 I M K wp
+  have wV:W_F<=wdeg wY (v D):=by
+   rw[<- wt,ug4];intro I M K B
+   have wp:(((v D).coeff I).coeff M).coeff K≠0:=by
+    simp only[v,coe_mapRingHom,coeff_map];intro h0;exact B (wm (by rw[map_zero];exact h0))
+   exact(ug4 wY (wdeg wY (v D)) (v D)).mp le_rfl I M K wp
+  have w5:=wdeg_mul wY wd wE
+  rw[<- wD] at w5
   omega
  ·
-  intro A' hWlt z P hP Az hAz hagree hFvan
-  by_contra hGvan
+  intro A' wZ z P hP Az xj wv wB
+  by_contra wC
   let E:=evalContact (ubu G z) P
-  have hdvd_each:∀ i∈Az,((Polynomial.X:Polynomial F)-Polynomial.C (x i))^(2*m)∣E:=by
+  have U:∀ i∈Az,((Polynomial.X:Polynomial F)-Polynomial.C (x i))^(2*m)∣E:=by
    intro i hi
-   have hloc_z:=u9B (hlocal_van i) z
-   have hdvd:=uAHO (x i) ((y i).eval z) P (hagree i hi) hloc_z
-   have hEv:evalLocal (x i) ((y i).eval z) P
-     (evalZLocal ((∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) -
-      (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-      (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1)) z)=E:=by
-    have hsub:evalZLocal ((∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) -
-      (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-      (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1)) z =
-      evalZLocal (∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) z -
-      evalZLocal (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) z *
-      evalZLocal (∑ b:LocalBasisIdx (m-k i) (s-d),locC (vPoly u i b)*udE b.1) z:=by
+   have wx:=u9B (H i) z
+   have w2:=djw (x i) ((y i).eval z) P (wv i hi) wx
+   have xk:aEV (x i) ((y i).eval z) P
+     (akV ((∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) -
+      (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+      (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1)) z)=E:=by
+    have w9:akV ((∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) -
+      (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) *
+      (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1)) z =
+      akV (∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) z -
+      akV (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) z *
+      akV (∑ b:IL (m-k i) (s-d),locC (l u i b)*SI b.1) z:=by
      rw[<- usr]
      exact eq_sub_of_add_eq (G:=LocalPoly F)
-      (by rw[<- uAEr,sub_add_cancel (G:=LocalPoly (Polynomial F))])
-    rw[hsub,map_sub,map_mul]
-    have hEvG:evalLocal (x i) ((y i).eval z) P
-      (evalZLocal (∑ e:KerDIdx wY W s,locC (gPoly u e)*udF (C (x i)) (y i) e.1) z)=E:=by
+      (by rw[<- dh1,sub_add_cancel (G:=LocalPoly (Polynomial F))])
+    rw[w9,map_sub,map_mul]
+    have wT:aEV (x i) ((y i).eval z) P
+      (akV (∑ e:KerDIdx wY W s,locC (g u e)*udF (C (x i)) (y i) e.1) z)=E:=by
      dsimp only[E,G]
-     rw[show evalZLocal (∑ e:KerDIdx wY W s,_) z = ∑ e:KerDIdx wY W s,
-        evalZLocal (locC (gPoly u e)*udF (C (x i)) (y i) e.1) z
-        from by unfold evalZLocal;simp[Polynomial.map_sum],
+     rw[show akV (∑ e:KerDIdx wY W s,_) z = ∑ e:KerDIdx wY W s,
+        akV (locC (g u e)*udF (C (x i)) (y i) e.1) z
+        from by unfold akV;simp[Polynomial.map_sum],
        show ubu (∑ e:KerDIdx wY W s,_) z = ∑ e:KerDIdx wY W s,
-        ubu (cC (gPoly u e)*ucS e.1) z
+        ubu (cC (g u e)*ucS e.1) z
         from by unfold ubu;simp[Polynomial.map_sum],
        map_sum,u4J]
      apply Finset.sum_congr rfl;intro e _
      rw[usr,uwo,uya,map_mul,uwm,
       u4K,
-      show ubu (_*_) z=ubu (cC (gPoly u e)) z*ubu (ucS e.1) z
+      show ubu (_*_) z=ubu (cC (g u e)) z*ubu (ucS e.1) z
        from by unfold ubu;simp[Polynomial.map_mul],
       utc,utd,upN,u4I]
-    have hEvF:evalLocal (x i) ((y i).eval z) P
-      (evalZLocal (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) z)=0:=by
-     rw[show evalZLocal (∑ e1:KerDIdx wY W_F d,_) z = ∑ e1:KerDIdx wY W_F d,
-        evalZLocal (locC (f_coord e1)*udF (C (x i)) (y i) e1.1) z
-        from by unfold evalZLocal;simp[Polynomial.map_sum],map_sum]
-     trans evalContact (ubu Fpoly z) P
-     ·dsimp only[Fpoly]
-      rw[show ubu (∑ e1:KerDIdx wY W_F d,_) z = ∑ e1:KerDIdx wY W_F d,
-         ubu (cC (f_coord e1)*ucS e1.1) z
+    have wS:aEV (x i) ((y i).eval z) P
+      (akV (∑ w:KerDIdx wY W_F d,locC (f w)*udF (C (x i)) (y i) w.1) z)=0:=by
+     rw[show akV (∑ w:KerDIdx wY W_F d,_) z = ∑ w:KerDIdx wY W_F d,
+        akV (locC (f w)*udF (C (x i)) (y i) w.1) z
+        from by unfold akV;simp[Polynomial.map_sum],map_sum]
+     trans evalContact (ubu D z) P
+     ·dsimp only[D]
+      rw[show ubu (∑ w:KerDIdx wY W_F d,_) z = ∑ w:KerDIdx wY W_F d,
+         ubu (cC (f w)*ucS w.1) z
          from by unfold ubu;simp[Polynomial.map_sum],u4J]
-      apply Finset.sum_congr rfl;intro e1 _
+      apply Finset.sum_congr rfl;intro w _
       rw[usr,uwo,uya,map_mul,uwm,
        u4K,
-       show ubu (_*_) z=ubu (cC (f_coord e1)) z*ubu (ucS e1.1) z
+       show ubu (_*_) z=ubu (cC (f w)) z*ubu (ucS w.1) z
         from by unfold ubu;simp[Polynomial.map_mul],
        utc,utd,upN,u4I]
-     ·exact hFvan
-    rw[hEvG,hEvF,zero_mul,sub_zero]
-   rwa [hEv] at hdvd
-  have hdvd_prod:(∏ i∈Az,((Polynomial.X:Polynomial F)-Polynomial.C (x i))^(2*m))∣E:=by
+     ·exact wB
+    rw[wT,wS,zero_mul,sub_zero]
+   rwa [xk] at w2
+  have V:(∏ i∈Az,((Polynomial.X:Polynomial F)-Polynomial.C (x i))^(2*m))∣E:=by
    apply Finset.prod_dvd_of_coprime
-   ·intro i _ j _ hij
+   ·intro i _ j _ xl
     apply IsCoprime.pow
-    have hne_x:x i≠x j:=fun h=>hij (x.injective h)
+    have wM:x i≠x j:=fun h=>xl (x.injective h)
     refine⟨Polynomial.C (x j-x i)⁻¹,-Polynomial.C (x j-x i)⁻¹, ?_⟩
-    have hne':x j-x i≠0:=sub_ne_zero.mpr hne_x.symm
+    have w6:x j-x i≠0:=sub_ne_zero.mpr wM.symm
     calc
      Polynomial.C (x j-x i)⁻¹*((Polynomial.X:Polynomial F)-Polynomial.C (x i)) +
        -Polynomial.C (x j-x i)⁻¹*((Polynomial.X:Polynomial F)-Polynomial.C (x j))
       = Polynomial.C (x j-x i)⁻¹*Polynomial.C (x j-x i):=by rw[map_sub];ring
-     _=1:=by rw[<- map_mul,inv_mul_cancel₀ hne',map_one]
-   ·exact hdvd_each
-  have hdeg_prod:(∏ i∈Az,((Polynomial.X:Polynomial F)-Polynomial.C (x i))^(2*m)).natDegree=Az.card*(2*m):=by
+     _=1:=by rw[<- map_mul,inv_mul_cancel₀ w6,map_one]
+   ·exact U
+  have T:(∏ i∈Az,((Polynomial.X:Polynomial F)-Polynomial.C (x i))^(2*m)).natDegree=Az.card*(2*m):=by
    rw[natDegree_prod _ _ (fun i _=>pow_ne_zero _ (X_sub_C_ne_zero _))]
    simp[natDegree_pow,natDegree_X_sub_C]
-  have hle_deg:Az.card*(2*m)<=E.natDegree:=by
-   rw[<- hdeg_prod];exact natDegree_le_of_dvd hdvd_prod hGvan
-  have hE_deg:E.natDegree<=W:=by
-   apply uy6 wY W hwY1 _ P hP
-   rw[ug4];intro k' j' i' hnz
-   have hmem:ubu G z = ∑ e:KerDIdx wY W s,cC ((gPoly u e).eval z)*ucS e.1:=by
+  have wo:Az.card*(2*m)<=E.natDegree:=by
+   rw[<- T];exact natDegree_le_of_dvd V wC
+  have ws:E.natDegree<=W:=by
+   apply uy6 wY W R _ P hP
+   rw[ug4];intro I M K B
+   have O:ubu G z = ∑ e:KerDIdx wY W s,cC ((g u e).eval z)*ucS e.1:=by
     dsimp only[G];unfold ubu;simp only[Polynomial.map_sum,Polynomial.map_mul]
     apply Finset.sum_congr rfl;intro e _
-    change ubu (cC (gPoly u e)) z*ubu (ucS e.1) z=_
+    change ubu (cC (g u e)) z*ubu (ucS e.1) z=_
     rw[utc,utd]
-   rw[hmem,uha hwYpos] at hnz
-   by_cases h00:j' % 2=0/\i' % 2=0
-   ·simp only[h00,and_self, ↓reduceIte] at hnz
-    split_ifs at hnz with hm1
-    ·have hw:=((uew wY W s hwYpos _ _ _ _).mp hm1).2.2
-     have hj2:2*(j'/2)=j':=by omega
-     have hi2:2*(i'/2)=i':=by omega
-     nlinarith only[hw,hj2,hi2]
-    ·exact absurd rfl hnz
-   ·simp only[h00, ↓reduceIte] at hnz
-    by_cases h10:j' % 2=1/\i' % 2=0
-    ·simp only[h10,and_self, ↓reduceIte] at hnz
-     split_ifs at hnz with hm2
-     ·have hw:=((uew wY W s hwYpos _ _ _ _).mp hm2).2.2
-      have hj2:2*(j'/2)+1=j':=by omega
-      have hi2:2*(i'/2)=i':=by omega
-      nlinarith only[hw,hj2,hi2]
-     ·exact absurd rfl hnz
-    ·simp only[h10, ↓reduceIte] at hnz
-     by_cases h01:j' % 2=0/\i' % 2=1/\0<k'
-     ·simp only[h01,and_self, ↓reduceIte] at hnz
-      split_ifs at hnz with hm3
-      ·have hw:=((uew wY W s hwYpos _ _ _ _).mp hm3).2.2
-       have hj2:2*(j'/2)=j':=by omega
-       have hi2:2*(i'/2)+1=i':=by omega
-       have hk1:(k'-1)*(wY-1)+1*wY=k'*(wY-1)+1:=by zify [hwY1,h01.2.2];ring
-       nlinarith only[hw,hj2,hi2,hk1]
-      ·exact absurd rfl hnz
-     ·simp only[h01, ↓reduceIte] at hnz;exact absurd rfl hnz
-  nlinarith only[hWlt,hAz,hle_deg,hE_deg]
-theorem uAeB{F ι:Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
+   rw[O,uha n] at B
+   by_cases wQ:M % 2=0/\K % 2=0
+   ·simp only[wQ,and_self, ↓reduceIte] at B
+    split_ifs at B with xo
+    ·have hw:=((uew wY W s n _ _ _ _).mp xo).2.2
+     have wn:2*(M/2)=M:=by omega
+     have wl:2*(K/2)=K:=by omega
+     nlinarith only[hw,wn,wl]
+    ·exact absurd rfl B
+   ·simp only[wQ, ↓reduceIte] at B
+    by_cases wR:M % 2=1/\K % 2=0
+    ·simp only[wR,and_self, ↓reduceIte] at B
+     split_ifs at B with xp
+     ·have hw:=((uew wY W s n _ _ _ _).mp xp).2.2
+      have wn:2*(M/2)+1=M:=by omega
+      have wl:2*(K/2)=K:=by omega
+      nlinarith only[hw,wn,wl]
+     ·exact absurd rfl B
+    ·simp only[wR, ↓reduceIte] at B
+     by_cases wA:M % 2=0/\K % 2=1/\0<I
+     ·simp only[wA,and_self, ↓reduceIte] at B
+      split_ifs at B with xq
+      ·have hw:=((uew wY W s n _ _ _ _).mp xq).2.2
+       have wn:2*(M/2)=M:=by omega
+       have wl:2*(K/2)+1=K:=by omega
+       have xm:(I-1)*(wY-1)+1*wY=I*(wY-1)+1:=by zify [R,wA.2.2];ring
+       nlinarith only[hw,wn,wl,xm]
+      ·exact absurd rfl B
+     ·simp only[wA, ↓reduceIte] at B;exact absurd rfl B
+  nlinarith only[wZ,xj,wo,ws]
+lemma fqU{F ι:Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
   (x:ι ↪ F)(y:ι->Polynomial F){dy wY W_F d D_ZF m s W D_Z':ℕ}
-  (hwY:2<=wY)(hd:d<=s)(hDZ:D_ZF<=D_Z')
-  (hD_ge:dy*(W/wY)<=D_Z')
-  (hy:∀ i,(y i).natDegree<=dy)
-  (f_coord:KerDIdx wY W_F d->Polynomial F)
-  (hf_wYZ:wYZ dy (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1)<=D_ZF)
-  (hFne:(∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1)≠0)
-  (hFdeg:(∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1).natDegree=d)
-  (hFwdeg:wdeg wY (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1)=W_F)
+  (r:2<=wY)(u:d<=s)(o:D_ZF<=D_Z')
+  (j:dy*(W/wY)<=D_Z')
+  (v:∀ i,(y i).natDegree<=dy)
+  (a:KerDIdx wY W_F d->Polynomial F)
+  (h:wYZ dy (∑ e:KerDIdx wY W_F d,cC (a e)*ucS e.1)<=D_ZF)
+  (l:(∑ e:KerDIdx wY W_F d,cC (a e)*ucS e.1)≠0)
+  (n:(∑ e:KerDIdx wY W_F d,cC (a e)*ucS e.1).natDegree=d)
+  (g:wdeg wY (∑ e:KerDIdx wY W_F d,cC (a e)*ucS e.1)=W_F)
   (k:ι->ℕ)
-  (hk_exact:∀ i,
-   let Fi := ∑ e:KerDIdx wY W_F d,locC (f_coord e)*udF (C (x i)) (y i) e.1
-   k i<=m/\(k i < m->twOrdGE Fi (k i)/\∃ p q,p+q=k i/\twCoeff Fi p q≠0))
-  (hsurplus :
+  (c:∀ i,
+   let t:= ∑ e:KerDIdx wY W_F d,locC (a e)*udF (C (x i)) (y i) e.1
+   k i<=m/\(k i < m->twOrdGE t (k i)/\∃ p q,p+q=k i/\acO t p q≠0))
+  (f:
    Fintype.card ι*rankKerD m s*(D_Z'+1) +
     dy*(udw wY W s-udw wY (W-W_F) (s-d))*(W/wY) <
    (udw wY W s-udw wY (W-W_F) (s-d))*(D_Z'+1) +
-   (∑ i:ι,rankKerD (m-k i) (s-d))*(D_Z'-D_ZF+1)) :
+   (∑ i:ι,rankKerD (m-k i) (s-d))*(D_Z'-D_ZF+1)):
   ∃ G:ContactPoly (Polynomial F),
    G≠0/\contactDeriv G=0/\G.natDegree<=s/\wdeg wY G<=W /\
    wYZ dy G<=D_Z' /\
    (∀ k' j' i',(((G.coeff k').coeff j').coeff i').natDegree<=D_Z') /\
    (¬ ∃ Q':ContactPoly (RatFunc F),
     G.map (Polynomial.mapRingHom (Polynomial.mapRingHom (algebraMap (Polynomial F) (RatFunc F)))) =
-    (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1).map
+    (∑ e:KerDIdx wY W_F d,cC (a e)*ucS e.1).map
      (Polynomial.mapRingHom (Polynomial.mapRingHom (algebraMap (Polynomial F) (RatFunc F))))*Q') /\
    (∀ (A:ℕ),W<2*A*m -> ∀ (z:F)(P:Polynomial F),
     P.natDegree<=wY ->
     ∀ (Az:Finset ι),A<=Az.card ->
     (∀ i∈Az,P.eval (x i)=(y i).eval z) ->
-    evalContact (ubu (∑ e:KerDIdx wY W_F d,cC (f_coord e)*ucS e.1) z) P=0 ->
+    evalContact (ubu (∑ e:KerDIdx wY W_F d,cC (a e)*ucS e.1) z) P=0 ->
     evalContact (ubu G z) P=0) /\
    (∃ (g_coord:KerDIdx wY W s->Polynomial F)
-     (v_coord:∀ i:ι,LocalBasisIdx (m-k i) (s-d)->Polynomial F),
+     (v_coord:∀ i:ι,IL (m-k i) (s-d)->Polynomial F),
     G = ∑ e:KerDIdx wY W s,cC (g_coord e)*ucS e.1 /\
     ∀ i:ι,twOrdGE
      ((∑ e:KerDIdx wY W s,locC (g_coord e)*udF (C (x i)) (y i) e.1) -
-      (∑ e1:KerDIdx wY W_F d,locC (f_coord e1)*udF (C (x i)) (y i) e1.1) *
-      (∑ b:LocalBasisIdx (m-k i) (s-d),locC (v_coord i b)*udE b.1)) m):=by
- by_cases hW:W_F<=W
- ·exact uAug x y (by omega) hd hW hDZ hD_ge hy f_coord hf_wYZ
-   hFne hFdeg hFwdeg k hk_exact hsurplus
- ·exact uAeC x y hwY hd (by omega) hDZ hD_ge hy f_coord hf_wYZ
-   hFne hFwdeg k hk_exact hsurplus
+      (∑ e1:KerDIdx wY W_F d,locC (a e1)*udF (C (x i)) (y i) e1.1) *
+      (∑ b:IL (m-k i) (s-d),locC (v_coord i b)*SI b.1)) m):=by
+ by_cases w:W_F<=W
+ ·exact hJR x y (by omega) u w o j v a h
+   l n g k c f
+ ·exact fqV x y r u (by omega) o j v a h
+   l g k c f
 end u9M
 end ProximityPrize.SubmissionBinaryLower
 end
@@ -545,361 +545,361 @@ set_option maxRecDepth 65536
 namespace ProximityPrize.SubmissionBinaryLower
 namespace ukB
 open Polynomial ubl ubi ubw umb
-open ucn ukp
+open NQ ukp
 open utP ucq u9M ukA
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-private lemma uAaY{R:Type*} [CommRing R](h2:(2:R)=0)(x0 y0 xv yv rv:R) :
-  y0+x0*rv+(yv+y0+(xv+x0)*rv)=yv+xv*rv:=by
- linear_combination (y0+x0*rv)*h2
-private lemma uAaW{R:Type*} [CommRing R](h2:(2:R)=0)(x0 xv:R) :
-  x0^2+(xv^2+x0^2)=xv^2:=by
+private lemma fnG{R:Type*} [CommRing R](h2:(2:R)=0)(x0 y0 b c a:R):
+  y0+x0*a+(c+y0+(b+x0)*a)=c+b*a:=by
+ linear_combination (y0+x0*a)*h2
+private lemma fnE{R:Type*} [CommRing R](h2:(2:R)=0)(x0 a:R):
+  x0^2+(a^2+x0^2)=a^2:=by
  linear_combination x0^2*h2
-private lemma uAaX{R:Type*} [CommRing R](h2:(2:R)=0)(x0 y0 xv yv rv:R) :
-  y0^2+((yv+y0+(xv+x0)*rv)^2+(xv^2+x0^2)*rv^2)=yv^2:=by
- linear_combination (y0^2+yv*y0+(yv+y0)*(xv+x0)*rv+(xv^2+xv*x0+x0^2)*rv^2)*h2
-noncomputable def uoz {A:Type*} [CommRing A](x0 y0:A) :
-  LocalPoly A →+* ContactPoly A :=
+private lemma fnF{R:Type*} [CommRing R](h2:(2:R)=0)(x0 y0 a c b:R):
+  y0^2+((c+y0+(a+x0)*b)^2+(a^2+x0^2)*b^2)=c^2:=by
+ linear_combination (y0^2+c*y0+(c+y0)*(a+x0)*b+(a^2+a*x0+x0^2)*b^2)*h2
+noncomputable def uoz {A:Type*} [CommRing A](x0 y0:A):
+  LocalPoly A →+* ContactPoly A:=
  Polynomial.eval₂RingHom
   (Polynomial.eval₂RingHom
    (Polynomial.eval₂RingHom (Polynomial.C.comp (Polynomial.C.comp Polynomial.C)) cR)
    (cY+cC y0+(cX+cC x0)*cR))
   (cX^2+cC (x0^2))
-lemma uAFv{A:Type*} [CommRing A](x0 y0 c:A) :
+lemma diL{A:Type*} [CommRing A](x0 y0 c:A):
   uoz x0 y0 (locC c)=cC c:=by
  simp[uoz,locC,cC]
-lemma uAhY{A:Type*} [CommRing A] [CharP A 2](x0 y0:A)
-  (e:ℕ×ℕ×ℕ×ℕ) :
+lemma ftl{A:Type*} [CommRing A] [CharP A 2](x0 y0:A)
+  (e:ℕ×ℕ×ℕ×ℕ):
   uoz x0 y0 (udF x0 y0 e)=ucS e:=by
- have h2C:(2:ContactPoly A)=0:=by
-  have h2A:(2:A)=0:=CharTwo.two_eq_zero
-  have h1:(2:ContactPoly A)=cC (2:A):=by
+ have a:(2:ContactPoly A)=0:=by
+  have b:(2:A)=0:=CharTwo.two_eq_zero
+  have g:(2:ContactPoly A)=cC (2:A):=by
    unfold cC;simp[show (2:A)=1+1 by norm_num,show (2:ContactPoly A)=1+1 by norm_num]
-  rw[h1,h2A];simp[cC]
- have hR:uoz x0 y0 locR=cR:=by simp[uoz,locR]
- have hW:uoz x0 y0 locW=cY+cC y0+(cX+cC x0)*cR:=by simp[uoz,locW]
- have hT:uoz x0 y0 locT=cX^2+cC (x0^2):=by simp[uoz,locT]
- have hU:uoz x0 y0 localU =
+  rw[g,b];simp[cC]
+ have c:uoz x0 y0 adW=cR:=by simp[uoz,adW]
+ have f:uoz x0 y0 aee=cY+cC y0+(cX+cC x0)*cR:=by simp[uoz,aee]
+ have d:uoz x0 y0 ags=cX^2+cC (x0^2):=by simp[uoz,ags]
+ have h:uoz x0 y0 localU =
    (cY+cC y0+(cX+cC x0)*cR)^2+(cX^2+cC (x0^2))*cR^2:=by
-  unfold localU;rw[map_add,map_pow,map_mul,map_pow,hW,hT,hR]
+  unfold localU;rw[map_add,map_pow,map_mul,map_pow,f,d,c]
  unfold udF ucS
- simp only[map_mul,map_pow,map_add,uAFv,hR,hW,hT,hU]
- have hw:cC y0+cC x0*cR+(cY+cC y0+(cX+cC x0)*cR)=cY+cX*cR :=
-  uAaY h2C (cC x0) (cC y0) cX cY cR
- have ht:cC (x0^2)+(cX^2+cC (x0^2))=cX^2:=by
+ simp only[map_mul,map_pow,map_add,diL,c,f,d,h]
+ have l:cC y0+cC x0*cR+(cY+cC y0+(cX+cC x0)*cR)=cY+cX*cR:=
+  fnG a (cC x0) (cC y0) cX cY cR
+ have j:cC (x0^2)+(cX^2+cC (x0^2))=cX^2:=by
   have:cC (x0^2)=cC x0^2:=by unfold cC;simp[map_pow]
-  rw[this];exact uAaW h2C (cC x0) cX
- have hu:cC (y0^2)+((cY+cC y0+(cX+cC x0)*cR)^2+(cX^2+cC (x0^2))*cR^2)=cY^2:=by
-  have hx:cC (x0^2)=cC x0^2:=by unfold cC;simp[map_pow]
-  have hy:cC (y0^2)=cC y0^2:=by unfold cC;simp[map_pow]
-  rw[hx,hy];exact uAaX h2C (cC x0) (cC y0) cX cY cR
- rw[hw,ht,hu]
-theorem u4m{A:Type*} [CommRing A] [CharP A 2]{wY W d:ℕ}
-  (x0 y0:A)(f_coord:KerDIdx wY W d->A)
-  (hFne:(∑ e:KerDIdx wY W d,cC (f_coord e)*ucS e.1)≠0) :
-  (∑ e:KerDIdx wY W d,locC (f_coord e)*udF x0 y0 e.1)≠0:=by
- intro h0
- apply hFne
- have h1:=congrArg (uoz x0 y0) h0
- rw[map_sum,map_zero] at h1
- convert h1 using 1
+  rw[this];exact fnE a (cC x0) cX
+ have k:cC (y0^2)+((cY+cC y0+(cX+cC x0)*cR)^2+(cX^2+cC (x0^2))*cR^2)=cY^2:=by
+  have m:cC (x0^2)=cC x0^2:=by unfold cC;simp[map_pow]
+  have n:cC (y0^2)=cC y0^2:=by unfold cC;simp[map_pow]
+  rw[m,n];exact fnF a (cC x0) (cC y0) cX cY cR
+ rw[l,j,k]
+lemma u4m{A:Type*} [CommRing A] [CharP A 2]{wY W d:ℕ}
+  (x0 y0:A)(a:KerDIdx wY W d->A)
+  (b:(∑ e:KerDIdx wY W d,cC (a e)*ucS e.1)≠0):
+  (∑ e:KerDIdx wY W d,locC (a e)*udF x0 y0 e.1)≠0:=by
+ intro f
+ apply b
+ have c:=congrArg (uoz x0 y0) f
+ rw[map_sum,map_zero] at c
+ convert c using 1
  apply Finset.sum_congr rfl;intro e _
- rw[map_mul,uAFv,uAhY]
+ rw[map_mul,diL,ftl]
 noncomputable def exactTwOrd {A:Type*} [CommRing A](L:LocalPoly A):ℕ:=by
  classical
- exact if h:∃ n,∃ p q,p+q=n/\twCoeff L p q≠0 then Nat.find h else 0
-lemma uAEw{A:Type*} [CommRing A]{L:LocalPoly A}(hL:L≠0) :
-  ∃ n,∃ p q,p+q=n/\twCoeff L p q≠0:=by
- have hp:∃ p,L.coeff p≠0:=by
-  by_contra hall;push Not at hall;apply hL;rw[Polynomial.ext_iff];intro p;exact hall p
- obtain⟨p,hp⟩:=hp
- have hq:∃ q,(L.coeff p).coeff q≠0:=by
-  by_contra hall;push Not at hall;apply hp;rw[Polynomial.ext_iff];intro q;exact hall q
- obtain⟨q,hq⟩:=hq
- exact⟨p+q,p,q,rfl,hq⟩
-theorem u5r{A:Type*} [CommRing A]{L:LocalPoly A}(hL:L≠0) :
+ exact if h:∃ n,∃ p q,p+q=n/\acO L p q≠0 then Nat.find h else 0
+lemma dh5{A:Type*} [CommRing A]{L:LocalPoly A}(d:L≠0):
+  ∃ n,∃ p q,p+q=n/\acO L p q≠0:=by
+ have b:∃ p,L.coeff p≠0:=by
+  by_contra a;push Not at a;apply d;rw[Polynomial.ext_iff];intro p;exact a p
+ obtain⟨p,b⟩:=b
+ have c:∃ q,(L.coeff p).coeff q≠0:=by
+  by_contra a;push Not at a;apply b;rw[Polynomial.ext_iff];intro q;exact a q
+ obtain⟨q,c⟩:=c
+ exact⟨p+q,p,q,rfl,c⟩
+lemma u5r{A:Type*} [CommRing A]{L:LocalPoly A}(d:L≠0):
   twOrdGE L (exactTwOrd L):=by
  classical
- have hex:=uAEw hL
- unfold exactTwOrd;rw[dif_pos hex]
- intro p q hpq
- by_contra hnz
- exact Nat.find_min hex hpq ⟨p,q,rfl,hnz⟩
-theorem uyc{A:Type*} [CommRing A]{L:LocalPoly A}(hL:L≠0) :
-  ∃ p q,p+q=exactTwOrd L/\twCoeff L p q≠0:=by
+ have a:=dh5 d
+ unfold exactTwOrd;rw[dif_pos a]
+ intro p q c
+ by_contra b
+ exact Nat.find_min a c ⟨p,q,rfl,b⟩
+lemma uyc{A:Type*} [CommRing A]{L:LocalPoly A}(b:L≠0):
+  ∃ p q,p+q=exactTwOrd L/\acO L p q≠0:=by
  classical
- have hex:=uAEw hL
- unfold exactTwOrd;rw[dif_pos hex]
- exact Nat.find_spec hex
+ have a:=dh5 b
+ unfold exactTwOrd;rw[dif_pos a]
+ exact Nat.find_spec a
 lemma u1H{F:Type*} [Field F]{wY W d k:ℕ}
-  (x0:F)(y0:Polynomial F)(f_coord:KerDIdx wY W d->Polynomial F)(z:F)
-  (h:twOrdGE (∑ e:KerDIdx wY W d,locC (f_coord e)*udF (C x0) y0 e.1) k) :
-  twOrdGE (∑ e:KerDIdx wY W d,locC ((f_coord e).eval z)*udF x0 (y0.eval z) e.1) k:=by
- have hev:=u9B h z
- have hsum:evalZLocal (∑ e:KerDIdx wY W d,locC (f_coord e)*udF (C x0) y0 e.1) z =
-   ∑ e:KerDIdx wY W d,locC ((f_coord e).eval z)*udF x0 (y0.eval z) e.1:=by
-  unfold evalZLocal;simp only[Polynomial.map_sum]
+  (x0:F)(y0:Polynomial F)(a:KerDIdx wY W d->Polynomial F)(z:F)
+  (h:twOrdGE (∑ e:KerDIdx wY W d,locC (a e)*udF (C x0) y0 e.1) k):
+  twOrdGE (∑ e:KerDIdx wY W d,locC ((a e).eval z)*udF x0 (y0.eval z) e.1) k:=by
+ have c:=u9B h z
+ have b:akV (∑ e:KerDIdx wY W d,locC (a e)*udF (C x0) y0 e.1) z =
+   ∑ e:KerDIdx wY W d,locC ((a e).eval z)*udF x0 (y0.eval z) e.1:=by
+  unfold akV;simp only[Polynomial.map_sum]
   apply Finset.sum_congr rfl;intro e _
-  change evalZLocal (locC (f_coord e)*udF (C x0) y0 e.1) z=_
+  change akV (locC (a e)*udF (C x0) y0 e.1) z=_
   rw[usr,uwo,uya]
- rwa [hsum] at hev
+ rwa [b] at c
 lemma usp{F:Type*} [Field F]{wY W d:ℕ}
-  (f_coord:KerDIdx wY W d->Polynomial F)(z:F) :
-  ubu (∑ e:KerDIdx wY W d,cC (f_coord e)*ucS e.1) z =
-   ∑ e:KerDIdx wY W d,cC ((f_coord e).eval z)*ucS e.1:=by
+  (a:KerDIdx wY W d->Polynomial F)(z:F):
+  ubu (∑ e:KerDIdx wY W d,cC (a e)*ucS e.1) z =
+   ∑ e:KerDIdx wY W d,cC ((a e).eval z)*ucS e.1:=by
  unfold ubu;simp only[Polynomial.map_sum]
  apply Finset.sum_congr rfl;intro e _
- change ubu (cC (f_coord e)*ucS e.1) z=_
- rw[show ubu (cC (f_coord e)*ucS e.1) z =
-   ubu (cC (f_coord e)) z*ubu (ucS e.1) z
+ change ubu (cC (a e)*ucS e.1) z=_
+ rw[show ubu (cC (a e)*ucS e.1) z =
+   ubu (cC (a e)) z*ubu (ucS e.1) z
    from by unfold ubu;simp[Polynomial.map_mul],
   utc,utd]
 lemma u3Q{F:Type*} [Field F]{wY W:ℕ}{Fpoly:ContactPoly F}
-  (hW:wdeg wY Fpoly<=W)(k:ℕ)(hne:Fpoly.coeff k≠0) :
+  (e:wdeg wY Fpoly<=W)(k:ℕ)(c:Fpoly.coeff k≠0):
   wdegBi wY (Fpoly.coeff k)+k*(wY-1)<=W:=by
- have hsupp:(Fpoly.coeff k).support.Nonempty:=Polynomial.support_nonempty.mpr hne
- have hle:wdegBi wY (Fpoly.coeff k)<=W-k*(wY-1):=by
-  rw[uoe];intro j i hnz
-  have:=(ug4 wY W Fpoly).mp hW k j i hnz;omega
- have hkw:k*(wY-1)<=W:=by
-  obtain⟨j,hj⟩:=hsupp
-  have hne_j:(Fpoly.coeff k).coeff j≠0:=Polynomial.mem_support_iff.mp hj
-  have:=(ug4 wY W Fpoly).mp hW k j _ (Polynomial.leadingCoeff_ne_zero.mpr hne_j)
+ have b:(Fpoly.coeff k).support.Nonempty:=Polynomial.support_nonempty.mpr c
+ have g:wdegBi wY (Fpoly.coeff k)<=W-k*(wY-1):=by
+  rw[uoe];intro j i d
+  have:=(ug4 wY W Fpoly).mp e k j i d;omega
+ have f:k*(wY-1)<=W:=by
+  obtain⟨j,hj⟩:=b
+  have a:(Fpoly.coeff k).coeff j≠0:=Polynomial.mem_support_iff.mp hj
+  have:=(ug4 wY W Fpoly).mp e k j _ (Polynomial.leadingCoeff_ne_zero.mpr a)
   omega
  omega
 lemma uACg{F:Type*} [Field F]{wY W:ℕ}{Fpoly:ContactPoly F}
-  (hW:wdeg wY Fpoly<=W)(k:ℕ) :
+  (b:wdeg wY Fpoly<=W)(k:ℕ):
   wdegBi wY (Fpoly.coeff k)<=W-k*(wY-1):=by
- rw[uoe];intro j i hnz
- have:=(ug4 wY W Fpoly).mp hW k j i hnz;omega
-lemma uvk(f g:BiPoly (Polynomial Fld))(df dg H:ℕ)
-  (hf:∀ j i,((f.coeff j).coeff i).natDegree<=H)
-  (hg:∀ j i,((g.coeff j).coeff i).natDegree<=H) :
-  ∀ a,((Polynomial.resultant f g df dg).coeff a).natDegree<=(df+dg)*H:=by
- have hdeg_le:∀ (p q:Polynomial (Polynomial Fld))(d1 d2:ℕ),
-   (∀ i,(p.coeff i).natDegree<=d1)->(∀ i,(q.coeff i).natDegree<=d2) ->
-   ∀ i,((p*q).coeff i).natDegree<=d1+d2:=by
-  intro p q d1 d2 hp hq i
+ rw[uoe];intro j i a
+ have:=(ug4 wY W Fpoly).mp b k j i a;omega
+lemma uvk(f g:BiPoly (Polynomial Fld))(e dg H:ℕ)
+  (v:∀ j i,((f.coeff j).coeff i).natDegree<=H)
+  (w:∀ j i,((g.coeff j).coeff i).natDegree<=H):
+  ∀ a,((Polynomial.resultant f g e dg).coeff a).natDegree<=(e+dg)*H:=by
+ have c:∀ (p q:Polynomial (Polynomial Fld))(l m:ℕ),
+   (∀ i,(p.coeff i).natDegree<=l)->(∀ i,(q.coeff i).natDegree<=m) ->
+   ∀ i,((p*q).coeff i).natDegree<=l+m:=by
+  intro p q l m y z i
   rw[Polynomial.coeff_mul]
-  refine(Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun ab _ => ?_)
-  exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add (hp ab.1) (hq ab.2))
- have hprod_le:∀ (s:Finset (Fin (df+dg)))(u:Fin (df+dg)->Polynomial (Polynomial Fld)),
+  refine(Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun o _ => ?_)
+  exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add (y o.1) (z o.2))
+ have b:∀ (s:Finset (Fin (e+dg)))(u:Fin (e+dg)->Polynomial (Polynomial Fld)),
    (∀ x∈s,∀ i,((u x).coeff i).natDegree<=H) ->
    ∀ i,((∏ x∈s,u x).coeff i).natDegree<=s.card*H:=by
-  intro s u hu
+  intro s u t
   classical
   induction s using Finset.induction_on with
   | empty=>intro i;simp[Polynomial.coeff_one];split_ifs<;>simp
   | insert a s ha ih =>
     intro i
     rw[Finset.prod_insert ha,Finset.card_insert_of_notMem ha,Nat.succ_mul,add_comm (s.card*H) H]
-    exact hdeg_le _ _ H (s.card*H) (hu a (Finset.mem_insert_self _ _))
-     (ih fun x hx=>hu x (Finset.mem_insert_of_mem hx)) i
+    exact c _ _ H (s.card*H) (t a (Finset.mem_insert_self _ _))
+     (ih fun x A=>t x (Finset.mem_insert_of_mem A)) i
  intro a
  rw[Polynomial.resultant,Matrix.det_apply,udi]
  refine(Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun σ _ => ?_)
  dsimp only[Function.comp_apply]
  rw[Units.smul_def,zsmul_eq_mul]
- have hsign:∀ p:Polynomial (Polynomial Fld),
+ have d:∀ p:Polynomial (Polynomial Fld),
    ((((Equiv.Perm.sign σ:ℤ):Polynomial (Polynomial Fld))*p).coeff a).natDegree<=(p.coeff a).natDegree:=by
   intro p
-  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h1 | h1
-  ·rw[h1];simp
-  ·have hval:(Equiv.Perm.sign σ:ℤ)=-1:=by rw[h1];rfl
-   have hmul:((-1:ℤ):Polynomial (Polynomial Fld))*p=-p:=by
+  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with n | n
+  ·rw[n];simp
+  ·have k:(Equiv.Perm.sign σ:ℤ)=-1:=by rw[n];rfl
+   have h:((-1:ℤ):Polynomial (Polynomial Fld))*p=-p:=by
     rw[Int.cast_neg,Int.cast_one];ring
-   rw[hval,hmul,Polynomial.coeff_neg,Polynomial.natDegree_neg]
- refine(hsign _).trans ?_
- refine(hprod_le Finset.univ (fun j=>Polynomial.sylvester f g df dg (σ j) j) ?_ a).trans (by simp)
+   rw[k,h,Polynomial.coeff_neg,Polynomial.natDegree_neg]
+ refine(d _).trans ?_
+ refine(b Finset.univ (fun j=>Polynomial.sylvester f g e dg (σ j) j) ?_ a).trans (by simp)
  intro j _ i
  simp only[Polynomial.sylvester,Matrix.of_apply]
  refine Fin.addCases (fun r => ?_) (fun r => ?_) j
  ·simp only[Fin.addCases_left];split_ifs
-  ·exact hg _ i
+  ·exact w _ i
   ·simp
  ·simp only[Fin.addCases_right];split_ifs
-  ·exact hf _ i
+  ·exact v _ i
   ·simp
-private lemma uAeA{K:Type*} [Field K]
-  (pK:Polynomial (RatFunc K))(hpK:pK≠0) :
-  ∃ p:BiPoly K,p.IsPrimitive/\p≠0/\p.natDegree=pK.natDegree /\
-   Associated (p.map (algebraMap (Polynomial K) (RatFunc K))) pK:=by
+private lemma fqT{K:Type*} [Field K]
+  (b:Polynomial (RatFunc K))(I:b≠0):
+  ∃ p:BiPoly K,p.IsPrimitive/\p≠0/\p.natDegree=b.natDegree /\
+   Associated (p.map (algebraMap (Polynomial K) (RatFunc K))) b:=by
  classical
  let ι:Polynomial K →+* RatFunc K:=algebraMap (Polynomial K) (RatFunc K)
- have hι:Function.Injective ι:=IsFractionRing.injective (Polynomial K) (RatFunc K)
- have hclear:∀ j:ℕ,∃ (n d:Polynomial K),d≠0/\pK.coeff j*ι d=ι n:=by
+ have k:Function.Injective ι:=IsFractionRing.injective (Polynomial K) (RatFunc K)
+ have v:∀ j:ℕ,∃ (n d:Polynomial K),d≠0/\b.coeff j*ι d=ι n:=by
   intro j
-  obtain⟨⟨n,d⟩,hd⟩:=IsLocalization.surj (nonZeroDivisors (Polynomial K)) (pK.coeff j)
+  obtain⟨⟨n,d⟩,hd⟩:=IsLocalization.surj (nonZeroDivisors (Polynomial K)) (b.coeff j)
   exact⟨n,d,nonZeroDivisors.ne_zero d.2,hd⟩
- choose num den hden_ne hden_eq using hclear
- let D:Polynomial K := ∏ j∈Finset.range (pK.natDegree+1),den j
- have hD_ne:D≠0:=Finset.prod_ne_zero_iff.mpr fun j _=>hden_ne j
- let q:BiPoly K := ∑ j∈Finset.range (pK.natDegree+1),
-  Polynomial.monomial j (num j * ∏ l∈(Finset.range (pK.natDegree+1)).erase j,den l)
- have hq_map:q.map ι=C (ι D)*pK:=by
+ choose num den hden_ne hden_eq using v
+ let D:Polynomial K:= ∏ j∈Finset.range (b.natDegree+1),den j
+ have f:D≠0:=Finset.prod_ne_zero_iff.mpr fun j _=>hden_ne j
+ let q:BiPoly K:= ∑ j∈Finset.range (b.natDegree+1),
+  Polynomial.monomial j (num j * ∏ l∈(Finset.range (b.natDegree+1)).erase j,den l)
+ have a:q.map ι=C (ι D)*b:=by
   ext j
   rw[Polynomial.coeff_map,Polynomial.coeff_C_mul]
-  by_cases hj:j<pK.natDegree+1
-  ·have hj_mem:j∈Finset.range (pK.natDegree+1):=Finset.mem_range.mpr hj
+  by_cases L:j<b.natDegree+1
+  ·have m:j∈Finset.range (b.natDegree+1):=Finset.mem_range.mpr L
    dsimp only[q]
    rw[udi,Finset.sum_eq_single j]
    ·rw[Polynomial.coeff_monomial_same,map_mul,map_prod]
-    have hD_split:D=den j * ∏ l∈(Finset.range (pK.natDegree+1)).erase j,den l :=
-     (Finset.mul_prod_erase _ _ hj_mem).symm
-    rw[hD_split,map_mul,map_prod,<- hden_eq j];ring
-   ·intro l _ hne;simp[Polynomial.coeff_monomial,hne]
-   ·intro hnot;exact absurd hj_mem hnot
-  ·rw[Polynomial.coeff_eq_zero_of_natDegree_lt (by omega:pK.natDegree<j),mul_zero]
+    have r:D=den j * ∏ l∈(Finset.range (b.natDegree+1)).erase j,den l:=
+     (Finset.mul_prod_erase _ _ m).symm
+    rw[r,map_mul,map_prod,<- hden_eq j];ring
+   ·intro l _ H;simp[Polynomial.coeff_monomial,H]
+   ·intro E;exact absurd m E
+  ·rw[Polynomial.coeff_eq_zero_of_natDegree_lt (by omega:b.natDegree<j),mul_zero]
    dsimp only[q];rw[udi]
-   have h0:(∑ x∈Finset.range (pK.natDegree+1),
-     (Polynomial.monomial x (num x * ∏ l∈(Finset.range (pK.natDegree+1)).erase x,den l)).coeff j)=0:=by
-    apply Finset.sum_eq_zero;intro x hx
-    have:=Finset.mem_range.mp hx
+   have G:(∑ x∈Finset.range (b.natDegree+1),
+     (Polynomial.monomial x (num x * ∏ l∈(Finset.range (b.natDegree+1)).erase x,den l)).coeff j)=0:=by
+    apply Finset.sum_eq_zero;intro x N
+    have:=Finset.mem_range.mp N
     simp[Polynomial.coeff_monomial,show x≠j by omega]
-   rw[h0,map_zero]
- have hq_ne:q≠0:=by
-  intro h0;rw[h0,Polynomial.map_zero] at hq_map
-  have hDι:ι D≠0:=fun h=>hD_ne (hι (by rwa [map_zero]))
-  exact(mul_ne_zero (Polynomial.C_ne_zero.mpr hDι) hpK) hq_map.symm
+   rw[G,map_zero]
+ have z:q≠0:=by
+  intro G;rw[G,Polynomial.map_zero] at a
+  have c:ι D≠0:=fun h=>f (k (by rwa [map_zero]))
+  exact(mul_ne_zero (Polynomial.C_ne_zero.mpr c) I) a.symm
  let p:BiPoly K:=q.primPart
- have hp_prim:p.IsPrimitive:=q.isPrimitive_primPart
- have hp_ne:p≠0:=q.primPart_ne_zero
- have hc_ne:q.content≠0:=Polynomial.content_eq_zero_iff.not.mpr hq_ne
- have hq_eq:q=C q.content*p:=q.eq_C_content_mul_primPart
- have hp_map:p.map ι=C (ι D*(ι q.content)⁻¹)*pK:=by
-  have hcι:ι q.content≠0:=fun h=>hc_ne (hι (by rwa [map_zero]))
-  have hm:=congrArg (Polynomial.map ι) hq_eq
-  rw[hq_map,Polynomial.map_mul,Polynomial.map_C] at hm
-  have hm':=congrArg (C (ι q.content)⁻¹ * ·) hm
-  simp only[<- mul_assoc,<- map_mul,inv_mul_cancel₀ hcι,map_one,one_mul] at hm'
-  rw[<- hm',mul_comm (ι D)]
- have hu:IsUnit (C (ι D*(ι q.content)⁻¹):Polynomial (RatFunc K)):=by
-  have hDι:ι D≠0:=fun h=>hD_ne (hι (by rwa [map_zero]))
-  have hcι:ι q.content≠0:=fun h=>hc_ne (hι (by rwa [map_zero]))
-  exact Polynomial.isUnit_C.mpr (IsUnit.mk0 _ (mul_ne_zero hDι (inv_ne_zero hcι)))
- obtain⟨u,hu_eq⟩:=hu
- have hassoc:Associated (p.map ι) pK :=
-  ⟨u⁻¹,by rw[hp_map,<- hu_eq,mul_comm (↑u:Polynomial (RatFunc K)) pK,mul_assoc,Units.mul_inv,mul_one]⟩
- have hdeg:p.natDegree=pK.natDegree:=by
-  rw[<- Polynomial.natDegree_map_eq_of_injective hι,hp_map]
+ have s:p.IsPrimitive:=q.isPrimitive_primPart
+ have w:p≠0:=q.primPart_ne_zero
+ have g:q.content≠0:=Polynomial.content_eq_zero_iff.not.mpr z
+ have y:q=C q.content*p:=q.eq_C_content_mul_primPart
+ have o:p.map ι=C (ι D*(ι q.content)⁻¹)*b:=by
+  have e:ι q.content≠0:=fun h=>g (k (by rwa [map_zero]))
+  have J:=congrArg (Polynomial.map ι) y
+  rw[a,Polynomial.map_mul,Polynomial.map_C] at J
+  have B:=congrArg (C (ι q.content)⁻¹ * ·) J
+  simp only[<- mul_assoc,<- map_mul,inv_mul_cancel₀ e,map_one,one_mul] at B
+  rw[<- B,mul_comm (ι D)]
+ have M:IsUnit (C (ι D*(ι q.content)⁻¹):Polynomial (RatFunc K)):=by
+  have c:ι D≠0:=fun h=>f (k (by rwa [map_zero]))
+  have e:ι q.content≠0:=fun h=>g (k (by rwa [map_zero]))
+  exact Polynomial.isUnit_C.mpr (IsUnit.mk0 _ (mul_ne_zero c (inv_ne_zero e)))
+ obtain⟨u,hu_eq⟩:=M
+ have t:Associated (p.map ι) b:=
+  ⟨u⁻¹,by rw[o,<- hu_eq,mul_comm (↑u:Polynomial (RatFunc K)) b,mul_assoc,Units.mul_inv,mul_one]⟩
+ have A:p.natDegree=b.natDegree:=by
+  rw[<- Polynomial.natDegree_map_eq_of_injective k,o]
   exact Polynomial.natDegree_C_mul (by
-   have hDι:ι D≠0:=fun h=>hD_ne (hι (by rwa [map_zero]))
-   have hcι:ι q.content≠0:=fun h=>hc_ne (hι (by rwa [map_zero]))
-   exact mul_ne_zero hDι (inv_ne_zero hcι))
- exact⟨p,hp_prim,hp_ne,hdeg,hassoc⟩
-theorem uAGr{K:Type*} [Field K]{F:ContactPoly K}
-  (hirr:Irreducible F)(hdeg:1<=F.natDegree) :
+   have c:ι D≠0:=fun h=>f (k (by rwa [map_zero]))
+   have e:ι q.content≠0:=fun h=>g (k (by rwa [map_zero]))
+   exact mul_ne_zero c (inv_ne_zero e))
+ exact⟨p,s,w,A,t⟩
+lemma djj{K:Type*} [Field K]{F:ContactPoly K}
+  (e:Irreducible F)(A:1<=F.natDegree):
   let ι:Polynomial K →+* RatFunc K:=algebraMap (Polynomial K) (RatFunc K)
   ∀ p:Polynomial (RatFunc K),(∀ k,p∣(F.coeff k).map ι)->IsUnit p:=by
  classical
- intro ι p hp
- by_contra hnu
- have hp_ne:p≠0:=by
+ intro ι p B
+ by_contra t
+ have b:p≠0:=by
   intro h0;subst h0
-  have hF0:F=0:=by
+  have f:F=0:=by
    rw[Polynomial.ext_iff];intro k
-   have hk:=zero_dvd_iff.mp (hp k)
-   exact(Polynomial.map_eq_zero_iff (IsFractionRing.injective (Polynomial K) (RatFunc K))).mp hk
-  exact hirr.ne_zero hF0
- obtain⟨q,hq_prim,hq_ne,hq_deg,hq_assoc⟩:=uAeA p hp_ne
- have hq_pos:0<q.natDegree:=by
+   have o:=zero_dvd_iff.mp (B k)
+   exact(Polynomial.map_eq_zero_iff (IsFractionRing.injective (Polynomial K) (RatFunc K))).mp o
+  exact e.ne_zero f
+ obtain⟨q,hq_prim,hq_ne,hq_deg,hq_assoc⟩:=fqT p b
+ have g:0<q.natDegree:=by
   rw[hq_deg]
   by_contra h0
-  have hd0:p.natDegree=0:=by omega
-  have hC:=Polynomial.eq_C_of_natDegree_eq_zero hd0
-  have hc0:p.coeff 0≠0:=fun h=>hp_ne (by rw[hC,h,map_zero])
-  exact hnu (by rw[hC];exact Polynomial.isUnit_C.mpr (IsUnit.mk0 _ hc0))
- have hq_dvd:∀ k,q∣F.coeff k:=fun k =>
-  hq_prim.dvd_of_fraction_map_dvd_fraction_map (hq_assoc.dvd.trans (hp k))
- choose c hc using hq_dvd
- let G:ContactPoly K := ∑ k∈Finset.range (F.natDegree+1),Polynomial.monomial k (c k)
- have hF_eq:F=Polynomial.C q*G:=by
+  have n:p.natDegree=0:=by omega
+  have z:=Polynomial.eq_C_of_natDegree_eq_zero n
+  have m:p.coeff 0≠0:=fun h=>b (by rw[z,h,map_zero])
+  exact t (by rw[z];exact Polynomial.isUnit_C.mpr (IsUnit.mk0 _ m))
+ have d:∀ k,q∣F.coeff k:=fun k =>
+  hq_prim.dvd_of_fraction_map_dvd_fraction_map (hq_assoc.dvd.trans (B k))
+ choose c hc using d
+ let G:ContactPoly K:= ∑ k∈Finset.range (F.natDegree+1),Polynomial.monomial k (c k)
+ have a:F=Polynomial.C q*G:=by
   rw[Polynomial.ext_iff];intro k
   rw[Polynomial.coeff_C_mul]
   dsimp only[G];rw[udi]
-  by_cases hk:k<F.natDegree+1
+  by_cases o:k<F.natDegree+1
   ·rw[Finset.sum_eq_single k]
    ·simp[hc k]
-   ·intro l _ hne;simp[Polynomial.coeff_monomial,hne]
-   ·intro h;exact absurd (Finset.mem_range.mpr hk) h
+   ·intro l _ s;simp[Polynomial.coeff_monomial,s]
+   ·intro h;exact absurd (Finset.mem_range.mpr o) h
   ·rw[Finset.sum_eq_zero,mul_zero,Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
-   intro l hl;have:=Finset.mem_range.mp hl;simp[Polynomial.coeff_monomial,show l≠k by omega]
- rcases hirr.isUnit_or_isUnit hF_eq with huq | huG
- ·have hqU:IsUnit q:=by
-   rcases huq with ⟨u,hu⟩
-   have h1:=congrArg (fun r:ContactPoly K=>r.coeff 0) u.mul_inv
-   rw[hu,Polynomial.coeff_C_mul,Polynomial.coeff_one_zero] at h1
-   exact isUnit_iff_exists_inv.mpr ⟨(↑u⁻¹:ContactPoly K).coeff 0,h1⟩
-  have h0:=Polynomial.natDegree_eq_zero_of_isUnit hqU
+   intro l D;have:=Finset.mem_range.mp D;simp[Polynomial.coeff_monomial,show l≠k by omega]
+ rcases e.isUnit_or_isUnit a with x | w
+ ·have v:IsUnit q:=by
+   rcases x with ⟨u,E⟩
+   have y:=congrArg (fun r:ContactPoly K=>r.coeff 0) u.mul_inv
+   rw[E,Polynomial.coeff_C_mul,Polynomial.coeff_one_zero] at y
+   exact isUnit_iff_exists_inv.mpr ⟨(↑u⁻¹:ContactPoly K).coeff 0,y⟩
+  have h0:=Polynomial.natDegree_eq_zero_of_isUnit v
   omega
- ·have hG0:=Polynomial.natDegree_eq_zero_of_isUnit huG
-  have hF0:F.natDegree=0:=by
-   rw[hF_eq,Polynomial.natDegree_C_mul hq_ne,hG0]
+ ·have j:=Polynomial.natDegree_eq_zero_of_isUnit w
+  have f:F.natDegree=0:=by
+   rw[a,Polynomial.natDegree_C_mul hq_ne,j]
   omega
-private theorem uAlH{K:Type*} [Field K]
-  (F:ContactPoly K)(hirr:Irreducible F)(hdeg:F.natDegree=1)
-  (hd1:1<=(F.coeff 1).natDegree) :
+private lemma fvs{K:Type*} [Field K]
+  (F:ContactPoly K)(g:Irreducible F)(n:F.natDegree=1)
+  (u:1<=(F.coeff 1).natDegree):
   F.coeff 0≠0/\F.coeff 1≠0 /\
   Polynomial.resultant (F.coeff 0) (F.coeff 1) (F.coeff 0).natDegree (F.coeff 1).natDegree≠0:=by
  classical
  let ι:Polynomial K →+* RatFunc K:=algebraMap (Polynomial K) (RatFunc K)
- have hι:Function.Injective ι:=IsFractionRing.injective (Polynomial K) (RatFunc K)
- have hFne:F≠0:=hirr.ne_zero
- have hf1_ne:F.coeff 1≠0:=by
-  rw[<- hdeg,Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hFne
- have hnoc:=uAGr hirr (by omega)
- have hcop:IsCoprime ((F.coeff 0).map ι) ((F.coeff 1).map ι):=by
+ have e:Function.Injective ι:=IsFractionRing.injective (Polynomial K) (RatFunc K)
+ have l:F≠0:=g.ne_zero
+ have c:F.coeff 1≠0:=by
+  rw[<- n,Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr l
+ have o:=djj g (by omega)
+ have f:IsCoprime ((F.coeff 0).map ι) ((F.coeff 1).map ι):=by
   refine EuclideanDomain.isCoprime_of_dvd ?_ ?_
-  ·rintro⟨_,h1⟩;exact((Polynomial.map_ne_zero_iff hι).mpr hf1_ne) h1
-  ·intro p hp _ hp0 hp1
-   apply hp
-   apply hnoc p
+  ·rintro⟨_,h1⟩;exact((Polynomial.map_ne_zero_iff e).mpr c) h1
+  ·intro p w _ r s
+   apply w
+   apply o p
    intro k
-   rcases(show k=0\/k=1\/2<=k by omega) with rfl | rfl | hk2
-   ·exact hp0
-   ·exact hp1
+   rcases(show k=0\/k=1\/2<=k by omega) with rfl | rfl | v
+   ·exact r
+   ·exact s
    ·rw[Polynomial.coeff_eq_zero_of_natDegree_lt (by omega),Polynomial.map_zero];exact dvd_zero p
- have hf0_ne:F.coeff 0≠0:=by
-  intro h0
+ have d:F.coeff 0≠0:=by
+  intro t
   have h1:IsUnit ((F.coeff 1).map ι):=by
-   rcases hcop with ⟨a,b,hab⟩
-   rw[h0,Polynomial.map_zero,mul_zero,zero_add] at hab
-   exact isUnit_iff_exists_inv.mpr ⟨b,by rw[mul_comm];exact hab⟩
-  have hd0:=Polynomial.natDegree_eq_zero_of_isUnit h1
-  rw[Polynomial.natDegree_map_eq_of_injective hι] at hd0
+   rcases f with ⟨a,b,m⟩
+   rw[t,Polynomial.map_zero,mul_zero,zero_add] at m
+   exact isUnit_iff_exists_inv.mpr ⟨b,by rw[mul_comm];exact m⟩
+  have q:=Polynomial.natDegree_eq_zero_of_isUnit h1
+  rw[Polynomial.natDegree_map_eq_of_injective e] at q
   omega
- refine⟨hf0_ne,hf1_ne, ?_⟩
- intro hres0
- have hresL:Polynomial.resultant ((F.coeff 0).map ι) ((F.coeff 1).map ι)
+ refine⟨d,c, ?_⟩
+ intro h
+ have j:Polynomial.resultant ((F.coeff 0).map ι) ((F.coeff 1).map ι)
    ((F.coeff 0).map ι).natDegree ((F.coeff 1).map ι).natDegree=0:=by
-  rw[Polynomial.natDegree_map_eq_of_injective hι,Polynomial.natDegree_map_eq_of_injective hι,
-   Polynomial.resultant_map_map,hres0,map_zero]
- exact Polynomial.resultant_ne_zero _ _ hcop hresL
-theorem u06(Fpoly:ContactPoly (Polynomial Fld))
-  (hirr:Irreducible (liftCRat Fpoly))(hdeg:Fpoly.natDegree=1)
-  (hd1:1<=(Fpoly.coeff 1).natDegree) :
-  let f0:=Fpoly.coeff 0
-  let f1:=Fpoly.coeff 1
-  f0≠0/\f1≠0 /\
-  Polynomial.resultant f0 f1 f0.natDegree f1.natDegree≠0:=by
- intro f0 f1
- let alg:Polynomial Fld →+* RatFunc Fld:=algebraMap (Polynomial Fld) (RatFunc Fld)
- have halg:Function.Injective alg:=IsFractionRing.injective (Polynomial Fld) (RatFunc Fld)
- have hmap_alg:Function.Injective (Polynomial.mapRingHom alg):=Polynomial.map_injective alg halg
- have hlift_bi:Function.Injective (liftBiRat (F:=Fld)) :=
-  Polynomial.map_injective _ hmap_alg
- have hdeg_rat:(liftCRat Fpoly).natDegree=1:=by
-  rw[liftCRat,Polynomial.coe_mapRingHom,Polynomial.natDegree_map_eq_of_injective hlift_bi,hdeg]
- have hcoeff:∀ k,(liftCRat Fpoly).coeff k=(Fpoly.coeff k).map (Polynomial.mapRingHom alg):=fun k=>by
-  simp only[liftCRat,liftBiRat,Polynomial.coe_mapRingHom,Polynomial.coeff_map];rfl
- have hd1_rat:1<=((liftCRat Fpoly).coeff 1).natDegree:=by
-  rw[hcoeff 1,Polynomial.natDegree_map_eq_of_injective hmap_alg];exact hd1
- have⟨hf0_rat,hf1_rat,hres_rat⟩:=uAlH (liftCRat Fpoly) hirr hdeg_rat hd1_rat
- refine⟨fun h0=>hf0_rat (by rw[hcoeff 0,show Fpoly.coeff 0=0 from h0,Polynomial.map_zero]),
-  fun h1=>hf1_rat (by rw[hcoeff 1,show Fpoly.coeff 1=0 from h1,Polynomial.map_zero]),
-  fun hres0=>hres_rat ?_⟩
- rw[hcoeff 0,hcoeff 1,Polynomial.natDegree_map_eq_of_injective hmap_alg,
-  Polynomial.natDegree_map_eq_of_injective hmap_alg,Polynomial.resultant_map_map,hres0,map_zero]
+  rw[Polynomial.natDegree_map_eq_of_injective e,Polynomial.natDegree_map_eq_of_injective e,
+   Polynomial.resultant_map_map,h,map_zero]
+ exact Polynomial.resultant_ne_zero _ _ f j
+lemma u06(Fpoly:ContactPoly (Polynomial Fld))
+  (l:Irreducible (adY Fpoly))(j:Fpoly.natDegree=1)
+  (o:1<=(Fpoly.coeff 1).natDegree):
+  let m:=Fpoly.coeff 0
+  let n:=Fpoly.coeff 1
+  m≠0/\n≠0 /\
+  Polynomial.resultant m n m.natDegree n.natDegree≠0:=by
+ intro m n
+ let f:Polynomial Fld →+* RatFunc Fld:=algebraMap (Polynomial Fld) (RatFunc Fld)
+ have h:Function.Injective f:=IsFractionRing.injective (Polynomial Fld) (RatFunc Fld)
+ have a:Function.Injective (Polynomial.mapRingHom f):=Polynomial.map_injective f h
+ have d:Function.Injective (aQ4 (F:=Fld)):=
+  Polynomial.map_injective _ a
+ have c:(adY Fpoly).natDegree=1:=by
+  rw[adY,Polynomial.coe_mapRingHom,Polynomial.natDegree_map_eq_of_injective d,j]
+ have b:∀ k,(adY Fpoly).coeff k=(Fpoly.coeff k).map (Polynomial.mapRingHom f):=fun k=>by
+  simp only[adY,aQ4,Polynomial.coe_mapRingHom,Polynomial.coeff_map];rfl
+ have e:1<=((adY Fpoly).coeff 1).natDegree:=by
+  rw[b 1,Polynomial.natDegree_map_eq_of_injective a];exact o
+ have⟨hf0_rat,hf1_rat,hres_rat⟩:=fvs (adY Fpoly) l c e
+ refine⟨fun p=>hf0_rat (by rw[b 0,show Fpoly.coeff 0=0 from p,Polynomial.map_zero]),
+  fun q=>hf1_rat (by rw[b 1,show Fpoly.coeff 1=0 from q,Polynomial.map_zero]),
+  fun g=>hres_rat ?_⟩
+ rw[b 0,b 1,Polynomial.natDegree_map_eq_of_injective a,
+  Polynomial.natDegree_map_eq_of_injective a,Polynomial.resultant_map_map,g,map_zero]

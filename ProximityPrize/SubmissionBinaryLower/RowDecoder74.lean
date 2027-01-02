@@ -2,20 +2,20 @@ import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-def uCOO(r w q t stride:Nat):Nat->Nat->Nat->Nat :=
+def lXM(r w q t a:Nat):Nat->Nat->Nat->Nat:=
  Nat.rec (motive:=fun _=>Nat->Nat->Nat) (fun _ _=>0)
-  (fun _ rest pos k =>
+  (fun _ d h k=>
     let g:=k % (1 <<< t)
-    let large:=Nat.beq (g+1) (1 <<< t)
-    let gap:=bif large then (k >>> t) % (1 <<< r) else g
-    let rem:=k >>> (bif large then t+r else t)
-    let wid:=bif Nat.beq q 0 then w else bif Nat.beq (rem % 2) 0 then q else w
-    let u:=bif Nat.beq q 0 then rem else rem >>> 1
-    let j:=pos+(gap <<< stride)
-    let wt:=(u % (1 <<< wid))+1
-    j+(wt <<< r)+(rest (j+(1 <<< stride)) (u >>> wid) <<< (r+w+1)))
-def uAWu(r h k:Nat):Nat :=
- uCOO r (h >>> 17) ((h >>> 12) % 32) ((h >>> 8) % 16) ((h >>> 7) % 2)
+    let b:=Nat.beq (g+1) (1 <<< t)
+    let f:=bif b then (k >>> t) % (1 <<< r) else g
+    let c:=k >>> (bif b then t+r else t)
+    let e:=bif Nat.beq q 0 then w else bif Nat.beq (c % 2) 0 then q else w
+    let u:=bif Nat.beq q 0 then c else c >>> 1
+    let j:=h+(f <<< a)
+    let l:=(u % (1 <<< e))+1
+    j+(l <<< r)+(d (j+(1 <<< a)) (u >>> e) <<< (r+w+1)))
+def hCI(r h k:Nat):Nat:=
+ lXM r (h >>> 17) ((h >>> 12) % 32) ((h >>> 8) % 16) ((h >>> 7) % 2)
   (h%128) 0 k
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower
@@ -68,5 +68,3 @@ end
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower
 section
-end
-end ProximityPrize.SubmissionBinaryLower

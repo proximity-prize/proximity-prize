@@ -2,11 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.SpRateF73
 set_option Elab.async false
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.jZ.jY
 set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 16000000
-open ZCert76 ZCert76.ZTree
-private def z0:=Q 0x502102514ac3201 0xb654e1650ba334471c799125229a0b
-private def z1:=Q 0x18041e0c3418680a989bf3c5c2 0x2d95382382e94199322223a0b
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+open Fj Fj.O9

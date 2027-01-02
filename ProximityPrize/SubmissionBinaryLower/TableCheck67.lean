@@ -6,5 +6,5 @@ namespace ProximityPrize.SubmissionBinaryLower.u1S
 open uke ukI
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 65536
-noncomputable def ujj (c:T3Cert):Bool:=
- uje.recoveryRow c || ukI.uAD6 c
+noncomputable def ujj (c:aej):Bool:=
+ uje.dxh c || ukI.cMK c

@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 set_option Elab.async false
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
-open Polynomial ubl ubY ucB
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.O5
+open Polynomial ubl lY Fl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2800000
@@ -14,79 +14,79 @@ local notation "G" => FractionRing L[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-attribute [local irreducible] Ndom
+attribute [local irreducible] jF
 private noncomputable def support (u:G):Finset L:=
  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
 local notation "∂" => rationalDerivative
-private theorem uBTT {u:G} (un:u≠0) (ev:∀ x:L,ord x u%2=0) : ∂ u=0:=by
- by_contra bad
+private lemma lhm {u:G} (e:u≠0) (d:∀ x:L,ord x u%2=0): ∂ u=0:=by
+ by_contra a
  let s:=support u∪support (∂ u)
- have h (v:G) (hc:support v⊆s):(∑ x∈s,ord x v)=spatialDegree v:=
+ have h (v:G) (hc:support v⊆s):(∑ x∈s,ord x v)=jO v:=
   ujp v s (Finset.subset_union_left.trans hc) (Finset.subset_union_right.trans hc)
- have cmp:spatialDegree u ≤ spatialDegree (∂ u):=by
+ have c:jO u ≤ jO (∂ u):=by
   rw[←h u Finset.subset_union_left,←h (∂ u) Finset.subset_union_right]
   apply Finset.sum_le_sum
   intro x _
-  simpa only [ev x,sub_zero] using ugV x un bad
- have drop:=ujh u bad
+  simpa only[d x,sub_zero] using ugV x e a
+ have b:=ujh u a
  omega
-def uAWv (flag:Bool) (n:ℤ):ℤ:=if flag then n/4 else 0
-def uAlb (flag:Bool) (R T w:ℤ):Prop:=
- if flag then ∃ u:ℤ,2*u=R-T∧T+u-u%2≤w else (R-T)%4=0
-theorem uDFu {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (Rn:R≠0) (Tn:T≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (t:Route) (ev:A.P=0→t=.quotient→∀ x:L,(ord x (ext R)+ord x (ext T))%2=0):
+def ehE (a:Bool) (n:ℤ):ℤ:=if a then n/4 else 0
+def fvD (a:Bool) (R T w:ℤ):Prop:=
+ if a then ∃ u:ℤ,2*u=R-T/\T+u-u%2≤w else (R-T)%4=0
+lemma mje {D:kA} {s:pX D}
+  {p q:K[X]} {R T:E} (A:CQ s p q R T)
+  (m:R≠0) (e:T≠0)
+  (norm:(D.f1.map ji).eval (Ec s)/ji (D.gj 2)=
+   (ji jF)^3*R^4+(ji jF)^4*T^4)
+  (t:VG) (n:A.P=0->t=.quotient→∀ x:L,(ord x (ext R)+ord x (ext T))%2=0):
   ∃ (flag:Bool) (w:G),w≠0 ∧
-   spatialDegree w≤uAWv flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) ∧
-   (A.P=0→t=.quotient→∀ x:L,uAlb flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
- by_cases pass:A.P=0∧t=.quotient
- ·have rn:=(_root_.map_ne_zero ext).mpr Rn
-  have tn:=(_root_.map_ne_zero ext).mpr Tn
-  have flat:∂ (ext R*ext T)=0:=by
-   apply uBTT (mul_ne_zero rn tn)
+   jO w≤ehE flag ((CQ.aea D s-2097152)/2+2*jO T) ∧
+   (A.P=0->t=.quotient→∀ x:L,fvD flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
+ by_cases a:A.P=0/\t=.quotient
+ ·have f:=(_root_.map_ne_zero ext).mpr m
+  have b:=(_root_.map_ne_zero ext).mpr e
+  have d:∂ (ext R*ext T)=0:=by
+   apply lhm (mul_ne_zero f b)
    intro x
-   rw[ord_mul x rn tn]
-   exact ev pass.1 pass.2 x
-  obtain ⟨U,ue⟩:=uAk4 (ext R) (ext T) tn flat
-  have un:U≠0:=fun z=>div_ne_zero rn tn (by rw[←ue,z,zero_pow (by decide)])
-  have eo (x:L):ord x (ext R)-ord x (ext T)=2*ord x U:=by
-   rw[←ord_div x rn tn,←ue,ord_pow x un]
+   rw[sC x f b]
+   exact n a.1 a.2 x
+  obtain⟨U,g⟩:=fuF (ext R) (ext T) b d
+  have j:U≠0:=fun z=>div_ne_zero f b (by rw[←g,z,zero_pow (by decide)])
+  have k (x:L):ord x (ext R)-ord x (ext T)=2*ord x U:=by
+   rw[←Xq x f b,←g,tI x j]
    rfl
-  by_cases du:∂ U=0
-  ·refine ⟨false,1,one_ne_zero,?_,fun _ _ x=>?_⟩
-   ·change spatialDegree (1:G)≤0
-    exact le_of_eq (by simpa using udA (one_ne_zero:(1:G)≠0) 0)
+  by_cases c:∂ U=0
+  ·refine⟨false,1,one_ne_zero,?_,fun _ _ x=>?_⟩
+   ·change jO (1:G)≤0
+    exact le_of_eq (by simpa using El (one_ne_zero:(1:G)≠0) 0)
    ·change (ord x (ext R)-ord x (ext T))%4=0
-    have u2:=flat_order un du x
-    rw[eo]
-    clear * - u2
+    have C:=aCB j c x
+    rw[k]
+    clear*-C
     omega
-  obtain ⟨td,rd⟩:=A.u2l Tn norm
-  have tl:4*spatialDegree (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
-   rwa [uec jK _ Tn]
-  have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
-    4*spatialDegree (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
+  obtain⟨H,v⟩:=A.u2l e norm
+  have B:4*jO (ext T)≤CQ.aea D s-2097152:=by
+   rwa [uec jK _ e]
+  have y:ext R+ext (ji A.nu)*ext T=0 ∨
+    4*jO (ext R+ext (ji A.nu)*ext T)≤CQ.aea D s-2097152:=by
    rw[←map_mul,←map_add]
-   by_cases zero:R+planeMap A.nu*T=0
+   by_cases zero:R+ji A.nu*T=0
    ·left;rw[zero,map_zero]
    right
    rw[uec jK _ zero]
-   exact rd.resolve_left zero
-  have hb:=uBOO (ext R) (ext T) (ext (planeMap A.nu)) U _ tn tl rl (uABQ A) ue.symm du
-  rw[uec jK _ Tn] at hb
-  refine ⟨true,ext T*∂ U,mul_ne_zero tn du,?_,fun _ _ x=>?_⟩
-  ·change _≤((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4
-   clear * - hb
+   exact v.resolve_left zero
+  have l:=hSZ (ext R) (ext T) (ext (ji A.nu)) U _ b B y (dgO A) g.symm c
+  rw[uec jK _ e] at l
+  refine⟨true,ext T*∂ U,mul_ne_zero b c,?_,fun _ _ x=>?_⟩
+  ·change _≤((CQ.aea D s-2097152)/2+2*jO T)/4
+   clear*-l
    omega
-  ·change ∃ u:ℤ,2*u=ord x (ext R)-ord x (ext T)∧ord x (ext T)+u-u%2≤ord x (ext T*∂ U)
-   refine ⟨ord x U,(eo x).symm,?_⟩
-   rw[ord_mul x tn du]
-   have h:=ugV x un du
-   clear * - h
+  ·change ∃ u:ℤ,2*u=ord x (ext R)-ord x (ext T)/\ord x (ext T)+u-u%2≤ord x (ext T*∂ U)
+   refine⟨ord x U,(k x).symm,?_⟩
+   rw[sC x b c]
+   have h:=ugV x j c
+   clear*-h
    omega
- ·refine ⟨false,1,one_ne_zero,?_,fun he ht=> False.elim (pass ⟨he,ht⟩)⟩
-  change spatialDegree (1:G)≤0
-  exact le_of_eq (by simpa using udA (one_ne_zero:(1:G)≠0) 0)
+ ·refine⟨false,1,one_ne_zero,?_,fun o r=> False.elim (a ⟨o,r⟩)⟩
+  change jO (1:G)≤0
+  exact le_of_eq (by simpa using El (one_ne_zero:(1:G)≠0) 0)

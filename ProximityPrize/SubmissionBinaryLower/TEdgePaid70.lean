@@ -7,79 +7,79 @@ set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-theorem uB9I{x:ℕ→ℚ}{h H y m:ℤ}{db dp:ℕ}{fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund)(rg:uAn2 H y m):up6 x db dp fund:=by
- rcases rg with row|row|row|row|row|row|row|row|row|row|row|row|row|row|row|row
- ·exact uB8j ac row
- ·exact uB8q ac row
- ·exact uB8r ac row
- ·exact uB8s ac row
- ·exact uB8t ac row
- ·exact uB8u ac row
- ·exact uB8v ac row
- ·exact uB8w ac row
- ·exact uB8x ac row
- ·exact uB8y ac row
- ·exact uB8k ac row
- ·exact uB8l ac row
- ·exact uB8m ac row
- ·exact uB8n ac row
- ·exact uB8o ac row
- ·exact uB8p ac row
+lemma ldL{x:ℕ→ℚ}{h H y m:ℤ}{db d:ℕ}{c:ℚ}
+ (b:aqr x h H y m db d c)(e:hDt H y m):up6 x db d c:=by
+ rcases e with a|a|a|a|a|a|a|a|a|a|a|a|a|a|a|a
+ ·exact lde b a
+ ·exact ldl b a
+ ·exact ldm b a
+ ·exact ldn b a
+ ·exact ldo b a
+ ·exact ldp b a
+ ·exact ldq b a
+ ·exact ldr b a
+ ·exact lds b a
+ ·exact ldt b a
+ ·exact ldf b a
+ ·exact ldg b a
+ ·exact ldh b a
+ ·exact ldi b a
+ ·exact ldj b a
+ ·exact ldk b a
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePaid70
 section ProofsTEdgeBonus70
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open ube
-open Polynomial ubl ubY ucB ubQ
+open jZ
+open Polynomial ubl lY Fl ubQ
 open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 section
 set_option maxHeartbeats 3500000
-private theorem uDMC{F:Type*} [Field F](x:F){J E P Q:F[X]}
-  (Jn:J≠0)(Pn:P≠0)(Qn:Q≠0)(cop:IsCoprime P Q)(Rz:hasseR J E P Q=0)
-  (hJ:J.rootMultiplicity x=0)
-  (hg:(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=1)
-  (nz:(J*E).derivative≠0):1<=(J*E).derivative.rootMultiplicity x:=by
- have hn:hasseRNum J E P Q=0:=by
-  by_contra hne
-  exact(uw1 J E P Q Jn Pn).mpr hne Rz
- have hQ:Q.rootMultiplicity x=0:=by
-  by_contra hnq
-  have hP:Polynomial.X-C x∣P:=by
-   rw[<- pow_one (Polynomial.X-C x),<- le_rootMultiplicity_iff Pn];omega
-  have hQ:Polynomial.X-C x∣Q:=by
-   rw[<- pow_one (Polynomial.X-C x),<- le_rootMultiplicity_iff Qn];omega
-  exact(irreducible_X_sub_C x).not_isUnit (cop.isUnit_of_dvd' hP hQ)
- have hP:P.rootMultiplicity x=1:=by omega
- have je:J.eval x≠0:=fun h=>by
-  have:1<=J.rootMultiplicity x:=(le_rootMultiplicity_iff Jn).mpr
-   (by simpa only [pow_one] using dvd_iff_isRoot.mpr h)
+private lemma mnw{F:Type*} [Field F](x:F){J E P Q:F[X]}
+  (f:J≠0)(a:P≠0)(g:Q≠0)(b:IsCoprime P Q)(l:ajD J E P Q=0)
+  (t:J.rootMultiplicity x=0)
+  (u:(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=1)
+  (p:(J*E).derivative≠0):1<=(J*E).derivative.rootMultiplicity x:=by
+ have m:al2 J E P Q=0:=by
+  by_contra e
+  exact(uw1 J E P Q f a).mpr e l
+ have j:Q.rootMultiplicity x=0:=by
+  by_contra n
+  have c:Polynomial.X-C x∣P:=by
+   rw[<- pow_one (Polynomial.X-C x),<- le_rootMultiplicity_iff a];omega
+  have j:Polynomial.X-C x∣Q:=by
+   rw[<- pow_one (Polynomial.X-C x),<- le_rootMultiplicity_iff g];omega
+  exact(irreducible_X_sub_C x).not_isUnit (b.isUnit_of_dvd' c j)
+ have c:P.rootMultiplicity x=1:=by omega
+ have o:J.eval x≠0:=fun h=>by
+  have:1<=J.rootMultiplicity x:=(le_rootMultiplicity_iff f).mpr
+   (by simpa only[pow_one] using dvd_iff_isRoot.mpr h)
   omega
- have qe:Q.eval x≠0:=fun h=>by
-  have:1<=Q.rootMultiplicity x:=(le_rootMultiplicity_iff Qn).mpr
-   (by simpa only [pow_one] using dvd_iff_isRoot.mpr h)
+ have s:Q.eval x≠0:=fun h=>by
+  have:1<=Q.rootMultiplicity x:=(le_rootMultiplicity_iff g).mpr
+   (by simpa only[pow_one] using dvd_iff_isRoot.mpr h)
   omega
- obtain⟨P₀,hp,hd⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P Pn x
- rw[hP,pow_one] at hp
- have p0:P₀.eval x≠0:=fun h=>hd (dvd_iff_isRoot.mpr h)
- have pe:P.eval x=0:=by rw[hp];simp
- have pd:P.derivative.eval x≠0:=by
+ obtain⟨P₀,hp,hd⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P a x
+ rw[c,pow_one] at hp
+ have q:P₀.eval x≠0:=fun h=>hd (dvd_iff_isRoot.mpr h)
+ have r:P.eval x=0:=by rw[hp];simp
+ have k:P.derivative.eval x≠0:=by
   rw[hp,derivative_mul,derivative_X_sub_C]
-  simpa using p0
- have d:hasseD 1 J E=(J*E).derivative:=by
-  unfold hasseD;rw[hasseDeriv_one,derivative_mul];ring
- have h:=congrArg (Polynomial.eval x) hn
- simp only[hasseRNum,hasseW,derivative_mul,eval_add,eval_mul,eval_zero,pe,mul_zero,zero_mul,
+  simpa using q
+ have d:Ny 1 J E=(J*E).derivative:=by
+  unfold Ny;rw[hasseDeriv_one,derivative_mul];ring
+ have h:=congrArg (Polynomial.eval x) m
+ simp only[al2,agH,derivative_mul,eval_add,eval_mul,eval_zero,r,mul_zero,zero_mul,
    add_zero,zero_add,d] at h
- apply(le_rootMultiplicity_iff nz).mpr
+ apply(le_rootMultiplicity_iff p).mpr
  rw[pow_one]
  apply dvd_iff_isRoot.mpr
  change (J*E).derivative.eval x=0
  rw[derivative_mul,eval_add,eval_mul,eval_mul]
  exact(mul_eq_zero.mp h).resolve_right
-  (mul_ne_zero (mul_ne_zero pd qe) (mul_ne_zero je pd))
+  (mul_ne_zero (mul_ne_zero k s) (mul_ne_zero o k))
 section GlobalBridge
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -88,214 +88,210 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-private lemma nzK(f:K[X])(h:f≠0):planeMap f≠0:=
+private lemma nzK(f:K[X])(h:f≠0):ji f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-variable {D:ubN}{s:ubh D}{p q r:K[X]}{R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-attribute [local irreducible] Ndom
-private theorem uBk7(A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (j:ℕ)(J e:K[X])(Jn:J≠0)(en:e≠0)(df:(J*e).derivative≠0)
-  (gd:A.secondG B=J^(2^j))(ed:B.den=e^(2^j))
-  (sites:Finset L) :
-  4*(∑ x∈sites,((2^j:ℕ):ℤ)*((J.map jK*e.map jK).derivative.rootMultiplicity x:ℤ)) <=
-   4*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+variable {D:kA}{s:pX D}{p q r:K[X]}{R T:E}
+variable {A:CQ s p q R T}
+variable {B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q}
+attribute [local irreducible] jF
+private lemma luj(A:CQ s p q R T)
+  (B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q)
+  (j:ℕ)(J e:K[X])(P:J≠0)(D:e≠0)(S:(J*e).derivative≠0)
+  (M:A.tA B=J^(2^j))(y:B.den=e^(2^j))
+  (g:Finset L):
+  4*(∑ x∈g,((2^j:ℕ):ℤ)*((J.map jK*e.map jK).derivative.rootMultiplicity x:ℤ)) <=
+   4*(B.den.natDegree:ℤ)+((Kr (C A.eta) B.num B.den).natDegree:ℤ):=by
  let H:=(2:ℕ)^j
- let Y₁:=alphaY (C A.eta) B.num B.den
- let source:=(C A.gamma)^4*Y₁
- have Y_ne:Y₁≠0:=(uic (c:=C A.eta) B.coprime).ne_zero
- have sd:source.natDegree=Y₁.natDegree:=by
-  unfold source
-  rw[natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
+ let b:=Kr (C A.eta) B.num B.den
+ let a:=(C A.gamma)^4*b
+ have k:b≠0:=(uic (c:=C A.eta) B.coprime).ne_zero
+ have U:a.natDegree=b.natDegree:=by
+  unfold a
+  rw[natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) k,natDegree_pow,natDegree_C]
   omega
- have powEq:(2:ℕ)^(j+2)=H*4:=by unfold H;rw[pow_add];rfl
- have eq:source=Ndom*e^(2^(j+2))+J^(2^(j+2)):=by
-  have loc:Ndom*B.den^4=source+(A.secondG B)^4:=B.locator
-  rw[gd,ed,<- pow_mul,<- pow_mul,<- powEq] at loc
-  linear_combination -loc-(J^(2^(j+2)))*CharTwo.two_eq_zero (R:=K[X])
+ have f:(2:ℕ)^(j+2)=H*4:=by unfold H;rw[pow_add];rfl
+ have G:a=jF*e^(2^(j+2))+J^(2^(j+2)):=by
+  have n:jF*B.den^4=a+(A.tA B)^4:=B.amW
+  rw[M,y,<- pow_mul,<- pow_mul,<- f] at n
+  linear_combination -n-(J^(2^(j+2)))*CharTwo.two_eq_zero (R:=K[X])
  obtain⟨low,high,lo,hi,lin,split⟩:=usP (j+2) (by omega)
- have cap:=uASE (j+2) Ndom low high J e source ⟨lo,hi⟩ en lin split eq
- have hden:B.den.natDegree=H*e.natDegree:=by rw[ed,natDegree_pow]
- have h4cap:4*(H*(J*e).derivative.natDegree)<=4*B.den.natDegree+Y₁.natDegree:=by
-  have hmul:4*H*(source.natDegree/(2^(j+2)))<=source.natDegree:=by
-   have hsc:4*H=2^(j+2):=by rw[powEq,mul_comm]
-   rw[hsc]
+ have t:=edX (j+2) jF low high J e a ⟨lo,hi⟩ D lin split G
+ have m:B.den.natDegree=H*e.natDegree:=by rw[y,natDegree_pow]
+ have h:4*(H*(J*e).derivative.natDegree)<=4*B.den.natDegree+b.natDegree:=by
+  have z:4*H*(a.natDegree/(2^(j+2)))<=a.natDegree:=by
+   have w:4*H=2^(j+2):=by rw[f,mul_comm]
+   rw[w]
    exact Nat.mul_div_le _ _
-  have hmul2:=Nat.mul_le_mul_left (4*H) cap
-  rw[Nat.mul_add] at hmul2
-  have h1:4*H*(J*e).derivative.natDegree=4*(H*(J*e).derivative.natDegree):=by ring
-  have h2:4*H*e.natDegree=4*B.den.natDegree:=by rw[hden];ring
-  rw[h1,h2] at hmul2
+  have d:=Nat.mul_le_mul_left (4*H) t
+  rw[Nat.mul_add] at d
+  have N:4*H*(J*e).derivative.natDegree=4*(H*(J*e).derivative.natDegree):=by ring
+  have O:4*H*e.natDegree=4*B.den.natDegree:=by rw[m];ring
+  rw[N,O] at d
   omega
- have hjK:Function.Injective jK:=(algebraMap K L).injective
- have diff:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
+ have v:Function.Injective jK:=(algebraMap K L).injective
+ have l:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
   rw[<- Polynomial.map_mul,derivative_map]
- have mass:=uj9 (J.map jK*e.map jK).derivative sites
- have deg:=mass.trans (show (J.map jK*e.map jK).derivative.natDegree=(J*e).derivative.natDegree by
-  rw[diff,natDegree_map_eq_of_injective hjK]).le
- have all:=(Nat.mul_le_mul_left 4 (Nat.mul_le_mul_left H deg)).trans h4cap
+ have o:=uj9 (J.map jK*e.map jK).derivative g
+ have u:=o.trans (show (J.map jK*e.map jK).derivative.natDegree=(J*e).derivative.natDegree by
+  rw[l,natDegree_map_eq_of_injective v]).le
+ have r:=(Nat.mul_le_mul_left 4 (Nat.mul_le_mul_left H u)).trans h
  rw[<- Finset.mul_sum]
- exact_mod_cast all
-theorem uCAK(data:A.TerminalData B r)(input:ucl.NativeInputs A r)
-  (j l:ℕ)(level:4<=j)(lj:l+2=j)(J e:K[X])(Jn:J≠0)(en:e≠0)(df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J^(2^j))(dPow:B.den=e^(2^j))(root:EL)
-  (hdr:rationalDerivative root≠0)
-  (hRz:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom=0)
-  (sites:Finset L)(hsub_z:terminalSupport (ext (planeMap B.den))⊆sites) :
-  ∃ bonus:L→ℤ,
-  (8*(∑ x∈sites,bonus x)<=12*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) /\
-  ∀ x:L,EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap B.den)))
-    (ord x root) (ord x (root+1)) (ord x (rationalDerivative root/root))
+ exact_mod_cast r
+lemma lMc(data:A.OR B r)(wf:ucl.aeF A r)
+  (j l:ℕ)(wg:4<=j)(lj:l+2=j)(J e:K[X])(Jn:J≠0)(en:e≠0)(df:(J*e).derivative≠0)
+  (z:A.tA B=J^(2^j))(y:B.den=e^(2^j))(a:EL)
+  (wc:rationalDerivative a≠0)
+  (O:ajD (J.map jK) (e.map jK) (ratModel a).num (ratModel a).denom=0)
+  (c:Finset L)(U:HQ (ext (ji B.den))⊆c):
+  ∃ bonus:L->ℤ,
+  (8*(∑ x∈c,bonus x)<=12*(B.den.natDegree:ℤ)+((Kr (C A.eta) B.num B.den).natDegree:ℤ)) /\
+  ∀ x:L,brY ((2:ℤ)^l) (ord x (ext (ji (A.tA B)))) (ord x (ext (ji B.den)))
+    (ord x a) (ord x (a+1)) (ord x (rationalDerivative a/a))
     (uf0 j J x) (bonus x):=by
- obtain⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
+ obtain⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,wa,aij⟩:=wf
  let H:ℤ:=((2^j:ℕ):ℤ)
- let JL:=J.map jK
- let eL:=e.map jK
- let P:=(ratModel root).num
- let Q:=(ratModel root).denom
- let log:=rationalDerivative root/root
- have hjK:Function.Injective jK:=(algebraMap K L).injective
- have hJnL:JL≠0:=(Polynomial.map_ne_zero_iff hjK).mpr Jn
- have hEnL:eL≠0:=(Polynomial.map_ne_zero_iff hjK).mpr en
- have lift (w:E)(wn:w≠0):ext w≠0:=(_root_.map_ne_zero ext).mpr wn
- have rn:root≠0:=fun hz=>hdr (by
+ let d:=J.map jK
+ let f:=e.map jK
+ let P:=(ratModel a).num
+ let Q:=(ratModel a).denom
+ let wi:=rationalDerivative a/a
+ have T:Function.Injective jK:=(algebraMap K L).injective
+ have t:d≠0:=(Polynomial.map_ne_zero_iff T).mpr Jn
+ have G:f≠0:=(Polynomial.map_ne_zero_iff T).mpr en
+ have i (w:E)(wn:w≠0):ext w≠0:=(_root_.map_ne_zero ext).mpr wn
+ have rn:a≠0:=fun hz=>wc (by
   rw[hz,<- map_zero (algebraMap L[X] EL),ufU,derivative_zero,map_zero])
- have hr1:root+1≠0:=fun hz=>hdr (by
-  have h1:root=1:=(eq_neg_of_add_eq_zero_left hz).trans (CharTwo.neg_eq _)
+ have wp:a+1≠0:=fun hz=>wc (by
+  have h1:a=1:=(eq_neg_of_add_eq_zero_left hz).trans (CharTwo.neg_eq _)
   rw[h1,<- map_one (algebraMap L[X] EL),ufU,derivative_one,map_zero])
- obtain⟨hPn,hQn,hcopPQ,hord_root,hlog_rel,_,hplus⟩:=utr root rn
- obtain⟨hWn,hord_log⟩:=hlog_rel hdr
- let gV:=ext (planeMap (A.secondG B))
+ obtain⟨hPn,hQn,hcopPQ,hord_root,hlog_rel,_,eKU⟩:=utr a rn
+ obtain⟨hWn,hord_log⟩:=hlog_rel wc
+ let gV:=ext (ji (A.tA B))
  let rV:=ext R
- let kV:=ext A.terminalK
- let dV:=ext (A.terminalD B)
- let yV:=ext (A.terminalY B)
- let zV:=ext (planeMap B.den)
- let bonus (x:L):ℤ:=H*(((JL*eL).derivative.rootMultiplicity x/2:ℕ):ℤ)+ord x zV
- have hHpos:(0:ℤ)<H:=by dsimp only[H];positivity
- have hnz:(JL*eL).derivative≠0:=by
-  dsimp only[JL,eL]
-  rw[<- Polynomial.map_mul,derivative_map];exact(Polynomial.map_ne_zero_iff hjK).mpr df
- have hbonus:8*(∑ x∈sites,bonus x)<=12*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+ let kV:=ext A.adO
+ let dV:=ext (A.aeo B)
+ let yV:=ext (A.Rq B)
+ let zV:=ext (ji B.den)
+ let bonus (x:L):ℤ:=H*(((d*f).derivative.rootMultiplicity x/2:ℕ):ℤ)+ord x zV
+ have b:(0:ℤ)<H:=by dsimp only[H];positivity
+ have wo:(d*f).derivative≠0:=by
+  dsimp only[d,f]
+  rw[<- Polynomial.map_mul,derivative_map];exact(Polynomial.map_ne_zero_iff T).mpr df
+ have S:8*(∑ x∈c,bonus x)<=12*(B.den.natDegree:ℤ)+((Kr (C A.eta) B.num B.den).natDegree:ℤ):=by
   unfold bonus
-  rw[Finset.sum_add_distrib,ucW zV sites hsub_z]
-  have hdZ:spatialDegree zV=(B.den.natDegree:ℤ):=by
+  rw[Finset.sum_add_distrib,Fh zV c U]
+  have wm:jO zV=(B.den.natDegree:ℤ):=by
    unfold zV
-   rw[uec _ _ (nzK _ B.den_ne),spatialDegree_algebraMap]
-  rw[hdZ]
-  have hev_sum:2*(∑ x∈sites,H*(((JL*eL).derivative.rootMultiplicity x/2:ℕ):ℤ)) =
-    ∑ x∈sites,H*((JL*eL).derivative.rootMultiplicity x:ℤ):=by
+   rw[uec _ _ (nzK _ B.abU),spatialDegree_algebraMap]
+  rw[wm]
+  have n:2*(∑ x∈c,H*(((d*f).derivative.rootMultiplicity x/2:ℕ):ℤ))=
+    ∑ x∈c,H*((d*f).derivative.rootMultiplicity x:ℤ):=by
    rw[Finset.mul_sum]
-   refine Finset.sum_congr rfl fun x _ => ?_
-   have hder:(JL*eL).derivative=hasseW JL eL:=by unfold hasseW;rw[derivative_mul]
-   have hev:=uAFo x JL eL (hder ▸ hnz)
-   rw[hder]
-   have hmul:2*((hasseW JL eL).rootMultiplicity x/2)=(hasseW JL eL).rootMultiplicity x:=by omega
-   have hmulZ:(2:ℤ)*(((hasseW JL eL).rootMultiplicity x/2:ℕ):ℤ)=((hasseW JL eL).rootMultiplicity x:ℤ):=by
-    exact_mod_cast hmul
-   linarith only[congrArg (H*·) hmulZ]
-  dsimp only[H,JL,eL] at hev_sum ⊢
-  linarith only[hev_sum,uBk7 A B j J e Jn en df gPow dPow sites]
- refine⟨bonus,hbonus,?_⟩
+   refine Finset.sum_congr rfl fun x _=> ?_
+   have W:(d*f).derivative=agH d f:=by unfold agH;rw[derivative_mul]
+   have wt:=diG x d f (W ▸ wo)
+   rw[W]
+   have wh:2*((agH d f).rootMultiplicity x/2)=(agH d f).rootMultiplicity x:=by omega
+   have wd:(2:ℤ)*(((agH d f).rootMultiplicity x/2:ℕ):ℤ)=((agH d f).rootMultiplicity x:ℤ):=by
+    exact_mod_cast wh
+   linarith only[congrArg (H*·) wd]
+  dsimp only[H,d,f] at n ⊢
+  linarith only[n,luj A B j J e Jn en df z y c]
+ refine⟨bonus,S,?_⟩
  intro x
  have hh:H=4*(2:ℤ)^l:=by dsimp only[H];rw[<-lj,Nat.cast_pow,Nat.cast_ofNat,pow_add];ring
- obtain⟨kind,atSite⟩:=ujT D cap x
- obtain⟨m,pr⟩:=data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
- have hpowG:=uk9 j J Jn x
- have hpowE:=uk9 j e en x
- dsimp only at hpowG hpowE
- rw[<- gPow] at hpowG
- rw[<- dPow] at hpowE
- have hGdiv:H∣(data.pointNumbers x m).secondNumerator:=
-  Int.dvd_iff_emod_eq_zero.mpr hpowG.2.1
- have hzdiv:H∣(data.pointNumbers x m).secondDenominator:=
-  Int.dvd_iff_emod_eq_zero.mpr hpowE.2.1
- have hc_eq:uf0 j J x =
-   (data.pointNumbers x m).secondNumerator-H*((data.pointNumbers x m).secondNumerator/H % 2):=by
-  change uf0 j J x =
-   ord x (ext (planeMap (A.secondG B)))-H*(ord x (ext (planeMap (A.secondG B)))/H % 2)
-  have hGdiv':((2^j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
+ obtain⟨kind,Sp⟩:=ujT D wa x
+ obtain⟨m,pr⟩:=data.alx p0 bn qn p2 q2 r2 Tn norm width wa aij x Sp
+ have k:=uk9 j J Jn x
+ have q:=uk9 j e en x
+ dsimp only at k q
+ rw[<- z] at k
+ rw[<- y] at q
+ have M:H∣(data.Em x m).secondNumerator:=
+  Int.dvd_iff_emod_eq_zero.mpr k.2.1
+ have wr:H∣(data.Em x m).secondDenominator:=
+  Int.dvd_iff_emod_eq_zero.mpr q.2.1
+ have p:uf0 j J x=
+   (data.Em x m).secondNumerator-H*((data.Em x m).secondNumerator/H % 2):=by
+  change uf0 j J x=
+   ord x (ext (ji (A.tA B)))-H*(ord x (ext (ji (A.tA B)))/H % 2)
+  have N:((2^j:ℕ):ℤ)∣ord x (ext (ji (A.tA B))):=M
   dsimp only[H]
-  rw[hpowG.2.2.1,mul_sub,Int.mul_ediv_cancel' hGdiv']
- have hJmult:(data.pointNumbers x m).secondNumerator=H*(JL.rootMultiplicity x:ℤ):=by
-  change ord x (ext (planeMap (A.secondG B)))=_
-  rw[gPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ Jn)),ucj]
- have hEmult:(data.pointNumbers x m).secondDenominator=H*(eL.rootMultiplicity x:ℤ):=by
-  change ord x (ext (planeMap B.den))=_
-  rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),ucj]
- have hJE_of_GH:(data.pointNumbers x m).secondNumerator=H ->
-   JL.rootMultiplicity x=1/\eL.rootMultiplicity x=0:=by
-  intro hGH
-  have hJ1:JL.rootMultiplicity x=1:=by
-   rw[hGH] at hJmult;have:(JL.rootMultiplicity x:ℤ)=1:=by nlinarith only[hJmult,hHpos]
+  rw[k.2.2.1,mul_sub,Int.mul_ediv_cancel' N]
+ have g:(data.Em x m).secondNumerator=H*(d.rootMultiplicity x:ℤ):=by
+  change ord x (ext (ji (A.tA B)))=_
+  rw[z,map_pow,map_pow,tI x (i _ (nzK _ Jn)),LD]
+ have s:(data.Em x m).secondDenominator=H*(f.rootMultiplicity x:ℤ):=by
+  change ord x (ext (ji B.den))=_
+  rw[y,map_pow,map_pow,tI x (i _ (nzK _ en)),LD]
+ have h:(data.Em x m).secondNumerator=H ->
+   d.rootMultiplicity x=1/\f.rootMultiplicity x=0:=by
+  intro wb
+  have v:d.rootMultiplicity x=1:=by
+   rw[wb] at g;have:(d.rootMultiplicity x:ℤ)=1:=by nlinarith only[g,b]
    omega
-  have hz0:(data.pointNumbers x m).secondDenominator=0:=by
+  have wq:(data.Em x m).secondDenominator=0:=by
    rcases pr.coprime_second with h' | h'<;>omega
-  have hE0:eL.rootMultiplicity x=0:=by
-   rw[hz0] at hEmult;have:(eL.rootMultiplicity x:ℤ)=0:=by nlinarith only[hEmult,hHpos]
+  have u:f.rootMultiplicity x=0:=by
+   rw[wq] at s;have:(f.rootMultiplicity x:ℤ)=0:=by nlinarith only[s,b]
    omega
-  exact⟨hJ1,hE0⟩
- have hno23:(data.pointNumbers x m).secondNumerator=H->0<ord x root ->
-   ord x root % 4≠2/\ord x root % 4≠3:=by
-  intro hGH hbpos
-  obtain⟨hJ1,hE0⟩:=hJE_of_GH hGH
-  rw[hord_root x] at hbpos ⊢
+  exact⟨v,u⟩
+ have we:(data.Em x m).secondNumerator=H->0<ord x a ->
+   ord x a % 4≠2/\ord x a % 4≠3:=by
+  intro wb o
+  obtain⟨v,u⟩:=h wb
+  rw[hord_root x] at o ⊢
   constructor
-  ·intro h2;exact uAzl x hJnL hEnL hPn hQn hcopPQ hJ1 hE0 hbpos (Or.inl h2) hRz
-  ·intro h3;exact uAzl x hJnL hEnL hPn hQn hcopPQ hJ1 hE0 hbpos (Or.inr h3) hRz
- have cov:(data.pointNumbers x m).secondDenominator<=bonus x:=by
+  ·intro h2;exact hNK x t G hPn hQn hcopPQ v u o (Or.inl h2) O
+  ·intro h3;exact hNK x t G hPn hQn hcopPQ v u o (Or.inr h3) O
+ have wl:(data.Em x m).secondDenominator<=bonus x:=by
   unfold bonus
-  exact le_add_of_nonneg_left (mul_nonneg hHpos.le (Int.natCast_nonneg _))
- have ep:0<=(data.pointNumbers x m).secondDenominator:=pr.second_denominator_nonneg
- have simple:(data.pointNumbers x m).secondNumerator=0->ord x root=1->H<=bonus x:=by
+  exact le_add_of_nonneg_left (mul_nonneg b.le (Int.natCast_nonneg _))
+ have ep:0<=(data.Em x m).secondDenominator:=pr.second_denominator_nonneg
+ have V:(data.Em x m).secondNumerator=0->ord x a=1->H<=bonus x:=by
   intro hg hb
-  have hj:JL.rootMultiplicity x=0:=by
-   rw[hg] at hJmult
-   have:=(mul_eq_zero.mp hJmult.symm).resolve_left hHpos.ne'
+  have hj:d.rootMultiplicity x=0:=by
+   rw[hg] at g
+   have:=(mul_eq_zero.mp g.symm).resolve_left b.ne'
    omega
   rw[hord_root x] at hb
-  have nz:(JL*eL).derivative≠0:=by
-   dsimp only[JL,eL]
-   rw[<- Polynomial.map_mul,derivative_map];exact(Polynomial.map_ne_zero_iff hjK).mpr df
-  have m1:1<=(JL*eL).derivative.rootMultiplicity x:=
-   uDMC x hJnL hPn hQn hcopPQ hRz hj hb nz
-  have mev:(JL*eL).derivative.rootMultiplicity x % 2=0:=
-   uAFo x JL eL nz
-  have m2:(1:ℤ)<=(((JL*eL).derivative.rootMultiplicity x/2:ℕ):ℤ):=by omega
+  have nz:(d*f).derivative≠0:=by
+   dsimp only[d,f]
+   rw[<- Polynomial.map_mul,derivative_map];exact(Polynomial.map_ne_zero_iff T).mpr df
+  have m1:1<=(d*f).derivative.rootMultiplicity x:=
+   mnw x t hPn hQn hcopPQ O hj hb nz
+  have wu:(d*f).derivative.rootMultiplicity x % 2=0:=
+   diG x d f nz
+  have m2:(1:ℤ)<=(((d*f).derivative.rootMultiplicity x/2:ℕ):ℤ):=by omega
   have ez:0<=ord x zV:=ep
   unfold bonus
-  nlinarith only[m2,hHpos,ez]
+  nlinarith only[m2,b,ez]
  have nc:=pr.second_numerator_nonneg
  have hc:0<=uf0 j J x:=(unj H _ _ (by
-   have:=Nat.pow_le_pow_right (by decide:0<2) level
+   have:=Nat.pow_le_pow_right (by decide:0<2) wg
    dsimp only[H]
-   omega) nc hGdiv hc_eq).1
- change EdgeBonus70 ((2:ℤ)^l) (data.pointNumbers x m).secondNumerator (data.pointNumbers x m).secondDenominator
-   (ord x root) (ord x (root+1)) (ord x log) (uf0 j J x) (bonus x)
- refine⟨hc,?_,?_,cov,?_,?_,?_⟩
- ·rw[<-hh,hc_eq]
-  have cap:=mul_le_mul_of_nonneg_left (show (data.pointNumbers x m).secondNumerator/H%2<=1 by omega) hHpos.le
+   omega) nc M p).1
+ change brY ((2:ℤ)^l) (data.Em x m).secondNumerator (data.Em x m).secondDenominator
+   (ord x a) (ord x (a+1)) (ord x wi) (uf0 j J x) (bonus x)
+ refine⟨hc,?_,?_,wl,?_,?_,?_⟩
+ ·rw[<-hh,p]
+  have wa:=mul_le_mul_of_nonneg_left (show (data.Em x m).secondNumerator/H%2<=1 by omega) b.le
   omega
- ·intro dbl
-  have eq:(data.pointNumbers x m).secondNumerator=2*H:=by rw[hh];omega
-  rw[hc_eq,eq,Int.mul_ediv_cancel _ hHpos.ne']
+ ·intro ws
+  have eq:(data.Em x m).secondNumerator=2*H:=by rw[hh];omega
+  rw[p,eq,Int.mul_ediv_cancel _ b.ne']
   norm_num
- ·rw[<-hh];exact simple
- ·rw[<-hh];exact hno23
+ ·rw[<-hh];exact V
+ ·rw[<-hh];exact we
  ·rw[<-hh]
   intro hg hu hp
-  obtain⟨hJ1,hE0⟩:=hJE_of_GH hg
+  obtain⟨v,u⟩:=h hg
   have hb:(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by rw[<-hord_root x];exact hu
-  have near:=uAzn x hJnL hEnL hPn hQn hcopPQ hWn hRz hJ1 hE0 hb
-  have plus:=hplus hr1 x hu
-  rw[plus] at hp ⊢
-  unfold log
+  have F:=hNM x t G hPn hQn hcopPQ hWn O v u hb
+  have wj:=eKU wp x hu
+  rw[wj] at hp ⊢
+  unfold wi
   rw[hord_log x,hu,abs_zero,sub_zero]
   constructor
-  ·exact near.1 (by exact_mod_cast hp)
-  ·intro big;exact near.2 (by exact_mod_cast big)
-end GlobalBridge
-end
-end ProximityPrize.SubmissionBinaryLower.T60
-end ProofsTEdgeBonus70
+  ·exact F.1 (by exact_mod_cast hp)
+  ·intro wk;exact F.2 (by exact_mod_cast wk)

@@ -3,12 +3,12 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-open Polynomial ubl ubY ucB ubQ
+open Polynomial ubl lY Fl ubQ
 section
-open ube ufC
+open jZ ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-attribute [local irreducible] Ndom
+attribute [local irreducible] jF
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
@@ -16,235 +16,235 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+variable {D:kA} {s:pX D} {p q r:K[X]} {R T:E}
+variable {A:CQ s p q R T}
+variable {B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q}
 
 local notation "∂" => rationalDerivative
 
-private theorem uBhP (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
- (eq:f+1=a+b) (dn:d≠0) (sn:∂ a/a+d≠0) (fp:0<ord x f) (bp:0<ord x b) :
+private lemma lrM (x:L) {a b f d:EL} (j:a≠0) (n:b≠0) (r:f≠0)
+ (q:f+1=a+b) (p:d≠0) (u:∂ a/a+d≠0) (s:0<ord x f) (o:0<ord x b):
  min (min (ord x f-1) (ord x b-1)) (ord x d)≤ord x (∂ a/a+d):=by
  by_cases z:∂ a=0
  ·rw[z,zero_div,zero_add];exact min_le_right _ _
  have e:f+b=a+1:=by
-   rw[←add_zero (f+b),←Z5.add_zero 1,←add_assoc,add_right_comm f b 1,eq,add_assoc a,Z5.add_zero,add_zero]
- have dh:∂ (a+1)=∂ a:=by
+   rw[←add_zero (f+b),←Z5.add_zero 1,←add_assoc,add_right_comm f b 1,q,add_assoc a,Z5.add_zero,add_zero]
+ have c:∂ (a+1)=∂ a:=by
   rw[ufR,←map_one (algebraMap L[X] EL),ufU,derivative_one,map_zero,add_zero]
- have pn:a+1≠0:=Z5.nz (by rw[dh];exact z)
- have lo:=ulG x fn bn (show f+b≠0 by rw[e];exact pn)
- rw[e] at lo
- have hi:0<ord x (a+1):=lt_of_lt_of_le (lt_min fp bp) lo
- have hu:=(uiJ x (one_ne_zero:(1:EL)≠0) pn (by simpa only [ord_one] using hi)).2
- rw[add_comm 1,add_assoc,Z5.add_zero,add_zero,ord_one] at hu
- have hd:=ugV x pn (by rw[dh];exact z)
- rw[dh] at hd
- have hl:=ulG x (div_ne_zero z an) dn sn
- rw[ord_div x z an,hu] at hl
- clear * - hl hd lo;omega
+ have h:a+1≠0:=Z5.nz (by rw[c];exact z)
+ have g:=ulG x r n (show f+b≠0 by rw[e];exact h)
+ rw[e] at g
+ have t:0<ord x (a+1):=lt_of_lt_of_le (lt_min s o) g
+ have m:=(uiJ x (one_ne_zero:(1:EL)≠0) h (by simpa only[ord_one] using t)).2
+ rw[add_comm 1,add_assoc,Z5.add_zero,add_zero,ord_one] at m
+ have k:=ugV x h (by rw[c];exact z)
+ rw[c] at k
+ have l:=ulG x (div_ne_zero z j) p u
+ rw[Xq x z j,m] at l
+ clear*-l k g;omega
 
-theorem uBhV (data:A.TerminalData B r) (x:L) (m:ℤ) :
- ord x (ext data.direction)=(data.pointNumbers x m).firstDirection-(data.pointNumbers x m).secondNumerator:=by
- change _=ord x (ext R)-ord x (ext (planeMap (A.secondG B)))
+lemma hUZ (data:A.OR B r) (x:L) (m:ℤ):
+ ord x (ext data.direction)=(data.Em x m).firstDirection-(data.Em x m).secondNumerator:=by
+ change _=ord x (ext R)-ord x (ext (ji (A.tA B)))
  have z:=congrArg (ord x) (congrArg ext data.R_eq)
- rw[map_mul,ord_mul x (extN5 data.secondG_ne) (extend_ne data.direction_ne)] at z
- exact (eq_sub_iff_add_eq.mpr ((add_comm _ _).trans z.symm))
+ rw[map_mul,sC x (agf data.secondG_ne) (agx data.direction_ne)] at z
+ exact(eq_sub_iff_add_eq.mpr ((add_comm _ _).trans z.symm))
 
-theorem uBhg (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (m:ℤ) :
- ord x (ext (planeMap (D.gj 1)/planeMap Ndom))=(data.pointNumbers x m).middle:=by
- have mn:Ndom≠0:=by intro hz;have a:=ucP.udu;rw[hz,natDegree_zero] at a;omega
- rw[map_div₀,ord_div x (extN5 input.bn) (extN5 mn)]
+lemma hU0 (data:A.OR B r) (b:aeF A r) (x:L) (m:ℤ):
+ ord x (ext (ji (D.gj 1)/ji jF))=(data.Em x m).middle:=by
+ have d:jF≠0:=by intro c;have a:=Hv.UZ;rw[c,natDegree_zero] at a;omega
+ rw[map_div₀,Xq x (agf b.bn) (agf d)]
  rfl
 
-theorem uBhW (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
- (dPow:B.den=e^(2^5)) {f:EL} (hf:rho data=f^((2:ℕ)^0))
- {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
- (dn:∂ (ext (planeMap (D.gj 1)/planeMap Ndom)*ext data.direction)≠0) :
- let n:=data.pointNumbers x m
- let i:=kind.lowAllowance
+lemma lrS (data:A.OR B r) (o:aeF A r) (x:L) (e:K[X])
+ (q:B.den=e^(2^5)) {f:EL} (T:rho data=f^((2:ℕ)^0))
+ {j:oY} {m:ℤ} (p:aaH j (data.Em x m))
+ (y:∂ (ext (ji (D.gj 1)/ji jF)*ext data.direction)≠0):
+ let n:=data.Em x m
+ let i:=j.qW
  let g:=n.secondNumerator
  let r:=2*n.terminalDenominator+n.finalSource
  let w:=g-n.firstDirection
- let l:=ext (planeMap (D.gj 1)/planeMap Ndom)
+ let l:=ext (ji (D.gj 1)/ji jF)
  let h:=ord x (∂ (l*ext data.direction)/(l*ext data.direction))+ord x l
  ∀ b:ℤ,b≤n.middle →
    b-(b-w)%2≤h ∧
-   (0<ord x f → r+i<2*g →
+   (0<ord x f->r+i<2*g →
     min (min (b+ord x f-1) (b+g-(r+i)/2-1)) (2*r-n.finalSource-n.leading)≤h):=by
- intro n i g t w l h b low
- have lm:ord x l=n.middle:=uBhg data input x m
- have ud:ord x (ext data.direction)= -w:=by rw[uBhV data x m];dsimp only[w,g,n];omega
- have nz:=Z5.nz dn
+ intro n i g t w l h b u
+ have I:ord x l=n.middle:=hU0 data o x m
+ have ud:ord x (ext data.direction)= -w:=by rw[hUZ data x m];dsimp only[w,g,n];omega
+ have nz:=Z5.nz y
  constructor
- ·have lo:=ugV x nz dn
-  have h1:ord x (l*ext data.direction)=n.middle-w:=by
-    rw[ord_mul x (left_ne_zero_of_mul nz) (extend_ne data.direction_ne),lm,ud];omega
-  change ord x (l*ext data.direction)-ord x (l*ext data.direction)%2≤_ at lo
+ ·have J:=ugV x nz y
+  have R:ord x (l*ext data.direction)=n.middle-w:=by
+    rw[sC x (left_ne_zero_of_mul nz) (agx data.direction_ne),I,ud];omega
+  change ord x (l*ext data.direction)-ord x (l*ext data.direction)%2≤_ at J
   dsimp only[h]
-  rw[ord_div x dn nz,lm,h1]
-  rw[h1] at lo
-  clear * - lo low;omega
- intro fp gap
- let a:=ext (rhoErrorA data)
- let c:=ext (rhoErrorB A B)
- let d:=(ext (A.terminalCross B))^4/((ext (planeMap (C A.gamma)))^4*ext (A.terminalY B)*ext (planeMap A.Y))
- have bn:c≠0:=extend_ne (div_ne_zero (mul_ne_zero (plane_ne data.secondG_ne) (plane_ne A.layer.den_ne)) data.terminalCross_ne)
- have ng:=extN5 (C_ne_zero.mpr A.gamma_ne)
- have ny:ext (planeMap A.Y)≠0:=extN5 (uic A.layer.coprime).ne_zero
- have nt:=extend_ne (A.ulL B)
- have nc:=extend_ne data.terminalCross_ne
- have nd:d≠0:=div_ne_zero (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny)
- have hm:=pr.middle_lower
- have ff:=pr.first_factor
- have ss:=pr.second_factor
- have er:=pr.D_eq
- have ii:=pr.first_source_simple
- have fr:=pr.first_denominator_nonneg
- have co:ord x c=g+n.firstDenominator-n.crossPolynomial:=(u2r data x).2
- have bl:g-(t+i)/2≤ord x c:=by
-   rw[co]
+  rw[Xq x y nz,I,R]
+  rw[R] at J
+  clear*-J u;omega
+ intro fp G
+ let a:=ext (apk data)
+ let c:=ext (aQ5 A B)
+ let d:=(ext (A.arz B))^4/((ext (ji (C A.gamma)))^4*ext (A.Rq B)*ext (ji A.Y))
+ have V:c≠0:=agx (div_ne_zero (mul_ne_zero (adZ data.secondG_ne) (adZ A.lU.abU)) data.aOH)
+ have v:=agf (C_ne_zero.mpr A.gamma_ne)
+ have N:ext (ji A.Y)≠0:=agf (uic A.lU.coprime).ne_zero
+ have z:=agx (A.ulL B)
+ have M:=agx data.aOH
+ have nd:d≠0:=div_ne_zero (pow_ne_zero _ M) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ v) z) N)
+ have hm:=p.middle_lower
+ have Q:=p.first_factor
+ have U:=p.second_factor
+ have P:=p.D_eq
+ have ii:=p.first_source_simple
+ have fr:=p.first_denominator_nonneg
+ have F:ord x c=g+n.firstDenominator-n.crossPolynomial:=(u2r data x).2
+ have O:g-(t+i)/2≤ord x c:=by
+   rw[F]
    dsimp only[t,n,i]
-   have nn:=pr.leading_nonneg
-   have ni:0≤kind.lowAllowance:=by cases kind <;> decide
-   clear * - hm ff ss er ii fr nn ni;omega
- have bp:0<ord x c:=by clear * - bl gap;omega
+   have nn:=p.leading_nonneg
+   have ni:0≤j.qW:=by cases j <;> decide
+   clear*-hm Q U P ii fr nn ni;omega
+ have W:0<ord x c:=by clear*-O G;omega
  have dc:ord x d=4*n.crossPolynomial-n.finalSource-n.initialSource:=by
-  have zg:ord x (ext (planeMap (C A.gamma)))=0:=by
-   rw[ucj]
-   simp [A.gamma_ne]
+  have zg:ord x (ext (ji (C A.gamma)))=0:=by
+   rw[LD]
+   simp[A.gamma_ne]
   dsimp only[d]
-  rw[ord_div x (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny),ord_pow x nc,
-     ord_mul x (mul_ne_zero (pow_ne_zero _ ng) nt) ny,ord_mul x (pow_ne_zero _ ng) nt,ord_pow x ng,zg]
+  rw[Xq x (pow_ne_zero _ M) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ v) z) N),tI x M,
+     sC x (mul_ne_zero (pow_ne_zero _ v) z) N,sC x (pow_ne_zero _ v) z,tI x v,zg]
   change (↑(4:ℕ):ℤ)*n.crossPolynomial-((↑(4:ℕ):ℤ)*0+n.finalSource+n.initialSource)=_
   norm_num;ring
- have line:ord x d+n.middle=2*t-n.finalSource-n.leading:=by
+ have s:ord x d+n.middle=2*t-n.finalSource-n.leading:=by
   rw[dc]
   dsimp only[t,n]
-  clear * - ff ss er;omega
- have he:∂ a/a+d=∂ (l*ext data.direction)/(l*ext data.direction):=uAsH data e dPow
+  clear*-Q U P;omega
+ have S:∂ a/a+d=∂ (l*ext data.direction)/(l*ext data.direction):=ejb data e q
  have e1:f+1=a+c:=by
-  have hh:rho data=f:=by simpa using hf
-  rw[←hh];exact uwA data
+  have H:rho data=f:=by simpa using T
+  rw[←H];exact uwA data
  have fn:f≠0:=by
-  have hh:rho data=f:=by simpa using hf
-  rw[←hh];exact rho_ne data
- have cost:=uBhP x (u39 data) bn fn e1 nd (by rw[he];exact div_ne_zero dn nz) fp bp
- rw[he] at cost
- dsimp only[h];rw[lm]
- clear * - cost line low bl;omega
-/-- The order of a nonzero sum follows the smaller summand unless the orders tie. -/
-def ContactOrder72 (a b c : ℤ) : Prop :=
- (c=a ∧ a≤b) ∨ (c=b ∧ b≤a) ∨ (a=b ∧ a≤c)
+  have H:rho data=f:=by simpa using T
+  rw[←H];exact aXd data
+ have k:=lrM x (u39 data) V fn e1 nd (by rw[S];exact div_ne_zero y nz) fp W
+ rw[S] at k
+ dsimp only[h];rw[I]
+ clear*-k s u O;omega
+/-- The order of a nonzero sum follows the smaller summand unless the orders TG. -/
+def blV (a b c:ℤ):Prop:=
+ (c=a/\a≤b)\/(c=b/\b≤a)\/(a=b/\a≤c)
 
-private theorem contact_order (x:L) {a b c:EL} (an:a≠0) (bn:b≠0) (cn:c≠0)
- (eq:c=a+b) : ContactOrder72 (ord x a) (ord x b) (ord x c) := by
+private lemma dvT (x:L) {a b c:EL} (e:a≠0) (f:b≠0) (j:c≠0)
+ (k:c=a+b):blV (ord x a) (ord x b) (ord x c):= by
  subst c
- unfold ContactOrder72
- rcases lt_trichotomy (ord x a) (ord x b) with lo|tie|hi
+ unfold blV
+ rcases lt_trichotomy (ord x a) (ord x b) with h|d|g
  · left
-   rw[(uiJ x an bn lo).2]
-   exact ⟨rfl,lo.le⟩
+   rw[(uiJ x e f h).2]
+   exact⟨rfl,h.le⟩
  · right
    right
-   exact ⟨tie,by simpa only [←tie,min_self] using ulG x an bn cn⟩
+   exact⟨d,by simpa only[←d,min_self] using ulG x e f j⟩
  right
  left
- rw[add_comm,(uiJ x bn an hi).2]
- exact ⟨rfl,hi.le⟩
+ rw[add_comm,(uiJ x f e g).2]
+ exact⟨rfl,g.le⟩
 
-private theorem contact_even (x:L) {a:EL} (h:∂ a≠0) : ord x (∂ a)%2=0 := by
- have odd:rationalOdd a≠0:=by
-  intro hz
+private lemma dwD (x:L) {a:EL} (h:∂ a≠0):ord x (∂ a)%2=0:= by
+ have b:Hj a≠0:=by
+  intro c
   apply h
-  rw[rationalDerivative,hz,zero_pow (by decide)]
- rw[rationalDerivative,ord_pow x odd,Nat.cast_ofNat]
+  rw[rationalDerivative,c,zero_pow (by decide)]
+ rw[rationalDerivative,tI x b,Nat.cast_ofNat]
  omega
 
-/-- Orders from the two summands of the contact identity and their derivatives. -/
-structure LogContact72 (r e w g a z mid fd cross u n D chi h : ℤ) : Prop where
- unit : ContactOrder72 u 0 n
- value : ContactOrder72 (z+a+2*g-w-r) (g+fd-cross) n
- parity : (h-w)%2=0 ∧ (D+u)%2=0
- chi_lower : fd-cross-1≤chi ∧ chi%2=0
- derivative :
-  (h=2*r-e-a ∧ D+u=g+chi) ∨
-  ∃ order:ℤ, ContactOrder72 h (2*r-e-a) order ∧
+/-- dFs from the two summands of the aed identity and their derivatives. -/
+structure dwo (r e w g a z mid fd ab7 u n D chi h:ℤ):Prop where
+ unit:blV u 0 n
+ value:blV (z+a+2*g-w-r) (g+fd-ab7) n
+ agX:(h-w)%2=0/\(D+u)%2=0
+ chi_lower:fd-ab7-1≤chi/\chi%2=0
+ derivative:
+  (h=2*r-e-a/\D+u=g+chi) ∨
+  ∃ order:ℤ,blV h (2*r-e-a) order ∧
    (z+a+2*g-w-r+order-mid)%2=0 ∧ -1≤order-mid ∧
-   ContactOrder72 (z+a+2*g-w-r+order-mid) (g+chi) (D+u)
+   blV (z+a+2*g-w-r+order-mid) (g+chi) (D+u)
 
 /-- Equal zero derivative is handled before introducing a charge for its order. -/
-structure LogContactZero72 (r e w g a z mid fd cross u n D h : ℤ) : Prop where
- unit : ContactOrder72 u 0 n
- value : ContactOrder72 (z+a+2*g-w-r) (g+fd-cross) n
- parity : (h-w)%2=0 ∧ (D+u)%2=0
- derivative :
-  ContactOrder72 h (2*r-e-a) (D+u-(z+a+2*g-w-r)+mid) ∧
+structure dt9 (r e w g a z mid fd ab7 u n D h:ℤ):Prop where
+ unit:blV u 0 n
+ value:blV (z+a+2*g-w-r) (g+fd-ab7) n
+ agX:(h-w)%2=0/\(D+u)%2=0
+ derivative:
+  blV h (2*r-e-a) (D+u-(z+a+2*g-w-r)+mid) ∧
    -1≤D+u-(z+a+2*g-w-r)
 
-theorem contact_derivative (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
- (J e:K[X]) (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5))
- {f:EL} (df:∂ f≠0) (hf:rho data=f^((2:ℕ)^0))
- {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
- (dl:∂ (ext (planeMap (D.gj 1)/planeMap Ndom)*ext data.direction)≠0) :
- let s:=data.pointNumbers x m
+lemma ibG (data:A.OR B r) (W:aeF A r) (x:L)
+ (J e:K[X]) (wb:A.tA B=J^(2^5)) (wa:B.den=e^(2^5))
+ {f:EL} (F:∂ f≠0) (hf:rho data=f^((2:ℕ)^0))
+ {wc:oY} {m:ℤ} (pr:aaH wc (data.Em x m))
+ (dl:∂ (ext (ji (D.gj 1)/ji jF)*ext data.direction)≠0):
+ let s:=data.Em x m
  let t:=2*s.terminalDenominator+s.finalSource
  let w:=s.secondNumerator-s.firstDirection
  let u:=ord x f
  let n:=ord x (f+1)
  let o:=ord x (∂ f/f)
- let l:=ext (planeMap (D.gj 1)/planeMap Ndom)
+ let l:=ext (ji (D.gj 1)/ji jF)
  let h:=ord x (∂ (l*ext data.direction)/(l*ext data.direction))+ord x l
  (∂ (uuL A B)=0 →
-  LogContactZero72 t s.finalSource w s.secondNumerator s.leading s.secondDenominator
+  dt9 t s.finalSource w s.secondNumerator s.leading s.secondDenominator
    s.middle s.firstDenominator s.crossPolynomial u n o h) ∧
  (∂ (uuL A B)≠0 →
-  LogContact72 t s.finalSource w s.secondNumerator s.leading s.secondDenominator
-   s.middle s.firstDenominator s.crossPolynomial u n o (ord x (∂ (uuL A B))) h) := by
+  dwo t s.finalSource w s.secondNumerator s.leading s.secondDenominator
+   s.middle s.firstDenominator s.crossPolynomial u n o (ord x (∂ (uuL A B))) h):= by
  intro s t w u n o l h
- let H:=ext (rhoErrorA data)
- let G:=ext (planeMap (A.secondG B))
+ let H:=ext (apk data)
+ let G:=ext (ji (A.tA B))
  let U:=uuL A B
  let V:=l*ext data.direction
- let Lg:=∂ V/V
- let C₀:=(ext (A.terminalCross B))^4/((ext (planeMap (C A.gamma)))^4*ext (A.terminalY B)*ext (planeMap A.Y))
+ let N:=∂ V/V
+ let d:=(ext (A.arz B))^4/((ext (ji (C A.gamma)))^4*ext (A.Rq B)*ext (ji A.Y))
  have hn:H≠0:=u39 data
- have gn:G≠0:=extN5 data.secondG_ne
- have fd:planeMap A.layer.den≠0:=plane_ne A.layer.den_ne
- have cross:A.terminalCross B≠0:=right_ne_zero_of_mul data.den_ne
- have un:U≠0:=extend_ne (div_ne_zero fd cross)
- have ng:=extN5 (C_ne_zero.mpr A.gamma_ne)
- have ny:ext (planeMap A.Y)≠0:=extN5 (uic A.layer.coprime).ne_zero
- have nt:=extend_ne (A.ulL B)
- have nc:=extend_ne cross
- have cn:C₀≠0:=div_ne_zero (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny)
+ have gn:G≠0:=agf data.secondG_ne
+ have fd:ji A.lU.den≠0:=adZ A.lU.abU
+ have v:A.arz B≠0:=right_ne_zero_of_mul data.abU
+ have un:U≠0:=agx (div_ne_zero fd v)
+ have ng:=agf (C_ne_zero.mpr A.gamma_ne)
+ have ny:ext (ji A.Y)≠0:=agf (uic A.lU.coprime).ne_zero
+ have nt:=agx (A.ulL B)
+ have nc:=agx v
+ have cn:d≠0:=div_ne_zero (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny)
  have vn:V≠0:=Z5.nz dl
- have Ln:Lg≠0:=div_ne_zero dl vn
- have fn:f≠0:=Z5.nz df
+ have Ln:N≠0:=div_ne_zero dl vn
+ have fn:f≠0:=Z5.nz F
  have fw:f+1≠0:=by
   intro hz
   have eq:f=1:=(eq_neg_of_add_eq_zero_left hz).trans (CharTwo.neg_eq _)
-  apply df
+  apply F
   rw[eq,Z5.derivative_one]
- have hfr:rho data=f:=by simpa using hf
- have fval:f+1=H+G*U:=by
-  rw[←hfr,uwA]
-  change _=ext (rhoErrorA data)+ext (planeMap (A.secondG B))*ext (planeMap A.layer.den/A.terminalCross B)
+ have wd:rho data=f:=by simpa using hf
+ have Q:f+1=H+G*U:=by
+  rw[←wd,uwA]
+  change _=ext (apk data)+ext (ji (A.tA B))*ext (ji A.lU.den/A.arz B)
   rw[←map_mul,←mul_div_assoc]
   rfl
- have lm:ord x l=s.middle:=uBhg data input x m
+ have lm:ord x l=s.middle:=hU0 data W x m
  have gd:ord x G=s.secondNumerator:=rfl
  have vd:ord x V=s.middle-w:=by
   dsimp only[V]
-  rw[ord_mul x (left_ne_zero_of_mul vn) (extend_ne data.direction_ne),lm,uBhV data x m]
+  rw[sC x (left_ne_zero_of_mul vn) (agx data.direction_ne),lm,hUZ data x m]
   change s.middle+(s.firstDirection-s.secondNumerator)=_
   dsimp only[w]
   omega
- have lgord:ord x Lg=h-s.middle:=by
-  change ord x Lg=ord x Lg+ord x l-s.middle
+ have M:ord x N=h-s.middle:=by
+  change ord x N=ord x N+ord x l-s.middle
   rw[lm]
   omega
- have init:ContactOrder72 u 0 n:=by
-  simpa only [ord_one] using contact_order x fn one_ne_zero fw rfl
+ have I:blV u 0 n:=by
+  simpa only[ord_one] using dvT x fn one_ne_zero fw rfl
  have ho:ord x H=s.secondDenominator+s.leading+2*s.secondNumerator-w-t:=by
   have q:ord x H=s.secondDenominator+s.leading+
     2*(s.secondNumerator-3*s.terminalDenominator)+s.resultantDirection-
@@ -253,104 +253,102 @@ theorem contact_derivative (data:A.TerminalData B r) (input:NativeInputs A r) (x
   have se:=pr.S_eq
   have de:=pr.det_eq
   dsimp only[s,t,w] at *
-  clear * - q ve se de
+  clear*-q ve se de
   omega
  have uo:ord x U=s.firstDenominator-s.crossPolynomial:=by
   dsimp only[U,uuL]
-  rw[map_div₀,ord_div x (extend_ne fd) nc]
+  rw[map_div₀,Xq x (agx fd) nc]
   rfl
- have co:ord x C₀=2*t-s.finalSource-s.leading-s.middle:=by
-  have zg:ord x (ext (planeMap (C A.gamma)))=0:=by
-   rw[ucj]
-   simp [A.gamma_ne]
-  dsimp only[C₀]
-  rw[ord_div x (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny),ord_pow x nc,
-    ord_mul x (mul_ne_zero (pow_ne_zero _ ng) nt) ny,ord_mul x (pow_ne_zero _ ng) nt,ord_pow x ng,zg]
+ have co:ord x d=2*t-s.finalSource-s.leading-s.middle:=by
+  have zg:ord x (ext (ji (C A.gamma)))=0:=by
+   rw[LD]
+   simp[A.gamma_ne]
+  dsimp only[d]
+  rw[Xq x (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny),tI x nc,
+    sC x (mul_ne_zero (pow_ne_zero _ ng) nt) ny,sC x (pow_ne_zero _ ng) nt,tI x ng,zg]
   change ↑(4:ℕ)*s.crossPolynomial-(↑(4:ℕ)*0+s.finalSource+s.initialSource)=_
   norm_num
   have ff:=pr.first_factor
   have sf:=pr.second_factor
   have te:=pr.D_eq
   dsimp only[s,t] at *
-  clear * - ff sf te
+  clear*-ff sf te
   omega
- have fullOrder:ContactOrder72 (s.secondDenominator+s.leading+2*s.secondNumerator-w-t)
+ have c:blV (s.secondDenominator+s.leading+2*s.secondNumerator-w-t)
      (s.secondNumerator+s.firstDenominator-s.crossPolynomial) n:=by
-  have b:=contact_order x hn (mul_ne_zero gn un) fw fval
-  rw[ord_mul x gn un,ho,gd,uo,←add_sub_assoc] at b
+  have b:=dvT x hn (mul_ne_zero gn un) fw Q
+  rw[sC x gn un,ho,gd,uo,←add_sub_assoc] at b
   exact b
  have fo:ord x (∂ f)=o+u:=by
   dsimp only[o,u]
-  rw[ord_div x df fn,sub_add_cancel]
- have even:(h-w)%2=0 ∧ (o+u)%2=0:=by
+  rw[Xq x F fn,sub_add_cancel]
+ have z:(h-w)%2=0/\(o+u)%2=0:=by
   constructor
-  ·have he:=contact_even x dl
-   have ho:h=ord x Lg+ord x l:=rfl
-   have hv:ord x Lg=ord x (∂ V)-(s.middle-w):=ord_div x dl vn |>.trans (by rw[vd])
-   have e:h-w=ord x (∂ V):=by clear * - ho hv lm;omega
+  ·have he:=dwD x dl
+   have ho:h=ord x N+ord x l:=rfl
+   have hv:ord x N=ord x (∂ V)-(s.middle-w):=Xq x dl vn |>.trans (by rw[vd])
+   have e:h-w=ord x (∂ V):=by clear*-ho hv lm;omega
    rwa[e]
   rw[←fo]
-  exact contact_even x df
+  exact dwD x F
  have dg:∂ G=0:=by
   dsimp only[G]
-  rw[gPow,show (2:ℕ)^5=16*2 by decide,pow_mul,map_pow,map_pow,Z5.uzS]
- have dev:∂ f=∂ H+G*∂ U:=by
-  have p:=congrArg rationalDerivative fval
-  rw[ufR,Z5.derivative_one,add_zero,ufR,ugO,dg,zero_mul,zero_add] at p
+  rw[wb,show (2:ℕ)^5=16*2 by decide,pow_mul,map_pow,map_pow,Z5.uzS]
+ have R:∂ f=∂ H+G*∂ U:=by
+  have p:=congrArg rationalDerivative Q
+  rw[ufR,Z5.derivative_one,add_zero,ufR,TA,dg,zero_mul,zero_add] at p
   exact p
- have lg:∂ H/H+C₀=Lg:=uAsH data e dPow
- have caseH (dh:∂ H≠0) :
-   ContactOrder72 h (2*t-s.finalSource-s.leading) (ord x (∂ H)-ord x H+s.middle) ∧
+ have lg:∂ H/H+d=N:=ejb data e wa
+ have g (y:∂ H≠0):
+   blV h (2*t-s.finalSource-s.leading) (ord x (∂ H)-ord x H+s.middle) ∧
    -1≤ord x (∂ H)-ord x H:=by
-  have ident:∂ H/H=Lg+C₀:=by
+  have S:∂ H/H=N+d:=by
    rw[←lg,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have b:=contact_order x Ln cn (div_ne_zero dh hn) ident
-  rw[ord_div x dh hn,lgord,co] at b
-  have lower:=ugV x hn dh
-  change ord x H-ord x H%2≤_ at lower
+  have b:=dvT x Ln cn (div_ne_zero y hn) S
+  rw[Xq x y hn,M,co] at b
+  have i:=ugV x hn y
+  change ord x H-ord x H%2≤_ at i
   constructor
-  ·unfold ContactOrder72 at b ⊢
+  ·unfold blV at b ⊢
    omega
   omega
  constructor
- ·intro dz
-  change ∂ U=0 at dz
-  have de:∂ f=∂ H:=by rwa[dz,mul_zero,add_zero] at dev
-  have dh:∂ H≠0:=by rw[←de];exact df
+ ·intro P
+  change ∂ U=0 at P
+  have de:∂ f=∂ H:=by rwa[P,mul_zero,add_zero] at R
+  have y:∂ H≠0:=by rw[←de];exact F
   have eq:ord x (∂ H)=o+u:=de ▸ fo
-  have b:=caseH dh
+  have b:=g y
   rw[eq,ho] at b
-  exact ⟨init,fullOrder,even,b⟩
- intro dz
- change ∂ U≠0 at dz
- have dord:=ord_mul x gn dz
- have chilo: s.firstDenominator-s.crossPolynomial-1≤ord x (∂ U) ∧ ord x (∂ U)%2=0:=by
-  have b:=ugV x un dz
+  exact⟨I,c,z,b⟩
+ intro P
+ change ∂ U≠0 at P
+ have O:=sC x gn P
+ have k:s.firstDenominator-s.crossPolynomial-1≤ord x (∂ U)/\ord x (∂ U)%2=0:=by
+  have b:=ugV x un P
   change ord x U-ord x U%2≤_ at b
   rw[uo] at b
-  exact ⟨by omega,contact_even x dz⟩
- by_cases dh:∂ H=0
- ·have a:ord x C₀=ord x Lg:=by
-   rw[dh,zero_div,zero_add] at lg
+  exact⟨by omega,dwD x P⟩
+ by_cases y:∂ H=0
+ ·have a:ord x d=ord x N:=by
+   rw[y,zero_div,zero_add] at lg
    rw[lg]
-  have b:=congrArg (ord x) dev
-  rw[dh,zero_add,fo,dord,gd] at b
-  refine ⟨init,fullOrder,even,chilo,.inl ⟨?_,b⟩⟩
-  clear * - a co lgord
+  have b:=congrArg (ord x) R
+  rw[y,zero_add,fo,O,gd] at b
+  refine⟨I,c,z,k,.inl ⟨?_,b⟩⟩
+  clear*-a co M
   omega
- have p:=caseH dh
- have Hder:=contact_even x dh
- have T:=contact_order x dh (mul_ne_zero gn dz) df dev
- rw[fo,dord,gd] at T
+ have p:=g y
+ have we:=dwD x y
+ have T:=dvT x y (mul_ne_zero gn P) F R
+ rw[fo,O,gd] at T
  let j:=ord x (∂ H)-ord x H+s.middle
  have eq:s.secondDenominator+s.leading+2*s.secondNumerator-w-t+j-s.middle=ord x (∂ H):=by
   dsimp only[j]
-  clear * - ho
+  clear*-ho
   omega
- refine ⟨init,fullOrder,even,chilo,.inr ⟨j,p.1,?_,?_,?_⟩⟩
+ refine⟨I,c,z,k,.inr ⟨j,p.1,?_,?_,?_⟩⟩
  ·rwa[eq]
  ·dsimp only[j]
   omega
  rwa[eq]
-end
-end ProximityPrize.SubmissionBinaryLower.T60

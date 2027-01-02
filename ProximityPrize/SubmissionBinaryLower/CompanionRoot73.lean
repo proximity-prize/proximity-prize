@@ -3,11 +3,11 @@ import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot67
 set_option Elab.async false
 set_option linter.all false
 section ProofsCompanionRoot73
-namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
-open Polynomial ubl ubY ucB ucP
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.KV
+open Polynomial ubl lY Fl Hv
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-open ucs
+open O5
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 6400
 local notation "K" => BinaryIRSProfile.Field
@@ -18,506 +18,504 @@ local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
-attribute [local irreducible] Ndom
+local notation "deg" => jO
+attribute [local irreducible] jF
 
 /-- At even orders a derivative cannot drop the order. Summing over the
 algebraic closure forces the derivative to vanish. -/
-private theorem uDH4 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
+private lemma ejH (u:G) (c:u≠0) (e:∀x:L,ord x u%2=0):
     ∃ h:G,u=h^2:=by
- apply (uh9 u).mp
- by_contra nd
+ apply(uh9 u).mp
+ by_contra b
  let m:=∂ u/u
- have mn:m≠0:=div_ne_zero nd un
- have neg:deg m<0:=by
+ have f:m≠0:=div_ne_zero b c
+ have d:deg m<0:=by
   unfold m
-  rw[ufz nd un]
-  have l:=ujh _ nd
+  rw[ufz b c]
+  have l:=ujh _ b
   omega
  let s:Finset L:=(ratModel m).num.roots.toFinset∪(ratModel m).denom.roots.toFinset
- have nonneg:0≤∑ x∈s,ord x m:=by
+ have a:0≤∑ x∈s,ord x m:=by
   apply Finset.sum_nonneg
   intro x _
   unfold m
-  rw[ord_div x nd un]
-  have l:=ugV x un nd
+  rw[Xq x b c]
+  have l:=ugV x c b
   rw[e x] at l
   omega
- rw[ujp _ _ Finset.subset_union_left Finset.subset_union_right] at nonneg
- exact (not_lt.mpr nonneg) neg
+ rw[ujp _ _ Finset.subset_union_left Finset.subset_union_right] at a
+ exact(not_lt.mpr a) d
 
-private theorem uAlP {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^4)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^8)<8) (dn:∂ h≠0) :
+private lemma fvw {R T ν h:G} {b:ℤ}
+  (m:T≠0) (p:R/T=h^4)
+  (s:4*deg T≤b-2097152)
+  (q:R+ν*T=0\/4*deg (R+ν*T)≤b-2097152)
+  (j:∃ a:G,deg (ν+a^8)<8) (f:∂ h≠0):
   4*deg ((∂ h)^4)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
+ obtain⟨a,r⟩:=j
  let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^4)≤max 7 ((b-2097152-4*deg T)/4):=by
-  have form:v^4=(R/T+ν)+(ν+a^8):=by
+ have g:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
+ have o:v≠0:=by
+  intro z;apply f;rw[←g,z]
+  exact(uh9 _).mpr ⟨0,by simp⟩
+ have e:deg (v^4)≤max 7 ((b-2097152-4*deg T)/4):=by
+  have d:v^4=(R/T+ν)+(ν+a^8):=by
    unfold v
    rw[show (h+a^2)^4=h^4+(a^2)^4 from add_pow_char_pow _ _ 2 2,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 4 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
+    ←pow_mul,p,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
+  have k:=pow_ne_zero 4 o
+  rw[d] at k ⊢
+  refine aIF ?_ (fun _=>le_max_of_le_left (by omega)) k
+  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ m]]
   intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
+  have l:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
+  rw[ufz l m]
+  have z:=q.resolve_left l
   omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
+ have c:=ujh v (g ▸ f)
+ rw[g] at c
+ rw[El o] at e
+ rw[El f]
  omega
 
-private theorem uAlN {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^2)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^4)<4) (dn:∂ h≠0) :
+private lemma fvv {R T ν h:G} {b:ℤ}
+  (m:T≠0) (p:R/T=h^2)
+  (s:4*deg T≤b-2097152)
+  (q:R+ν*T=0\/4*deg (R+ν*T)≤b-2097152)
+  (j:∃ a:G,deg (ν+a^4)<4) (f:∂ h≠0):
   4*deg ((∂ h)^2)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
+ obtain⟨a,r⟩:=j
  let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^2)≤max 3 ((b-2097152-4*deg T)/4):=by
-  have form:v^2=(R/T+ν)+(ν+a^4):=by
+ have g:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
+ have o:v≠0:=by
+  intro z;apply f;rw[←g,z]
+  exact(uh9 _).mpr ⟨0,by simp⟩
+ have e:deg (v^2)≤max 3 ((b-2097152-4*deg T)/4):=by
+  have d:v^2=(R/T+ν)+(ν+a^4):=by
    unfold v
    rw[show (h+a^2)^2=h^2+(a^2)^2 from add_pow_char_pow _ _ 2 1,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 2 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
+    ←pow_mul,p,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
+  have k:=pow_ne_zero 2 o
+  rw[d] at k ⊢
+  refine aIF ?_ (fun _=>le_max_of_le_left (by omega)) k
+  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ m]]
   intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
+  have l:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
+  rw[ufz l m]
+  have z:=q.resolve_left l
   omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
+ have c:=ujh v (g ▸ f)
+ rw[g] at c
+ rw[El o] at e
+ rw[El f]
  omega
 
-private theorem uw7 (u v:K[X]):(u*v).natDegree≤u.natDegree+v.natDegree:=natDegree_mul_le
-private theorem u6E (u v:K[X]):(u+v).natDegree≤max u.natDegree v.natDegree:=natDegree_add_le _ _
-private theorem uAGu {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  : ∃ h:G,deg (ext (planeMap A.nu)+h^16)<16:=by
- obtain ⟨l,m,_,bound,_,split⟩:=usP 6 (by decide)
- change l.natDegree<64 at bound
- change Ndom=l+m^64 at split
+private lemma uw7 (u v:K[X]):(u*v).natDegree≤u.natDegree+v.natDegree:=natDegree_mul_le
+private lemma u6E (u v:K[X]):(u+v).natDegree≤max u.natDegree v.natDegree:=natDegree_add_le _ _
+private lemma ecr {D:kA} {s:pX D}
+  {p q:K[X]} {R T:E} (A:CQ s p q R T)
+  : ∃ h:G,deg (ext (ji A.nu)+h^16)<16:=by
+ obtain⟨l,m,_,a,_,split⟩:=usP 6 (by decide)
+ change l.natDegree<64 at a
+ change jF=l+m^64 at split
  let P:=(C A.gamma)^4*((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
- have sd:P.natDegree≤2:=by
+ have g:P.natDegree≤2:=by
   have r:=uw7 (C A.gamma^4)
    ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
   have h:=u6E (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
   have e:=uw7 ((C A.eta)^2) ((Polynomial.X:K[X])^2)
   simp only[natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at r h e
   exact r.trans (h.trans (max_le (by decide) e))
- have form:(A.nu+m^16)^4=l+P:=by
-  have h:Ndom=A.nu^4+P:=A.loc
+ have b:(A.nu+m^16)^4=l+P:=by
+  have h:jF=A.nu^4+P:=A.loc
   rw[show (A.nu+m^16)^4=A.nu^4+(m^16)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
   rw[split] at h
   linear_combination -h+((m^64)-P)*CharTwo.two_eq_zero (R:=K[X])
- have sm:(A.nu+m^16).natDegree<16:=by
-  have dc:=natDegree_add_le l P
-  rw[← form,natDegree_pow] at dc
+ have f:(A.nu+m^16).natDegree<16:=by
+  have c:=natDegree_add_le l P
+  rw[← b,natDegree_pow] at c
   omega
- refine ⟨ext (planeMap m),?_⟩
+ refine⟨ext (ji m),?_⟩
  rw[←map_pow,←map_add,←map_pow,←map_add]
  by_cases z:A.nu+m^16=0
  ·rw[z,map_zero,map_zero]
-  simp[spatialDegree]
- rw[uec jK _ (show planeMap (A.nu+m^16)≠0 from fun hz=>z ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using hz))),spatialDegree_algebraMap]
- exact_mod_cast sm
-private theorem uAHm {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^8)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^16)<16) (dn:∂ h≠0) :
+  simp[jO]
+ rw[uec jK _ (show ji (A.nu+m^16)≠0 from fun d=>z ((IsFractionRing.injective K[X] E) (by simpa [ji] using d))),spatialDegree_algebraMap]
+ exact_mod_cast f
+private lemma ect {R T ν h:G} {b:ℤ}
+  (m:T≠0) (p:R/T=h^8)
+  (s:4*deg T≤b-2097152)
+  (q:R+ν*T=0\/4*deg (R+ν*T)≤b-2097152)
+  (j:∃ a:G,deg (ν+a^16)<16) (f:∂ h≠0):
   4*deg ((∂ h)^8)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
+ obtain⟨a,r⟩:=j
  let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^8)≤max 15 ((b-2097152-4*deg T)/4):=by
-  have form:v^8=(R/T+ν)+(ν+a^16):=by
+ have g:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
+ have o:v≠0:=by
+  intro z;apply f;rw[←g,z]
+  exact(uh9 _).mpr ⟨0,by simp⟩
+ have e:deg (v^8)≤max 15 ((b-2097152-4*deg T)/4):=by
+  have d:v^8=(R/T+ν)+(ν+a^16):=by
    unfold v
    rw[show (h+a^2)^8=h^8+(a^2)^8 from add_pow_char_pow _ _ 2 3,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 8 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
+    ←pow_mul,p,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
+  have k:=pow_ne_zero 8 o
+  rw[d] at k ⊢
+  refine aIF ?_ (fun _=>le_max_of_le_left (by omega)) k
+  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ m]]
   intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
+  have l:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
+  rw[ufz l m]
+  have z:=q.resolve_left l
   omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
+ have c:=ujh v (g ▸ f)
+ rw[g] at c
+ rw[El o] at e
+ rw[El f]
  omega
 
 
-private theorem uCb0 {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  : ∃ h:G,deg (ext (planeMap A.nu)+h^32)<32:=by
- obtain ⟨l,m,_,bound,_,split⟩:=usP 7 (by decide)
- change l.natDegree<128 at bound
- change Ndom=l+m^128 at split
+private lemma l6r {D:kA} {s:pX D}
+  {p q:K[X]} {R T:E} (A:CQ s p q R T)
+  : ∃ h:G,deg (ext (ji A.nu)+h^32)<32:=by
+ obtain⟨l,m,_,a,_,split⟩:=usP 7 (by decide)
+ change l.natDegree<128 at a
+ change jF=l+m^128 at split
  let P:=(C A.gamma)^4*((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
- have sd:P.natDegree≤2:=by
+ have g:P.natDegree≤2:=by
   have r:=uw7 (C A.gamma^4)
    ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
   have h:=u6E (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
   have e:=uw7 ((C A.eta)^2) ((Polynomial.X:K[X])^2)
   simp only[natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at r h e
   exact r.trans (h.trans (max_le (by decide) e))
- have form:(A.nu+m^32)^4=l+P:=by
-  have h:Ndom=A.nu^4+P:=A.loc
+ have b:(A.nu+m^32)^4=l+P:=by
+  have h:jF=A.nu^4+P:=A.loc
   rw[show (A.nu+m^32)^4=A.nu^4+(m^32)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
   rw[split] at h
   linear_combination -h+((m^128)-P)*CharTwo.two_eq_zero (R:=K[X])
- have sm:(A.nu+m^32).natDegree<32:=by
-  have dc:=natDegree_add_le l P
-  rw[← form,natDegree_pow] at dc
+ have f:(A.nu+m^32).natDegree<32:=by
+  have c:=natDegree_add_le l P
+  rw[← b,natDegree_pow] at c
   omega
- refine ⟨ext (planeMap m),?_⟩
+ refine⟨ext (ji m),?_⟩
  rw[←map_pow,←map_add,←map_pow,←map_add]
  by_cases z:A.nu+m^32=0
  ·rw[z,map_zero,map_zero]
-  simp[spatialDegree]
- rw[uec jK _ (show planeMap (A.nu+m^32)≠0 from fun hz=>z ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using hz))),spatialDegree_algebraMap]
- exact_mod_cast sm
-private theorem uDIE {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^16)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^32)<32) (dn:∂ h≠0) :
+  simp[jO]
+ rw[uec jK _ (show ji (A.nu+m^32)≠0 from fun d=>z ((IsFractionRing.injective K[X] E) (by simpa [ji] using d))),spatialDegree_algebraMap]
+ exact_mod_cast f
+private lemma mk5 {R T ν h:G} {b:ℤ}
+  (m:T≠0) (p:R/T=h^16)
+  (s:4*deg T≤b-2097152)
+  (q:R+ν*T=0\/4*deg (R+ν*T)≤b-2097152)
+  (j:∃ a:G,deg (ν+a^32)<32) (f:∂ h≠0):
   4*deg ((∂ h)^16)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
+ obtain⟨a,r⟩:=j
  let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^16)≤max 31 ((b-2097152-4*deg T)/4):=by
-  have form:v^16=(R/T+ν)+(ν+a^32):=by
+ have g:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
+ have o:v≠0:=by
+  intro z;apply f;rw[←g,z]
+  exact(uh9 _).mpr ⟨0,by simp⟩
+ have e:deg (v^16)≤max 31 ((b-2097152-4*deg T)/4):=by
+  have d:v^16=(R/T+ν)+(ν+a^32):=by
    unfold v
    rw[show (h+a^2)^16=h^16+(a^2)^16 from add_pow_char_pow _ _ 2 4,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 16 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
+    ←pow_mul,p,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
+  have k:=pow_ne_zero 16 o
+  rw[d] at k ⊢
+  refine aIF ?_ (fun _=>le_max_of_le_left (by omega)) k
+  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ m]]
   intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
+  have l:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
+  rw[ufz l m]
+  have z:=q.resolve_left l
   omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
+ have c:=ujh v (g ▸ f)
+ rw[g] at c
+ rw[El o] at e
+ rw[El f]
  omega
 
 
-private theorem uCb1 {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  : ∃ h:G,deg (ext (planeMap A.nu)+h^64)<64:=by
- obtain ⟨l,m,_,bound,_,split⟩:=usP 8 (by decide)
- change l.natDegree<256 at bound
- change Ndom=l+m^256 at split
+private lemma l6s {D:kA} {s:pX D}
+  {p q:K[X]} {R T:E} (A:CQ s p q R T)
+  : ∃ h:G,deg (ext (ji A.nu)+h^64)<64:=by
+ obtain⟨l,m,_,a,_,split⟩:=usP 8 (by decide)
+ change l.natDegree<256 at a
+ change jF=l+m^256 at split
  let P:=(C A.gamma)^4*((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
- have sd:P.natDegree≤2:=by
+ have g:P.natDegree≤2:=by
   have r:=uw7 (C A.gamma^4)
    ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
   have h:=u6E (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
   have e:=uw7 ((C A.eta)^2) ((Polynomial.X:K[X])^2)
   simp only[natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at r h e
   exact r.trans (h.trans (max_le (by decide) e))
- have form:(A.nu+m^64)^4=l+P:=by
-  have h:Ndom=A.nu^4+P:=A.loc
+ have b:(A.nu+m^64)^4=l+P:=by
+  have h:jF=A.nu^4+P:=A.loc
   rw[show (A.nu+m^64)^4=A.nu^4+(m^64)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
   rw[split] at h
   linear_combination -h+((m^256)-P)*CharTwo.two_eq_zero (R:=K[X])
- have sm:(A.nu+m^64).natDegree<64:=by
-  have dc:=natDegree_add_le l P
-  rw[← form,natDegree_pow] at dc
+ have f:(A.nu+m^64).natDegree<64:=by
+  have c:=natDegree_add_le l P
+  rw[← b,natDegree_pow] at c
   omega
- refine ⟨ext (planeMap m),?_⟩
+ refine⟨ext (ji m),?_⟩
  rw[←map_pow,←map_add,←map_pow,←map_add]
  by_cases z:A.nu+m^64=0
  ·rw[z,map_zero,map_zero]
-  simp[spatialDegree]
- rw[uec jK _ (show planeMap (A.nu+m^64)≠0 from fun hz=>z ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using hz))),spatialDegree_algebraMap]
- exact_mod_cast sm
-private theorem uDIF {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^32)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^64)<64) (dn:∂ h≠0) :
+  simp[jO]
+ rw[uec jK _ (show ji (A.nu+m^64)≠0 from fun d=>z ((IsFractionRing.injective K[X] E) (by simpa [ji] using d))),spatialDegree_algebraMap]
+ exact_mod_cast f
+private lemma mk6 {R T ν h:G} {b:ℤ}
+  (m:T≠0) (p:R/T=h^32)
+  (s:4*deg T≤b-2097152)
+  (q:R+ν*T=0\/4*deg (R+ν*T)≤b-2097152)
+  (j:∃ a:G,deg (ν+a^64)<64) (f:∂ h≠0):
   4*deg ((∂ h)^32)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
+ obtain⟨a,r⟩:=j
  let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^32)≤max 63 ((b-2097152-4*deg T)/4):=by
-  have form:v^32=(R/T+ν)+(ν+a^64):=by
+ have g:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
+ have o:v≠0:=by
+  intro z;apply f;rw[←g,z]
+  exact(uh9 _).mpr ⟨0,by simp⟩
+ have e:deg (v^32)≤max 63 ((b-2097152-4*deg T)/4):=by
+  have d:v^32=(R/T+ν)+(ν+a^64):=by
    unfold v
    rw[show (h+a^2)^32=h^32+(a^2)^32 from add_pow_char_pow _ _ 2 5,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 32 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
+    ←pow_mul,p,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
+  have k:=pow_ne_zero 32 o
+  rw[d] at k ⊢
+  refine aIF ?_ (fun _=>le_max_of_le_left (by omega)) k
+  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ m]]
   intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
+  have l:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
+  rw[ufz l m]
+  have z:=q.resolve_left l
   omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
+ have c:=ujh v (g ▸ f)
+ rw[g] at c
+ rw[El o] at e
+ rw[El f]
  omega
 
 
-theorem uDIH {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+lemma mk8 {D:kA} {s:pX D}
+  {p q:K[X]} {R T:E} (A:CQ s p q R T)
   {r:K[X]} {c:Tag} {v w:G} (j:Pass A r c v w)
-  (Rn:R≠0) (Tn:T≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  ∃ (flat pure fine deeper top:Bool) (cost:G),cost≠0 ∧
-    4*deg cost≤NativeAlphaData.bound4 D s-2097152-4*deg T ∧
-    (∀ x:L,u2s c flat (ord x (ext R)) (ord x (ext T)) (ord x cost) ∧
-      ((c=.nq∨c=.nr)→uwk flat pure fine (ord x (ext R)) (ord x (ext T)) (ord x cost))) ∧
-    (fine=true → ∀ x:L, if deeper then (ord x (ext R)-ord x (ext T))%32=0 ∧
+  (Rn:R≠0) (J:T≠0)
+  (norm:(D.f1.map ji).eval (Ec s)/ji (D.gj 2)=
+   (ji jF)^3*R^4+(ji jF)^4*T^4):
+  ∃ (n pure aao deeper top:Bool) (b:G),b≠0 ∧
+    4*deg b≤CQ.aea D s-2097152-4*deg T ∧
+    (∀ x:L,u2s c n (ord x (ext R)) (ord x (ext T)) (ord x b) ∧
+      ((c=.nq\/c=.nr)->uwk n pure aao (ord x (ext R)) (ord x (ext T)) (ord x b))) ∧
+    (aao=true → ∀ x:L,if deeper then (ord x (ext R)-ord x (ext T))%32=0 ∧
       (if top then (ord x (ext R)-ord x (ext T))%64=0
-       else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%64≤ord x cost)
-      else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%32≤ord x cost):=by
- by_cases c0:c=.nq∨c=.nr
- case neg =>
-  obtain ⟨flat,cost,nz,bd,loc⟩:=uDIG A j Rn Tn norm
-  exact ⟨flat,false,false,false,false,cost,nz,bd,(fun x=>⟨loc x,fun e=>False.elim (c0 e)⟩),by simp⟩
- have rn:ext R≠0:=(_root_.map_ne_zero ext).mpr Rn
- have tn:ext T≠0:=(_root_.map_ne_zero ext).mpr Tn
- obtain ⟨td,rd⟩:=A.u2l Tn norm
- have zero:4*deg (1:G)≤NativeAlphaData.bound4 D s-2097152-4*deg T:=by
-  have z:deg (1:G)=0:=by simp[spatialDegree]
+       else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%64≤ord x b)
+      else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%32≤ord x b):=by
+ by_cases c0:c=.nq\/c=.nr
+ case neg=>
+  obtain⟨n,b,nz,bd,wd⟩:=mk7 A j Rn J norm
+  exact⟨n,false,false,false,false,b,nz,bd,(fun x=>⟨wd x,fun e=>False.elim (c0 e)⟩),by simp⟩
+ have O:ext R≠0:=(_root_.map_ne_zero ext).mpr Rn
+ have t:ext T≠0:=(_root_.map_ne_zero ext).mpr J
+ obtain⟨td,rd⟩:=A.u2l J norm
+ have zero:4*deg (1:G)≤CQ.aea D s-2097152-4*deg T:=by
+  have z:deg (1:G)=0:=by simp[jO]
   rw[z];omega
- have even (x:L):ord x (ext R/ext T)%2=0:=by
-  rw[ord_div x rn tn]
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,pick⟩:=(j.atSite x).atPlace
-  have a:=pick.new
+ have wa (x:L):ord x (ext R/ext T)%2=0:=by
+  rw[Xq x O t]
+  obtain⟨_,_,_,_,_,_,_,_,_,_,wb⟩:=(j.Sp x).atPlace
+  have a:=wb.new
   rcases c0 with rfl|rfl <;> exact a.1
- obtain ⟨h,eq⟩:=uDH4 _ (div_ne_zero rn tn) even
+ obtain⟨h,eq⟩:=ejH _ (div_ne_zero O t) wa
  have hn:h≠0:=by
-  intro z;apply div_ne_zero rn tn
+  intro z;apply div_ne_zero O t
   rw[eq,z,zero_pow (by decide)]
- have oroot (x:L):ord x (ext R)-ord x (ext T)=2*ord x h:=by
-  rw[←ord_div x rn tn,eq,ord_pow x hn];rfl
- have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
-  rwa [uec jK _ Tn]
- have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
-   4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
+ have V (x:L):ord x (ext R)-ord x (ext T)=2*ord x h:=by
+  rw[←Xq x O t,eq,tI x hn];rfl
+ have tl:4*deg (ext T)≤CQ.aea D s-2097152:=by
+  rwa [uec jK _ J]
+ have rl:ext R+ext (ji A.nu)*ext T=0 ∨
+   4*deg (ext R+ext (ji A.nu)*ext T)≤CQ.aea D s-2097152:=by
   rw[←map_mul,←map_add]
-  by_cases z:R+planeMap A.nu*T=0
+  by_cases z:R+ji A.nu*T=0
   ·left;rw[z,map_zero]
   right
   rw[uec jK _ z]
   exact rd.resolve_left z
 
- by_cases dh:∂ h=0
- case neg =>
-  have cap:=uAlN tn eq tl rl (uABQ A) dh
-  rw[uec jK _ Tn] at cap
-  refine ⟨false,false,false,false,false,_,pow_ne_zero 2 dh,cap,?_,by simp⟩
+ by_cases F:∂ h=0
+ case neg=>
+  have g:=fvv t eq tl rl (dgO A) F
+  rw[uec jK _ J] at g
+  refine⟨false,false,false,false,false,_,pow_ne_zero 2 F,g,?_,by simp⟩
   intro x
-  have h4:ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%4≤ord x ((∂ h)^2):=by
-   rw[oroot,ord_pow x dh]
-   have l:=ugV x hn dh
+  have N:ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%4≤ord x ((∂ h)^2):=by
+   rw[V,tI x F]
+   have l:=ugV x hn F
    omega
-  exact ⟨fun _=>h4,fun _=>⟨h4,fun z=>False.elim (Bool.false_ne_true z)⟩⟩
- obtain ⟨u,sq⟩:=(uh9 h).mp dh
+  exact⟨fun _=>N,fun _=>⟨N,fun z=>False.elim (Bool.false_ne_true z)⟩⟩
+ obtain⟨u,sq⟩:=(uh9 h).mp F
  have un:u≠0:=by intro z;apply hn;rw[sq,z,zero_pow (by decide)]
- have eq4:ext R/ext T=u^4:=by rw[eq,sq,←pow_mul]
- have even4 (x:L):ord x (ext R)-ord x (ext T)=4*ord x u:=by
-  rw[←ord_div x rn tn,eq4,ord_pow x un];rfl
+ have S:ext R/ext T=u^4:=by rw[eq,sq,←pow_mul]
+ have C (x:L):ord x (ext R)-ord x (ext T)=4*ord x u:=by
+  rw[←Xq x O t,S,tI x un];rfl
  by_cases du:∂ u=0
- case neg =>
-  have cap:=uAlP tn eq4 tl rl (uAVp A) du
-  rw[uec jK _ Tn] at cap
-  refine ⟨true,false,false,false,false,_,pow_ne_zero 4 du,cap,?_,by simp⟩
+ case neg=>
+  have g:=fvw t S tl rl (flE A) du
+  rw[uec jK _ J] at g
+  refine⟨true,false,false,false,false,_,pow_ne_zero 4 du,g,?_,by simp⟩
   intro x
   have l:=ugV x un du
-  have h4:(ord x (ext R)-ord x (ext T))%4=0:=by rw[even4];omega
-  refine ⟨fun _=>h4,fun _=>⟨?_,fun _ z=>False.elim (Bool.false_ne_true z)⟩⟩
-  simp only[u0s,ite_true,Bool.false_eq_true,ite_false,even4,ord_pow x du]
+  have N:(ord x (ext R)-ord x (ext T))%4=0:=by rw[C];omega
+  refine⟨fun _=>N,fun _=>⟨?_,fun _ z=>False.elim (Bool.false_ne_true z)⟩⟩
+  simp only[u0s,ite_true,Bool.false_eq_true,ite_false,C,tI x du]
   omega
- obtain ⟨y,sq'⟩:=(uh9 u).mp du
- have yn:y≠0:=by intro z;apply un;rw[sq',z,zero_pow (by decide)]
- have eq8:ext R/ext T=y^8:=by rw[eq4,sq',←pow_mul]
- have even8 (x:L):ord x (ext R)-ord x (ext T)=8*ord x y:=by
-  rw[←ord_div x rn tn,eq8,ord_pow x yn];rfl
+ obtain⟨y,wc⟩:=(uh9 u).mp du
+ have yn:y≠0:=by intro z;apply un;rw[wc,z,zero_pow (by decide)]
+ have U:ext R/ext T=y^8:=by rw[S,wc,←pow_mul]
+ have H (x:L):ord x (ext R)-ord x (ext T)=8*ord x y:=by
+  rw[←Xq x O t,U,tI x yn];rfl
  by_cases dy:∂ y=0
- ·obtain ⟨z,sq16⟩:=(uh9 y).mp dy
-  have zn:z≠0:=by intro hz;apply yn;rw[sq16,hz,zero_pow (by decide)]
-  have eq16:ext R/ext T=z^16:=by rw[eq8,sq16,←pow_mul]
-  have even16 (x:L):ord x (ext R)-ord x (ext T)=16*ord x z:=by
-   rw[←ord_div x rn tn,eq16,ord_pow x zn];rfl
-  have site16 (cost:G) (x:L):u2s c true (ord x (ext R)) (ord x (ext T)) (ord x cost) ∧
-      ((c=.nq∨c=.nr)→uwk true true true (ord x (ext R)) (ord x (ext T)) (ord x cost)):=by
-   have h4:(ord x (ext R)-ord x (ext T))%4=0:=by rw[even16];omega
-   refine ⟨fun _=>h4,fun _=>?_⟩
-   simp only[uwk,u0s,ite_true,even16,true_implies]
+ ·obtain⟨z,P⟩:=(uh9 y).mp dy
+  have zn:z≠0:=by intro W;apply yn;rw[P,W,zero_pow (by decide)]
+  have B:ext R/ext T=z^16:=by rw[U,P,←pow_mul]
+  have d (x:L):ord x (ext R)-ord x (ext T)=16*ord x z:=by
+   rw[←Xq x O t,B,tI x zn];rfl
+  have f (b:G) (x:L):u2s c true (ord x (ext R)) (ord x (ext T)) (ord x b) ∧
+      ((c=.nq\/c=.nr)->uwk true true true (ord x (ext R)) (ord x (ext T)) (ord x b)):=by
+   have N:(ord x (ext R)-ord x (ext T))%4=0:=by rw[d];omega
+   refine⟨fun _=>N,fun _=>?_⟩
+   simp only[uwk,u0s,ite_true,d,true_implies]
    omega
   by_cases dz:∂ z=0
-  ·obtain ⟨r₅,sq32⟩:=(uh9 z).mp dz
-   have r₅n:r₅≠0:=by intro hz;apply zn;rw[sq32,hz,zero_pow (by decide)]
-   have eq32:ext R/ext T=r₅^32:=by rw[eq16,sq32,←pow_mul]
-   have even32 (x:L):ord x (ext R)-ord x (ext T)=32*ord x r₅:=by
-    rw[←ord_div x rn tn,eq32,ord_pow x r₅n];rfl
-   by_cases dr:∂ r₅=0
-   ·refine ⟨true,true,true,true,true,1,one_ne_zero,zero,site16 1,?_⟩
+  ·obtain⟨o,Q⟩:=(uh9 z).mp dz
+   have k:o≠0:=by intro W;apply zn;rw[Q,W,zero_pow (by decide)]
+   have M:ext R/ext T=o^32:=by rw[B,Q,←pow_mul]
+   have m (x:L):ord x (ext R)-ord x (ext T)=32*ord x o:=by
+    rw[←Xq x O t,M,tI x k];rfl
+   by_cases dr:∂ o=0
+   ·refine⟨true,true,true,true,true,1,one_ne_zero,zero,f 1,?_⟩
     intro _ x
-    have hz:=flat_order r₅n dr x
-    simp only[ite_true,even32]
+    have W:=aCB k dr x
+    simp only[ite_true,m]
     omega
-   have d32:=uDIF tn eq32 tl rl (uCb1 A) dr
-   rw[uec jK _ Tn] at d32
-   refine ⟨true,true,true,true,false,_,pow_ne_zero 32 dr,d32,site16 _,?_⟩
+   have i:=mk6 t M tl rl (l6s A) dr
+   rw[uec jK _ J] at i
+   refine⟨true,true,true,true,false,_,pow_ne_zero 32 dr,i,f _,?_⟩
    intro _ x
-   have hz:=ugV x r₅n dr
-   simp only[Bool.false_eq_true,ite_false,ite_true,even32,ord_pow x dr]
+   have W:=ugV x k dr
+   simp only[Bool.false_eq_true,ite_false,ite_true,m,tI x dr]
    omega
-  have dc:=uDIE tn eq16 tl rl (uCb0 A) dz
-  rw[uec jK _ Tn] at dc
-  refine ⟨true,true,true,false,false,_,pow_ne_zero 16 dz,dc,site16 _,?_⟩
+  have dc:=mk5 t B tl rl (l6r A) dz
+  rw[uec jK _ J] at dc
+  refine⟨true,true,true,false,false,_,pow_ne_zero 16 dz,dc,f _,?_⟩
   intro _ x
-  have hz:=ugV x zn dz
-  simp only[Bool.false_eq_true,ite_false,even16,ord_pow x dz]
+  have W:=ugV x zn dz
+  simp only[Bool.false_eq_true,ite_false,d,tI x dz]
   omega
- have cap:=uAHm tn eq8 tl rl (uAGu A) dy
- rw[uec jK _ Tn] at cap
- refine ⟨true,true,false,false,false,_,pow_ne_zero 8 dy,cap,?_,by simp⟩
+ have g:=ect t U tl rl (ecr A) dy
+ rw[uec jK _ J] at g
+ refine⟨true,true,false,false,false,_,pow_ne_zero 8 dy,g,?_,by simp⟩
  intro x
  have l:=ugV x yn dy
- have h4:(ord x (ext R)-ord x (ext T))%4=0:=by rw[even8];omega
- refine ⟨fun _=>h4,fun _=>?_⟩
- simp only[uwk,u0s,ite_true,Bool.false_eq_true,ite_false,even8,ord_pow x dy,true_implies]
+ have N:(ord x (ext R)-ord x (ext T))%4=0:=by rw[H];omega
+ refine⟨fun _=>N,fun _=>?_⟩
+ simp only[uwk,u0s,ite_true,Bool.false_eq_true,ite_false,H,tI x dy,true_implies]
  omega
 
-theorem uDIH79 {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+lemma jdR {D:kA} {s:pX D}
+  {p q:K[X]} {R T:E} (A:CQ s p q R T)
   {r:K[X]} {c:Tag} {v w:G} (j:Pass A r c v w)
-  (Rn:R≠0) (Tn:T≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  ∃ (flat pure fine deeper top:Bool) (cost:G),cost≠0 ∧
-    4*deg cost≤NativeAlphaData.bound4 D s-2097152-4*deg T ∧
+  (Rn:R≠0) (H:T≠0)
+  (norm:(D.f1.map ji).eval (Ec s)/ji (D.gj 2)=
+   (ji jF)^3*R^4+(ji jF)^4*T^4):
+  ∃ (flat pure aao deeper top:Bool) (cost:G),cost≠0 ∧
+    4*deg cost≤CQ.aea D s-2097152-4*deg T ∧
     (∀ x:L,u2s c flat (ord x (ext R)) (ord x (ext T)) (ord x cost) ∧
-      ((c=.nq∨c=.nr)→uwk flat pure fine (ord x (ext R)) (ord x (ext T)) (ord x cost))) ∧
-    (fine=true → ∀ x:L, if deeper then (ord x (ext R)-ord x (ext T))%32=0 ∧
+      ((c=.nq\/c=.nr)->uwk flat pure aao (ord x (ext R)) (ord x (ext T)) (ord x cost))) ∧
+    (aao=true → ∀ x:L,if deeper then (ord x (ext R)-ord x (ext T))%32=0 ∧
       (if top then (ord x (ext R)-ord x (ext T))%64=0
        else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%64≤ord x cost)
       else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%32≤ord x cost) ∧
-    (c=.eight → ∀ x:L,if flat then (ord x (ext R)-ord x (ext T))%16=0
+    (c=.aaD → ∀ x:L,if flat then (ord x (ext R)-ord x (ext T))%16=0
       else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%16≤ord x cost):=by
- by_cases c8:c=.eight
- case neg =>
-  obtain ⟨f,p',i,d,t,a,na,ca,site,layer⟩:=uDIH A j Rn Tn norm
-  exact ⟨f,p',i,d,t,a,na,ca,site,layer,fun h=>False.elim (c8 h)⟩
+ by_cases c8:c=.aaD
+ case neg=>
+  obtain⟨f,p',i,d,t,a,na,ca,S,n⟩:=mk8 A j Rn H norm
+  exact⟨f,p',i,d,t,a,na,ca,S,n,fun h=>False.elim (c8 h)⟩
  subst c
- have rn:ext R≠0:=(_root_.map_ne_zero ext).mpr Rn
- have tn:ext T≠0:=(_root_.map_ne_zero ext).mpr Tn
- obtain ⟨td,rd⟩:=A.u2l Tn norm
- have zero:4*deg (1:G)≤NativeAlphaData.bound4 D s-2097152-4*deg T:=by
-  have z:deg (1:G)=0:=by simp[spatialDegree]
+ have C:ext R≠0:=(_root_.map_ne_zero ext).mpr Rn
+ have B:ext T≠0:=(_root_.map_ne_zero ext).mpr H
+ obtain⟨td,rd⟩:=A.u2l H norm
+ have zero:4*deg (1:G)≤CQ.aea D s-2097152-4*deg T:=by
+  have z:deg (1:G)=0:=by simp[jO]
   rw[z];omega
- have div8 (x:L):(ord x (ext R)-ord x (ext T))%8=0:=by
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,pick⟩:=(j.atSite x).atPlace
-  have old:=pick.old rfl
-  simp only[Tag.route,Route.point] at old
-  exact old.2.2.2.1
- have even (x:L):ord x (ext R/ext T)%2=0:=by
-  rw[ord_div x rn tn]
-  have h:=div8 x
+ have b (x:L):(ord x (ext R)-ord x (ext T))%8=0:=by
+  obtain⟨_,_,_,_,_,_,_,_,_,_,Q⟩:=(j.Sp x).atPlace
+  have QZ:=Q.QZ rfl
+  simp only[Tag.FL,VG.DJ] at QZ
+  exact QZ.2.2.2.1
+ have P (x:L):ord x (ext R/ext T)%2=0:=by
+  rw[Xq x C B]
+  have h:=b x
   omega
- obtain ⟨h,eq⟩:=uDH4 _ (div_ne_zero rn tn) even
- have hn:h≠0:=by
-  intro z;apply div_ne_zero rn tn
-  rw[eq,z,zero_pow (by decide)]
- have oroot (x:L):ord x (ext R)-ord x (ext T)=2*ord x h:=by
-  rw[←ord_div x rn tn,eq,ord_pow x hn];rfl
- have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
-  rwa [uec jK _ Tn]
- have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
-   4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
+ obtain⟨h,V⟩:=ejH _ (div_ne_zero C B) P
+ have W:h≠0:=by
+  intro z;apply div_ne_zero C B
+  rw[V,z,zero_pow (by decide)]
+ have o (x:L):ord x (ext R)-ord x (ext T)=2*ord x h:=by
+  rw[←Xq x C B,V,tI x W];rfl
+ have tl:4*deg (ext T)≤CQ.aea D s-2097152:=by
+  rwa [uec jK _ H]
+ have rl:ext R+ext (ji A.nu)*ext T=0 ∨
+   4*deg (ext R+ext (ji A.nu)*ext T)≤CQ.aea D s-2097152:=by
   rw[←map_mul,←map_add]
-  by_cases z:R+planeMap A.nu*T=0
+  by_cases z:R+ji A.nu*T=0
   ·left;rw[z,map_zero]
   right
   rw[uec jK _ z]
   exact rd.resolve_left z
 
- have evenH (x:L):ord x h%2=0:=by
-  have a:=div8 x
-  rw[oroot x] at a
+ have g (x:L):ord x h%2=0:=by
+  have a:=b x
+  rw[o x] at a
   omega
- obtain ⟨u,sq⟩:=uDH4 _ hn evenH
- have un:u≠0:=by intro z;apply hn;rw[sq,z,zero_pow (by decide)]
- have eq4:ext R/ext T=u^4:=by rw[eq,sq,←pow_mul]
- have evenU (x:L):ord x u%2=0:=by
-  have a:=div8 x
-  rw[←ord_div x rn tn,eq4,ord_pow x un] at a
+ obtain⟨u,sq⟩:=ejH _ W g
+ have F:u≠0:=by intro z;apply W;rw[sq,z,zero_pow (by decide)]
+ have N:ext R/ext T=u^4:=by rw[V,sq,←pow_mul]
+ have m (x:L):ord x u%2=0:=by
+  have a:=b x
+  rw[←Xq x C B,N,tI x F] at a
   omega
- obtain ⟨y,sq'⟩:=uDH4 _ un evenU
- have yn:y≠0:=by intro z;apply un;rw[sq',z,zero_pow (by decide)]
- have eq8:ext R/ext T=y^8:=by rw[eq4,sq',←pow_mul]
- have even8 (x:L):ord x (ext R)-ord x (ext T)=8*ord x y:=by
-  rw[←ord_div x rn tn,eq8,ord_pow x yn];rfl
- by_cases dy:∂ y=0
- ·refine ⟨true,false,false,false,false,1,one_ne_zero,zero,by simp[u2s,uAlR],by simp,?_⟩
+ obtain⟨y,U⟩:=ejH _ F m
+ have yn:y≠0:=by intro z;apply F;rw[U,z,zero_pow (by decide)]
+ have O:ext R/ext T=y^8:=by rw[N,U,←pow_mul]
+ have e (x:L):ord x (ext R)-ord x (ext T)=8*ord x y:=by
+  rw[←Xq x C B,O,tI x yn];rfl
+ by_cases M:∂ y=0
+ ·refine⟨true,false,false,false,false,1,one_ne_zero,zero,by simp[u2s,dsE],by simp,?_⟩
   intro _ x
-  have k:=flat_order yn dy x
-  simp only[ite_true,even8]
+  have k:=aCB yn M x
+  simp only[ite_true,e]
   omega
- have cap:=uAHm tn eq8 tl rl (uAGu A) dy
- rw[uec jK _ Tn] at cap
- refine ⟨false,false,false,false,false,_,pow_ne_zero 8 dy,cap,by simp[u2s,uAlR],by simp,?_⟩
+ have J:=ect B O tl rl (ecr A) M
+ rw[uec jK _ H] at J
+ refine⟨false,false,false,false,false,_,pow_ne_zero 8 M,J,by simp[u2s,dsE],by simp,?_⟩
  intro _ x
- have l:=ugV x yn dy
- simp only[Bool.false_eq_true,ite_false,even8,ord_pow x dy]
+ have l:=ugV x yn M
+ simp only[Bool.false_eq_true,ite_false,e,tI x M]
  omega
-end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+end ProximityPrize.SubmissionBinaryLower.ubQ.KV
 end ProofsCompanionRoot73
 
 section ProofsCompanionPb71
 set_option autoImplicit false
 set_option linter.unusedVariables false
-namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
-open ucs
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.KV
+open O5
 set_option maxRecDepth 19000
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
-end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
-end ProofsCompanionPb71
+variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w kO:ℤ}
