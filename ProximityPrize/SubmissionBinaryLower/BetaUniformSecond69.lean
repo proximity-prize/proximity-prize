@@ -3,19 +3,16 @@ set_option Elab.async false
 set_option linter.all false
 section ProofsBetaUniformSecond69
 section UnitBetaHigh65
-namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
-open ubQ.Jet60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.Nq
+open ubQ.ajb
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
-end ProximityPrize.SubmissionBinaryLower.ufn.J60
+end ProximityPrize.SubmissionBinaryLower.ufn.Nq
 end UnitBetaHigh65
 end ProofsBetaUniformSecond69
 section ProofsBetaUniformFirst69
 section UnitBetaHigh65
-namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
-open ubQ.Jet60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.Nq
+open ubQ.ajb
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
-end ProximityPrize.SubmissionBinaryLower.ufn.J60
-end UnitBetaHigh65
-end ProofsBetaUniformFirst69

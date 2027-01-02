@@ -3,132 +3,131 @@ set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 1400000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open ugh ube ubQ
-private theorem uCTv{kind:TerminalSiteKind}{s:TerminalPointNumbers}
- (pr:TerminalPointRows kind s)
- (gz:s.secondNumerator=0)(r:2*s.terminalDenominator+s.finalSource=1)
+open ugh jZ ubQ
+private lemma hV4{b:oY}{s:TerminalPointNumbers}
+ (a:aaH b s)
+ (f:s.secondNumerator=0)(r:2*s.terminalDenominator+s.finalSource=1)
  (k:s.determinantRoot=0)(w:s.secondNumerator-s.firstDirection=0)
- (i:kind.lowAllowance=0):2<=s.middle:=by
- have h0:=pr.uiX
- have h1:=pr.first_factor
- have h2:=pr.second_factor
- have h3:=pr.first_source_simple
- have h4:=pr.D_eq
- have h5:=pr.cross_polynomial_nonneg
- have h6:=pr.w_eq
- have h7:=pr.phi_eq
- have h8:=pr.polar_eq
- have h9:=pr.polar_triangle
- have h10:=pr.root_triangle
- have h11:=pr.shift_triangle
- have h12:=pr.first_numerator_nonneg
- clear*-h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 gz r k w i
+ (i:b.qW=0):2<=s.middle:=by
+ have g:=a.uiX
+ have h:=a.first_factor
+ have j:=a.second_factor
+ have l:=a.first_source_simple
+ have m:=a.D_eq
+ have n:=a.cross_polynomial_nonneg
+ have o:=a.w_eq
+ have p:=a.amv
+ have q:=a.polar_eq
+ have t:=a.polar_triangle
+ have c:=a.root_triangle
+ have d:=a.shift_triangle
+ have e:=a.first_numerator_nonneg
+ clear*-g h j l m n o p q t c d e f r k w i
  omega
-theorem uCT3{kind:TerminalSiteKind}{s:TerminalPointNumbers}{db dp dt b u n D h:ℤ}
-  (pr:TerminalPointRows kind s)(mv:ukf db dp dt kind s)
-  (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
+lemma l0G{a:oY}{s:TerminalPointNumbers}{db q dt b u n D h:ℤ}
+  (p:aaH a s)(C:ukf db q dt a s)
+  (d:Frame 5 0 a.qW b a.RO s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
-  (mid:Middle69 kind.lowAllowance kind.threeCredit s.determinantRoot
+  (o:ads a.qW a.RO s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading)
-  (nd:u=0->0<n->n-n%2<=D)
-  (dbn:0<=db)
-  (fee:∀ l:ℤ,l<=s.middle ->
+  (E:u=0->0<n->n-n%2<=D)
+  (m:0<=db)
+  (kO:∀ l:ℤ,l<=s.middle ->
     l-(l-(s.secondNumerator-s.firstDirection))%2<=h /\
-    (0<u->2*s.terminalDenominator+s.finalSource+kind.lowAllowance<2*s.secondNumerator ->
-     min (min (l+u-1) (l+s.secondNumerator-(2*s.terminalDenominator+s.finalSource+kind.lowAllowance)/2-1))
-       (2*(2*s.terminalDenominator+s.finalSource)-s.finalSource-s.leading)<=h)) :
+    (0<u->2*s.terminalDenominator+s.finalSource+a.qW<2*s.secondNumerator ->
+     min (min (l+u-1) (l+s.secondNumerator-(2*s.terminalDenominator+s.finalSource+a.qW)/2-1))
+       (2*(2*s.terminalDenominator+s.finalSource)-s.finalSource-s.leading)<=h)):
   let k:=s.determinantRoot
   let e:=s.finalSource
   let r:=2*s.terminalDenominator+e
   let g:=s.secondNumerator
   let w:=g-s.firstDirection
-  let i:=kind.lowAllowance
-  let v:=kind.threeCredit
-  27*db+16*dp-32*dt<=9*k+7*r-2*e-2*w-9*g+17*i-22*v+9*D+2*h:=by
+  let i:=a.qW
+  let v:=a.RO
+  27*db+16*q-32*dt<=9*k+7*r-2*e-2*w-9*g+17*i-22*v+9*D+2*h:=by
  dsimp only
- have ok:=uCTy ft mid nd (h:=h) (by
-   have lm:=fee _ pr.middle_lower
-   refine⟨lm.1,?_,?_⟩
-   ·intro gz r k w i
-    have pp:=(fee 2 (uCTv pr gz r k w i)).1
-    rw[w] at pp
-    exact pp
-   ·intro up rg
-    have pp:=lm.2 up rg
-    clear*-pp
+ have t:=l1r d o E (h:=h) (by
+   have f:=kO _ p.middle_lower
+   refine⟨f.1,?_,?_⟩
+   ·intro z r k w i
+    have j:=(kO 2 (hV4 p z r k w i)).1
+    rw[w] at j
+    exact j
+   ·intro H G
+    have j:=f.2 H G
+    clear*-j
     omega)
- rcases mv with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,raw⟩|⟨rfl,rfl,_,_,_⟩
- ·simpa using ok
- ·obtain⟨k,r,w,e⟩:=raw.paid pr
-  have ou:=ft.ord
-  have zd:=ft.zd
-  norm_num at ou zd
-  have hd:=ft.lo
-  have gg:=raw.noG
-  have lo:=raw.low
-  have three:=raw.three
-  have an:=ft.an
-  have lm:=raw.middle
-  have hh:=(fee _ (le_of_eq lm.symm)).1
-  clear*-k r w e ou zd hd gg lo three an lm hh dbn
+ rcases C with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,c⟩|⟨rfl,rfl,_,_,_⟩
+ ·simpa using t
+ ·obtain⟨k,r,w,e⟩:=c.paid p
+  have x:=d.ord
+  have zd:=d.zd
+  norm_num at x zd
+  have A:=d.lo
+  have y:=c.noG
+  have lo:=c.low
+  have three:=c.three
+  have an:=d.an
+  have f:=c.middle
+  have B:=(kO _ (le_of_eq f.symm)).1
+  clear*-k r w e x zd A y lo three an f B m
   omega
- clear*-ok;omega
-theorem terminal_logarithmic_price{kind:TerminalSiteKind}{s:TerminalPointNumbers}
- {b u n D χ h:ℤ}(pr:TerminalPointRows kind s)
- (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
+ clear*-t;omega
+lemma iaT{a:oY}{s:TerminalPointNumbers}
+ {b u n D χ h:ℤ}(d:aaH a s)
+ (B:Frame 5 0 a.qW b a.RO s.determinantRoot
    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
    s.secondNumerator s.leading s.secondDenominator u n D)
- (mid:Middle69 kind.lowAllowance kind.threeCredit s.determinantRoot
+ (t:ads a.qW a.RO s.determinantRoot
    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
    s.secondNumerator s.leading)
- (tw:(s.finalSource+u)%8<=1)
- (nd:u=0->0<n->0<s.secondNumerator->n-n%2<=D/\(D+s.finalSource<=0\/8∣D+2*s.finalSource))
- (near:u=0->0<n->0<s.secondNumerator->(n+s.finalSource)%8<=1)
- (strong:0<s.secondNumerator ->
-   2*s.terminalDenominator+s.finalSource+kind.lowAllowance<2*s.secondNumerator ->
+ (G:(s.finalSource+u)%8<=1)
+ (E:u=0->0<n->0<s.secondNumerator->n-n%2<=D/\(D+s.finalSource<=0\/8∣D+2*s.finalSource))
+ (m:u=0->0<n->0<s.secondNumerator->(n+s.finalSource)%8<=1)
+ (g:0<s.secondNumerator ->
+   2*s.terminalDenominator+s.finalSource+a.qW<2*s.secondNumerator ->
    (s.secondNumerator-s.firstDirection)+(2*s.terminalDenominator+s.finalSource)<s.leading+2*s.secondNumerator ->
    u=0/\0<n/\(s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
      (2*s.terminalDenominator+s.finalSource)<=n \/
-     2*s.secondNumerator-(2*s.terminalDenominator+s.finalSource)-kind.lowAllowance<=2*n))
- (source:s.secondNumerator=0->s.finalSource=1->kind.lowAllowance+kind.threeCredit=0)
- (pole:s.secondNumerator=0->s.secondNumerator-s.firstDirection<=0\/1<=kind.lowAllowance\/2<=s.leading)
- (node:0<s.secondNumerator->kind.lowAllowance<=s.finalSource)
- (fee:∀ l:ℤ,l<=s.middle ->
+     2*s.secondNumerator-(2*s.terminalDenominator+s.finalSource)-a.qW<=2*n))
+ (source:s.secondNumerator=0->s.finalSource=1->a.qW+a.RO=0)
+ (p:s.secondNumerator=0->s.secondNumerator-s.firstDirection<=0\/1<=a.qW\/2<=s.leading)
+ (o:0<s.secondNumerator->a.qW<=s.finalSource)
+ (kO:∀ l:ℤ,l<=s.middle ->
    l-(l-(s.secondNumerator-s.firstDirection))%2<=h /\
-   (0<u->2*s.terminalDenominator+s.finalSource+kind.lowAllowance<2*s.secondNumerator ->
-    min (min (l+u-1) (l+s.secondNumerator-(2*s.terminalDenominator+s.finalSource+kind.lowAllowance)/2-1))
+   (0<u->2*s.terminalDenominator+s.finalSource+a.qW<2*s.secondNumerator ->
+    min (min (l+u-1) (l+s.secondNumerator-(2*s.terminalDenominator+s.finalSource+a.qW)/2-1))
       (2*(2*s.terminalDenominator+s.finalSource)-s.finalSource-s.leading)<=h))
- (contact:LogContactZero72 (2*s.terminalDenominator+s.finalSource) s.finalSource
+ (f:dt9 (2*s.terminalDenominator+s.finalSource) s.finalSource
    (s.secondNumerator-s.firstDirection) s.secondNumerator s.leading s.secondDenominator
    s.middle s.firstDenominator s.crossPolynomial u n D h \/
-   LogContact72 (2*s.terminalDenominator+s.finalSource) s.finalSource
+   dwo (2*s.terminalDenominator+s.finalSource) s.finalSource
     (s.secondNumerator-s.firstDirection) s.secondNumerator s.leading s.secondDenominator
-    s.middle s.firstDenominator s.crossPolynomial u n D χ h) :
+    s.middle s.firstDenominator s.crossPolynomial u n D χ h):
  0<=11*s.determinantRoot+9*(2*s.terminalDenominator+s.finalSource)-4*s.finalSource-
-   3*(s.secondNumerator-s.firstDirection)-11*s.secondNumerator+23*kind.lowAllowance-
-   30*kind.threeCredit+11*D+3*h:=by
- have fp:=pr.first_factor
- have sp:=pr.second_factor
- have bb:=pr.D_eq
- have lo:=pr.uiX
- have initial:=pr.first_source_simple
- have cut:2*s.crossPolynomial<=2*s.terminalDenominator+s.finalSource+kind.lowAllowance:=by
-  clear*-sp bb lo
+   3*(s.secondNumerator-s.firstDirection)-11*s.secondNumerator+23*a.qW-
+   30*a.RO+11*D+3*h:=by
+ have A:=d.first_factor
+ have z:=d.second_factor
+ have y:=d.D_eq
+ have C:=d.uiX
+ have c:=d.first_source_simple
+ have q:2*s.crossPolynomial<=2*s.terminalDenominator+s.finalSource+a.qW:=by
+  clear*-z y C
   omega
- have mass:s.middle+s.leading-s.initialSource+4*s.crossPolynomial=2*(2*s.terminalDenominator+s.finalSource):=by
-  clear*-fp sp bb
+ have j:s.middle+s.leading-s.initialSource+4*s.crossPolynomial=2*(2*s.terminalDenominator+s.finalSource):=by
+  clear*-A z y
   omega
- have one (gz:s.secondNumerator=0)(r:2*s.terminalDenominator+s.finalSource=1)
-    (k:s.determinantRoot=0)(w:s.secondNumerator-s.firstDirection=0)(i:kind.lowAllowance=0):2<=h:=by
-  have b:=(fee 2 (uCTv pr gz r k w i)).1
+ have x (gz:s.secondNumerator=0)(r:2*s.terminalDenominator+s.finalSource=1)
+    (k:s.determinantRoot=0)(w:s.secondNumerator-s.firstDirection=0)(i:a.qW=0):2<=h:=by
+  have b:=(kO 2 (hV4 d gz r k w i)).1
   rw[w] at b
   exact b
- have three (v:kind.threeCredit=1):s.leading=1/\2<=s.middle:=by
-  have e:kind=.three:=by cases kind<;>simp_all [TerminalSiteKind.threeCredit]
-  exact⟨pr.three_leading e,pr.three_middle e⟩
- exact logarithmic_price ft mid pr.middle_lower (fee _ pr.middle_lower).1 (fee _ le_rfl).1
-   one (fee _ le_rfl).2 tw nd near strong source pole node three pr.first_denominator_nonneg
-   pr.cross_polynomial_nonneg cut mass (by clear*-initial;omega) (by clear*-initial;omega) contact
-end ProximityPrize.SubmissionBinaryLower.T60
+ have three (v:a.RO=1):s.leading=1/\2<=s.middle:=by
+  have e:a=.three:=by cases a<;>simp_all [oY.RO]
+  exact⟨d.three_leading e,d.three_middle e⟩
+ exact ib7 B t d.middle_lower (kO _ d.middle_lower).1 (kO _ le_rfl).1
+   x (kO _ le_rfl).2 G E m g source p o three d.first_denominator_nonneg
+   d.cross_polynomial_nonneg q j (by clear*-c;omega) (by clear*-c;omega) f

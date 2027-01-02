@@ -1,10 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanion6407
+set_option linter.all false
+
+set_option Elab.async false
+
+local notation "oQ" => (by omega)
 set_option Elab.async false
 set_option linter.all false
 section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
-open Polynomial ubY ucP ucB
+open Polynomial lY Hv Fl
 open uu7 ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -18,48 +23,48 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "J" => (algebraMap L[X] G)
-noncomputable def uxJ (D:ubN):Finset L :=
+noncomputable def uxJ (D:kA):Finset L:=
  ((Finset.univ:Finset I).filter fun i=>D.k i<2).map
-  ⟨fun i=>jK (BinaryIRSProfile.domain i),fun _ _ h =>
+  ⟨fun i=>jK (BinaryIRSProfile.domain i),fun _ _ h=>
    BinaryIRSProfile.domain.injective ((jK).injective h)⟩
-noncomputable def ucY (D:ubN)(x:L):ℤ :=
+noncomputable def Fb (D:kA)(x:L):ℤ:=
  if x∈uxJ D then 1 else 0
-theorem ucj(x:L)(p:K[X]) :
-  ord x (ext (planeMap p))=((p.map jK).rootMultiplicity x:ℤ):=by
- rw[show planeMap p=algebraMap K[X] E p from rfl,extend_algebraMap,ord_algebraMap]
-theorem uiZ(x:L)(c:K):ord x (ext (planeMap (C c)))=0:=by
- rw[ucj,Polynomial.map_C,rootMultiplicity_C,Nat.cast_zero]
-theorem uqD(x:K)(z:E)(n:ℤ)
-  (bound:z=0\/n<=ord x z) :
+lemma LD(x:L)(p:K[X]):
+  ord x (ext (ji p))=((p.map jK).rootMultiplicity x:ℤ):=by
+ rw[show ji p=algebraMap K[X] E p from rfl,extend_algebraMap,ord_algebraMap]
+lemma uiZ(x:L)(c:K):ord x (ext (ji (C c)))=0:=by
+ rw[LD,Polynomial.map_C,rootMultiplicity_C,Nat.cast_zero]
+lemma uqD(x:K)(z:E)(n:ℤ)
+  (bound:z=0\/n<=ord x z):
   ext z=0\/n<=ord (jK x) (ext z):=by
  by_cases h:z=0
  ·exact Or.inl (by rw[h,map_zero])
- ·exact Or.inr (ord_extend jK x z h ▸ bound.resolve_left h)
-theorem ulo(x:L) :
-  (∃ i:I,x=jK (BinaryIRSProfile.domain i))->ord x (ext (planeMap Ndom))=1:=by
+ ·exact Or.inr (aWQ jK x z h ▸ bound.resolve_left h)
+lemma ulo(x:L):
+  (∃ i:I,x=jK (BinaryIRSProfile.domain i))->ord x (ext (ji jF))=1:=by
  rintro⟨i,rfl⟩
- obtain⟨_,_,_,_,_,_,_,_,_,_,root,_⟩:=Ndom_decomp
- rw[ucj,<-eq_rootMultiplicity_map (jK).injective,root i,Nat.cast_one]
-theorem usX(x:L)
-  (away:¬∃ i:I,x=jK (BinaryIRSProfile.domain i)) :
-  ord x (ext (planeMap Ndom))=0:=by
- obtain⟨_,_,_,_,_,_,_,_,_,_,_,root⟩:=Ndom_decomp
- rw[ucj,rootMultiplicity_eq_zero (mt (root x).mp away),Nat.cast_zero]
-theorem umt
-  {D:ubN}(S:ubh D)(a q:Fin 3)(p:K[X])
-  (sq:p^2=(D.gj a*D.gj q).derivative)(x:L) :
-  0<=ord x ((ext (planeMap p))^2*ext (planeValue S)):=by
- rw[<-map_pow,<-map_pow,sq,<-map_mul,uy7,ucj]
+ obtain⟨_,_,_,_,_,_,_,_,_,_,root,_⟩:=cbA
+ rw[LD,<-eq_rootMultiplicity_map (jK).injective,root i,Nat.cast_one]
+lemma usX(x:L)
+  (a:¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
+  ord x (ext (ji jF))=0:=by
+ obtain⟨_,_,_,_,_,_,_,_,_,_,_,root⟩:=cbA
+ rw[LD,rootMultiplicity_eq_zero (mt (root x).mp a),Nat.cast_zero]
+lemma umt
+  {D:kA}(S:pX D)(a q:Fin 3)(p:K[X])
+  (b:p^2=(D.gj a*D.gj q).derivative)(x:L):
+  0<=ord x ((ext (ji p))^2*ext (Ec S)):=by
+ rw[<-map_pow,<-map_pow,b,<-map_mul,uy7,LD]
  positivity
-theorem u1m{D:ubN}(S:ubh D)
-  (a:Fin 3)(x:L) :
-  0<=ord x (rationalDerivative (ext (planeMap (D.gj a))*ext (planeValue S))):=by
- rw[<-map_mul,uh8,us8,ucj]
+lemma u1m{D:kA}(S:pX D)
+  (a:Fin 3)(x:L):
+  0<=ord x (rationalDerivative (ext (ji (D.gj a))*ext (Ec S))):=by
+ rw[<-map_mul,uh8,us8,LD]
  positivity
 end
 section
-open Polynomial ubl ubY ubY.ubN
-open ucP ucB uu7
+open Polynomial ubl lY lY.kA
+open Hv Fl uu7
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 4200000
@@ -71,120 +76,120 @@ local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "J" => (algebraMap L[X] G)
-theorem uDdj(D:ubN):(uxJ D).card=D.n0+D.n1:=by
+lemma mHl(D:kA):(uxJ D).card=D.n0+D.n1:=by
  unfold uxJ
  rw[Finset.card_map]
  let z:=(Finset.univ:Finset I).filter (fun i=>D.k i=0)
  let o:=(Finset.univ:Finset I).filter (fun i=>D.k i=1)
- have eq:(Finset.univ.filter fun i=>D.k i<2)=z∪o:=by
+ have b:(Finset.univ.filter fun i=>D.k i<2)=z∪o:=by
   ext i
   simp only[z,o,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_union]
   omega
- have dis:Disjoint z o:=by
+ have a:Disjoint z o:=by
   apply Finset.disjoint_left.mpr
-  intro i iz io
-  have hz:=(Finset.mem_filter.mp iz).2
-  have ho:=(Finset.mem_filter.mp io).2
+  intro i d c
+  have h:=(Finset.mem_filter.mp d).2
+  have g:=(Finset.mem_filter.mp c).2
   omega
- rw[eq,Finset.card_union_of_disjoint dis]
- have z0:z.card=D.n0:=by unfold n0;rfl
- have o1:o.card=D.n1:=by unfold n1;rfl
- rw[z0,o1]
-theorem umP(D:ubN)(S:Finset L) :
-  (∑ x∈S,ucY D x)<=((D.n0+D.n1:ℕ):ℤ):=by
- unfold ucY
+ rw[b,Finset.card_union_of_disjoint a]
+ have f:z.card=D.n0:=by unfold n0;rfl
+ have e:o.card=D.n1:=by unfold n1;rfl
+ rw[f,e]
+lemma umP(D:kA)(S:Finset L):
+  (∑ x∈S,Fb D x)<=((D.n0+D.n1:ℕ):ℤ):=by
+ unfold Fb
  rw[<-Finset.sum_filter]
  simp only[Finset.sum_const,nsmul_eq_mul,Nat.cast_ofNat,mul_one]
- rw[<-uDdj D]
+ rw[<-mHl D]
  exact_mod_cast Finset.card_le_card (show S.filter (·∈uxJ D)⊆uxJ D from
-  fun x hx=>(Finset.mem_filter.mp hx).2)
+  fun x a=>(Finset.mem_filter.mp a).2)
 end
 section
 open Polynomial
 section
 set_option maxHeartbeats 2300000
-theorem uCIU(e m θ d h:ℤ)
-  (e01:e=0\/e=1)(m0:0<=m)(q0:0<=θ)
-  (quot:min (-2*e) (θ-2*m-2*e)<=h)
-  (fast:θ< m->2*m-θ-2*e<=d)
-  (slow:m<=θ->θ-1-e<=d)
-  (diag:e=0->θ=m->θ<=d) :
+lemma lSX(e m θ d h:ℤ)
+  (j:e=0\/e=1)(m0:0<=m)(r:0<=θ)
+  (b:min (-2*e) (θ-2*m-2*e)<=h)
+  (f:θ< m->2*m-θ-2*e<=d)
+  (g:m<=θ->θ-1-e<=d)
+  (c:e=0->θ=m->θ<=d):
   -4*e<=d+h:=by
- by_cases hf:θ< m
- ·have df:=fast hf
-  rw[min_eq_right (by omega)] at quot
+ by_cases n:θ< m
+ ·have o:=f n
+  rw[min_eq_right oQ] at b
   omega
- have ds:=slow (by omega)
- rcases e01 with he | he
- ·by_cases hd:θ=m
-  ·have dg:=diag he hd
-   obtain h₁|h₁:=le_total (-2*e) (θ-2*m-2*e)
-   ·rw[min_eq_left h₁] at quot
+ have q:=g oQ
+ rcases j with k | k
+ ·by_cases l:θ=m
+  ·have p:=c k l
+   obtain a|a:=le_total (-2*e) (θ-2*m-2*e)
+   ·rw[min_eq_left a] at b
     omega
-   ·rw[min_eq_right h₁] at quot
+   ·rw[min_eq_right a] at b
     omega
-  ·obtain h₁|h₁:=le_total (-2*e) (θ-2*m-2*e)
-   ·rw[min_eq_left h₁] at quot
+  ·obtain a|a:=le_total (-2*e) (θ-2*m-2*e)
+   ·rw[min_eq_left a] at b
     omega
-   ·rw[min_eq_right h₁] at quot
+   ·rw[min_eq_right a] at b
     omega
- ·obtain h₁|h₁:=le_total (-2*e) (θ-2*m-2*e)
-  ·rw[min_eq_left h₁] at quot
+ ·obtain a|a:=le_total (-2*e) (θ-2*m-2*e)
+  ·rw[min_eq_left a] at b
    omega
-  ·rw[min_eq_right h₁] at quot
+  ·rw[min_eq_right a] at b
    omega
-theorem uCIS(m θ d h:ℤ)(m0:0<=m)(q0:0<=θ)
-  (quot:min 0 (θ-2*m-2)<=h)
-  (fast:θ<=m->2*m+2-θ<=d)
-  (slow:m<θ->m+1<=d) :
+lemma lSV(m θ d h:ℤ)(m0:0<=m)(j:0<=θ)
+  (c:min 0 (θ-2*m-2)<=h)
+  (e:θ<=m->2*m+2-θ<=d)
+  (g:m<θ->m+1<=d):
   0<=d+h:=by
  by_cases f:θ<=m
- ·have b:=fast f
-  rw[min_eq_right (by omega)] at quot
+ ·have b:=e f
+  rw[min_eq_right oQ] at c
   omega
- have b:=slow (by omega)
- rcases le_total (0:ℤ) (θ-2*m-2) with h₁|h₁
- ·rw[min_eq_left h₁] at quot
+ have b:=g oQ
+ rcases le_total (0:ℤ) (θ-2*m-2) with a|a
+ ·rw[min_eq_left a] at c
   omega
- ·rw[min_eq_right h₁] at quot
+ ·rw[min_eq_right a] at c
   omega
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-theorem usS(x:F){f:E}
-  (fn:f≠0)(dn:rationalDerivative f≠0)(m:ℤ)(h:m<=ord x f) :
+lemma usS(x:F){f:E}
+  (b:f≠0)(a:rationalDerivative f≠0)(m:ℤ)(h:m<=ord x f):
   m-m%2<=ord x (rationalDerivative f):=by
- have d:=ugV x fn dn
+ have d:=ugV x b a
  omega
-theorem uAVu(x:F){a v:E}
-  (an:a≠0)(vn:v≠0)(a0:0<=ord x a)
-  {m:ℤ}(mpos:0< m)(odd:m%2=1)(vord:ord x v= -m)
-  (reg:rationalDerivative (a*v)=0\/0<=ord x (rationalDerivative (a*v))) :
+lemma eg6(x:F){a v:E}
+  (e:a≠0)(g:v≠0)(l:0<=ord x a)
+  {m:ℤ}(j:0< m)(k:m%2=1)(b:ord x v= -m)
+  (f:rationalDerivative (a*v)=0\/0<=ord x (rationalDerivative (a*v))):
   1<=ord x a:=by
  by_contra h
- have aeq:ord x a=0:=by omega
- obtain⟨dn,ordD⟩:=uq2 x (mul_ne_zero an vn) (by
-  rw[ord_mul x an vn,aeq,vord]
+ have c:ord x a=0:=by omega
+ obtain⟨dn,ordD⟩:=uq2 x (mul_ne_zero e g) (by
+  rw[sC x e g,c,b]
   omega)
- have regD:=reg.resolve_left dn
- rw[ordD,ord_mul x an vn,aeq,vord] at regD
+ have d:=f.resolve_left dn
+ rw[ordD,sC x e g,c,b] at d
  omega
-theorem uCIM(x:F){a b v M f O:E}
-  (an:a≠0)(bn:b≠0)(vn:v≠0)(Mn:M≠0)(On:O≠0)
-  (a0:0<=ord x a)(b0:0<=ord x b)
-  (regA:rationalDerivative (a*v)=0\/0<=ord x (rationalDerivative (a*v)))
-  (regB:rationalDerivative (b*v)=0\/0<=ord x (rationalDerivative (b*v)))
-  {m:ℤ}(mpos:0< m)(odd:m%2=1)(vord:ord x v= -m)
-  (Munit:ord x M=0)(frep:f=a*b/M)(of:rationalDerivative f=O^2) :
+lemma lSP(x:F){a b v M f O:E}
+  (o:a≠0)(p:b≠0)(t:v≠0)(q:M≠0)(r:O≠0)
+  (u:0<=ord x a)(w:0<=ord x b)
+  (l:rationalDerivative (a*v)=0\/0<=ord x (rationalDerivative (a*v)))
+  (n:rationalDerivative (b*v)=0\/0<=ord x (rationalDerivative (b*v)))
+  {m:ℤ}(e:0< m)(k:m%2=1)(g:ord x v= -m)
+  (j:ord x M=0)(c:f=a*b/M)(s:rationalDerivative f=O^2):
   1<=ord x O:=by
- have aa:=uAVu x an vn a0 mpos odd vord regA
- have bb:=uAVu x bn vn b0 mpos odd vord regB
- have fn:f≠0:=frep.symm ▸ div_ne_zero (mul_ne_zero an bn) Mn
- have fd:rationalDerivative f≠0:=of.symm ▸ pow_ne_zero _ On
+ have A:=eg6 x o t u e k g l
+ have B:=eg6 x p t w e k g n
+ have z:f≠0:=c.symm ▸ div_ne_zero (mul_ne_zero o p) q
+ have y:rationalDerivative f≠0:=s.symm ▸ pow_ne_zero _ r
  have h:2<=ord x f:=by
-  rw[frep,ord_div x (mul_ne_zero an bn) Mn,ord_mul x an bn,Munit,sub_zero]
+  rw[c,Xq x (mul_ne_zero o p) q,sC x o p,j,sub_zero]
   omega
- have d:=usS x fn fd 2 h
- rw[of,ord_pow x On] at d
+ have d:=usS x z y 2 h
+ rw[s,tI x r] at d
  omega
 end
 section
@@ -192,399 +197,399 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 6600
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-theorem uli(x:F):ord x (0:E)=0 :=
- uDdn x
-theorem umm:rationalDerivative (0:E)=0:=by
+lemma uli(x:F):ord x (0:E)=0:=
+ mHo x
+lemma umm:rationalDerivative (0:E)=0:=by
  rw[<-map_zero (algebraMap F[X] E),ufU,derivative_zero,map_zero]
-theorem uhn(x:F){a b:E}(hn:a+b≠0){u v:ℤ}
-  (au:a=0\/u<=ord x a)(bv:b=0\/v<=ord x b) :
+lemma uhn(x:F){a b:E}(c:a+b≠0){u v:ℤ}
+  (f:a=0\/u<=ord x a)(g:b=0\/v<=ord x b):
   min u v<=ord x (a+b):=by
- by_cases az:a=0
- ·rw[az,zero_add] at hn ⊢
-  exact(min_le_right _ _).trans (bv.resolve_left hn)
- by_cases bz:b=0
- ·rw[bz,add_zero] at hn ⊢
-  exact(min_le_left _ _).trans (au.resolve_left hn)
- exact(min_le_min (au.resolve_left az) (bv.resolve_left bz)).trans (ulG x az bz hn)
-theorem uAAp(x:F){q v p M a g R:E}
-  (qn:q≠0)(vn:v≠0)(Mn:M≠0)(an:a≠0)(gn:g≠0)
-  (gu:ord x g=0)(line:q*v+p=M*a*(g*R)^2)
-  (dominates:p=0\/ord x q+ord x v< ord x p) :
+ by_cases d:a=0
+ ·rw[d,zero_add] at c ⊢
+  exact(min_le_right _ _).trans (g.resolve_left c)
+ by_cases e:b=0
+ ·rw[e,add_zero] at c ⊢
+  exact(min_le_left _ _).trans (f.resolve_left c)
+ exact(min_le_min (f.resolve_left d) (g.resolve_left e)).trans (ulG x d e c)
+lemma cLt(x:F){q v p M a g R:E}
+  (k:q≠0)(l:v≠0)(o:M≠0)(s:a≠0)(m:g≠0)
+  (t:ord x g=0)(d:q*v+p=M*a*(g*R)^2)
+  (b:p=0\/ord x q+ord x v< ord x p):
   R≠0/\ord x q+ord x v=ord x M+ord x a+2*ord x R:=by
- have qvn:=mul_ne_zero qn vn
+ have f:=mul_ne_zero k l
  have h:q*v+p≠0/\ord x (q*v+p)=ord x q+ord x v:=by
-  by_cases pz:p=0
-  ·rw[pz,add_zero,ord_mul x qn vn]
-   exact⟨qvn,rfl⟩
-  have lead:=dominates.resolve_left pz
-  rw[<-ord_mul x qn vn] at lead
-  have r:=uiJ x qvn pz lead
-  exact⟨r.1,r.2.trans (ord_mul x qn vn)⟩
- have Rn:R≠0:=fun z=>h.1 (by
-  rw[line,z,mul_zero,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
- have e:=congrArg (ord x) line
- rw[h.2,ord_mul x (mul_ne_zero Mn an) (pow_ne_zero _ (mul_ne_zero gn Rn)),
-  ord_mul x Mn an,ord_pow x (mul_ne_zero gn Rn),ord_mul x gn Rn,gu,zero_add] at e
- exact⟨Rn,by simpa only [Nat.cast_ofNat] using e⟩
-theorem uATm(x:F){q v r M U:E}
-  (qn:q≠0)(Mn:M≠0)(Un:U≠0)(rep:M^2*U=r+q*v^2)
-  (valuation:-ord x v<=max 0 (-ord x v))(rmin:r=0\/0<=ord x r) :
+  by_cases n:p=0
+  ·rw[n,add_zero,sC x k l]
+   exact⟨f,rfl⟩
+  have c:=b.resolve_left n
+  rw[<-sC x k l] at c
+  have r:=uiJ x f n c
+  exact⟨r.1,r.2.trans (sC x k l)⟩
+ have j:R≠0:=fun z=>h.1 (by
+  rw[d,z,mul_zero,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
+ have e:=congrArg (ord x) d
+ rw[h.2,sC x (mul_ne_zero o s) (pow_ne_zero _ (mul_ne_zero m j)),
+  sC x o s,tI x (mul_ne_zero m j),sC x m j,t,zero_add] at e
+ exact⟨j,by simpa only[Nat.cast_ofNat] using e⟩
+lemma eeW(x:F){q v r M U:E}
+  (g:q≠0)(e:M≠0)(f:U≠0)(c:M^2*U=r+q*v^2)
+  (b:-ord x v<=max 0 (-ord x v))(d:r=0\/0<=ord x r):
   min 0 (ord x q-2*max 0 (-ord x v))-2*ord x M<=ord x U:=by
- have n:r+q*v^2≠0:=rep ▸ mul_ne_zero (pow_ne_zero _ Mn) Un
- have qv:q*v^2=0\/ord x q-2*max 0 (-ord x v)<=ord x (q*v^2):=by
+ have n:r+q*v^2≠0:=c ▸ mul_ne_zero (pow_ne_zero _ e) f
+ have h:q*v^2=0\/ord x q-2*max 0 (-ord x v)<=ord x (q*v^2):=by
   by_cases z:v=0
   ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-  rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
-  exact Or.inr (by omega)
- have lower:=uhn x n rmin qv
- rw[<-rep,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn] at lower
+  rw[sC x g (pow_ne_zero _ z),tI x z]
+  exact Or.inr oQ
+ have a:=uhn x n d h
+ rw[<-c,sC x (pow_ne_zero _ e) f,tI x e] at a
  omega
-theorem uCIV(x:F){a b p q r v M f O g R k U:E}
-  (an:a≠0)(bn:b≠0)(qn:q≠0)(Mn:M≠0)(gn:g≠0)
+lemma lSY(x:F){a b p q r v M f O g R k U:E}
+  (W:a≠0)(bn:b≠0)(n:q≠0)(s:M≠0)(gn:g≠0)
   (kn:k≠0)(Un:U≠0)(gu:ord x g=0)
   (ds:rationalDerivative (q*O)≠0)
-  (line:q*v+p=M*a*(g*R)^2)(det:M^2*k=p^2+q*r)
-  (der:rationalDerivative k=rationalDerivative (q*O)*R^2)
-  (quot:M^2*U=r+q*v^2)(frep:f=a*b/M)(of:rationalDerivative f=O^2)
-  (e:ℤ)(eh:ord x M=e)(e01:e=0\/e=1)
+  (D:q*v+p=M*a*(g*R)^2)(w:M^2*k=p^2+q*r)
+  (u:rationalDerivative k=rationalDerivative (q*O)*R^2)
+  (P:M^2*U=r+q*v^2)(C:f=a*b/M)(of:rationalDerivative f=O^2)
+  (e:ℤ)(T:ord x M=e)(A:e=0\/e=1)
   (a0:0<=ord x a)(b0:0<=ord x b)(p0:0<=ord x p)
-  (q0:0<=ord x q)(r0:0<=ord x r)(Omin:-e<=ord x O)
-  (p2v:0<=ord x (p^2*v))(q2v:0<=ord x (q^2*v))(r2v:0<=ord x (r^2*v))
+  (q0:0<=ord x q)(r0:0<=ord x r)(wg:-e<=ord x O)
+  (wc:0<=ord x (p^2*v))(wd:0<=ord x (q^2*v))(wf:0<=ord x (r^2*v))
   (aD:rationalDerivative (a*v)=0\/0<=ord x (rationalDerivative (a*v)))
-  (bD:rationalDerivative (b*v)=0\/0<=ord x (rationalDerivative (b*v))) :
+  (bD:rationalDerivative (b*v)=0\/0<=ord x (rationalDerivative (b*v))):
   -4*e<=ord x (rationalDerivative (q*O)*U):=by
  let θ:=ord x q
  let m:=max 0 (-ord x v)
  let d:=ord x (rationalDerivative (q*O))
  let h:=ord x U
- have On:O≠0:=fun z=>ds (by rw[z,mul_zero,umm])
- have qOn:=mul_ne_zero qn On
- have ordO:=ugV x qOn ds
- rw[ord_mul x qn On] at ordO
+ have S:O≠0:=fun z=>ds (by rw[z,mul_zero,umm])
+ have N:=mul_ne_zero n S
+ have H:=ugV x N ds
+ rw[sC x n S] at H
  have m0:0<=m:=le_max_left _ _
  have vm:-ord x v<=m:=le_max_right _ _
  have vn (mp:0< m):v≠0:=fun z=>by
   unfold m at mp
   rw[z,uli,neg_zero,max_self] at mp
   omega
- have vord (mp:0< m):ord x v= -m:=by
+ have o (mp:0< m):ord x v= -m:=by
   unfold m at mp ⊢
-  have neg:ord x v<0:=by
+  have wi:ord x v<0:=by
    by_contra! h
-   rw[max_eq_left (by omega)] at mp
+   rw[max_eq_left oQ] at mp
    omega
-  rw[max_eq_right (by omega),neg_neg]
- have quotB:=uATm x qn Mn Un quot vm (Or.inr r0)
- rw[eh] at quotB
+  rw[max_eq_right oQ,neg_neg]
+ have c:=eeW x n s Un P vm (Or.inr r0)
+ rw[T] at c
  have hb:min (-2*e) (θ-2*m-2*e)<=h:=by
-  change min 0 (θ-2*m)-2*e<=h at quotB
-  rcases le_total (0:ℤ) (θ-2*m) with hi|hi
-  ·rw[min_eq_left hi] at quotB
-   rw[min_eq_left (by omega)]
+  change min 0 (θ-2*m)-2*e<=h at c
+  rcases le_total (0:ℤ) (θ-2*m) with i|i
+  ·rw[min_eq_left i] at c
+   rw[min_eq_left oQ]
    omega
-  ·rw[min_eq_right hi] at quotB
-   rw[min_eq_right (by omega)]
+  ·rw[min_eq_right i] at c
+   rw[min_eq_right oQ]
    omega
- have fast (f:θ< m):2*m-θ-2*e<=d:=by
+ have B (f:θ< m):2*m-θ-2*e<=d:=by
   have mp:0< m:=by change 0<=θ at q0;omega
-  have vn':=vn mp
-  have vo:=vord mp
-  have jp:=uAAp x qn vn' Mn an gn gu line (Or.inr (by
-   rw[vo]
+  have j:=vn mp
+  have t:=o mp
+  have V:=cLt x n j s W gn gu D (Or.inr (by
+   rw[t]
    change θ-m< ord x p
    omega))
-  have form:=jp.2
-  rw[vo,eh] at form
-  change θ + -m=e+ord x a+2*ord x R at form
-  have p2B:p^2=0\/m<=ord x (p^2):=by
+  have l:=V.2
+  rw[t,T] at l
+  change θ + -m=e+ord x a+2*ord x R at l
+  have wb:p^2=0\/m<=ord x (p^2):=by
    by_cases z:p=0
    ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0)])
-   rw[ord_mul x (pow_ne_zero _ z) vn',vo] at p2v
-   exact Or.inr (by omega)
-  have qrB:q*r=0\/m<=ord x (q*r):=by
+   rw[sC x (pow_ne_zero _ z) j,t] at wc
+   exact Or.inr oQ
+  have we:q*r=0\/m<=ord x (q*r):=by
    by_cases z:r=0
    ·exact Or.inl (by rw[z,mul_zero])
-   rw[ord_mul x (pow_ne_zero _ qn) vn',ord_pow x qn,vo] at q2v
-   rw[ord_mul x (pow_ne_zero _ z) vn',ord_pow x z,vo] at r2v
-   rw[ord_mul x qn z]
-   exact Or.inr (by omega)
-  have b:=uhn x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) p2B qrB
-  rw[min_self,<-det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,eh] at b
-  have dk:=usS x kn (der.symm ▸ mul_ne_zero ds (pow_ne_zero _ jp.1))
-   (m-2*e) (by omega)
-  rw[der,ord_mul x ds (pow_ne_zero _ jp.1),ord_pow x jp.1] at dk
+   rw[sC x (pow_ne_zero _ n) j,tI x n,t] at wd
+   rw[sC x (pow_ne_zero _ z) j,tI x z,t] at wf
+   rw[sC x n z]
+   exact Or.inr oQ
+  have b:=uhn x (w ▸ mul_ne_zero (pow_ne_zero _ s) kn) wb we
+  rw[min_self,<-w,sC x (pow_ne_zero _ s) kn,tI x s,T] at b
+  have dk:=usS x kn (u.symm ▸ mul_ne_zero ds (pow_ne_zero _ V.1))
+   (m-2*e) oQ
+  rw[u,sC x ds (pow_ne_zero _ V.1),tI x V.1] at dk
   change (m-2*e)-(m-2*e)%2<=d+2*ord x R at dk
-  rcases e01 with e0 | e1
+  rcases A with e0 | e1
   ·by_cases od:m%2=1
-   ·have ap:=uAVu x an vn' a0 mp od vo aD
+   ·have ap:=eg6 x W j a0 mp od t aD
     omega
    ·omega
   ·omega
- have slow (_:m<=θ):θ-1-e<=d:=by
+ have Q (_:m<=θ):θ-1-e<=d:=by
   unfold θ d
   omega
- have diag (e0:e=0)(qeq:θ=m):θ<=d:=by
-  by_cases even:m%2=0
-  ·have d0:=usS x qOn ds m (by
-    rw[ord_mul x qn On]
+ have y (e0:e=0)(qeq:θ=m):θ<=d:=by
+  by_cases wh:m%2=0
+  ·have d0:=usS x N ds m (by
+    rw[sC x n S]
     change θ+ord x O>=m
     omega)
    change m-m%2<=d at d0
    omega
-  ·have odd:m%2=1:=by omega
+  ·have wa:m%2=1:=by omega
    have mp:0< m:=by omega
-   have Bo:=uCIM x an bn (vn mp) Mn On a0 b0 aD bD mp odd
-    (vord mp) (eh.trans e0) frep of
+   have Bo:=lSP x W bn (vn mp) s S a0 b0 aD bD mp wa
+    (o mp) (T.trans e0) C of
    unfold θ d at *
    omega
- rw[ord_mul x ds Un]
- exact uCIU e m θ d h e01 m0 q0 hb fast slow diag
+ rw[sC x ds Un]
+ exact lSX e m θ d h A m0 q0 hb B Q y
 end
 section
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6900
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-private theorem uBlg(x:F){a b q M f O lam:E}
-  (an:a≠0)(bn:b≠0)(qn:q≠0)(Mn:M≠0)(On:O≠0)(ln:lam≠0)
-  (mO:ord x M=1)(o0:ord x O=0)(l0:ord x lam=0)
-  (qpos:1<=ord x q)(bpos:1<=ord x b)
-  (qf:q^2=lam*f+M*O^2)(frep:f=a*b/M) :
+private lemma wk(x:F){a b q M f O lam:E}
+  (h:a≠0)(j:b≠0)(o:q≠0)(d:M≠0)(g:O≠0)(s:lam≠0)
+  (m:ord x M=1)(u:ord x O=0)(r:ord x lam=0)
+  (p:1<=ord x q)(l:1<=ord x b)
+  (w:q^2=lam*f+M*O^2)(c:f=a*b/M):
   ord x a<=1:=by
  have e:lam*f=M*O^2+q^2:=by
-  rw[qf]
+  rw[w]
   linear_combination -(M*O^2)*CharTwo.two_eq_zero (R:=E)
- have lFn:f≠0:=frep.symm ▸ div_ne_zero (mul_ne_zero an bn) Mn
- have oe:ord x (M*O^2)=1:=by
-  rw[ord_mul x Mn (pow_ne_zero _ On),ord_pow x On,mO,o0]
+ have k:f≠0:=c.symm ▸ div_ne_zero (mul_ne_zero h j) d
+ have n:ord x (M*O^2)=1:=by
+  rw[sC x d (pow_ne_zero _ g),tI x g,m,u]
   norm_num
- have qe:ord x (q^2)=2*ord x q:=by rw[ord_pow x qn];rfl
- have lt:ord x (M*O^2)< ord x (q^2):=by rw[oe,qe];omega
- have z:=uiJ x (mul_ne_zero Mn (pow_ne_zero _ On)) (pow_ne_zero _ qn) lt
- have zz:=z.2
- rw[<-e,ord_mul x ln lFn,l0,zero_add,frep,ord_div x (mul_ne_zero an bn) Mn,
-  ord_mul x an bn,mO,oe] at zz
+ have v:ord x (q^2)=2*ord x q:=by rw[tI x o];rfl
+ have t:ord x (M*O^2)< ord x (q^2):=by rw[n,v];omega
+ have z:=uiJ x (mul_ne_zero d (pow_ne_zero _ g)) (pow_ne_zero _ o) t
+ have y:=z.2
+ rw[<-e,sC x s k,r,zero_add,c,Xq x (mul_ne_zero h j) d,
+  sC x h j,m,n] at y
  omega
-theorem uCIR(x:F){a b p q r V M f O g R k U lam:E}
-  (an:a≠0)(bn:b≠0)(qn:q≠0)(Mn:M≠0)(gn:g≠0)(ln:lam≠0)
-  (kn:k≠0)(Un:U≠0)(gu:ord x g=0)(l0:ord x lam=0)
+lemma lSU(x:F){a b p q r V M f O g R k U lam:E}
+  (an:a≠0)(bn:b≠0)(y:q≠0)(j:M≠0)(gn:g≠0)(ln:lam≠0)
+  (W:k≠0)(S:U≠0)(gu:ord x g=0)(l0:ord x lam=0)
   (ds:rationalDerivative (q*O)≠0)
-  (line:q*V+p=M*a*(g*R)^2)(det:M^2*k=p^2+q*r)
-  (der:rationalDerivative k=rationalDerivative (q*O)*R^2)
-  (quot:M^2*U=r+q*V^2)(frep:f=a*b/M)(qf:q^2=lam*f+M*O^2)
-  (mO:ord x M=1)(a0:0<=ord x a)(b1:1<=ord x b)
+  (v:q*V+p=M*a*(g*R)^2)(D:M^2*k=p^2+q*r)
+  (A:rationalDerivative k=rationalDerivative (q*O)*R^2)
+  (s:M^2*U=r+q*V^2)(P:f=a*b/M)(qf:q^2=lam*f+M*O^2)
+  (B:ord x M=1)(a0:0<=ord x a)(b1:1<=ord x b)
   (q0:0<=ord x q)(O0:0<=ord x O)(r2:r=0\/2<=ord x r)
-  (pqr:V≠0->ord x V<=0 ->
+  (wb:V≠0->ord x V<=0 ->
    (p=0\/3<=2*ord x p+ord x V)/\(1<=2*ord x q+ord x V) /\
-   (r=0\/5<=2*ord x r+ord x V)) :
+   (r=0\/5<=2*ord x r+ord x V)):
   0<=ord x (rationalDerivative (q*O)*U):=by
  let θ:=ord x q
  let d:=ord x (rationalDerivative (q*O))
  let h:=ord x U
- have On:O≠0:=fun z=>ds (by rw[z,mul_zero,umm])
- have qOn:=mul_ne_zero qn On
- have ordO:=ugV x qOn ds
- rw[ord_mul x qn On] at ordO
- change θ+ord x O-(θ+ord x O)%2<=d at ordO
- rw[ord_mul x ds Un]
+ have i:O≠0:=fun z=>ds (by rw[z,mul_zero,umm])
+ have wc:=mul_ne_zero y i
+ have w:=ugV x wc ds
+ rw[sC x y i] at w
+ change θ+ord x O-(θ+ord x O)%2<=d at w
+ rw[sC x ds S]
  change 0<=d+h
- have n:r+q*V^2≠0:=quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un
- have close:(V=0\/1<=ord x V)->0<=d+h:=by
+ have n:r+q*V^2≠0:=s ▸ mul_ne_zero (pow_ne_zero _ j) S
+ have l:(V=0\/1<=ord x V)->0<=d+h:=by
   intro e
   have qV:q*V^2=0\/2<=ord x (q*V^2):=by
    by_cases z:V=0
    ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-   rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
+   rw[sC x y (pow_ne_zero _ z),tI x z]
    exact Or.inr (by have h:=e.resolve_left z;omega)
   have o:=uhn x n r2 qV
-  rw[min_self,<-quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at o
+  rw[min_self,<-s,sC x (pow_ne_zero _ j) S,tI x j,B] at o
   have qz:0<=θ:=q0
   change 2<=2+h at o
   omega
  by_cases z:V=0
- ·exact close (Or.inl z)
+ ·exact l (Or.inl z)
  by_cases o:1<=ord x V
- ·exact close (Or.inr o)
- let m := -ord x V
- have vo:ord x V= -m:=by simp only[m,neg_neg]
+ ·exact l (Or.inr o)
+ let m:= -ord x V
+ have C:ord x V= -m:=by simp only[m,neg_neg]
  have m0:0<=m:=by unfold m;omega
- obtain⟨pp,qq,rr⟩:=pqr z (by omega)
- rw[vo] at pp qq rr
+ obtain⟨pp,qq,rr⟩:=wb z oQ
+ rw[C] at pp qq rr
  change 1<=2*θ+ -m at qq
  have qv:q*V^2=0\/θ-2*m<=ord x (q*V^2):=by
-  rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z,vo]
+  rw[sC x y (pow_ne_zero _ z),tI x z,C]
   exact Or.inr (by unfold θ;omega)
- have h0:=uhn x n r2 qv
- rw[<-quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at h0
+ have T:=uhn x n r2 qv
+ rw[<-s,sC x (pow_ne_zero _ j) S,tI x j,B] at T
  have hb:min 0 (θ-2*m-2)<=h:=by
-  change min 2 (θ-2*m)<=2+h at h0
+  change min 2 (θ-2*m)<=2+h at T
   rcases le_total (2:ℤ) (θ-2*m) with p|p
-  ·rw[min_eq_left p] at h0
-   rw[min_eq_left (by omega)]
+  ·rw[min_eq_left p] at T
+   rw[min_eq_left oQ]
    omega
-  ·rw[min_eq_right p] at h0
-   rw[min_eq_right (by omega)]
+  ·rw[min_eq_right p] at T
+   rw[min_eq_right oQ]
    omega
- have kmin (extra:ℤ)
+ have t (extra:ℤ)
    (pPay:p=0\/m+3+extra<=2*ord x p)
-   (rPay:r=0\/m+3+extra<=θ+ord x r) :
+   (rPay:r=0\/m+3+extra<=θ+ord x r):
    m+1+extra<=ord x k:=by
   have a:p^2=0\/m+3+extra<=ord x (p^2):=by
    by_cases pz:p=0
    ·exact Or.inl (by rw[pz,zero_pow (by decide:(2:ℕ)≠0)])
-   rw[ord_pow x pz]
-   exact Or.inr (by simpa only [Nat.cast_ofNat] using pPay.resolve_left pz)
+   rw[tI x pz]
+   exact Or.inr (by simpa only[Nat.cast_ofNat] using pPay.resolve_left pz)
   have b:q*r=0\/m+3+extra<=ord x (q*r):=by
    by_cases rz:r=0
    ·exact Or.inl (by rw[rz,mul_zero])
-   rw[ord_mul x qn rz]
+   rw[sC x y rz]
    exact Or.inr (rPay.resolve_left rz)
-  have e:=uhn x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) a b
-  rw[min_self,<-det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,mO] at e
+  have e:=uhn x (D ▸ mul_ne_zero (pow_ne_zero _ j) W) a b
+  rw[min_self,<-D,sC x (pow_ne_zero _ j) W,tI x j,B] at e
   omega
  have kd (Rn:R≠0):m+1<=d+2*ord x R:=by
-  have dz:rationalDerivative k≠0:=der.symm ▸ mul_ne_zero ds (pow_ne_zero _ Rn)
-  by_cases even:m%2=0
-  ·have e:=kmin 1 (pp.imp_right (by omega)) (rr.imp_right (by omega))
-   have u:=usS x kn dz (m+2) (by omega)
-   rw[der,ord_mul x ds (pow_ne_zero _ Rn),ord_pow x Rn] at u
+  have dz:rationalDerivative k≠0:=A.symm ▸ mul_ne_zero ds (pow_ne_zero _ Rn)
+  by_cases H:m%2=0
+  ·have e:=t 1 (pp.imp_right oQ) (rr.imp_right oQ)
+   have u:=usS x W dz (m+2) oQ
+   rw[A,sC x ds (pow_ne_zero _ Rn),tI x Rn] at u
    change (m+2)-(m+2)%2<=d+2*ord x R at u
    omega
-  ·have e:=kmin 0 (pp.imp_right (by omega)) (rr.imp_right (by omega))
-   have u:=usS x kn dz (m+1) (by omega)
-   rw[der,ord_mul x ds (pow_ne_zero _ Rn),ord_pow x Rn] at u
+  ·have e:=t 0 (pp.imp_right oQ) (rr.imp_right oQ)
+   have u:=usS x W dz (m+1) oQ
+   rw[A,sC x ds (pow_ne_zero _ Rn),tI x Rn] at u
    change (m+1)-(m+1)%2<=d+2*ord x R at u
    omega
- have fast (r:θ<=m):2*m+2-θ<=d:=by
-  have dominates:p=0\/ord x q+ord x V< ord x p:=by
-   rw[vo]
+ have N (r:θ<=m):2*m+2-θ<=d:=by
+  have c:p=0\/ord x q+ord x V< ord x p:=by
+   rw[C]
    change p=0\/θ+ -m< ord x p
-   exact pp.imp_right (by omega)
-  obtain⟨Rn,eq⟩:=uAAp x qn z Mn an gn gu line dominates
-  rw[vo,mO] at eq
+   exact pp.imp_right oQ
+  obtain⟨Rn,eq⟩:=cLt x y z j an gn gu v c
+  rw[C,B] at eq
   change θ + -m=1+ord x a+2*ord x R at eq
   have k:=kd Rn
   omega
- have slow (r:m<θ):m+1<=d:=by
-  by_cases gap:m+2<=θ
+ have Q (r:m<θ):m+1<=d:=by
+  by_cases we:m+2<=θ
   ·omega
-  have near:θ=m+1:=by omega
-  by_cases one:1<=ord x O
+  have wd:θ=m+1:=by omega
+  by_cases wf:1<=ord x O
   ·omega
-  have oeq:ord x O=0:=by omega
-  by_cases even:θ%2=0
+  have wa:ord x O=0:=by omega
+  by_cases H:θ%2=0
   ·omega
-  have la:=uBlg x an bn qn Mn On ln mO oeq l0 (by change 1<=θ;omega) b1 qf frep
-  have dominates:p=0\/ord x q+ord x V< ord x p:=by
-   rw[vo]
+  have la:=wk x an bn y j i ln B wa l0 (by change 1<=θ;omega) b1 qf P
+  have c:p=0\/ord x q+ord x V< ord x p:=by
+   rw[C]
    change p=0\/θ+ -m< ord x p
-   exact pp.imp_right (by omega)
-  obtain⟨Rn,eq⟩:=uAAp x qn z Mn an gn gu line dominates
-  rw[vo,mO] at eq
+   exact pp.imp_right oQ
+  obtain⟨Rn,eq⟩:=cLt x y z j an gn gu v c
+  rw[C,B] at eq
   change θ+ -m=1+ord x a+2*ord x R at eq
   have k:=kd Rn
   omega
- exact uCIS m θ d h m0 q0 hb fast slow
-theorem uCIT(x:F){a b p q r V M f O g R k U lam:E}
-  (an:a≠0)(bn:b≠0)(qn:q≠0)(Mn:M≠0)(gn:g≠0)(ln:lam≠0)
-  (kn:k≠0)(Un:U≠0)(gu:ord x g=0)(l0:ord x lam=0)
+ exact lSV m θ d h m0 q0 hb N Q
+lemma lSW(x:F){a b p q r V M f O g R k U lam:E}
+  (an:a≠0)(bn:b≠0)(v:q≠0)(s:M≠0)(gn:g≠0)(ln:lam≠0)
+  (P:k≠0)(C:U≠0)(gu:ord x g=0)(l0:ord x lam=0)
   (ds:rationalDerivative (q*O)≠0)
-  (line:q*V+p=M*a*(g*R)^2)(det:M^2*k=p^2+q*r)
-  (der:rationalDerivative k=rationalDerivative (q*O)*R^2)
-  (quot:M^2*U=r+q*V^2)(frep:f=a*b/M)(qf:q^2=lam*f+M*O^2)
-  (mO:ord x M=1)(a0:1<=ord x a)(b1:1<=ord x b)
+  (B:q*V+p=M*a*(g*R)^2)(y:M^2*k=p^2+q*r)
+  (w:rationalDerivative k=rationalDerivative (q*O)*R^2)
+  (l:M^2*U=r+q*V^2)(wa:f=a*b/M)(qf:q^2=lam*f+M*O^2)
+  (H:ord x M=1)(a0:1<=ord x a)(b1:1<=ord x b)
   (q0:2<=ord x q)(O0:1<=ord x O)(r2:r=0\/4<=ord x r)
-  (pqr:V≠0->ord x V<=0 ->
+  (Q:V≠0->ord x V<=0 ->
    (p=0\/7<=2*ord x p+ord x V)/\(5<=2*ord x q+ord x V) /\
-   (r=0\/9<=2*ord x r+ord x V)) :
+   (r=0\/9<=2*ord x r+ord x V)):
   4<=ord x (rationalDerivative (q*O)*U):=by
  let θ:=ord x q
  let d:=ord x (rationalDerivative (q*O))
  let h:=ord x U
  have On:O≠0:=fun z=>ds (by rw[z,mul_zero,umm])
- have qOn:=mul_ne_zero qn On
- have ordO:=ugV x qOn ds
- rw[ord_mul x qn On] at ordO
- change θ+ord x O-(θ+ord x O)%2<=d at ordO
- rw[ord_mul x ds Un]
+ have T:=mul_ne_zero v On
+ have t:=ugV x T ds
+ rw[sC x v On] at t
+ change θ+ord x O-(θ+ord x O)%2<=d at t
+ rw[sC x ds C]
  change 4<=d+h
- have n:r+q*V^2≠0:=quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un
- have close:(V=0\/1<=ord x V)->4<=d+h:=by
+ have n:r+q*V^2≠0:=l ▸ mul_ne_zero (pow_ne_zero _ s) C
+ have j:(V=0\/1<=ord x V)->4<=d+h:=by
   intro e
   have qV:q*V^2=0\/4<=ord x (q*V^2):=by
    by_cases z:V=0
    ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
-   rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
+   rw[sC x v (pow_ne_zero _ z),tI x z]
    exact Or.inr (by have h:=e.resolve_left z;omega)
   have o:=uhn x n r2 qV
-  rw[min_self,<-quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at o
+  rw[min_self,<-l,sC x (pow_ne_zero _ s) C,tI x s,H] at o
   have qz:2<=θ:=q0
   change 4<=2+h at o
   omega
  by_cases z:V=0
- ·exact close (Or.inl z)
+ ·exact j (Or.inl z)
  by_cases o:1<=ord x V
- ·exact close (Or.inr o)
- let m := -ord x V
- have vo:ord x V= -m:=by simp only[m,neg_neg]
+ ·exact j (Or.inr o)
+ let m:= -ord x V
+ have N:ord x V= -m:=by simp only[m,neg_neg]
  have m0:0<=m:=by unfold m;omega
- obtain⟨pp,qq,rr⟩:=pqr z (by omega)
- rw[vo] at pp qq rr
+ obtain⟨pp,qq,rr⟩:=Q z oQ
+ rw[N] at pp qq rr
  change 5<=2*θ+ -m at qq
  have qv:q*V^2=0\/θ-2*m<=ord x (q*V^2):=by
-  rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z,vo]
+  rw[sC x v (pow_ne_zero _ z),tI x z,N]
   exact Or.inr (by unfold θ;omega)
- have h0:=uhn x n r2 qv
- rw[<-quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at h0
+ have D:=uhn x n r2 qv
+ rw[<-l,sC x (pow_ne_zero _ s) C,tI x s,H] at D
  have hb:min 2 (θ-2*m-2)<=h:=by
-  change min 4 (θ-2*m)<=2+h at h0
+  change min 4 (θ-2*m)<=2+h at D
   rcases le_total (4:ℤ) (θ-2*m) with p|p
-  ·rw[min_eq_left p] at h0
-   rw[min_eq_left (by omega)]
+  ·rw[min_eq_left p] at D
+   rw[min_eq_left oQ]
    omega
-  ·rw[min_eq_right p] at h0
-   rw[min_eq_right (by omega)]
+  ·rw[min_eq_right p] at D
+   rw[min_eq_right oQ]
    omega
- have kmin (extra:ℤ)
+ have A (extra:ℤ)
    (pPay:p=0\/m+3+extra<=2*ord x p)
-   (rPay:r=0\/m+3+extra<=θ+ord x r) :
+   (rPay:r=0\/m+3+extra<=θ+ord x r):
    m+1+extra<=ord x k:=by
   have a:p^2=0\/m+3+extra<=ord x (p^2):=by
-   by_cases pz:p=0
-   ·exact Or.inl (by rw[pz,zero_pow (by decide:(2:ℕ)≠0)])
-   rw[ord_pow x pz]
-   exact Or.inr (by simpa only [Nat.cast_ofNat] using pPay.resolve_left pz)
+   by_cases S:p=0
+   ·exact Or.inl (by rw[S,zero_pow (by decide:(2:ℕ)≠0)])
+   rw[tI x S]
+   exact Or.inr (by simpa only[Nat.cast_ofNat] using pPay.resolve_left S)
   have b:q*r=0\/m+3+extra<=ord x (q*r):=by
-   by_cases rz:r=0
-   ·exact Or.inl (by rw[rz,mul_zero])
-   rw[ord_mul x qn rz]
-   exact Or.inr (rPay.resolve_left rz)
-  have e:=uhn x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) a b
-  rw[min_self,<-det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,mO] at e
+   by_cases W:r=0
+   ·exact Or.inl (by rw[W,mul_zero])
+   rw[sC x v W]
+   exact Or.inr (rPay.resolve_left W)
+  have e:=uhn x (y ▸ mul_ne_zero (pow_ne_zero _ s) P) a b
+  rw[min_self,<-y,sC x (pow_ne_zero _ s) P,tI x s,H] at e
   omega
  have kd (Rn:R≠0):m+4<=d+2*ord x R:=by
-  have dz:rationalDerivative k≠0:=der.symm ▸ mul_ne_zero ds (pow_ne_zero _ Rn)
-  have e:=kmin 4 (pp.imp_right (by omega)) (rr.imp_right (by omega))
-  have u:=usS x kn dz (m+5) (by omega)
-  rw[der,ord_mul x ds (pow_ne_zero _ Rn),ord_pow x Rn] at u
+  have dz:rationalDerivative k≠0:=w.symm ▸ mul_ne_zero ds (pow_ne_zero _ Rn)
+  have e:=A 4 (pp.imp_right oQ) (rr.imp_right oQ)
+  have u:=usS x P dz (m+5) oQ
+  rw[w,sC x ds (pow_ne_zero _ Rn),tI x Rn] at u
   change (m+5)-(m+5)%2<=d+2*ord x R at u
   omega
- by_cases small:θ<=m+2
- ·have dominates:p=0\/ord x q+ord x V< ord x p:=by
-   rw[vo]
+ by_cases i:θ<=m+2
+ ·have c:p=0\/ord x q+ord x V< ord x p:=by
+   rw[N]
    change p=0\/θ+ -m< ord x p
-   exact pp.imp_right (by omega)
-  obtain⟨Rn,eq⟩:=uAAp x qn z Mn an gn gu line dominates
-  rw[vo,mO] at eq
+   exact pp.imp_right oQ
+  obtain⟨Rn,eq⟩:=cLt x v z s an gn gu B c
+  rw[N,H] at eq
   change θ + -m=1+ord x a+2*ord x R at eq
   have k1:=kd Rn
-  rw[min_eq_right (by omega)] at hb
+  rw[min_eq_right oQ] at hb
   omega
  ·omega
 end
 end
 section
-open Polynomial ubY udk ucB
+open Polynomial lY VE Fl
 open ujA ubl ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 6500
@@ -592,47 +597,47 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority:=high) "X" => Polynomial.X
-private theorem nz(p:K[X])(pn:p≠0):planeMap p≠0 :=
- fun z=>pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-private theorem uASJ(x:K)(a b:E)(an:a≠0)
-  (n m:ℤ)(h:n<=ord x a)(k:b=0\/m<=ord x b) :
+private lemma nz(p:K[X])(a:p≠0):ji p≠0:=
+ fun z=>a ((IsFractionRing.injective K[X] E) (by simpa [ji] using z))
+private lemma wj(x:K)(a b:E)(d:a≠0)
+  (n m:ℤ)(h:n<=ord x a)(k:b=0\/m<=ord x b):
   a*b=0\/n+m<=ord x (a*b):=by
- by_cases bn:b=0
- ·exact Or.inl (by rw[bn,mul_zero])
- rw[ord_mul x an bn]
- exact Or.inr (add_le_add h (k.resolve_left bn))
-theorem uA9k{D:ubN}(i:I)(hi:2<=D.k i)
-  (bn:D.gj 1≠0)(p q r:K[X])(p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative) :
+ by_cases c:b=0
+ ·exact Or.inl (by rw[c,mul_zero])
+ rw[sC x d c]
+ exact Or.inr (add_le_add h (k.resolve_left c))
+lemma uA9k{D:kA}(i:I)(m:2<=D.k i)
+  (f:D.gj 1≠0)(p q r:K[X])(p2:p^2=(D.gj 2*D.gj 0).derivative)
+  (n:q^2=(D.gj 2*D.gj 1).derivative)(o:r^2=(D.gj 1*D.gj 0).derivative):
   let x:=BinaryIRSProfile.domain i
-  let r_y:=r+q*(C (D.y i))^2
-  r_y=0\/2<=r_y.rootMultiplicity x:=by
+  let a:=r+q*(C (D.y i))^2
+  a=0\/2<=a.rootMultiplicity x:=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)
- let r_y:=r+q*y^2
+ let a:=r+q*y^2
  let c:=D.f1.eval y
- have eq:r_y^2=(D.gj 1*c).derivative:=(urZ p q r y p2 q2 r2).2
- by_cases rn:r_y=0
- ·exact Or.inl rn
- have dn:(D.gj 1*c).derivative≠0:=fun e=>pow_ne_zero _ rn (eq.trans e)
- have cn:c≠0:=fun z=>dn (by rw[z,mul_zero,derivative_zero])
- have br:0<(D.gj 1).rootMultiplicity x :=
-  (rootMultiplicity_pos bn).mpr (upT i hi)
- have cmin:2*D.k i-1<=c.rootMultiplicity x :=
-  (le_rootMultiplicity_iff cn).mpr (uqS i)
- have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
- rw[rootMultiplicity_mul (mul_ne_zero bn cn),<-eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
- exact Or.inr (by change 2<=r_y.rootMultiplicity x;omega)
-theorem uA9l{D:ubN}(S:ubh D)
-  (i:I)(hi:2<=D.k i)(cap:D.k i<=3)(bn:D.gj 1≠0)
-  (p q r:K[X])(qn:q≠0)(p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Vn:planeValue S+planeMap (C (D.y i))≠0) :
+ have l:a^2=(D.gj 1*c).derivative:=(urZ p q r y p2 n o).2
+ by_cases b:a=0
+ ·exact Or.inl b
+ have j:(D.gj 1*c).derivative≠0:=fun e=>pow_ne_zero _ b (l.trans e)
+ have h:c≠0:=fun z=>j (by rw[z,mul_zero,derivative_zero])
+ have s:0<(D.gj 1).rootMultiplicity x:=
+  (rootMultiplicity_pos f).mpr (upT i m)
+ have g:2*D.k i-1<=c.rootMultiplicity x:=
+  (le_rootMultiplicity_iff h).mpr (uqS i)
+ have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x j
+ rw[rootMultiplicity_mul (mul_ne_zero f h),<-l,pow_two,rootMultiplicity_mul (mul_ne_zero b b)] at d
+ exact Or.inr (by change 2<=a.rootMultiplicity x;omega)
+lemma uA9l{D:kA}(S:pX D)
+  (i:I)(hi:2<=D.k i)(cap:D.k i<=3)(T:D.gj 1≠0)
+  (p q r:K[X])(N:q≠0)(p2:p^2=(D.gj 2*D.gj 0).derivative)
+  (F:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative)
+  (B:Ec S+ji (C (D.y i))≠0):
   let x:=BinaryIRSProfile.domain i
-  let V:=planeValue S+planeMap (C (D.y i))
-  let P:=planeMap (p+q*C (D.y i))
-  let Q:=planeMap q
-  let R:=planeMap (r+q*(C (D.y i))^2)
+  let V:=Ec S+ji (C (D.y i))
+  let P:=ji (p+q*C (D.y i))
+  let Q:=ji q
+  let R:=ji (r+q*(C (D.y i))^2)
   (P=0\/3<=2*ord x P+ord x V) /\
   (1<=2*ord x Q+ord x V) /\
   (R=0\/5<=2*ord x R+ord x V):=by
@@ -640,108 +645,108 @@ theorem uA9l{D:ubN}(S:ubh D)
  let y:=C (D.y i)
  let δ:=S.p.comp (X^2)
  let U:=S.R+δ*y
- let V:=planeValue S+planeMap y
+ let V:=Ec S+ji y
  let P:=p+q*y
  let R:=r+q*y^2
  let c:=D.f1.eval y
- have dn:δ≠0:=fun z=>S.hp ((uhb _).mp z)
- have v:V=planeMap U/planeMap δ:=by
+ have H:δ≠0:=fun z=>S.hp ((uhb _).mp z)
+ have v:V=ji U/ji δ:=by
   unfold V U
-  change planeMap S.R/planeMap δ+planeMap y=_
+  change ji S.R/ji δ+ji y=_
   rw[map_add,map_mul,add_div]
-  field_simp[nz _ dn]<;>ring
- have un:U≠0:=fun z=>Vn (by change V=0;rw[v,z,map_zero,zero_div])
- have jets:(X-C x)^8∣y-C (D.y i):=by
+  field_simp[nz _ H]<;>ring
+ have A:U≠0:=fun z=>B (by change V=0;rw[v,z,map_zero,zero_div])
+ have o:(X-C x)^8∣y-C (D.y i):=by
   unfold y
   rw[sub_self]
   exact dvd_zero _
- obtain⟨dc,db,da⟩:=u0q S i (by omega) y derivative_C jets
- obtain⟨ps,rs⟩:=urZ p q r y p2 q2 r2
- have bs:0<(D.gj 1).rootMultiplicity x :=
-  (rootMultiplicity_pos bn).mpr (upT i hi)
- have cn (a u:K[X])(un:u≠0)(u2:u^2=(a*c).derivative):c≠0 :=
-  fun z=>pow_ne_zero _ un (by rw[u2,z,mul_zero,derivative_zero])
- have cmin (cn:c≠0):2*D.k i-1<=c.rootMultiplicity x :=
-  (le_rootMultiplicity_iff cn).mpr (uqS i)
- have pCost:planeMap P=0\/3<=2*ord x (planeMap P)+ord x V:=by
-  by_cases pn:P=0
-  ·exact Or.inl (by rw[pn,map_zero])
+ obtain⟨dc,db,da⟩:=u0q S i oQ y derivative_C o
+ obtain⟨ps,rs⟩:=urZ p q r y p2 F r2
+ have bs:0<(D.gj 1).rootMultiplicity x:=
+  (rootMultiplicity_pos T).mpr (upT i hi)
+ have w (a u:K[X])(A:u≠0)(u2:u^2=(a*c).derivative):c≠0:=
+  fun z=>pow_ne_zero _ A (by rw[u2,z,mul_zero,derivative_zero])
+ have d (w:c≠0):2*D.k i-1<=c.rootMultiplicity x:=
+  (le_rootMultiplicity_iff w).mpr (uqS i)
+ have f:ji P=0\/3<=2*ord x (ji P)+ord x V:=by
+  by_cases M:P=0
+  ·exact Or.inl (by rw[M,map_zero])
   have m:=uw6 x (D.gj 2) c U δ P (2*D.k i-4) (2*D.k i)
-   un dn pn ps da dc
+   A H M ps da dc
   rw[<-v] at m
-  have h:=cmin (cn (D.gj 2) P pn ps)
+  have h:=d (w (D.gj 2) P M ps)
   right
   rw[ord_algebraMap]
   apply le_trans _ m
   apply le_min<;>omega
- have rCost:planeMap R=0\/5<=2*ord x (planeMap R)+ord x V:=by
-  by_cases rn:R=0
-  ·exact Or.inl (by rw[rn,map_zero])
+ have j:ji R=0\/5<=2*ord x (ji R)+ord x V:=by
+  by_cases O:R=0
+  ·exact Or.inl (by rw[O,map_zero])
   have m:=uw6 x (D.gj 1) c U δ R (2*D.k i-2) (2*D.k i)
-   un dn rn rs db dc
+   A H O rs db dc
   rw[<-v] at m
-  have h:=cmin (cn (D.gj 1) R rn rs)
+  have h:=d (w (D.gj 1) R O rs)
   right
   rw[ord_algebraMap]
   apply le_trans _ m
   apply le_min<;>omega
- have qCost:1<=2*ord x (planeMap q)+ord x V:=by
-  let a:=planeMap (D.gj 2)
-  let b:=planeMap (D.gj 1)
-  let aD:=rationalDerivative (a*V)
-  let bD:=rationalDerivative (b*V)
-  have eq:(planeMap q)^2*V=a*bD+b*aD:=uAiy S q q2 (D.y i)
-  have en:(planeMap q)^2*V≠0:=mul_ne_zero (pow_ne_zero _ (nz _ qn)) Vn
+ have g:1<=2*ord x (ji q)+ord x V:=by
+  let a:=ji (D.gj 2)
+  let b:=ji (D.gj 1)
+  let s:=rationalDerivative (a*V)
+  let t:=rationalDerivative (b*V)
+  have W:(ji q)^2*V=a*t+b*s:=eiR S q F (D.y i)
+  have en:(ji q)^2*V≠0:=mul_ne_zero (pow_ne_zero _ (nz _ N)) B
   obtain⟨ac,bc⟩:=u4x S i cap
-  have aa:0<=ord x a:=by change 0<=ord x (planeMap (D.gj 2));rw[ord_algebraMap];positivity
-  have bb:1<=ord x b:=by change 1<=ord x (planeMap (D.gj 1));rw[ord_algebraMap];omega
-  have abnd:aD=0\/0<=ord x aD :=
+  have aa:0<=ord x a:=by change 0<=ord x (ji (D.gj 2));rw[ord_algebraMap];positivity
+  have bb:1<=ord x b:=by change 1<=ord x (ji (D.gj 1));rw[ord_algebraMap];omega
+  have l:s=0\/0<=ord x s:=
    ac.imp_right ((by positivity:(0:ℤ)<=↑(2*D.k i-4:ℕ)).trans ·)
-  have bbnd:bD=0\/2<=ord x bD:=by
+  have n:t=0\/2<=ord x t:=by
    have r:(2:ℤ)<=↑(2*D.k i-2:ℕ):=by omega
    exact bc.imp_right (r.trans ·)
-  have cost:=uhn x (eq ▸ en)
-   (uASJ x a bD (nz _ D.ucc) 0 2 aa bbnd)
-   (uASJ x b aD (nz _ bn) 1 0 bb abnd)
-  rw[<-eq,ord_mul x (pow_ne_zero _ (nz _ qn)) Vn,ord_pow x (nz _ qn)] at cost
-  exact cost
- exact⟨pCost,qCost,rCost⟩
-theorem uAiu{D:ubN}(i:I)(hk3:D.k i=3)
-  (bn:D.gj 1≠0)(p q r:K[X])(p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative) :
+  have e:=uhn x (W ▸ en)
+   (wj x a t (nz _ D.GV) 0 2 aa n)
+   (wj x b s (nz _ T) 1 0 bb l)
+  rw[<-W,sC x (pow_ne_zero _ (nz _ N)) B,tI x (nz _ N)] at e
+  exact e
+ exact⟨f,g,j⟩
+lemma fua{D:kA}(i:I)(n:D.k i=3)
+  (f:D.gj 1≠0)(p q r:K[X])(p2:p^2=(D.gj 2*D.gj 0).derivative)
+  (o:q^2=(D.gj 2*D.gj 1).derivative)(s:r^2=(D.gj 1*D.gj 0).derivative):
   let x:=BinaryIRSProfile.domain i
-  let r_y:=r+q*(C (D.y i))^2
-  r_y=0\/4<=r_y.rootMultiplicity x:=by
+  let a:=r+q*(C (D.y i))^2
+  a=0\/4<=a.rootMultiplicity x:=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)
- let r_y:=r+q*y^2
+ let a:=r+q*y^2
  let c:=D.f1.eval y
- have eq:r_y^2=(D.gj 1*c).derivative:=(urZ p q r y p2 q2 r2).2
- by_cases rn:r_y=0
- ·exact Or.inl rn
- have dn:(D.gj 1*c).derivative≠0:=fun e=>pow_ne_zero _ rn (eq.trans e)
- have cn:c≠0:=fun z=>dn (by rw[z,mul_zero,derivative_zero])
- have br:3<=(D.gj 1).rootMultiplicity x:=by
-  have h:=(le_rootMultiplicity_iff bn).mpr (ujA.ul2 i)
+ have m:a^2=(D.gj 1*c).derivative:=(urZ p q r y p2 o s).2
+ by_cases b:a=0
+ ·exact Or.inl b
+ have l:(D.gj 1*c).derivative≠0:=fun e=>pow_ne_zero _ b (m.trans e)
+ have j:c≠0:=fun z=>l (by rw[z,mul_zero,derivative_zero])
+ have t:3<=(D.gj 1).rootMultiplicity x:=by
+  have h:=(le_rootMultiplicity_iff f).mpr (ujA.ul2 i)
   change 2*D.k i-3<=(D.gj 1).rootMultiplicity x at h
   omega
- have cmin:5<=c.rootMultiplicity x:=by
-  have h:=(le_rootMultiplicity_iff cn).mpr (uqS i)
+ have g:5<=c.rootMultiplicity x:=by
+  have h:=(le_rootMultiplicity_iff j).mpr (uqS i)
   change 2*D.k i-1<=c.rootMultiplicity x at h
   omega
- have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
- rw[rootMultiplicity_mul (mul_ne_zero bn cn),<-eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
- exact Or.inr (by change 4<=r_y.rootMultiplicity x;omega)
-theorem uA9m{D:ubN}(S:ubh D)
-  (i:I)(hk3:D.k i=3)(bn:D.gj 1≠0)
-  (p q r:K[X])(qn:q≠0)(p2:p^2=(D.gj 2*D.gj 0).derivative)
+ have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x l
+ rw[rootMultiplicity_mul (mul_ne_zero f j),<-m,pow_two,rootMultiplicity_mul (mul_ne_zero b b)] at d
+ exact Or.inr (by change 4<=a.rootMultiplicity x;omega)
+lemma hB5{D:kA}(S:pX D)
+  (i:I)(wa:D.k i=3)(F:D.gj 1≠0)
+  (p q r:K[X])(N:q≠0)(p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)(r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Vn:planeValue S+planeMap (C (D.y i))≠0) :
+  (B:Ec S+ji (C (D.y i))≠0):
   let x:=BinaryIRSProfile.domain i
-  let V:=planeValue S+planeMap (C (D.y i))
-  let P:=planeMap (p+q*C (D.y i))
-  let Q:=planeMap q
-  let R:=planeMap (r+q*(C (D.y i))^2)
+  let V:=Ec S+ji (C (D.y i))
+  let P:=ji (p+q*C (D.y i))
+  let Q:=ji q
+  let R:=ji (r+q*(C (D.y i))^2)
   (P=0\/7<=2*ord x P+ord x V) /\
   (5<=2*ord x Q+ord x V) /\
   (R=0\/9<=2*ord x R+ord x V):=by
@@ -749,78 +754,78 @@ theorem uA9m{D:ubN}(S:ubh D)
  let y:=C (D.y i)
  let δ:=S.p.comp (X^2)
  let U:=S.R+δ*y
- let V:=planeValue S+planeMap y
+ let V:=Ec S+ji y
  let P:=p+q*y
  let R:=r+q*y^2
  let c:=D.f1.eval y
- have dn:δ≠0:=fun z=>S.hp ((uhb _).mp z)
- have v:V=planeMap U/planeMap δ:=by
+ have H:δ≠0:=fun z=>S.hp ((uhb _).mp z)
+ have v:V=ji U/ji δ:=by
   unfold V U
-  change planeMap S.R/planeMap δ+planeMap y=_
+  change ji S.R/ji δ+ji y=_
   rw[map_add,map_mul,add_div]
-  field_simp[nz _ dn]
- have un:U≠0:=fun z=>Vn (by change V=0;rw[v,z,map_zero,zero_div])
- have jets:(X-C x)^8∣y-C (D.y i):=by
+  field_simp[nz _ H]
+ have A:U≠0:=fun z=>B (by change V=0;rw[v,z,map_zero,zero_div])
+ have o:(X-C x)^8∣y-C (D.y i):=by
   unfold y
   rw[sub_self]
   exact dvd_zero _
- obtain⟨dc,db,da⟩:=u0q S i (by omega) y derivative_C jets
+ obtain⟨dc,db,da⟩:=u0q S i oQ y derivative_C o
  obtain⟨ps,rs⟩:=urZ p q r y p2 q2 r2
- have a_rm:1<=(D.gj 2).rootMultiplicity x:=by
-  have h:=(le_rootMultiplicity_iff D.ucc).mpr (D.utB i)
+ have T:1<=(D.gj 2).rootMultiplicity x:=by
+  have h:=(le_rootMultiplicity_iff D.GV).mpr (D.utB i)
   change 2*D.k i-5<=(D.gj 2).rootMultiplicity x at h
   omega
- have b_rm:3<=(D.gj 1).rootMultiplicity x:=by
-  have h:=(le_rootMultiplicity_iff bn).mpr (ujA.ul2 i)
+ have W:3<=(D.gj 1).rootMultiplicity x:=by
+  have h:=(le_rootMultiplicity_iff F).mpr (ujA.ul2 i)
   change 2*D.k i-3<=(D.gj 1).rootMultiplicity x at h
   omega
- have cn (a u:K[X])(un:u≠0)(u2:u^2=(a*c).derivative):c≠0 :=
-  fun z=>pow_ne_zero _ un (by rw[u2,z,mul_zero,derivative_zero])
- have cmin (cn:c≠0):5<=c.rootMultiplicity x:=by
-  have h:=(le_rootMultiplicity_iff cn).mpr (uqS i)
+ have w (a u:K[X])(A:u≠0)(u2:u^2=(a*c).derivative):c≠0:=
+  fun z=>pow_ne_zero _ A (by rw[u2,z,mul_zero,derivative_zero])
+ have d (w:c≠0):5<=c.rootMultiplicity x:=by
+  have h:=(le_rootMultiplicity_iff w).mpr (uqS i)
   change 2*D.k i-1<=c.rootMultiplicity x at h
   omega
- have pCost:planeMap P=0\/7<=2*ord x (planeMap P)+ord x V:=by
-  by_cases pn:P=0
-  ·exact Or.inl (by rw[pn,map_zero])
+ have f:ji P=0\/7<=2*ord x (ji P)+ord x V:=by
+  by_cases M:P=0
+  ·exact Or.inl (by rw[M,map_zero])
   have m:=uw6 x (D.gj 2) c U δ P (2*D.k i-4) (2*D.k i)
-   un dn pn ps da dc
+   A H M ps da dc
   rw[<-v] at m
-  have h:=cmin (cn (D.gj 2) P pn ps)
+  have h:=d (w (D.gj 2) P M ps)
   right
   rw[ord_algebraMap]
   apply le_trans _ m
   apply le_min<;>omega
- have rCost:planeMap R=0\/9<=2*ord x (planeMap R)+ord x V:=by
-  by_cases rn:R=0
-  ·exact Or.inl (by rw[rn,map_zero])
+ have j:ji R=0\/9<=2*ord x (ji R)+ord x V:=by
+  by_cases O:R=0
+  ·exact Or.inl (by rw[O,map_zero])
   have m:=uw6 x (D.gj 1) c U δ R (2*D.k i-2) (2*D.k i)
-   un dn rn rs db dc
+   A H O rs db dc
   rw[<-v] at m
-  have h:=cmin (cn (D.gj 1) R rn rs)
+  have h:=d (w (D.gj 1) R O rs)
   right
   rw[ord_algebraMap]
   apply le_trans _ m
   apply le_min<;>omega
- have qCost:5<=2*ord x (planeMap q)+ord x V:=by
-  let a:=planeMap (D.gj 2)
-  let b:=planeMap (D.gj 1)
-  let aD:=rationalDerivative (a*V)
-  let bD:=rationalDerivative (b*V)
-  have eq:(planeMap q)^2*V=a*bD+b*aD:=uAiy S q q2 (D.y i)
-  have en:(planeMap q)^2*V≠0:=mul_ne_zero (pow_ne_zero _ (nz _ qn)) Vn
-  obtain⟨ac,bc⟩:=u4x S i (by omega)
-  have aa:1<=ord x a:=by change 1<=ord x (planeMap (D.gj 2));rw[ord_algebraMap];omega
-  have bb:3<=ord x b:=by change 3<=ord x (planeMap (D.gj 1));rw[ord_algebraMap];omega
-  have abnd:aD=0\/2<=ord x aD:=by
+ have g:5<=2*ord x (ji q)+ord x V:=by
+  let a:=ji (D.gj 2)
+  let b:=ji (D.gj 1)
+  let s:=rationalDerivative (a*V)
+  let t:=rationalDerivative (b*V)
+  have eq:(ji q)^2*V=a*t+b*s:=eiR S q q2 (D.y i)
+  have en:(ji q)^2*V≠0:=mul_ne_zero (pow_ne_zero _ (nz _ N)) B
+  obtain⟨ac,bc⟩:=u4x S i oQ
+  have aa:1<=ord x a:=by change 1<=ord x (ji (D.gj 2));rw[ord_algebraMap];omega
+  have bb:3<=ord x b:=by change 3<=ord x (ji (D.gj 1));rw[ord_algebraMap];omega
+  have l:s=0\/2<=ord x s:=by
    have r:(2:ℤ)<=↑(2*D.k i-4:ℕ):=by omega
    exact ac.imp_right (r.trans ·)
-  have bbnd:bD=0\/4<=ord x bD:=by
+  have n:t=0\/4<=ord x t:=by
    have r:(4:ℤ)<=↑(2*D.k i-2:ℕ):=by omega
    exact bc.imp_right (r.trans ·)
-  have cost:=uhn x (eq ▸ en)
-   (uASJ x a bD (nz _ D.ucc) 1 4 aa bbnd)
-   (uASJ x b aD (nz _ bn) 3 2 bb abnd)
-  rw[<-eq,ord_mul x (pow_ne_zero _ (nz _ qn)) Vn,ord_pow x (nz _ qn)] at cost
-  exact cost
- exact⟨pCost,qCost,rCost⟩
+  have e:=uhn x (eq ▸ en)
+   (wj x a t (nz _ D.GV) 1 4 aa n)
+   (wj x b s (nz _ F) 3 2 bb l)
+  rw[<-eq,sC x (pow_ne_zero _ (nz _ N)) B,tI x (nz _ N)] at e
+  exact e
+ exact⟨f,g,j⟩

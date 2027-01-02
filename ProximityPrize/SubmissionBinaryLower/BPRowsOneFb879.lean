@@ -1,11 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.BetaReceiptDefs76
+set_option linter.all false
+
+set_option Elab.async false
+
+local notation:max "Q0" h:max => (by clear * - h;omega)
+local notation:max "Q1" => (by clear * - ;omega)
 set_option Elab.async false
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
-open ubQ.Jet60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.Nq
+open ubQ.ajb
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
-def byHone0(H a i m x0 x1 xC y ρ τ:ℤ):Prop :=
+def dCU(H a i m x0 x1 b y ρ τ:ℤ):Prop:=
  ((0<=x0/\0 <=-x0+1)) /\
  ((0<=a-x0)) /\
  ((0<=a)) /\
@@ -14,55 +20,55 @@ def byHone0(H a i m x0 x1 xC y ρ τ:ℤ):Prop :=
  ((0 <=-2*x1+τ /\ 0<=2*x1-τ+1)) /\
  ((0<=H+1)) /\
  ((0<=8*a+20*ρ-8*τ+12)) /\
- ((0<=xC)) /\
+ ((0<=b)) /\
  ((0<=y/\0 <=-y+1)) /\
  ((0 <= -τ /\ 0 <=-y)\/(0<=τ-1/\0<=y-1)) /\
  ((0 <= -τ)\/(0<=7*a+20*ρ-8*τ)\/(0<=4*H+4*a+20*ρ-8*τ+16)) /\
- ((0 <= -τ+1)\/(0<=τ-3)\/(0<=xC-τ)) /\
- ((0<=2*x1-xC/\0 <=-2*x1+xC))
-theorem byFone0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
-  byHone0 H a i m (a%2) (τ/2) (ucQ76 1 τ) y ρ τ:=by
+ ((0 <= -τ+1)\/(0<=τ-3)\/(0<=b-τ)) /\
+ ((0<=2*x1-b/\0 <=-2*x1+b))
+lemma f0o{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(I:(1:ℤ)∣τ)
+ (q:aa8 j a ρ τ y t φ)(E:True):
+  dCU H a i m (a%2) (τ/2) (Ce 1 τ) y ρ τ:=by
  have ha:=s.ha
  have mn:=s.mn
- have hn:=s.nn
- have mh:=s.low (by decide)
- have hy:=s.node (by decide)
- obtain⟨d,pol⟩:=s.z rfl
- have hp (h:0<τ):=s.uv5 (by decide) h
- norm_num [ubQ.uhx,ubQ.ufX] at hp
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f7:0<=a:=by clear*-ha;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=(τ)-2*(τ/2)/\0<=1-(τ)+2*(τ/2):=by omega
- have f13:0<=H+1:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ)+12:=by clear*-d;omega
- have f15:0<=(ucQ76 1 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f19:0 <= -τ /\ 0 <=-y\/0<=τ-1/\0<=y-1:=by clear*-hy;split_ifs at hy<;>omega
- have f22:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)-a\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(16):=by clear*-pol;omega
- have f102:0<=1-τ \/ 0<=τ-3\/0<=(ucQ76 1 τ)-τ:=by have hh:=s.ht;clear*-hh;unfold ucQ76 ucQ;split_ifs<;>omega
- have gC:(ucQ76 1 τ)=2*(τ/2):=by have gq:=s.ht;clear*-gq;unfold ucQ76 ucQ;split_ifs<;>omega
- unfold byHone0
+ have C:=s.nn
+ have G:=s.low (by decide)
+ have c:=s.node (by decide)
+ obtain⟨d,Bk⟩:=s.z rfl
+ have D (h:0<τ):=s.uv5 (by decide) h
+ norm_num[ubQ.uhx,ubQ.ufX] at D
+ have r:0<=(a%2)/\0<=1-(a%2):=by omega
+ have u:0<=a-(a%2):=Q0 ha
+ have v:0<=a:=Q0 ha
+ have w:0<=i:=Q0 C
+ have e:0<=m:=Q0 mn
+ have f:0<=(τ)-2*(τ/2)/\0<=1-(τ)+2*(τ/2):=by omega
+ have g:0<=H+1:=Q0 G
+ have k:0<=(8*a+20*ρ-8*τ)+12:=Q0 d
+ have l:0<=(Ce 1 τ):=by unfold Ce BG;split_ifs<;>omega
+ have n:0<=y/\0<=1-y:=by clear*-c;split_ifs at c<;>omega
+ have o:0 <= -τ /\ 0 <=-y\/0<=τ-1/\0<=y-1:=by clear*-c;split_ifs at c<;>omega
+ have p:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)-a\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(16):=Q0 Bk
+ have b:0<=1-τ \/ 0<=τ-3\/0<=(Ce 1 τ)-τ:=by have B:=s.ht;clear*-B;unfold Ce BG;split_ifs<;>omega
+ have x:(Ce 1 τ)=2*(τ/2):=by have A:=s.ht;clear*-A;unfold Ce BG;split_ifs<;>omega
+ unfold dCU
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f7;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f18;omega
- ·clear*-f19;omega
- ·clear*-f22;omega
- ·clear*-f102;omega
- ·clear*-gC;omega
-def byHone1(H a i m t x0 x1 x2 xC y ρ τ:ℤ):Prop :=
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-e;omega
+ ·clear*-f;omega
+ ·clear*-g;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-b;omega
+ ·clear*-x;omega
+def dCV(H a i m t x0 x1 x2 b y ρ τ:ℤ):Prop:=
  ((0 <=-a+x0+2*x1/\0<=a-x0-2*x1)) /\
  ((0<=x0/\0 <=-x0+1)) /\
  ((0<=a-x0)) /\
@@ -74,9 +80,9 @@ def byHone1(H a i m t x0 x1 x2 xC y ρ τ:ℤ):Prop :=
  ((0 <=-2*x2+τ /\ 0<=2*x2-τ+1)) /\
  ((0<=H+1)) /\
  ((0<=8*a+20*ρ-8*τ+8)) /\
- ((0<=xC)) /\
- ((0<=xC-τ+1)) /\
- ((0 <= -τ+1)\/(0<=τ-3)\/(0<=xC-τ)) /\
+ ((0<=b)) /\
+ ((0<=b-τ+1)) /\
+ ((0 <= -τ+1)\/(0<=τ-3)\/(0<=b-τ)) /\
  ((0<=y/\0 <=-y+1)) /\
  ((0 <= -τ /\ 0 <=-y)\/(0<=τ-1/\0<=y-1)) /\
  ((0 <= -τ)\/(0<=4*H+4*a+20*ρ-8*τ+12)\/(0 <=-3*H+7*a+20*ρ-24*τ+11)\/(0<=5*a+20*ρ-40*τ+15)) /\
@@ -85,73 +91,73 @@ def byHone1(H a i m t x0 x1 x2 xC y ρ τ:ℤ):Prop :=
  ((0<=8*a+20*ρ-8*τ+7)\/(0<=H-a-1/\0<=τ-1)) /\
  ((0<=8*a+20*ρ-8*τ+3)\/(0 <=-8*a-20*ρ+8*τ-5)\/(0<=τ-1)\/(0 <= -τ-1)\/(0<=a-8)\/(0 <=-a+6)\/(0<=H-5)) /\
  ((0 <=-H-a+2*t-y/\0<=H+a-2*t+y)) /\
- ((0<=2*x2-xC/\0 <=-2*x2+xC)) /\
+ ((0<=2*x2-b/\0 <=-2*x2+b)) /\
  ((0<=a-2*x1/\0 <=-a+2*x1+1))
-theorem byFone1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
-  byHone1 H a i m t (a%2) (a/2) (τ/2) (ucQ76 1 τ) y ρ τ:=by
+lemma f0p{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(T:(1:ℤ)∣τ)
+ (C:aa8 j a ρ τ y t φ)(Q:True):
+  dCV H a i m t (a%2) (a/2) (τ/2) (Ce 1 τ) y ρ τ:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
- have hn:=s.nn
- have tt0:=s.intt
- have mh:=s.low (by decide)
- have hy:=s.node (by decide)
- obtain⟨d,pol,pos,first,tr⟩:=s.o rfl
- have hp (h:0<τ):=s.uv5 (by decide) h
- norm_num [ubQ.uhx,ubQ.ufX] at hp
- have f3:0<=(a%2)-a+2*(a/2)/\0 <=-((a%2)-a+2*(a/2)):=by omega
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f6:0<=2*t-a-H-y/\0 <=-(2*t-a-H-y):=by clear*-tt0;omega
- have f7:0<=a:=by clear*-ha;omega
- have f8:0<=τ:=by clear*-ht;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=(τ)-2*(τ/2)/\0<=1-(τ)+2*(τ/2):=by omega
- have f13:0<=H+1:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ)+8:=by clear*-d;omega
- have f15:0<=(ucQ76 1 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 1 τ)-τ+1:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f17:0<=1-τ \/ 0<=τ-3\/0<=(ucQ76 1 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f19:0 <= -τ /\ 0 <=-y\/0<=τ-1/\0<=y-1:=by clear*-hy;split_ifs at hy<;>omega
- have f20:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)+4*H-4*a+12\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+11\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+15:=by clear*-hp;omega
- have f21:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+11:=by clear*-pol;omega
- have f22:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)-a\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(12):=by clear*-pol;omega
- have f25:0<=(8*a+20*ρ-8*τ)+7\/0<=H-a-1/\0<=τ-1:=by clear*-d pos;omega
- have f26:0<=(8*a+20*ρ-8*τ)-(-3)\/0<=(-5)-(8*a+20*ρ-8*τ)\/0<=τ-(1)\/0<=(-1)-τ \/ 0<=a-(8)\/0<=(6)-a\/0<=H-5:=by clear*-first;omega
- have f111:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
- have gC:(ucQ76 1 τ)=2*(τ/2):=by have gq:=s.ht;clear*-gq;unfold ucQ76 ucQ;split_ifs<;>omega
- have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold byHone1
+ have P:=s.nn
+ have A:=s.intt
+ have R:=s.low (by decide)
+ have c:=s.node (by decide)
+ obtain⟨d,Bk,pos,first,tr⟩:=s.o rfl
+ have B (h:0<τ):=s.uv5 (by decide) h
+ norm_num[ubQ.uhx,ubQ.ufX] at B
+ have D:0<=(a%2)-a+2*(a/2)/\0 <=-((a%2)-a+2*(a/2)):=by omega
+ have E:0<=(a%2)/\0<=1-(a%2):=by omega
+ have G:0<=a-(a%2):=Q0 ha
+ have I:0<=2*t-a-H-y/\0 <=-(2*t-a-H-y):=Q0 A
+ have J:0<=a:=Q0 ha
+ have K:0<=τ:=Q0 ht
+ have L:0<=i:=Q0 P
+ have e:0<=m:=Q0 mn
+ have f:0<=(τ)-2*(τ/2)/\0<=1-(τ)+2*(τ/2):=by omega
+ have g:0<=H+1:=Q0 R
+ have k:0<=(8*a+20*ρ-8*τ)+8:=Q0 d
+ have l:0<=(Ce 1 τ):=by unfold Ce BG;split_ifs<;>omega
+ have n:0<=(Ce 1 τ)-τ+1:=by unfold Ce BG;split_ifs<;>omega
+ have p:0<=1-τ \/ 0<=τ-3\/0<=(Ce 1 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have q:0<=y/\0<=1-y:=by clear*-c;split_ifs at c<;>omega
+ have r:0 <= -τ /\ 0 <=-y\/0<=τ-1/\0<=y-1:=by clear*-c;split_ifs at c<;>omega
+ have u:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)+4*H-4*a+12\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+11\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+15:=Q0 B
+ have v:0<=τ-1\/0<=(8*a+20*ρ-8*τ)-a+11:=Q0 Bk
+ have w:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)-a\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(12):=Q0 Bk
+ have x:0<=(8*a+20*ρ-8*τ)+7\/0<=H-a-1/\0<=τ-1:=by clear*-d pos;omega
+ have z:0<=(8*a+20*ρ-8*τ)-(-3)\/0<=(-5)-(8*a+20*ρ-8*τ)\/0<=τ-(1)\/0<=(-1)-τ \/ 0<=a-(8)\/0<=(6)-a\/0<=H-5:=Q0 first
+ have b:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have S:=s.intt;clear*-S;omega
+ have N:(Ce 1 τ)=2*(τ/2):=by have O:=s.ht;clear*-O;unfold Ce BG;split_ifs<;>omega
+ have M:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dCV
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f3;omega
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f6;omega
- ·clear*-f7;omega
- ·clear*-f8;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f17;omega
- ·clear*-f18;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f21;omega
- ·clear*-f22;omega
- ·clear*-f25;omega
- ·clear*-f26;omega
- ·clear*-f111;omega
- ·clear*-gC;omega
- ·clear*-g2;omega
-def byHone2(H a i m t x0 x1 xA xC y ρ τ:ℤ):Prop :=
+ ·clear*-D;omega
+ ·clear*-E;omega
+ ·clear*-G;omega
+ ·clear*-I;omega
+ ·clear*-J;omega
+ ·clear*-K;omega
+ ·clear*-L;omega
+ ·clear*-e;omega
+ ·clear*-f;omega
+ ·clear*-g;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-x;omega
+ ·clear*-z;omega
+ ·clear*-b;omega
+ ·clear*-N;omega
+ ·clear*-M;omega
+def dCW(H a i m t x0 x1 b c y ρ τ:ℤ):Prop:=
  ((0 <=-a+x0+2*x1/\0<=a-x0-2*x1)) /\
  ((0<=x0/\0 <=-x0+1)) /\
  ((0<=a-x0)) /\
@@ -160,115 +166,115 @@ def byHone2(H a i m t x0 x1 xA xC y ρ τ:ℤ):Prop :=
  ((0<=m)) /\
  ((0<=H)) /\
  ((0<=8*a+20*ρ-8*τ)) /\
- ((0<=xC)) /\
- ((0<=xC-τ+1)) /\
+ ((0<=c)) /\
+ ((0<=c-τ+1)) /\
  ((0<=y/\0 <=-y+1)) /\
  ((0 <= -τ /\ 0 <=-y)\/(0<=τ-1/\0<=y-1)) /\
  ((0 <= -τ)\/(0<=4*H+4*a+20*ρ-8*τ-4)\/(0 <=-3*H+7*a+20*ρ-24*τ+3)\/(0<=5*a+20*ρ-40*τ+5)) /\
  ((0<=7*a+20*ρ-8*τ)\/(0<=4*H+4*a+20*ρ-8*τ-4)) /\
- ((0 <=-a/\0 <=-xA)\/(0<=a-1/\0<=xA-1/\0 <=-xA+1)) /\
- ((0 <=-xA+1)) /\
+ ((0 <=-a/\0 <=-b)\/(0<=a-1/\0<=b-1/\0 <=-b+1)) /\
+ ((0 <=-b+1)) /\
  ((0 <=-H-a+2*t-y/\0<=H+a-2*t+y)) /\
  ((0<=τ)) /\
- ((0 <= -τ+1)\/(0<=τ-3)\/(0<=xC-τ)) /\
+ ((0 <= -τ+1)\/(0<=τ-3)\/(0<=c-τ)) /\
  ((0<=a-x0-2*x1/\0 <=-a+x0+2*x1)) /\
  ((0<=a-2*x1/\0 <=-a+2*x1+1))
-theorem byFone2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
-  byHone2 H a i m t (a%2) (a/2) (if (1:ℤ)<=a then (1:ℤ) else 0) (ucQ76 1 τ) y ρ τ:=by
+lemma f0q{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(N:(1:ℤ)∣τ)
+ (w:aa8 j a ρ τ y t φ)(K:True):
+  dCW H a i m t (a%2) (a/2) (if (1:ℤ)<=a then (1:ℤ) else 0) (Ce 1 τ) y ρ τ:=by
  have ha:=s.ha
  have mn:=s.mn
- have hn:=s.nn
- have mh:=s.mid (by decide)
- have hy:=s.node (by decide)
- obtain⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl
- have hp:=s.umi
- have f3:0<=(a%2)-a+2*(a/2)/\0 <=-((a%2)-a+2*(a/2)):=by omega
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f7:0<=a:=by clear*-ha;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f13:0<=H:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ):=by clear*-d;omega
- have f15:0<=(ucQ76 1 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 1 τ)-τ+1:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have f19:0 <= -τ /\ 0 <=-y\/0<=τ-1/\0<=y-1:=by clear*-hy;split_ifs at hy<;>omega
- have f20:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)+4*H-4*a+(-4)\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+3\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+5:=by clear*-hp;omega
- have f23:0<=(8*a+20*ρ-8*τ)-a+0\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(-4):=by clear*-pol;omega
- have f25:0 <=-a/\0 <=-(if (1:ℤ)<=a then (1:ℤ) else 0)\/0<=a-1/\0<=(if (1:ℤ)<=a then (1:ℤ) else 0)-1/\0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
- have f26:0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
- have f111:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
- have f112:0<=τ:=by exact s.ht
- have f102:0<=1-τ \/ 0<=τ-3\/0<=(ucQ76 1 τ)-τ:=by have hh:=s.ht;clear*-hh;unfold ucQ76 ucQ;split_ifs<;>omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold byHone2
+ have I:=s.nn
+ have L:=s.mid (by decide)
+ have f:=s.node (by decide)
+ obtain⟨d,Bk,pos,mi,tr,no4⟩:=s.d rfl
+ have J:=s.umi
+ have x:0<=(a%2)-a+2*(a/2)/\0 <=-((a%2)-a+2*(a/2)):=by omega
+ have z:0<=(a%2)/\0<=1-(a%2):=by omega
+ have A:0<=a-(a%2):=Q0 ha
+ have B:0<=a:=Q0 ha
+ have C:0<=i:=Q0 I
+ have g:0<=m:=Q0 mn
+ have h:0<=H:=Q0 L
+ have k:0<=(8*a+20*ρ-8*τ):=Q0 d
+ have l:0<=(Ce 1 τ):=by unfold Ce BG;split_ifs<;>omega
+ have n:0<=(Ce 1 τ)-τ+1:=by unfold Ce BG;split_ifs<;>omega
+ have o:0<=y/\0<=1-y:=by clear*-f;split_ifs at f<;>omega
+ have p:0 <= -τ /\ 0 <=-y\/0<=τ-1/\0<=y-1:=by clear*-f;split_ifs at f<;>omega
+ have q:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)+4*H-4*a+(-4)\/0<=(8*a+20*ρ-8*τ)-a-16*τ-3*H+3\/0<=(8*a+20*ρ-8*τ)-3*a-32*τ+5:=Q0 J
+ have r:0<=(8*a+20*ρ-8*τ)-a+0\/0<=(8*a+20*ρ-8*τ)-4*a+4*H+(-4):=Q0 Bk
+ have u:0 <=-a/\0 <=-(if (1:ℤ)<=a then (1:ℤ) else 0)\/0<=a-1/\0<=(if (1:ℤ)<=a then (1:ℤ) else 0)-1/\0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
+ have v:0<=1-(if (1:ℤ)<=a then (1:ℤ) else 0):=by split_ifs<;>omega
+ have c:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have M:=s.intt;clear*-M;omega
+ have e:0<=τ:=by exact s.ht
+ have b:0<=1-τ \/ 0<=τ-3\/0<=(Ce 1 τ)-τ:=by have G:=s.ht;clear*-G;unfold Ce BG;split_ifs<;>omega
+ have D:(a%2)=a-2*(a/2):=Q1
+ have E:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dCW
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f3;omega
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f7;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f18;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f23;omega
- ·clear*-f25;omega
- ·clear*-f26;omega
- ·clear*-f111;omega
- ·clear*-f112;omega
- ·clear*-f102;omega
- ·clear*-g1;omega
- ·clear*-g2;omega
-def byHone3(H a i m x0 x2 xC y ρ τ:ℤ):Prop :=
+ ·clear*-x;omega
+ ·clear*-z;omega
+ ·clear*-A;omega
+ ·clear*-B;omega
+ ·clear*-C;omega
+ ·clear*-g;omega
+ ·clear*-h;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-c;omega
+ ·clear*-e;omega
+ ·clear*-b;omega
+ ·clear*-D;omega
+ ·clear*-E;omega
+def dCX(H a i m x0 x2 b y ρ τ:ℤ):Prop:=
  ((0<=i)) /\
  ((0<=m)) /\
  ((0<=H)) /\
  ((0<=8*a+20*ρ-8*τ-16)) /\
- ((0<=xC)) /\
- ((0<=xC-τ+1)) /\
+ ((0<=b)) /\
+ ((0<=b-τ+1)) /\
  ((0<=y/\0 <=-y+1)) /\
  ((0<=a-x0-2*x2/\0 <=-a+x0+2*x2)) /\
  ((0<=a-2*x2/\0 <=-a+2*x2+1))
-theorem byFone3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
-  byHone3 H a i m (a%2) (a/2) (ucQ76 1 τ) y ρ τ:=by
+lemma f0r{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(v:(1:ℤ)∣τ)
+ (l:aa8 j a ρ τ y t φ)(r:True):
+  dCX H a i m (a%2) (a/2) (Ce 1 τ) y ρ τ:=by
  have ha:=s.ha
  have mn:=s.mn
- have hn:=s.nn
- have mh:=s.mid (by decide)
- have hy:=s.node (by decide)
+ have q:=s.nn
+ have u:=s.mid (by decide)
+ have k:=s.node (by decide)
  obtain⟨d,sim,tr⟩:=s.tri rfl
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f13:0<=H:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ)-16:=by clear*-d;omega
- have f15:0<=(ucQ76 1 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f16:0<=(ucQ76 1 τ)-τ+1:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=y/\0<=1-y:=by clear*-hy;split_ifs at hy<;>omega
- have g1:(a%2)=a-2*(a/2):=by clear*-;omega
- have g3:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold byHone3
+ have n:0<=i:=Q0 q
+ have b:0<=m:=Q0 mn
+ have c:0<=H:=Q0 u
+ have e:0<=(8*a+20*ρ-8*τ)-16:=Q0 d
+ have f:0<=(Ce 1 τ):=by unfold Ce BG;split_ifs<;>omega
+ have g:0<=(Ce 1 τ)-τ+1:=by unfold Ce BG;split_ifs<;>omega
+ have h:0<=y/\0<=1-y:=by clear*-k;split_ifs at k<;>omega
+ have o:(a%2)=a-2*(a/2):=Q1
+ have p:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dCX
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f16;omega
- ·clear*-f18;omega
- ·clear*-g1;omega
- ·clear*-g3;omega
-def byHone4(H a i m t x0 x1 x2 x3 xC y ρ τ:ℤ):Prop :=
+ ·clear*-n;omega
+ ·clear*-b;omega
+ ·clear*-c;omega
+ ·clear*-e;omega
+ ·clear*-f;omega
+ ·clear*-g;omega
+ ·clear*-h;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+def dCY(H a i m t x0 x1 x2 x3 b y ρ τ:ℤ):Prop:=
  ((0 <=-a+x0+2*x1/\0<=a-x0-2*x1)) /\
  ((0<=x0/\0 <=-x0+1)) /\
  ((0<=a-x0)) /\
@@ -280,8 +286,8 @@ def byHone4(H a i m t x0 x1 x2 x3 xC y ρ τ:ℤ):Prop :=
  ((0 <=-2*x3+ρ /\ 0<=2*x3-ρ+1)) /\
  ((0<=H)) /\
  ((0<=8*a+20*ρ-8*τ)) /\
- ((0<=xC)) /\
- ((0 <= -τ+1)\/(0<=τ-3)\/(0<=xC-τ)) /\
+ ((0<=b)) /\
+ ((0 <= -τ+1)\/(0<=τ-3)\/(0<=b-τ)) /\
  ((0<=y/\0 <=-y+1)) /\
  ((0 <= -τ)\/(0 <=-y)) /\
  ((0<=τ-1)\/(0 <=-x0)\/(0<=8*a+20*ρ-8*τ-1)) /\
@@ -290,583 +296,582 @@ def byHone4(H a i m t x0 x1 x2 x3 xC y ρ τ:ℤ):Prop :=
  ((0<=4*H+4*a-4*y+20*ρ-8*τ)\/(0 <=-3*H+7*a+3*y+20*ρ-24*τ)\/(0<=5*a+5*y+20*ρ-40*τ)) /\
  ((0 <=-H-a+2*t-y/\0<=H+a-2*t+y)) /\
  ((0<=τ)) /\
- ((0<=2*x2-xC/\0 <=-2*x2+xC)) /\
+ ((0<=2*x2-b/\0 <=-2*x2+b)) /\
  ((0<=a-2*x1/\0 <=-a+2*x1+1))
-theorem byFone4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
-  byHone4 H a i m t (a%2) (a/2) (τ/2) (ρ/2) (ucQ76 1 τ) y ρ τ:=by
+lemma f0s{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(Q:(1:ℤ)∣τ)
+ (A:aa8 j a ρ τ y t φ)(N:True):
+  dCY H a i m t (a%2) (a/2) (τ/2) (ρ/2) (Ce 1 τ) y ρ τ:=by
  have ha:=s.ha
  have mn:=s.mn
- have hn:=s.nn
- have tt0:=s.intt
- have mh:=s.mid (by decide)
- have ext0:=s.uuO
- obtain⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
+ have M:=s.nn
+ have z:=s.intt
+ have O:=s.mid (by decide)
+ have c:=s.uuO
+ obtain⟨⟨yl,yh⟩,yu,d,do0,Bk,pos,mi,tr1,tr2⟩:=s.out rfl
  obtain⟨e1,e2,e0,ec,es,el⟩:=s.extra rfl
- have f3:0<=(a%2)-a+2*(a/2)/\0 <=-((a%2)-a+2*(a/2)):=by omega
- have f4:0<=(a%2)/\0<=1-(a%2):=by omega
- have f5:0<=a-(a%2):=by clear*-ha;omega
- have f6:0<=2*t-a-H-y/\0 <=-(2*t-a-H-y):=by clear*-tt0;omega
- have f7:0<=a:=by clear*-ha;omega
- have f9:0<=i:=by clear*-hn;omega
- have f10:0<=m:=by clear*-mn;omega
- have f11:0<=(τ)-2*(τ/2)/\0<=1-(τ)+2*(τ/2):=by omega
- have f12:0<=(ρ)-2*(ρ/2)/\0<=1-(ρ)+2*(ρ/2):=by omega
- have f13:0<=H:=by clear*-mh;omega
- have f14:0<=(8*a+20*ρ-8*τ):=by clear*-d;omega
- have f15:0<=(ucQ76 1 τ):=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f17:0<=1-τ \/ 0<=τ-3\/0<=(ucQ76 1 τ)-τ:=by unfold ucQ76 ucQ;split_ifs<;>omega
- have f18:0<=y/\0<=1-y:=by clear*-yl yh;omega
- have f19:0 <= -τ \/ 0 <=-y:=by clear*-yu;omega
- have f20:0<=τ-1\/0 <=-(a%2)\/0<=(8*a+20*ρ-8*τ)-1:=by have hn70:=s.ht;clear*-do0 hn70;omega
- have f23:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)-1\/0 <=-(a%2)\/0 <= -ρ-2/\0<=3*a-8*τ:=by clear*-pos d;omega
- have f29:0<=(8*a+20*ρ-8*τ)-1\/0<=τ-1\/0 <=-a:=by have hn70:=s.ht;clear*-d e0 hn70;omega
- have f30:0<=(8*a+20*ρ-8*τ)+4*H-4*a-4*y\/0<=(8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H\/0<=(8*a+20*ρ-8*τ)+5*y-3*a-32*τ:=by clear*-ext0;omega
- have f111:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have xx:=s.intt;clear*-xx;omega
- have f112:0<=τ:=by exact s.ht
- have gC:(ucQ76 1 τ)=2*(τ/2):=by have gq:=s.ht;clear*-gq;unfold ucQ76 ucQ;split_ifs<;>omega
- have g2:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=by clear*-;omega
- unfold byHone4
+ have B:0<=(a%2)-a+2*(a/2)/\0 <=-((a%2)-a+2*(a/2)):=by omega
+ have C:0<=(a%2)/\0<=1-(a%2):=by omega
+ have D:0<=a-(a%2):=Q0 ha
+ have E:0<=2*t-a-H-y/\0 <=-(2*t-a-H-y):=Q0 z
+ have G:0<=a:=Q0 ha
+ have I:0<=i:=Q0 M
+ have g:0<=m:=Q0 mn
+ have h:0<=(τ)-2*(τ/2)/\0<=1-(τ)+2*(τ/2):=by omega
+ have k:0<=(ρ)-2*(ρ/2)/\0<=1-(ρ)+2*(ρ/2):=by omega
+ have l:0<=H:=Q0 O
+ have n:0<=(8*a+20*ρ-8*τ):=Q0 d
+ have o:0<=(Ce 1 τ):=by unfold Ce BG;split_ifs<;>omega
+ have p:0<=1-τ \/ 0<=τ-3\/0<=(Ce 1 τ)-τ:=by unfold Ce BG;split_ifs<;>omega
+ have q:0<=y/\0<=1-y:=by clear*-yl yh;omega
+ have r:0 <= -τ \/ 0 <=-y:=Q0 yu
+ have u:0<=τ-1\/0 <=-(a%2)\/0<=(8*a+20*ρ-8*τ)-1:=by have b:=s.ht;clear*-do0 b;omega
+ have v:0 <= -τ \/ 0<=(8*a+20*ρ-8*τ)-1\/0 <=-(a%2)\/0 <= -ρ-2/\0<=3*a-8*τ:=by clear*-pos d;omega
+ have w:0<=(8*a+20*ρ-8*τ)-1\/0<=τ-1\/0 <=-a:=by have b:=s.ht;clear*-d e0 b;omega
+ have x:0<=(8*a+20*ρ-8*τ)+4*H-4*a-4*y\/0<=(8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H\/0<=(8*a+20*ρ-8*τ)+5*y-3*a-32*τ:=Q0 c
+ have e:0<=2*t-a-H-y/\0<=a+H+y-2*t:=by have P:=s.intt;clear*-P;omega
+ have f:0<=τ:=by exact s.ht
+ have K:(Ce 1 τ)=2*(τ/2):=by have L:=s.ht;clear*-L;unfold Ce BG;split_ifs<;>omega
+ have J:0<=a-2*(a/2)/\0<=1-(a-2*(a/2)):=Q1
+ unfold dCY
  refine⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·clear*-f3;omega
- ·clear*-f4;omega
- ·clear*-f5;omega
- ·clear*-f6;omega
- ·clear*-f7;omega
- ·clear*-f9;omega
- ·clear*-f10;omega
- ·clear*-f11;omega
- ·clear*-f12;omega
- ·clear*-f13;omega
- ·clear*-f14;omega
- ·clear*-f15;omega
- ·clear*-f17;omega
- ·clear*-f18;omega
- ·clear*-f19;omega
- ·clear*-f20;omega
- ·clear*-f23;omega
- ·clear*-f29;omega
- ·clear*-f30;omega
- ·clear*-f111;omega
- ·clear*-f112;omega
- ·clear*-gC;omega
- ·clear*-g2;omega
-def bxRone2:Rate:=⟨11839362,2946117,393693,1157192,107903,38338,426875⟩
-theorem bxLone2k0(H a i m x0 x1 xC y ρ τ:ℤ)(hh:byHone0 H a i m x0 x1 xC y ρ τ) :
- 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*xC-96681*y+6269400*ρ-4200001*τ+11839362:=by
- obtain⟨⟨_,f4_1⟩,_,_,f9,f10,⟨_,f11_1⟩,f13,f14,f15,⟨_,f18_1⟩,_,_,_,⟨_,gC_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*xC+96681*y-6269400*ρ+4200001*τ-11839363:=by clear*-bad0;omega
- linarith only[bad,f10,f11_1,f13,f14,f15,f18_1,f4_1,f9,gC_1]
-theorem bxSone2k0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(ucQ76 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))+11839362:=by
- have hL:=bxLone2k0 _ _ _ _ _ _ _ _ _ _ (byFone0 s dv info lev)
- linarith only[hL]
-theorem bxLone2k1(H a i m t x0 x1 x2 xC y ρ τ:ℤ)(hh:byHone1 H a i m t x0 x1 x2 xC y ρ τ) :
- 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*xC-96681*y+6269400*ρ-4200001*τ+2946117:=by
- obtain⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨_,f11_1⟩,f13,f14,f15,f16,f17,⟨f18,f18_1⟩,f19,f20,f21,f22,f25,f26,⟨_,f111_1⟩,⟨gC,gC_1⟩,⟨g2,g2_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*xC+96681*y-6269400*ρ+4200001*τ-2946118:=by clear*-bad0;omega
- obtain f25|⟨f25,f25_1⟩:=f25
- ·obtain f22|f22|f22:=f22
+ ·clear*-B;omega
+ ·clear*-C;omega
+ ·clear*-D;omega
+ ·clear*-E;omega
+ ·clear*-G;omega
+ ·clear*-I;omega
+ ·clear*-g;omega
+ ·clear*-h;omega
+ ·clear*-k;omega
+ ·clear*-l;omega
+ ·clear*-n;omega
+ ·clear*-o;omega
+ ·clear*-p;omega
+ ·clear*-q;omega
+ ·clear*-r;omega
+ ·clear*-u;omega
+ ·clear*-v;omega
+ ·clear*-w;omega
+ ·clear*-x;omega
+ ·clear*-e;omega
+ ·clear*-f;omega
+ ·clear*-K;omega
+ ·clear*-J;omega
+def btb:tK:=⟨11839362,2946117,393693,1157192,107903,38338,426875⟩
+lemma iDU(H a i m x0 x1 d y ρ τ:ℤ)(e:dCU H a i m x0 x1 d y ρ τ):
+ 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*d-96681*y+6269400*ρ-4200001*τ+11839362:=by
+ obtain⟨⟨_,f4_1⟩,_,_,f9,f10,⟨_,f11_1⟩,f13,oK,jW,⟨_,f18_1⟩,_,_,_,⟨_,gC_1⟩⟩:=e
+ by_contra! b
+ have c:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*d+96681*y-6269400*ρ+4200001*τ-11839363:=Q0 b
+ linarith only[c,f10,f11_1,f13,oK,jW,f18_1,f4_1,f9,gC_1]
+lemma iD9{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(Ce 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))+11839362:=by
+ have e:=iDU _ _ _ _ _ _ _ _ _ _ (f0o s d b c)
+ linarith only[e]
+lemma iDV(H a i m t x0 x1 x2 Q y ρ τ:ℤ)(W:dCV H a i m t x0 x1 x2 Q y ρ τ):
+ 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*Q-96681*y+6269400*ρ-4200001*τ+2946117:=by
+ obtain⟨⟨f3,f3_1⟩,⟨f4,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f8,f9,f10,⟨_,f11_1⟩,f13,oK,jW,kI,j,⟨Fk,f18_1⟩,f19,g,f,b,e,d,⟨_,f111_1⟩,⟨gC,gC_1⟩,⟨g2,g2_1⟩⟩:=W
+ by_contra! M
+ have c:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*Q+96681*y-6269400*ρ+4200001*τ-2946118:=Q0 M
+ obtain e|⟨e,q⟩:=e
+ ·obtain b|b|b:=b
   ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-   ·obtain f21|f21:=f21
-    ·linarith only[f21,f22]
-    ·obtain h1|h1:=lt_or_ge ρ 0
-     ·obtain h2|h2:=lt_or_ge a 2
-      ·linarith only[f25,f8,h1,h2]
-      ·obtain h3|h3:=lt_or_ge x1 1
-       ·linarith only[g2_1,h2,h3]
-       ·obtain h4|h4:=lt_or_ge ρ (-1)
-        ·obtain h5|h5:=lt_or_ge x1 2
-         ·linarith only[f25,f8,g2_1,h4,h5]
-         ·obtain h6|h6:=lt_or_ge ρ (-2)
-          ·obtain f26|f26|f26|f26|f26|f26|f26:=f26
-           ·obtain h7|h7:=lt_or_ge a 8
-            ·linarith only[f26,f8,h6,h7]
-            ·obtain h8|h8:=lt_or_ge x1 4
-             ·linarith only[g2_1,h7,h8]
-             ·obtain h9|h9:=lt_or_ge ρ (-3)
-              ·obtain h10|h10:=lt_or_ge x1 5
-               ·linarith only[f21,f8,g2_1,h10,h9]
-               ·linarith only[bad,f10,f13,f15,f19_1,f21,f22,f3_1,f4_1,f9,h10]
-              ·linarith only[bad,f10,f13,f15,f19_1,f22,f3_1,f9,h7,h8,h9]
-           ·linarith only[f21,f26,f8,h6]
-           ·linarith only[f22,f26]
-           ·linarith only[f26,f8]
-           ·obtain h11|h11:=lt_or_ge x1 4
-            ·linarith only[f26,g2_1,h11]
-            ·obtain h12|h12:=lt_or_ge ρ (-3)
-             ·obtain h13|h13:=lt_or_ge x1 5
-              ·linarith only[f21,f8,g2_1,h12,h13]
-              ·linarith only[bad,f10,f13,f15,f19_1,f21,f22,f3_1,f4_1,f9,h13]
-             ·linarith only[bad,f10,f13,f15,f19_1,f22,f26,f3_1,f9,h11,h12]
-           ·linarith only[f21,f26,f8,h6]
-           ·linarith only[bad,f10,f15,f19_1,f21,f22,f26,f4_1,f9,h6]
-          ·obtain h14|h14:=lt_or_ge t 2
-           ·linarith only[f13,f18,f6,g2,h14,h5]
-           ·linarith only[bad,f10,f13,f15,f19_1,f22,f3_1,f6_1,f9,h14,h5,h6]
-        ·linarith only[bad,f10,f13,f15,f19_1,f22,f3_1,f9,h2,h3,h4]
-     ·linarith only[bad,f10,f13,f15,f19_1,f22,f5,f7,f9,h1]
-   ·linarith only[f19,f22]
-  ·obtain h15|h15:=lt_or_ge t 1
+   ·obtain f|f:=f
+    ·linarith only[f,b]
+    ·obtain R|R:=lt_or_ge ρ 0
+     ·obtain N|N:=lt_or_ge a 2
+      ·linarith only[e,f8,R,N]
+      ·obtain S|S:=lt_or_ge x1 1
+       ·linarith only[g2_1,N,S]
+       ·obtain T|T:=lt_or_ge ρ (-1)
+        ·obtain O|O:=lt_or_ge x1 2
+         ·linarith only[e,f8,g2_1,T,O]
+         ·obtain L|L:=lt_or_ge ρ (-2)
+          ·obtain d|d|d|d|d|d|d:=d
+           ·obtain P|P:=lt_or_ge a 8
+            ·linarith only[d,f8,L,P]
+            ·obtain U|U:=lt_or_ge x1 4
+             ·linarith only[g2_1,P,U]
+             ·obtain V|V:=lt_or_ge ρ (-3)
+              ·obtain r|r:=lt_or_ge x1 5
+               ·linarith only[f,f8,g2_1,r,V]
+               ·linarith only[c,f10,f13,jW,f19_1,f,b,f3_1,f4_1,f9,r]
+              ·linarith only[c,f10,f13,jW,f19_1,b,f3_1,f9,P,U,V]
+           ·linarith only[f,d,f8,L]
+           ·linarith only[b,d]
+           ·linarith only[d,f8]
+           ·obtain s|s:=lt_or_ge x1 4
+            ·linarith only[d,g2_1,s]
+            ·obtain u|u:=lt_or_ge ρ (-3)
+             ·obtain v|v:=lt_or_ge x1 5
+              ·linarith only[f,f8,g2_1,u,v]
+              ·linarith only[c,f10,f13,jW,f19_1,f,b,f3_1,f4_1,f9,v]
+             ·linarith only[c,f10,f13,jW,f19_1,b,d,f3_1,f9,s,u]
+           ·linarith only[f,d,f8,L]
+           ·linarith only[c,f10,jW,f19_1,f,b,d,f4_1,f9,L]
+          ·obtain w|w:=lt_or_ge t 2
+           ·linarith only[f13,Fk,f6,g2,w,O]
+           ·linarith only[c,f10,f13,jW,f19_1,b,f3_1,f6_1,f9,w,O,L]
+        ·linarith only[c,f10,f13,jW,f19_1,b,f3_1,f9,N,S,T]
+     ·linarith only[c,f10,f13,jW,f19_1,b,f5,f7,f9,R]
+   ·linarith only[f19,b]
+  ·obtain n|n:=lt_or_ge t 1
    ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-    ·linarith only[bad,f10,f13,f15,f18,f19,f22,f5,f6,f9,h15]
-    ·obtain h16|h16:=lt_or_ge ρ 1
-     ·linarith only[f13,f19,f19_1,f22,f6,h15,h16]
-     ·linarith only[bad,f10,f11_1,f13,f19_1,f22,f5,f6,f9,gC_1,h15,h16]
-   ·obtain h17|h17:=lt_or_ge x1 1
-    ·linarith only[bad,f10,f11_1,f15,f18_1,f22,f4_1,f6_1,f9,g2_1,gC_1,h15,h17]
-    ·obtain f20|f20|f20|f20:=f20
-     ·linarith only[bad,f10,f13,f15,f18_1,f20,f22,f3_1,f4_1,f9,h17]
-     ·obtain h18|h18:=lt_or_ge ρ 0
-      ·linarith only[bad,f10,f11_1,f15,f18_1,f20,f22,f4_1,f9,gC_1,h18]
-      ·linarith only[bad,f10,f11_1,f13,f18_1,f20,f22,f3_1,f9,gC_1,h17,h18]
+    ·linarith only[c,f10,f13,jW,Fk,f19,b,f5,f6,f9,n]
+    ·obtain x|x:=lt_or_ge ρ 1
+     ·linarith only[f13,f19,f19_1,b,f6,n,x]
+     ·linarith only[c,f10,f11_1,f13,f19_1,b,f5,f6,f9,gC_1,n,x]
+   ·obtain k|k:=lt_or_ge x1 1
+    ·linarith only[c,f10,f11_1,jW,f18_1,b,f4_1,f6_1,f9,g2_1,gC_1,n,k]
+    ·obtain g|g|g|g:=g
+     ·linarith only[c,f10,f13,jW,f18_1,g,b,f3_1,f4_1,f9,k]
+     ·obtain z|z:=lt_or_ge ρ 0
+      ·linarith only[c,f10,f11_1,jW,f18_1,g,b,f4_1,f9,gC_1,z]
+      ·linarith only[c,f10,f11_1,f13,f18_1,g,b,f3_1,f9,gC_1,k,z]
      ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-      ·linarith only[bad,f10,f13,f15,f19,f19_1,f22,f3_1,f4_1,f9,h17]
-      ·linarith only[bad,f10,f11_1,f13,f18_1,f19,f20,f3_1,f4_1,f9,gC_1,h17]
-     ·linarith only[bad,f10,f13,f15,f18_1,f20,f22,f3_1,f4_1,f9,h17]
-  ·obtain h19|h19:=lt_or_ge x0 1
-   ·obtain h20|h20:=lt_or_ge ρ 1
-    ·obtain h21|h21:=lt_or_ge a 1
+      ·linarith only[c,f10,f13,jW,f19,f19_1,b,f3_1,f4_1,f9,k]
+      ·linarith only[c,f10,f11_1,f13,f18_1,f19,g,f3_1,f4_1,f9,gC_1,k]
+     ·linarith only[c,f10,f13,jW,f18_1,g,b,f3_1,f4_1,f9,k]
+  ·obtain h|h:=lt_or_ge x0 1
+   ·obtain A|A:=lt_or_ge ρ 1
+    ·obtain o|o:=lt_or_ge a 1
      ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-      ·obtain h22|h22:=lt_or_ge t 0
-       ·linarith only[f13,f18,f6,f7,h22]
-       ·linarith only[bad,f10,f111_1,f15,f19,f19_1,f25,f9,h19,h21,h22]
-      ·linarith only[f19,f25,h20,h21]
-     ·obtain h23|h23:=lt_or_ge x1 1
-      ·linarith only[f3,h19,h21,h23]
-      ·obtain h24|h24:=lt_or_ge ρ 0
-       ·linarith only[bad,f10,f11_1,f15,f18_1,f22,f25,f9,gC_1,h19,h24]
-       ·linarith only[bad,f10,f11_1,f13,f18_1,f22,f3_1,f4,f9,gC_1,h23,h24]
-    ·obtain h25|h25:=lt_or_ge xC 3
-     ·linarith only[bad,f10,f13,f16,f18_1,f7,f9,h19,h20,h25]
-     ·obtain h26|h26:=lt_or_ge x2 2
-      ·linarith only[gC,h25,h26]
-      ·linarith only[bad,f10,f11_1,f13,f18_1,f25,f9,gC_1,h19,h26]
-   ·obtain h27|h27:=lt_or_ge t 1
+      ·obtain B|B:=lt_or_ge t 0
+       ·linarith only[f13,Fk,f6,f7,B]
+       ·linarith only[c,f10,f111_1,jW,f19,f19_1,e,f9,h,o,B]
+      ·linarith only[f19,e,A,o]
+     ·obtain C|C:=lt_or_ge x1 1
+      ·linarith only[f3,h,o,C]
+      ·obtain D|D:=lt_or_ge ρ 0
+       ·linarith only[c,f10,f11_1,jW,f18_1,b,e,f9,gC_1,h,D]
+       ·linarith only[c,f10,f11_1,f13,f18_1,b,f3_1,f4,f9,gC_1,C,D]
+    ·obtain E|E:=lt_or_ge Q 3
+     ·linarith only[c,f10,f13,kI,f18_1,f7,f9,h,A,E]
+     ·obtain G|G:=lt_or_ge x2 2
+      ·linarith only[gC,E,G]
+      ·linarith only[c,f10,f11_1,f13,f18_1,e,f9,gC_1,h,G]
+   ·obtain l|l:=lt_or_ge t 1
     ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-     ·obtain h28|h28:=lt_or_ge ρ 0
-      ·linarith only[f18,f22,f6,f8,h27,h28]
-      ·linarith only[bad,f10,f13,f15,f19,f19_1,f5,f9,h19,h28]
-     ·linarith only[f13,f19_1,f5,f6,h19,h27]
-    ·obtain h29|h29:=lt_or_ge ρ 0
-     ·obtain h30|h30:=lt_or_ge t 3
+     ·obtain I|I:=lt_or_ge ρ 0
+      ·linarith only[Fk,b,f6,f8,l,I]
+      ·linarith only[c,f10,f13,jW,f19,f19_1,f5,f9,h,I]
+     ·linarith only[f13,f19_1,f5,f6,h,l]
+    ·obtain p|p:=lt_or_ge ρ 0
+     ·obtain J|J:=lt_or_ge t 3
       ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-       ·linarith only[bad,f10,f15,f19,f19_1,f22,f25,f4_1,f6_1,f9,h27]
-       ·linarith only[f19,f19_1,f22,f6,h29,h30]
-      ·linarith only[bad,f10,f11_1,f15,f18_1,f22,f25,f4_1,f6_1,f9,gC_1,h30]
-     ·obtain f17|f17|f17:=f17
-      ·linarith only[bad,f10,f15,f17,f18_1,f4_1,f5,f6_1,f9,h27,h29]
-      ·obtain h31|h31:=lt_or_ge ρ 1
-       ·linarith only[bad,f10,f11_1,f17,f18_1,f22,f25,f4_1,f9,gC_1,h31]
-       ·linarith only[bad,f10,f11_1,f18_1,f22,f25,f4_1,f6_1,f9,gC_1,h27,h31]
-      ·linarith only[bad,f10,f17,f18_1,f22,f25,f4_1,f6_1,f9,h27,h29]
- ·linarith only[bad,f10,f11_1,f14,f18_1,f25,f25_1,f5,f7,f9,gC_1]
-theorem bxSone2k1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(ucQ76 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))+2946117:=by
- have hL:=bxLone2k1 _ _ _ _ _ _ _ _ _ _ _ _ (byFone1 s dv info lev)
- linarith only[hL]
-theorem bxLone2k2(H a i m t x0 x1 xA xC y ρ τ:ℤ)(hh:byHone2 H a i m t x0 x1 xA xC y ρ τ) :
- 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0-38338*xA+2486719*xC-96681*y+6269400*ρ-4200001*τ:=by
- obtain⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,f7,f9,f10,f13,f14,f15,f16,⟨f18,f18_1⟩,f19,f20,f23,f25,f26,⟨f111,f111_1⟩,f112,_,⟨g1,_⟩,⟨_,g2_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0+38338*xA-2486719*xC+96681*y-6269400*ρ+4200001*τ-1:=by clear*-bad0;omega
- obtain f23|f23:=f23
- ·obtain f20|f20|f20|f20:=f20
+       ·linarith only[c,f10,jW,f19,f19_1,b,e,f4_1,f6_1,f9,l]
+       ·linarith only[f19,f19_1,b,f6,p,J]
+      ·linarith only[c,f10,f11_1,jW,f18_1,b,e,f4_1,f6_1,f9,gC_1,J]
+     ·obtain j|j|j:=j
+      ·linarith only[c,f10,jW,j,f18_1,f4_1,f5,f6_1,f9,l,p]
+      ·obtain K|K:=lt_or_ge ρ 1
+       ·linarith only[c,f10,f11_1,j,f18_1,b,e,f4_1,f9,gC_1,K]
+       ·linarith only[c,f10,f11_1,f18_1,b,e,f4_1,f6_1,f9,gC_1,l,K]
+      ·linarith only[c,f10,j,f18_1,b,e,f4_1,f6_1,f9,l,p]
+ ·linarith only[c,f10,f11_1,oK,f18_1,e,q,f5,f7,f9,gC_1]
+lemma iEa{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(Ce 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))+2946117:=by
+ have e:=iDV _ _ _ _ _ _ _ _ _ _ _ _ (f0p s d b c)
+ linarith only[e]
+lemma iDW(H a i m t x0 x1 w x y ρ τ:ℤ)(z:dCW H a i m t x0 x1 w x y ρ τ):
+ 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0-38338*w+2486719*x-96681*y+6269400*ρ-4200001*τ:=by
+ obtain⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,f7,f9,f10,f13,oK,jW,kI,⟨Fk,f18_1⟩,f19,c,d,f25,f26,⟨f111,f111_1⟩,f112,_,⟨g1,_⟩,⟨_,g2_1⟩⟩:=z
+ by_contra! k
+ have b:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0+38338*w-2486719*x+96681*y-6269400*ρ+4200001*τ-1:=Q0 k
+ obtain d|d:=d
+ ·obtain c|c|c|c:=c
   ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-   ·obtain h1|h1:=lt_or_ge t 1
+   ·obtain l|l:=lt_or_ge t 1
     ·obtain⟨f25,f25_1⟩|⟨f25,f25_1,f25_2⟩:=f25
-     ·linarith only[bad,f10,f13,f15,f19_1,f20,f23,f25,f25_1,f5,f9]
-     ·linarith only[f111,f13,f18,f25,h1]
-    ·obtain h2|h2:=lt_or_ge x1 1
-     ·linarith only[bad,f10,f111_1,f15,f19_1,f20,f23,f26,f4_1,f9,g2_1,h1,h2]
-     ·obtain h3|h3:=lt_or_ge t 2
-      ·linarith only[bad,f10,f111,f13,f15,f18,f20,f23,f26,f9,g1,h2,h3]
-      ·linarith only[bad,f10,f111_1,f13,f15,f19_1,f20,f23,f26,f4_1,f9,h3]
-   ·linarith only[f19,f20]
+     ·linarith only[b,f10,f13,jW,f19_1,c,d,f25,f25_1,f5,f9]
+     ·linarith only[f111,f13,Fk,f25,l]
+    ·obtain n|n:=lt_or_ge x1 1
+     ·linarith only[b,f10,f111_1,jW,f19_1,c,d,f26,f4_1,f9,g2_1,l,n]
+     ·obtain o|o:=lt_or_ge t 2
+      ·linarith only[b,f10,f111,f13,jW,Fk,c,d,f26,f9,g1,n,o]
+      ·linarith only[b,f10,f111_1,f13,jW,f19_1,c,d,f26,f4_1,f9,o]
+   ·linarith only[f19,c]
   ·obtain⟨f25,f25_1⟩|⟨f25,f25_1,f25_2⟩:=f25
-   ·obtain h4|h4:=lt_or_ge t 1
+   ·obtain p|p:=lt_or_ge t 1
     ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-     ·linarith only[bad,f10,f13,f15,f19,f19_1,f20,f25_1,f5,f7,f9]
-     ·linarith only[f111,f13,f19_1,f7,h4]
-    ·obtain h5|h5:=lt_or_ge ρ 1
-     ·linarith only[bad,f10,f14,f15,f18_1,f20,f25,f25_1,f5,f9,h5]
-     ·linarith only[bad,f10,f111_1,f16,f18_1,f20,f25,f25_1,f5,f9,h4,h5]
-   ·obtain h6|h6:=lt_or_ge ρ 1
-    ·linarith only[bad,f10,f15,f16,f18_1,f20,f23,f26,f4_1,f9,h6]
-    ·linarith only[bad,f10,f13,f16,f18_1,f20,f25,f26,f4_1,f9,h6]
+     ·linarith only[b,f10,f13,jW,f19,f19_1,c,f25_1,f5,f7,f9]
+     ·linarith only[f111,f13,f19_1,f7,p]
+    ·obtain q|q:=lt_or_ge ρ 1
+     ·linarith only[b,f10,oK,jW,f18_1,c,f25,f25_1,f5,f9,q]
+     ·linarith only[b,f10,f111_1,kI,f18_1,c,f25,f25_1,f5,f9,p,q]
+   ·obtain r|r:=lt_or_ge ρ 1
+    ·linarith only[b,f10,jW,kI,f18_1,c,d,f26,f4_1,f9,r]
+    ·linarith only[b,f10,f13,kI,f18_1,c,f25,f26,f4_1,f9,r]
   ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-   ·obtain h7|h7:=lt_or_ge t 1
+   ·obtain s|s:=lt_or_ge t 1
     ·obtain⟨f25,f25_1⟩|⟨f25,f25_1,f25_2⟩:=f25
-     ·linarith only[bad,f10,f13,f15,f19,f19_1,f23,f25,f25_1,f5,f9]
-     ·linarith only[f111,f13,f18,f25,h7]
-    ·obtain h8|h8:=lt_or_ge x1 1
-     ·linarith only[bad,f10,f111_1,f112,f15,f19_1,f20,f26,f3,f4_1,f9,h7,h8]
-     ·obtain h9|h9:=lt_or_ge t 2
-      ·linarith only[bad,f10,f111,f13,f15,f18,f19,f23,f26,f9,g1,h8,h9]
-      ·linarith only[bad,f10,f111_1,f13,f15,f19,f19_1,f23,f26,f4_1,f9,h9]
-   ·linarith only[bad,f10,f13,f16,f18_1,f19,f20,f26,f4_1,f5,f9]
+     ·linarith only[b,f10,f13,jW,f19,f19_1,d,f25,f25_1,f5,f9]
+     ·linarith only[f111,f13,Fk,f25,s]
+    ·obtain u|u:=lt_or_ge x1 1
+     ·linarith only[b,f10,f111_1,f112,jW,f19_1,c,f26,f3,f4_1,f9,s,u]
+     ·obtain v|v:=lt_or_ge t 2
+      ·linarith only[b,f10,f111,f13,jW,Fk,f19,d,f26,f9,g1,u,v]
+      ·linarith only[b,f10,f111_1,f13,jW,f19,f19_1,d,f26,f4_1,f9,v]
+   ·linarith only[b,f10,f13,kI,f18_1,f19,c,f26,f4_1,f5,f9]
   ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-   ·obtain h10|h10:=lt_or_ge t 1
+   ·obtain e|e:=lt_or_ge t 1
     ·obtain⟨f25,f25_1⟩|⟨f25,f25_1,f25_2⟩:=f25
-     ·linarith only[bad,f10,f13,f15,f19,f19_1,f23,f25,f25_1,f5,f9]
-     ·linarith only[f111,f13,f18,f25,h10]
-    ·obtain h11|h11:=lt_or_ge x1 1
-     ·linarith only[bad,f10,f111_1,f15,f19,f19_1,f23,f26,f3,f4_1,f9,h10,h11]
-     ·linarith only[bad,f10,f112,f13,f15,f19_1,f20,f26,f3_1,f4_1,f9,h11]
-   ·linarith only[bad,f10,f13,f16,f18_1,f19,f20,f26,f4_1,f5,f9]
+     ·linarith only[b,f10,f13,jW,f19,f19_1,d,f25,f25_1,f5,f9]
+     ·linarith only[f111,f13,Fk,f25,e]
+    ·obtain f|f:=lt_or_ge x1 1
+     ·linarith only[b,f10,f111_1,jW,f19,f19_1,d,f26,f3,f4_1,f9,e,f]
+     ·linarith only[b,f10,f112,f13,jW,f19_1,c,f26,f3_1,f4_1,f9,f]
+   ·linarith only[b,f10,f13,kI,f18_1,f19,c,f26,f4_1,f5,f9]
  ·obtain⟨f25,f25_1⟩|⟨f25,f25_1,f25_2⟩:=f25
-  ·obtain h12|h12:=lt_or_ge t 1
+  ·obtain g|g:=lt_or_ge t 1
    ·obtain⟨f19,f19_1⟩|⟨f19,f19_1⟩:=f19
-    ·linarith only[bad,f10,f13,f15,f19,f19_1,f23,f25_1,f5,f7,f9]
-    ·linarith only[f111,f13,f19_1,f7,h12]
-   ·obtain h13|h13:=lt_or_ge ρ 1
-    ·linarith only[bad,f10,f14,f15,f18_1,f23,f25,f25_1,f5,f9,h13]
-    ·linarith only[bad,f10,f111_1,f16,f18_1,f23,f25,f25_1,f5,f9,h12,h13]
-  ·obtain h14|h14:=lt_or_ge ρ 1
-   ·linarith only[bad,f10,f15,f16,f18_1,f23,f25,f26,f4_1,f9,h14]
-   ·linarith only[bad,f10,f13,f16,f18_1,f23,f25,f26,f4_1,f9,h14]
-theorem bxSone2k2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(ucQ76 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))-38338*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
- have hL:=bxLone2k2 _ _ _ _ _ _ _ _ _ _ _ _ (byFone2 s dv info lev)
- linarith only[hL]
-theorem bxLone2k3(H a i m x0 x2 xC y ρ τ:ℤ)(hh:byHone3 H a i m x0 x2 xC y ρ τ) :
- 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*xC-96681*y+6269400*ρ-4200001*τ-393693:=by
- obtain⟨f9,f10,f13,f14,f15,f16,⟨_,f18_1⟩,⟨g1,_⟩,⟨_,g3_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*xC+96681*y-6269400*ρ+4200001*τ+393692:=by clear*-bad0;omega
- linarith only[bad,f10,f13,f14,f15,f16,f18_1,f9,g1,g3_1]
-theorem bxSone2k3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(ucQ76 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))-393693:=by
- have hL:=bxLone2k3 _ _ _ _ _ _ _ _ _ _ (byFone3 s dv info lev)
- linarith only[hL]
-theorem bxLone2k4(H a i m t x0 x1 x2 x3 xC y ρ τ:ℤ)(hh:byHone4 H a i m t x0 x1 x2 x3 xC y ρ τ) :
- 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*xC-96681*y+6269400*ρ-4200001*τ:=by
- obtain⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,f14,f15,f17,⟨f18,f18_1⟩,f19,f20,f23,f29,f30,⟨f111,f111_1⟩,f112,⟨gC,gC_1⟩,⟨_,g2_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*xC+96681*y-6269400*ρ+4200001*τ-1:=by clear*-bad0;omega
- obtain f30|f30|f30:=f30
- ·obtain h1|h1:=lt_or_ge ρ 1
-  ·obtain f23|f23|f23|⟨f23,f23_1⟩:=f23
-   ·linarith only[bad,f10,f13,f15,f18,f23,f30,f5,f7,f9]
-   ·obtain h2|h2:=lt_or_ge H 1
-    ·obtain h3|h3:=lt_or_ge t 1
-     ·linarith only[f112,f13,f18,f23,f6,h1,h3]
-     ·obtain h4|h4:=lt_or_ge x1 1
-      ·linarith only[bad,f10,f111_1,f15,f30,f4_1,f9,g2_1,h1,h2,h3,h4]
-      ·linarith only[bad,f10,f11_1,f13,f15,f18,f30,f3_1,f9,gC_1,h1,h4]
-    ·obtain f19|f19:=f19
-     ·linarith only[bad,f10,f15,f19,f23,f30,f4_1,f5,f9,h2]
-     ·obtain h5|h5:=lt_or_ge a 2
-      ·obtain h6|h6:=lt_or_ge τ 1
-       ·linarith only[bad,f10,f15,f19,f23,f5,f9,h2,h5,h6]
-       ·linarith only[f23,h1,h5,h6]
-      ·obtain h7|h7:=lt_or_ge x1 1
-       ·linarith only[g2_1,h5,h7]
-       ·linarith only[bad,f10,f11_1,f15,f18,f30,f3_1,f9,gC_1,h2,h5,h7]
-   ·obtain h8|h8:=lt_or_ge x1 1
-    ·linarith only[bad,f10,f13,f14,f15,f23,f3,f30,f9,h1,h8]
-    ·linarith only[bad,f10,f11_1,f15,f18,f23,f30,f3_1,f9,gC_1,h1,h8]
-   ·linarith only[bad,f10,f11_1,f14,f15,f18,f23,f30,f4_1,f9,gC_1]
-  ·obtain f17|f17|f17:=f17
-   ·linarith only[bad,f10,f13,f15,f17,f18_1,f5,f7,f9,h1]
-   ·obtain h9|h9:=lt_or_ge x3 1
-    ·obtain h10|h10:=lt_or_ge t 1
-     ·linarith only[f12_1,f17,f18,f30,f6,h10,h9]
-     ·linarith only[bad,f10,f11_1,f18,f30,f4_1,f5,f6_1,f9,gC_1,h1,h10]
-    ·linarith only[bad,f10,f11_1,f12,f13,f18,f30,f5,f7,f9,gC_1,h9]
-   ·linarith only[bad,f10,f13,f17,f18,f30,f5,f7,f9,h1]
- ·obtain f20|f20|f20:=f20
-  ·linarith only[bad,f10,f11_1,f13,f18_1,f20,f30,f4_1,f5,f9,gC_1]
-  ·obtain f19|f19:=f19
-   ·obtain h11|h11:=lt_or_ge t 1
-    ·linarith only[bad,f10,f13,f14,f15,f19,f20,f6,f7,f9,h11]
-    ·obtain f29|f29|f29:=f29
-     ·linarith only[bad,f10,f13,f15,f18_1,f19,f20,f29,f9]
-     ·linarith only[f19,f29]
-     ·linarith only[bad,f10,f14,f15,f18_1,f19,f20,f29,f6_1,f9,h11]
-   ·linarith only[bad,f10,f112,f13,f15,f19,f20,f30,f7,f9]
-  ·obtain f19|f19:=f19
-   ·obtain h12|h12:=lt_or_ge ρ 0
-    ·obtain h13|h13:=lt_or_ge x3 0
-     ·obtain h14|h14:=lt_or_ge a 3
-      ·linarith only[f112,f20,h12,h14]
-      ·obtain h15|h15:=lt_or_ge ρ (-1)
-       ·obtain h16|h16:=lt_or_ge a 6
-        ·linarith only[f112,f13,f18_1,f30,h15,h16]
-        ·obtain h17|h17:=lt_or_ge x1 3
-         ·linarith only[g2_1,h16,h17]
-         ·linarith only[bad,f10,f112,f13,f15,f18_1,f30,f3_1,f4_1,f9,h17]
-       ·linarith only[bad,f10,f13,f15,f18_1,f19,f4_1,f9,h14,h15]
-     ·linarith only[f12,h12,h13]
-    ·linarith only[bad,f10,f13,f15,f18_1,f19,f20,f5,f9,h12]
-   ·obtain h18|h18:=lt_or_ge t 1
-    ·linarith only[bad,f10,f13,f15,f18,f20,f30,f5,f6,f9,h18]
-    ·obtain h19|h19:=lt_or_ge x1 1
-     ·linarith only[bad,f10,f112,f15,f19,f3,f30,f4_1,f6_1,f9,h18,h19]
-     ·obtain h20|h20:=lt_or_ge t 2
-      ·linarith only[bad,f10,f111,f112,f13,f15,f19,f30,f3_1,f9,h19,h20]
-      ·linarith only[bad,f10,f11,f13,f15,f19,f30,f4_1,f6_1,f9,gC,h20]
- ·obtain f20|f20|f20:=f20
-  ·linarith only[bad,f10,f11_1,f13,f18_1,f20,f30,f4_1,f5,f9,gC_1]
-  ·obtain f19|f19:=f19
-   ·obtain h21|h21:=lt_or_ge t 1
-    ·linarith only[bad,f10,f13,f14,f15,f19,f20,f6,f7,f9,h21]
-    ·obtain f29|f29|f29:=f29
-     ·linarith only[bad,f10,f13,f15,f18_1,f19,f20,f29,f9]
-     ·linarith only[f19,f29]
-     ·linarith only[bad,f10,f111_1,f14,f15,f18_1,f19,f20,f29,f9,h21]
-   ·linarith only[bad,f10,f112,f13,f15,f19,f20,f30,f7,f9]
-  ·obtain f19|f19:=f19
-   ·obtain h22|h22:=lt_or_ge ρ 0
-    ·linarith only[bad,f10,f112,f13,f15,f18_1,f30,f4_1,f9,h22]
-    ·linarith only[bad,f10,f13,f15,f18_1,f19,f20,f5,f9,h22]
-   ·obtain h23|h23:=lt_or_ge t 1
-    ·linarith only[bad,f10,f13,f15,f18,f20,f30,f5,f6,f9,h23]
-    ·linarith only[bad,f10,f112,f13,f15,f19,f30,f4_1,f6_1,f9,h23]
-theorem bxSone2k4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(ucQ76 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))+0:=by
- have hL:=bxLone2k4 _ _ _ _ _ _ _ _ _ _ _ _ _ (byFone4 s dv info lev)
- linarith only[hL]
-theorem bxCone2{j:ℕ}(lev:True) :
- uAC676 ⟨313470,1492240,0,-96681,-1692241,2486719,0⟩ bxRone2 1 5 j:=by
- intro k a H ρ τ y t φ i m s div _ info
- have cap:=s.kind
+    ·linarith only[b,f10,f13,jW,f19,f19_1,d,f25_1,f5,f7,f9]
+    ·linarith only[f111,f13,f19_1,f7,g]
+   ·obtain h|h:=lt_or_ge ρ 1
+    ·linarith only[b,f10,oK,jW,f18_1,d,f25,f25_1,f5,f9,h]
+    ·linarith only[b,f10,f111_1,kI,f18_1,d,f25,f25_1,f5,f9,g,h]
+  ·obtain j|j:=lt_or_ge ρ 1
+   ·linarith only[b,f10,jW,kI,f18_1,d,f25,f26,f4_1,f9,j]
+   ·linarith only[b,f10,f13,kI,f18_1,d,f25,f26,f4_1,f9,j]
+lemma iEb{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(Ce 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))-38338*(if (1:ℤ)<=a then (1:ℤ) else 0)+0:=by
+ have e:=iDW _ _ _ _ _ _ _ _ _ _ _ _ (f0q s d b c)
+ linarith only[e]
+lemma iDX(H a i m x0 x2 d y ρ τ:ℤ)(e:dCX H a i m x0 x2 d y ρ τ):
+ 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*d-96681*y+6269400*ρ-4200001*τ-393693:=by
+ obtain⟨f9,f10,f13,oK,jW,kI,⟨_,f18_1⟩,⟨g1,_⟩,⟨_,g3_1⟩⟩:=e
+ by_contra! b
+ have c:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*d+96681*y-6269400*ρ+4200001*τ+393692:=Q0 b
+ linarith only[c,f10,f13,oK,jW,kI,f18_1,f9,g1,g3_1]
+lemma iEc{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(Ce 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))-393693:=by
+ have e:=iDX _ _ _ _ _ _ _ _ _ _ (f0r s d b c)
+ linarith only[e]
+lemma iDY(H a i m t x0 x1 x2 x3 N y ρ τ:ℤ)(O:dCY H a i m t x0 x1 x2 x3 N y ρ τ):
+ 0<=1492240*H+2507760*a+107903*i+426875*m-1157192*x0+2486719*N-96681*y+6269400*ρ-4200001*τ:=by
+ obtain⟨⟨f3,f3_1⟩,⟨_,f4_1⟩,f5,⟨f6,f6_1⟩,f7,f9,f10,⟨f11,f11_1⟩,⟨f12,f12_1⟩,f13,oK,jW,h,⟨Fk,f18_1⟩,c,e,g,f,d,⟨f111,f111_1⟩,f112,⟨gC,gC_1⟩,⟨_,g2_1⟩⟩:=O
+ by_contra! A
+ have b:0 <=-1492240*H-2507760*a-107903*i-426875*m+1157192*x0-2486719*N+96681*y-6269400*ρ+4200001*τ-1:=Q0 A
+ obtain d|d|d:=d
+ ·obtain j|j:=lt_or_ge ρ 1
+  ·obtain g|g|g|⟨g,E⟩:=g
+   ·linarith only[b,f10,f13,jW,Fk,g,d,f5,f7,f9]
+   ·obtain C|C:=lt_or_ge H 1
+    ·obtain G|G:=lt_or_ge t 1
+     ·linarith only[f112,f13,Fk,g,f6,j,G]
+     ·obtain I|I:=lt_or_ge x1 1
+      ·linarith only[b,f10,f111_1,jW,d,f4_1,f9,g2_1,j,C,G,I]
+      ·linarith only[b,f10,f11_1,f13,jW,Fk,d,f3_1,f9,gC_1,j,I]
+    ·obtain c|c:=c
+     ·linarith only[b,f10,jW,c,g,d,f4_1,f5,f9,C]
+     ·obtain D|D:=lt_or_ge a 2
+      ·obtain J|J:=lt_or_ge τ 1
+       ·linarith only[b,f10,jW,c,g,f5,f9,C,D,J]
+       ·linarith only[g,j,D,J]
+      ·obtain K|K:=lt_or_ge x1 1
+       ·linarith only[g2_1,D,K]
+       ·linarith only[b,f10,f11_1,jW,Fk,d,f3_1,f9,gC_1,C,D,K]
+   ·obtain L|L:=lt_or_ge x1 1
+    ·linarith only[b,f10,f13,oK,jW,g,f3,d,f9,j,L]
+    ·linarith only[b,f10,f11_1,jW,Fk,g,d,f3_1,f9,gC_1,j,L]
+   ·linarith only[b,f10,f11_1,oK,jW,Fk,g,d,f4_1,f9,gC_1]
+  ·obtain h|h|h:=h
+   ·linarith only[b,f10,f13,jW,h,f18_1,f5,f7,f9,j]
+   ·obtain M|M:=lt_or_ge x3 1
+    ·obtain l|l:=lt_or_ge t 1
+     ·linarith only[f12_1,h,Fk,d,f6,l,M]
+     ·linarith only[b,f10,f11_1,Fk,d,f4_1,f5,f6_1,f9,gC_1,j,l]
+    ·linarith only[b,f10,f11_1,f12,f13,Fk,d,f5,f7,f9,gC_1,M]
+   ·linarith only[b,f10,f13,h,Fk,d,f5,f7,f9,j]
+ ·obtain e|e|e:=e
+  ·linarith only[b,f10,f11_1,f13,f18_1,e,d,f4_1,f5,f9,gC_1]
+  ·obtain c|c:=c
+   ·obtain n|n:=lt_or_ge t 1
+    ·linarith only[b,f10,f13,oK,jW,c,e,f6,f7,f9,n]
+    ·obtain f|f|f:=f
+     ·linarith only[b,f10,f13,jW,f18_1,c,e,f,f9]
+     ·linarith only[c,f]
+     ·linarith only[b,f10,oK,jW,f18_1,c,e,f,f6_1,f9,n]
+   ·linarith only[b,f10,f112,f13,jW,c,e,d,f7,f9]
+  ·obtain c|c:=c
+   ·obtain k|k:=lt_or_ge ρ 0
+    ·obtain B|B:=lt_or_ge x3 0
+     ·obtain o|o:=lt_or_ge a 3
+      ·linarith only[f112,e,k,o]
+      ·obtain p|p:=lt_or_ge ρ (-1)
+       ·obtain q|q:=lt_or_ge a 6
+        ·linarith only[f112,f13,f18_1,d,p,q]
+        ·obtain r|r:=lt_or_ge x1 3
+         ·linarith only[g2_1,q,r]
+         ·linarith only[b,f10,f112,f13,jW,f18_1,d,f3_1,f4_1,f9,r]
+       ·linarith only[b,f10,f13,jW,f18_1,c,f4_1,f9,o,p]
+     ·linarith only[f12,k,B]
+    ·linarith only[b,f10,f13,jW,f18_1,c,e,f5,f9,k]
+   ·obtain s|s:=lt_or_ge t 1
+    ·linarith only[b,f10,f13,jW,Fk,e,d,f5,f6,f9,s]
+    ·obtain u|u:=lt_or_ge x1 1
+     ·linarith only[b,f10,f112,jW,c,f3,d,f4_1,f6_1,f9,s,u]
+     ·obtain v|v:=lt_or_ge t 2
+      ·linarith only[b,f10,f111,f112,f13,jW,c,d,f3_1,f9,u,v]
+      ·linarith only[b,f10,f11,f13,jW,c,d,f4_1,f6_1,f9,gC,v]
+ ·obtain e|e|e:=e
+  ·linarith only[b,f10,f11_1,f13,f18_1,e,d,f4_1,f5,f9,gC_1]
+  ·obtain c|c:=c
+   ·obtain w|w:=lt_or_ge t 1
+    ·linarith only[b,f10,f13,oK,jW,c,e,f6,f7,f9,w]
+    ·obtain f|f|f:=f
+     ·linarith only[b,f10,f13,jW,f18_1,c,e,f,f9]
+     ·linarith only[c,f]
+     ·linarith only[b,f10,f111_1,oK,jW,f18_1,c,e,f,f9,w]
+   ·linarith only[b,f10,f112,f13,jW,c,e,d,f7,f9]
+  ·obtain c|c:=c
+   ·obtain x|x:=lt_or_ge ρ 0
+    ·linarith only[b,f10,f112,f13,jW,f18_1,d,f4_1,f9,x]
+    ·linarith only[b,f10,f13,jW,f18_1,c,e,f5,f9,x]
+   ·obtain z|z:=lt_or_ge t 1
+    ·linarith only[b,f10,f13,jW,Fk,e,d,f5,f6,f9,z]
+    ·linarith only[b,f10,f112,f13,jW,c,d,f4_1,f6_1,f9,z]
+lemma iEd{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=313470*((8*a+20*ρ-8*τ))+1492240*(H)-96681*(y)-1692241*(τ)+2486719*(Ce 1 τ)+107903*(i)+426875*(m)-1157192*((a%2))+0:=by
+ have e:=iDY _ _ _ _ _ _ _ _ _ _ _ _ _ (f0s s d b c)
+ linarith only[e]
+lemma iU3{j:ℕ}(d:True):
+ a9E ⟨313470,1492240,0,-96681,-1692241,2486719,0⟩ btb 1 5 j:=by
+ intro k a H ρ τ y t φ i m s c _ b
+ have f:=s.kind
  interval_cases k
- ·have v:=bxSone2k0 s div info lev
-  norm_num [bxRone2,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iD9 s c b d
+  norm_num[btb,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSone2k1 s div info lev
-  norm_num [bxRone2,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEa s c b d
+  norm_num[btb,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSone2k2 s div info lev
-  by_cases ap:(1:ℤ)<=a<;>norm_num [bxRone2,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢<;>linarith only[v]
- ·have v:=bxSone2k3 s div info lev
-  norm_num [bxRone2,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEb s c b d
+  by_cases e:(1:ℤ)<=a<;>norm_num[btb,tK.Qi,tK.node,KP.eval,e] at v ⊢<;>linarith only[v]
+ ·have v:=iEc s c b d
+  norm_num[btb,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSone2k4 s div info lev
-  norm_num [bxRone2,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEd s c b d
+  norm_num[btb,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
-theorem bxEone2{W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B)(uc:4*U<=W+n0+n1)
- (paid:bxRone2.total
-  ((⟨313470,1492240,0,-96681,-1692241,2486719,0⟩:Mix).eval
-   (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
-  boostedPaid76 bxRone2
-   4200001 0 W n0 n1 v den E i m:=by
- obtain⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold boostedPaid76
- simp only[bxRone2,Rate.total,Mix.eval] at paid ⊢
+lemma iU6{W A R H a S U C B n0 n1 v c E i m:ℤ}
+ (b:Pl W A R H a S U C B)(e:4*U<=W+n0+n1)
+ (paid:btb.total
+  ((⟨313470,1492240,0,-96681,-1692241,2486719,0⟩:KP).eval
+   (8*A+20*R-8*(262144+U)) H A a (262144+U) C B) n0 n1 v c E i m):
+  ado btb
+   4200001 0 W n0 n1 v c E i m:=by
+ obtain⟨hm,hu,hy,he,hc,hn,hb,d⟩:=b
+ unfold ado
+ simp only[btb,tK.total,KP.eval] at paid ⊢
  norm_num
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
-def bxRone4:Rate:=⟨6775600,4163400,393693,0,107903,0,426875⟩
-theorem bxLone4k0(H a i m x0 x1 xC y ρ τ:ℤ)(hh:byHone0 H a i m x0 x1 xC y ρ τ) :
- 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*xC-163264*y+6530560*ρ-5224448*τ+6775600:=by
- obtain⟨⟨c0_0,c0_1⟩,c1,c2,c3,c4,⟨c5_0,c5_1⟩,c6,c7,c8,⟨c9_0,c9_1⟩,d10,d11,d12,⟨c13_0,c13_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*xC+163264*y-6530560*ρ+5224448*τ-6775601:=by clear*-bad0;omega
- obtain h1|h1:=lt_or_ge ρ (0:ℤ)
- ·obtain d11|d11|d11:=d11
-  ·linarith only[bad,c3,c4,c6,c7,c8,c9_1,d11]
-  ·linarith only[bad,c13_1,c3,c4,c5_1,c6,c8,c9_1,d11,h1]
-  ·linarith only[bad,c13_1,c3,c4,c5_1,c7,c8,c9_1,d11,h1]
- ·obtain d12|d12|d12:=d12
-  ·linarith only[bad,c2,c3,c4,c6,c8,c9_1,d12,h1]
-  ·linarith only[bad,c13_1,c3,c4,c5_1,c6,c7,c9_1,d12]
-  ·linarith only[bad,c2,c3,c4,c6,c7,c9_1,d12,h1]
-theorem bxSone4k0{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 0 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+(-163264)*(y)+(-2612224)*(τ)+3265280*(ucQ76 1 τ)+107903*(i)+426875*(m)-0*((a%2))+6775600:=by
- have hL:=bxLone4k0 _ _ _ _ _ _ _ _ _ _ (byFone0 s dv info lev)
- linarith only[hL]
-theorem bxLone4k1(H a i m t x0 x1 x2 xC y ρ τ:ℤ)(hh:byHone1 H a i m t x0 x1 x2 xC y ρ τ) :
- 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*xC-163264*y+6530560*ρ-5224448*τ+4163400:=by
- obtain⟨⟨c0_0,c0_1⟩,⟨c1_0,c1_1⟩,c2,⟨c3_0,c3_1⟩,c4,c5,c6,c7,⟨c8_0,c8_1⟩,c9,c10,c11,c12,d13,⟨c14_0,c14_1⟩,d15,d16,d17,d18,d19,d20,⟨c21_0,c21_1⟩,⟨c22_0,c22_1⟩,⟨c23_0,c23_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*xC+163264*y-6530560*ρ+5224448*τ-4163401:=by clear*-bad0;omega
+ rcases d with d|d<;>linarith only[hm,hu,hy,he,hc,hn,hb,d,paid,e]
+def bmZ:tK:=⟨6775600,4163400,393693,0,107903,0,426875⟩
+lemma iDZ(H a i m x0 x1 g y ρ τ:ℤ)(h:dCU H a i m x0 x1 g y ρ τ):
+ 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*g-163264*y+6530560*ρ-5224448*τ+6775600:=by
+ obtain⟨⟨c0_0,c0_1⟩,c1,c2,c3,c4,⟨c5_0,c5_1⟩,c6,c7,c8,⟨c9_0,c9_1⟩,d10,b,c,⟨c13_0,c13_1⟩⟩:=h
+ by_contra! e
+ have d:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*g+163264*y-6530560*ρ+5224448*τ-6775601:=Q0 e
+ obtain f|f:=lt_or_ge ρ (0:ℤ)
+ ·obtain b|b|b:=b
+  ·linarith only[d,c3,c4,c6,c7,c8,c9_1,b]
+  ·linarith only[d,c13_1,c3,c4,c5_1,c6,c8,c9_1,b,f]
+  ·linarith only[d,c13_1,c3,c4,c5_1,c7,c8,c9_1,b,f]
+ ·obtain c|c|c:=c
+  ·linarith only[d,c2,c3,c4,c6,c8,c9_1,c,f]
+  ·linarith only[d,c13_1,c3,c4,c5_1,c6,c7,c9_1,c]
+  ·linarith only[d,c2,c3,c4,c6,c7,c9_1,c,f]
+lemma iEe{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+-163264*(y)+-2612224*(τ)+3265280*(Ce 1 τ)+107903*(i)+426875*(m)-0*((a%2))+6775600:=by
+ have e:=iDZ _ _ _ _ _ _ _ _ _ _ (f0o s d b c)
+ linarith only[e]
+lemma iD0(H a i m t x0 x1 x2 q y ρ τ:ℤ)(r:dCV H a i m t x0 x1 x2 q y ρ τ):
+ 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*q-163264*y+6530560*ρ-5224448*τ+4163400:=by
+ obtain⟨⟨c0_0,c0_1⟩,⟨c1_0,c1_1⟩,c2,⟨c3_0,c3_1⟩,c4,c5,c6,c7,⟨c8_0,c8_1⟩,c9,c10,c11,c12,d,⟨c14_0,c14_1⟩,d15,d16,d17,c,e,d20,⟨c21_0,c21_1⟩,⟨c22_0,c22_1⟩,⟨c23_0,c23_1⟩⟩:=r
+ by_contra! g
+ have b:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*q+163264*y-6530560*ρ+5224448*τ-4163401:=Q0 g
  obtain⟨d15_0,d15_1⟩|⟨d15_0,d15_1⟩ := d15
- ·linarith only[bad,c10,c11,c6,c7,c9,d15_0,d15_1]
- ·obtain d19|⟨d19_0,d19_1⟩ := d19
-  ·obtain h1|h1:=lt_or_ge ρ (1:ℤ)
-   ·obtain h2|h2:=lt_or_ge a (1:ℤ)
-    ·linarith only[d15_0,d19,h1,h2]
-    ·obtain h3|h3:=lt_or_ge t (1:ℤ)
-     ·linarith only[c3_0,c9,d15_1,h2,h3]
-     ·obtain d18|d18|d18:=d18
-      ·linarith only[d15_0,d18]
-      ·linarith only[bad,c11,c12,c14_1,c3_1,c6,c7,c9,d18,h3]
-      ·obtain h4|h4:=lt_or_ge ρ (0:ℤ)
-       ·linarith only[bad,c11,c12,c14_1,c6,c7,d18,d19,h4]
-       ·obtain d13|d13|d13:=d13
-        ·linarith only[bad,c12,c14_1,c3_1,c6,c7,d13,h2,h3,h4]
-        ·linarith only[bad,c12,c14_1,c6,c7,d13,d18,d19,h1]
-        ·linarith only[bad,c14_1,c3_1,c6,c7,d13,d18,h2,h3,h4]
-   ·obtain h5|h5:=lt_or_ge τ (4:ℤ)
-    ·linarith only[bad,c12,c14_1,c4,c6,c7,c9,h1,h5]
-    ·obtain h6|h6:=lt_or_ge x2 (2:ℤ)
-     ·linarith only[c8_1,h5,h6]
-     ·linarith only[bad,c12,c14_1,c22_1,c6,c7,c9,d19,h6]
-  ·linarith only[bad,c10,c11,c12,c14_1,c4,c6,c7,d19_0]
-theorem bxSone4k1{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 1 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+(-163264)*(y)+(-2612224)*(τ)+3265280*(ucQ76 1 τ)+107903*(i)+426875*(m)-0*((a%2))+4163400:=by
- have hL:=bxLone4k1 _ _ _ _ _ _ _ _ _ _ _ _ (byFone1 s dv info lev)
- linarith only[hL]
-theorem bxLone4k2(H a i m t x0 x1 xA xC y ρ τ:ℤ)(hh:byHone2 H a i m t x0 x1 xA xC y ρ τ) :
- 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*xC-163264*y+6530560*ρ-5224448*τ:=by
- obtain⟨⟨c0_0,c0_1⟩,⟨c1_0,c1_1⟩,c2,c3,c4,c5,c6,c7,c8,c9,⟨c10_0,c10_1⟩,d11,d12,d13,d14,c15,⟨c16_0,c16_1⟩,c17,d18,⟨c19_0,c19_1⟩,⟨c20_0,c20_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*xC+163264*y-6530560*ρ+5224448*τ-1:=by clear*-bad0;omega
+ ·linarith only[b,c10,c11,c6,c7,c9,d15_0,d15_1]
+ ·obtain e|⟨f,n⟩ := e
+  ·obtain k|k:=lt_or_ge ρ (1:ℤ)
+   ·obtain h|h:=lt_or_ge a (1:ℤ)
+    ·linarith only[d15_0,e,k,h]
+    ·obtain j|j:=lt_or_ge t (1:ℤ)
+     ·linarith only[c3_0,c9,d15_1,h,j]
+     ·obtain c|c|c:=c
+      ·linarith only[d15_0,c]
+      ·linarith only[b,c11,c12,c14_1,c3_1,c6,c7,c9,c,j]
+      ·obtain l|l:=lt_or_ge ρ (0:ℤ)
+       ·linarith only[b,c11,c12,c14_1,c6,c7,c,e,l]
+       ·obtain d|d|d:=d
+        ·linarith only[b,c12,c14_1,c3_1,c6,c7,d,h,j,l]
+        ·linarith only[b,c12,c14_1,c6,c7,d,c,e,k]
+        ·linarith only[b,c14_1,c3_1,c6,c7,d,c,h,j,l]
+   ·obtain o|o:=lt_or_ge τ (4:ℤ)
+    ·linarith only[b,c12,c14_1,c4,c6,c7,c9,k,o]
+    ·obtain p|p:=lt_or_ge x2 (2:ℤ)
+     ·linarith only[c8_1,o,p]
+     ·linarith only[b,c12,c14_1,c22_1,c6,c7,c9,e,p]
+  ·linarith only[b,c10,c11,c12,c14_1,c4,c6,c7,f]
+lemma iEf{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+-163264*(y)+-2612224*(τ)+3265280*(Ce 1 τ)+107903*(i)+426875*(m)-0*((a%2))+4163400:=by
+ have e:=iD0 _ _ _ _ _ _ _ _ _ _ _ _ (f0p s d b c)
+ linarith only[e]
+lemma iD1(H a i m t x0 x1 r o y ρ τ:ℤ)(q:dCW H a i m t x0 x1 r o y ρ τ):
+ 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*o-163264*y+6530560*ρ-5224448*τ:=by
+ obtain⟨⟨c0_0,c0_1⟩,⟨c1_0,c1_1⟩,c2,c3,c4,c5,c6,c7,c8,c9,⟨c10_0,c10_1⟩,d11,b,d,d14,c15,⟨c16_0,c16_1⟩,c17,e,⟨c19_0,c19_1⟩,⟨c20_0,c20_1⟩⟩:=q
+ by_contra! f
+ have c:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*o+163264*y-6530560*ρ+5224448*τ-1:=Q0 f
  obtain⟨d11_0,d11_1⟩|⟨d11_0,d11_1⟩ := d11
- ·linarith only[bad,c4,c5,c6,c7,c8,d11_0,d11_1]
+ ·linarith only[c,c4,c5,c6,c7,c8,d11_0,d11_1]
  ·obtain⟨d14_0,d14_1⟩|⟨d14_0,d14_1,d14_2⟩ := d14
-  ·obtain d12|d12|d12|d12:=d12
-   ·linarith only[d11_0,d12]
-   ·obtain h1|h1:=lt_or_ge t (1:ℤ)
-    ·linarith only[c16_0,c3,c6,d11_1,h1]
-    ·obtain h2|h2:=lt_or_ge ρ (1:ℤ)
-     ·linarith only[c7,d11_0,d14_0,h2]
-     ·obtain d18|d18|d18:=d18
-      ·linarith only[bad,c10_1,c16_1,c3,c4,c5,c9,d18,h1,h2]
-      ·obtain h3|h3:=lt_or_ge ρ (2:ℤ)
-       ·linarith only[c7,d14_0,d18,h3]
-       ·linarith only[bad,c10_1,c16_1,c3,c4,c5,c9,d12,h1,h3]
-      ·linarith only[bad,c10_1,c16_1,c3,c4,c5,d12,d18,h1,h2]
-   ·linarith only[bad,c10_1,c3,c4,c5,c6,c8,d11_0,d12]
-   ·linarith only[bad,c10_1,c3,c4,c5,c6,c8,d11_0,d12]
-  ·obtain d13|d13:=d13
-   ·obtain d12|d12|d12|d12:=d12
-    ·linarith only[d11_0,d12]
-    ·obtain h4|h4:=lt_or_ge x1 (1:ℤ)
-     ·obtain h5|h5:=lt_or_ge ρ (1:ℤ)
-      ·linarith only[c20_1,d11_0,d13,h4,h5]
-      ·linarith only[bad,c10_1,c4,c5,c6,c9,d12,d14_0,h5]
-     ·linarith only[bad,c10_1,c20_0,c4,c5,c6,c8,c9,d12,h4]
-    ·linarith only[bad,c10_1,c4,c5,c6,c8,d11_0,d12,d14_0]
-    ·linarith only[bad,c10_1,c4,c5,c6,c8,d11_0,d12,d14_0]
-   ·obtain h6|h6:=lt_or_ge x1 (1:ℤ)
-    ·obtain h7|h7:=lt_or_ge ρ (1:ℤ)
-     ·linarith only[bad,c10_1,c4,c5,c8,c9,d13,d14_0,h7]
-     ·linarith only[bad,c10_1,c4,c5,c6,c9,d13,d14_0,h7]
-    ·linarith only[bad,c10_1,c20_0,c4,c5,c6,c8,c9,d13,h6]
-theorem bxSone4k2{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 2 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+(-163264)*(y)+(-2612224)*(τ)+3265280*(ucQ76 1 τ)+107903*(i)+426875*(m)-0*((a%2))-0*(if 1<=a then (1:ℤ) else 0)+0:=by
- have hL:=bxLone4k2 _ _ _ _ _ _ _ _ _ _ _ _ (byFone2 s dv info lev)
- split_ifs at hL ⊢<;>linarith only[hL]
-theorem bxLone4k3(H a i m x0 x2 xC y ρ τ:ℤ)(hh:byHone3 H a i m x0 x2 xC y ρ τ) :
- 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*xC-163264*y+6530560*ρ-5224448*τ-393693:=by
- obtain⟨c0,c1,c2,c3,c4,c5,⟨c6_0,c6_1⟩,⟨c7_0,c7_1⟩,⟨c8_0,c8_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*xC+163264*y-6530560*ρ+5224448*τ+393692:=by clear*-bad0;omega
- linarith only[bad,c0,c1,c2,c3,c4,c5,c6_1]
-theorem bxSone4k3{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 3 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+(-163264)*(y)+(-2612224)*(τ)+3265280*(ucQ76 1 τ)+107903*(i)+426875*(m)-0*((a%2))-393693:=by
- have hL:=bxLone4k3 _ _ _ _ _ _ _ _ _ _ (byFone3 s dv info lev)
- linarith only[hL]
-theorem bxLone4k4(H a i m t x0 x1 x2 x3 xC y ρ τ:ℤ)(hh:byHone4 H a i m t x0 x1 x2 x3 xC y ρ τ) :
- 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*xC-163264*y+6530560*ρ-5224448*τ:=by
- obtain⟨⟨c0_0,c0_1⟩,⟨c1_0,c1_1⟩,c2,⟨c3_0,c3_1⟩,c4,c5,c6,⟨c7_0,c7_1⟩,⟨c8_0,c8_1⟩,c9,c10,c11,d12,⟨c13_0,c13_1⟩,d14,d15,d16,d17,d18,⟨c19_0,c19_1⟩,c20,⟨c21_0,c21_1⟩,⟨c22_0,c22_1⟩⟩:=hh
- by_contra! bad0
- have bad:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*xC+163264*y-6530560*ρ+5224448*τ-1:=by clear*-bad0;omega
- obtain h1|h1:=lt_or_ge ρ (1:ℤ)
- ·obtain d14|d14:=d14
-  ·obtain h2|h2:=lt_or_ge y (1:ℤ)
-   ·linarith only[bad,c10,c11,c5,c6,c9,d14,h2]
-   ·obtain h3|h3:=lt_or_ge t (1:ℤ)
-    ·linarith only[c3_0,c4,c9,h2,h3]
-    ·obtain d17|d17|d17:=d17
-     ·linarith only[bad,c11,c13_1,c5,c6,c9,d14,d17]
-     ·linarith only[d14,d17]
-     ·linarith only[bad,c10,c11,c13_1,c3_1,c5,c6,d14,d17,h3]
-  ·obtain d18|d18|d18:=d18
-   ·obtain d17|d17|d17:=d17
-    ·obtain h4|h4:=lt_or_ge a (2:ℤ)
-     ·obtain h5|h5:=lt_or_ge a (1:ℤ)
-      ·linarith only[bad,c11,c5,c6,c9,d14,d17,h1,h5]
-      ·obtain h6|h6:=lt_or_ge x1 (1:ℤ)
-       ·obtain h7|h7:=lt_or_ge t (1:ℤ)
-        ·linarith only[c13_0,c3_0,c9,h5,h7]
-        ·obtain h8|h8:=lt_or_ge τ (1:ℤ)
-         ·linarith only[bad,c11,c3_1,c5,c6,d17,d18,h5,h7,h8]
-         ·linarith only[d17,h1,h4,h8]
-       ·linarith only[c22_0,h4,h6]
-     ·linarith only[bad,c11,c13_0,c21_1,c5,c6,c7_1,c9,d18,h4]
-    ·obtain h9|h9:=lt_or_ge x1 (1:ℤ)
-     ·obtain d16|d16|d16|⟨d16_0,d16_1⟩ := d16
-      ·linarith only[d16,d17]
-      ·linarith only[c22_1,d16,d17,h1,h9]
-      ·linarith only[c0_0,c10,d16,d17,h1,h9]
-      ·linarith only[c10,c22_1,d16_0,d17,h9]
-     ·linarith only[bad,c11,c13_0,c21_1,c22_0,c5,c6,c7_1,c9,d18,h9]
-    ·linarith only[bad,c10,c11,c13_0,c5,c6,d17,d18,h1]
-   ·linarith only[bad,c10,c11,c4,c5,c6,c9,d14,d18]
-   ·linarith only[bad,c10,c11,c4,c5,c6,c9,d14,d18]
- ·obtain d14|d14:=d14
-  ·linarith only[bad,c11,c13_1,c4,c5,c6,c9,d14,h1]
-  ·obtain d12|d12|d12:=d12
-   ·linarith only[bad,c11,c4,c5,c6,c9,d12,d14,h1]
-   ·obtain h10|h10:=lt_or_ge x3 (1:ℤ)
-    ·obtain d18|d18|d18:=d18
-     ·obtain h11|h11:=lt_or_ge t (1:ℤ)
-      ·linarith only[c13_0,c3_0,c8_1,d12,d18,h10,h11]
-      ·linarith only[bad,c10,c21_1,c3_1,c5,c6,c7_1,d14,d18,h1,h11]
-     ·linarith only[bad,c21_1,c5,c6,c7_1,c8_1,c9,d12,d14,d18,h10]
-     ·linarith only[bad,c11,c4,c5,c6,c9,d12,d14,d18]
-    ·linarith only[bad,c10,c21_1,c4,c5,c6,c7_1,c8_0,c9,d14,h10]
-   ·linarith only[bad,c10,c4,c5,c6,c9,d12,d14,h1]
-theorem bxSone4k4{j:ℕ}{a H ρ τ y t φ i m:ℤ}
- (s:Site 4 5 a H ρ τ y t φ i m)(dv:(1:ℤ)∣τ)
- (info:EarlyInfo68 j a ρ τ y t φ)(lev:True) :
- 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+(-163264)*(y)+(-2612224)*(τ)+3265280*(ucQ76 1 τ)+107903*(i)+426875*(m)-0*((a%2))+0:=by
- have hL:=bxLone4k4 _ _ _ _ _ _ _ _ _ _ _ _ _ (byFone4 s dv info lev)
- linarith only[hL]
-theorem bxCone4{j:ℕ}(lev:True) :
- uAC676 ⟨326528,1387776,0,-163264,-2612224,3265280,0⟩ bxRone4 1 5 j:=by
- intro k a H ρ τ y t φ i m s div _ info
- have cap:=s.kind
+  ·obtain b|b|b|b:=b
+   ·linarith only[d11_0,b]
+   ·obtain g|g:=lt_or_ge t (1:ℤ)
+    ·linarith only[c16_0,c3,c6,d11_1,g]
+    ·obtain h|h:=lt_or_ge ρ (1:ℤ)
+     ·linarith only[c7,d11_0,d14_0,h]
+     ·obtain e|e|e:=e
+      ·linarith only[c,c10_1,c16_1,c3,c4,c5,c9,e,g,h]
+      ·obtain j|j:=lt_or_ge ρ (2:ℤ)
+       ·linarith only[c7,d14_0,e,j]
+       ·linarith only[c,c10_1,c16_1,c3,c4,c5,c9,b,g,j]
+      ·linarith only[c,c10_1,c16_1,c3,c4,c5,b,e,g,h]
+   ·linarith only[c,c10_1,c3,c4,c5,c6,c8,d11_0,b]
+   ·linarith only[c,c10_1,c3,c4,c5,c6,c8,d11_0,b]
+  ·obtain d|d:=d
+   ·obtain b|b|b|b:=b
+    ·linarith only[d11_0,b]
+    ·obtain k|k:=lt_or_ge x1 (1:ℤ)
+     ·obtain l|l:=lt_or_ge ρ (1:ℤ)
+      ·linarith only[c20_1,d11_0,d,k,l]
+      ·linarith only[c,c10_1,c4,c5,c6,c9,b,d14_0,l]
+     ·linarith only[c,c10_1,c20_0,c4,c5,c6,c8,c9,b,k]
+    ·linarith only[c,c10_1,c4,c5,c6,c8,d11_0,b,d14_0]
+    ·linarith only[c,c10_1,c4,c5,c6,c8,d11_0,b,d14_0]
+   ·obtain p|p:=lt_or_ge x1 (1:ℤ)
+    ·obtain n|n:=lt_or_ge ρ (1:ℤ)
+     ·linarith only[c,c10_1,c4,c5,c8,c9,d,d14_0,n]
+     ·linarith only[c,c10_1,c4,c5,c6,c9,d,d14_0,n]
+    ·linarith only[c,c10_1,c20_0,c4,c5,c6,c8,c9,d,p]
+lemma iEg{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 5 a H ρ τ y t φ i m)(e:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+-163264*(y)+-2612224*(τ)+3265280*(Ce 1 τ)+107903*(i)+426875*(m)-0*((a%2))-0*(if 1<=a then (1:ℤ) else 0)+0:=by
+ have d:=iD1 _ _ _ _ _ _ _ _ _ _ _ _ (f0q s e b c)
+ split_ifs at d ⊢<;>linarith only[d]
+lemma iD2(H a i m x0 x2 d y ρ τ:ℤ)(e:dCX H a i m x0 x2 d y ρ τ):
+ 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*d-163264*y+6530560*ρ-5224448*τ-393693:=by
+ obtain⟨c0,c1,c2,c3,c4,c5,⟨c6_0,c6_1⟩,⟨c7_0,c7_1⟩,⟨c8_0,c8_1⟩⟩:=e
+ by_contra! b
+ have c:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*d+163264*y-6530560*ρ+5224448*τ+393692:=Q0 b
+ linarith only[c,c0,c1,c2,c3,c4,c5,c6_1]
+lemma iEh{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+-163264*(y)+-2612224*(τ)+3265280*(Ce 1 τ)+107903*(i)+426875*(m)-0*((a%2))-393693:=by
+ have e:=iD2 _ _ _ _ _ _ _ _ _ _ (f0r s d b c)
+ linarith only[e]
+lemma iD3(H a i m t x0 x1 x2 x3 x y ρ τ:ℤ)(A:dCY H a i m t x0 x1 x2 x3 x y ρ τ):
+ 0<=1387776*H+2612224*a+107903*i+426875*m+3265280*x-163264*y+6530560*ρ-5224448*τ:=by
+ obtain⟨⟨c0_0,c0_1⟩,⟨c1_0,c1_1⟩,c2,⟨c3_0,c3_1⟩,c4,c5,c6,⟨c7_0,c7_1⟩,⟨c8_0,c8_1⟩,c9,c10,c11,f,⟨c13_0,c13_1⟩,b,d15,g,c,d,⟨c19_0,c19_1⟩,c20,⟨c21_0,c21_1⟩,⟨c22_0,c22_1⟩⟩:=A
+ by_contra! n
+ have e:0 <=-1387776*H-2612224*a-107903*i-426875*m-3265280*x+163264*y-6530560*ρ+5224448*τ-1:=Q0 n
+ obtain h|h:=lt_or_ge ρ (1:ℤ)
+ ·obtain b|b:=b
+  ·obtain s|s:=lt_or_ge y (1:ℤ)
+   ·linarith only[e,c10,c11,c5,c6,c9,b,s]
+   ·obtain u|u:=lt_or_ge t (1:ℤ)
+    ·linarith only[c3_0,c4,c9,s,u]
+    ·obtain c|c|c:=c
+     ·linarith only[e,c11,c13_1,c5,c6,c9,b,c]
+     ·linarith only[b,c]
+     ·linarith only[e,c10,c11,c13_1,c3_1,c5,c6,b,c,u]
+  ·obtain d|d|d:=d
+   ·obtain c|c|c:=c
+    ·obtain p|p:=lt_or_ge a (2:ℤ)
+     ·obtain q|q:=lt_or_ge a (1:ℤ)
+      ·linarith only[e,c11,c5,c6,c9,b,c,h,q]
+      ·obtain z|z:=lt_or_ge x1 (1:ℤ)
+       ·obtain v|v:=lt_or_ge t (1:ℤ)
+        ·linarith only[c13_0,c3_0,c9,q,v]
+        ·obtain w|w:=lt_or_ge τ (1:ℤ)
+         ·linarith only[e,c11,c3_1,c5,c6,c,d,q,v,w]
+         ·linarith only[c,h,p,w]
+       ·linarith only[c22_0,p,z]
+     ·linarith only[e,c11,c13_0,c21_1,c5,c6,c7_1,c9,d,p]
+    ·obtain o|o:=lt_or_ge x1 (1:ℤ)
+     ·obtain g|g|g|⟨k,r⟩ := g
+      ·linarith only[g,c]
+      ·linarith only[c22_1,g,c,h,o]
+      ·linarith only[c0_0,c10,g,c,h,o]
+      ·linarith only[c10,c22_1,k,c,o]
+     ·linarith only[e,c11,c13_0,c21_1,c22_0,c5,c6,c7_1,c9,d,o]
+    ·linarith only[e,c10,c11,c13_0,c5,c6,c,d,h]
+   ·linarith only[e,c10,c11,c4,c5,c6,c9,b,d]
+   ·linarith only[e,c10,c11,c4,c5,c6,c9,b,d]
+ ·obtain b|b:=b
+  ·linarith only[e,c11,c13_1,c4,c5,c6,c9,b,h]
+  ·obtain f|f|f:=f
+   ·linarith only[e,c11,c4,c5,c6,c9,f,b,h]
+   ·obtain j|j:=lt_or_ge x3 (1:ℤ)
+    ·obtain d|d|d:=d
+     ·obtain l|l:=lt_or_ge t (1:ℤ)
+      ·linarith only[c13_0,c3_0,c8_1,f,d,j,l]
+      ·linarith only[e,c10,c21_1,c3_1,c5,c6,c7_1,b,d,h,l]
+     ·linarith only[e,c21_1,c5,c6,c7_1,c8_1,c9,f,b,d,j]
+     ·linarith only[e,c11,c4,c5,c6,c9,f,b,d]
+    ·linarith only[e,c10,c21_1,c4,c5,c6,c7_1,c8_0,c9,b,j]
+   ·linarith only[e,c10,c4,c5,c6,c9,f,b,h]
+lemma iEi{j:ℕ}{a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 5 a H ρ τ y t φ i m)(d:(1:ℤ)∣τ)
+ (b:aa8 j a ρ τ y t φ)(c:True):
+ 0<=326528*((8*a+20*ρ-8*τ))+1387776*(H)+-163264*(y)+-2612224*(τ)+3265280*(Ce 1 τ)+107903*(i)+426875*(m)-0*((a%2))+0:=by
+ have e:=iD3 _ _ _ _ _ _ _ _ _ _ _ _ _ (f0s s d b c)
+ linarith only[e]
+lemma iU4{j:ℕ}(d:True):
+ a9E ⟨326528,1387776,0,-163264,-2612224,3265280,0⟩ bmZ 1 5 j:=by
+ intro k a H ρ τ y t φ i m s c _ b
+ have f:=s.kind
  interval_cases k
- ·have v:=bxSone4k0 s div info lev
-  norm_num [bxRone4,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEe s c b d
+  norm_num[bmZ,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSone4k1 s div info lev
-  norm_num [bxRone4,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEf s c b d
+  norm_num[bmZ,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSone4k2 s div info lev
-  by_cases ap:(1:ℤ)<=a<;>norm_num [bxRone4,Rate.pen,Rate.node,Mix.eval,ap] at v ⊢<;>linarith only[v]
- ·have v:=bxSone4k3 s div info lev
-  norm_num [bxRone4,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEg s c b d
+  by_cases e:(1:ℤ)<=a<;>norm_num[bmZ,tK.Qi,tK.node,KP.eval,e] at v ⊢<;>linarith only[v]
+ ·have v:=iEh s c b d
+  norm_num[bmZ,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
- ·have v:=bxSone4k4 s div info lev
-  norm_num [bxRone4,Rate.pen,Rate.node,Mix.eval] at v ⊢
+ ·have v:=iEi s c b d
+  norm_num[bmZ,tK.Qi,tK.node,KP.eval] at v ⊢
   linarith only[v]
-theorem bxEone4{W A R H Y₀ S U C B n0 n1 v den E i m:ℤ}
- (b:Bounds W A R H Y₀ S U C B)(uc:4*U<=W+n0+n1)
- (paid:bxRone4.total
-  ((⟨326528,1387776,0,-163264,-2612224,3265280,0⟩:Mix).eval
-   (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m):
-  boostedPaid76 bxRone4
-   5224448 0 W n0 n1 v den E i m:=by
- obtain⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold boostedPaid76
- simp only[bxRone4,Rate.total,Mix.eval] at paid ⊢
+lemma iU7{W A R H a S U C B n0 n1 v c E i m:ℤ}
+ (b:Pl W A R H a S U C B)(e:4*U<=W+n0+n1)
+ (paid:bmZ.total
+  ((⟨326528,1387776,0,-163264,-2612224,3265280,0⟩:KP).eval
+   (8*A+20*R-8*(262144+U)) H A a (262144+U) C B) n0 n1 v c E i m):
+  ado bmZ
+   5224448 0 W n0 n1 v c E i m:=by
+ obtain⟨hm,hu,hy,he,hc,hn,hb,d⟩:=b
+ unfold ado
+ simp only[bmZ,tK.total,KP.eval] at paid ⊢
  norm_num
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,ha,paid,uc]
-end ProximityPrize.SubmissionBinaryLower.ufn.J60
+ rcases d with d|d<;>linarith only[hm,hu,hy,he,hc,hn,hb,d,paid,e]

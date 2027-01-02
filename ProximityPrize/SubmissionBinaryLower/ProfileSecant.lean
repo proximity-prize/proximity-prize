@@ -5,59 +5,59 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uwN
 open ubl ubi
 open scoped BigOperators
-def vquotLbQ(W d m s:ℕ)(c:ℚ):ℚ:=
+def aqM(W d m s:ℕ)(c:ℚ):ℚ:=
  ((udw wY W s:ℚ)-uqX wY ((W:ℚ)-c*(wY:ℚ)) (s-d)) /
   ((N:ℚ)*(m:ℚ)*(m:ℚ))
-theorem u9G(W d m s:ℕ)(hm:0 < m){cLo cHi c:ℚ}
-  (hlo:cLo<=c)(hhi:c<=cHi)(hlt:cLo<cHi):
-  let t:=(c-cLo)/(cHi-cLo)
-  (1-t)*vquotLbQ W d m s cLo+t*vquotLbQ W d m s cHi<=vquotLbQ W d m s c:=by
+lemma u9G(W d m s:ℕ)(q:0 < m){a b c:ℚ}
+  (k:a<=c)(j:c<=b)(l:a<b):
+  let t:=(c-a)/(b-a)
+  (1-t)*aqM W d m s a+t*aqM W d m s b<=aqM W d m s c:=by
  intro t
- have hden:(0:ℚ)<cHi-cLo:=sub_pos.mpr hlt
- have ht0:0<=t:=div_nonneg (sub_nonneg.mpr hlo) hden.le
- have ht1:t<=1:=(div_le_one hden).mpr (sub_le_sub_right hhi cLo)
- have hW_eq:((W:ℕ):ℚ)-c*(wY:ℚ) =
-   (1-t)*(((W:ℕ):ℚ)-cLo*(wY:ℚ)) +
-   t*(((W:ℕ):ℚ)-cHi*(wY:ℚ)):=by
-  have hc:c=(1-t)*cLo+t*cHi:=by
-   dsimp[t];field_simp[hden.ne'];ring
-  conv_lhs=>rw[hc]
+ have e:(0:ℚ)<b-a:=sub_pos.mpr l
+ have n:0<=t:=div_nonneg (sub_nonneg.mpr k) e.le
+ have o:t<=1:=(div_le_one e).mpr (sub_le_sub_right j a)
+ have f:((W:ℕ):ℚ)-c*(wY:ℚ)=
+   (1-t)*(((W:ℕ):ℚ)-a*(wY:ℚ)) +
+   t*(((W:ℕ):ℚ)-b*(wY:ℚ)):=by
+  have p:c=(1-t)*a+t*b:=by
+   dsimp[t];field_simp[e.ne'];ring
+  conv_lhs=>rw[p]
   ring
- have hconv:=uD08 wY (s-d) (by norm_num[wY])
-  (((W:ℕ):ℚ)-cLo*(wY:ℚ))
-  (((W:ℕ):ℚ)-cHi*(wY:ℚ)) t ht0 ht1
- rw[<- hW_eq] at hconv
- have hNm2:(0:ℚ)<(N:ℚ)*(m:ℚ)*(m:ℚ):=by
-  have hN:(0:ℚ)<N:=by norm_num[N]
-  have hmQ:(0:ℚ) < m:=by exact_mod_cast hm
+ have g:=meB wY (s-d) (by norm_num[wY])
+  (((W:ℕ):ℚ)-a*(wY:ℚ))
+  (((W:ℕ):ℚ)-b*(wY:ℚ)) t n o
+ rw[<- f] at g
+ have h:(0:ℚ)<(N:ℚ)*(m:ℚ)*(m:ℚ):=by
+  have u:(0:ℚ)<N:=by norm_num[N]
+  have r:(0:ℚ) < m:=by exact_mod_cast q
   positivity
- unfold vquotLbQ
+ unfold aqM
  rw[show (1-t)*(((udw wY (W) s:ℚ) -
-    uqX wY (((W:ℕ):ℚ)-cLo*(wY:ℚ)) (s-d)) /
+    uqX wY (((W:ℕ):ℚ)-a*(wY:ℚ)) (s-d)) /
     ((N:ℚ)*(m:ℚ)*(m:ℚ))) +
    t*(((udw wY (W) s:ℚ) -
-    uqX wY (((W:ℕ):ℚ)-cHi*(wY:ℚ)) (s-d)) /
-    ((N:ℚ)*(m:ℚ)*(m:ℚ))) =
+    uqX wY (((W:ℕ):ℚ)-b*(wY:ℚ)) (s-d)) /
+    ((N:ℚ)*(m:ℚ)*(m:ℚ)))=
    ((udw wY (W) s:ℚ) -
-    ((1-t)*uqX wY (((W:ℕ):ℚ)-cLo*(wY:ℚ)) (s-d) +
-     t*uqX wY (((W:ℕ):ℚ)-cHi*(wY:ℚ)) (s-d))) /
+    ((1-t)*uqX wY (((W:ℕ):ℚ)-a*(wY:ℚ)) (s-d) +
+     t*uqX wY (((W:ℕ):ℚ)-b*(wY:ℚ)) (s-d))) /
     ((N:ℚ)*(m:ℚ)*(m:ℚ)) by ring]
- exact div_le_div_of_nonneg_right (by linarith) hNm2.le
-theorem uAQA(W d m s W_F:ℕ)(hm:0 < m)(hW:W_F<=W)
-  {c:ℚ}(hc:c*(wY:ℚ)<=(W_F:ℚ)):
-  vquotLbQ W d m s c <=
+ exact div_le_div_of_nonneg_right (by linarith) h.le
+lemma drG(W d m s W_F:ℕ)(h:0 < m)(g:W_F<=W)
+  {c:ℚ}(l:c*(wY:ℚ)<=(W_F:ℚ)):
+  aqM W d m s c <=
    ((udw wY W s:ℚ)-udw wY (W-W_F) (s-d)) /
    ((N:ℚ)*(m:ℚ)*(m:ℚ)):=by
- have hNm2:(0:ℚ)<(N:ℚ)*(m:ℚ)*(m:ℚ):=by
-  have hN:(0:ℚ)<N:=by norm_num[N]
-  have hmQ:(0:ℚ) < m:=by exact_mod_cast hm
+ have e:(0:ℚ)<(N:ℚ)*(m:ℚ)*(m:ℚ):=by
+  have k:(0:ℚ)<N:=by norm_num[N]
+  have j:(0:ℚ) < m:=by exact_mod_cast h
   positivity
- have hwYpos:0<wY:=by norm_num[wY]
- have hsub_le:((W-W_F:ℕ):ℚ)<=((W:ℕ):ℚ)-c*(wY:ℚ):=by
-  rw[Nat.cast_sub hW];linarith
- have hup:(udw wY (W-W_F) (s-d):ℚ) <=
+ have b:0<wY:=by norm_num[wY]
+ have a:((W-W_F:ℕ):ℚ)<=((W:ℕ):ℚ)-c*(wY:ℚ):=by
+  rw[Nat.cast_sub g];linarith
+ have f:(udw wY (W-W_F) (s-d):ℚ) <=
    uqX wY (((W:ℕ):ℚ)-c*(wY:ℚ)) (s-d):=
-  uD07 wY (W-W_F) (s-d)
-   (((W:ℕ):ℚ)-c*(wY:ℚ)) hwYpos hsub_le
- unfold vquotLbQ
- exact div_le_div_of_nonneg_right (sub_le_sub_left hup _) hNm2.le
+  meA wY (W-W_F) (s-d)
+   (((W:ℕ):ℚ)-c*(wY:ℚ)) b a
+ unfold aqM
+ exact div_le_div_of_nonneg_right (sub_le_sub_left f _) e.le

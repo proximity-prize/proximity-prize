@@ -2,17 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.SpRateF73
 set_option Elab.async false
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.jZ.jY
 set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 16000000
-open ZCert76 ZCert76.ZTree
-private def z1:=Q 0x202440e 0x745031421a622981840
-private def z2:=P 0x3e062ca64e9a414505106488f21c1407
-private def z3:=P 0x3e2630a6ceaa01486518658912201489
-private def z0:=Q 0x300c7f3da365e02 0x626a582b941108f74d20c9
-private def z4:=Q 0x47e238b62280b 0x1d740224968a9d2a6179f2243
-private def z5:=Q 0x47e238b622809 0x1d54828a8482cf5365442e3e2
-private def z6:=B4 0 (Q 0x298e255f9d8e6e8714af818784a 0xb64eb200198240a73e3090d154e26b) (Q 0x48f3549f71d40c 0xc6d4f1d84023382f955126f95219ac) (B2 40 8 (B2 30 32 (Q 0x4934d37ed81080d 0xc70eca0319e200833e6082a81221ad) (Q 0x302d9a6e8395c1 0xc714f9d819e200303e62ac845221ad)) (Q 0xa23d97e06006651b3307818c04c 0xb6d4f1d84023382f8802aaf95219ac)) (Q 0x48f3549f71d40a 0xc654e1d64828ac6605d2a6245f19aa)
-private def z7:=B4 0 (B7 2 (P 0xe004) (B2 31 1 (B2 30 11 (P 0xc261c761020802a84190) (P 0x3ae80cc096c1004190)) (B2 30 11 (P 0xc261c761021812d62014) (B2 31 2 (Q 0x496cbc5619c0d 0x761021802da24460be659ea7d3704b) (P 0x1f30c359ea7cec2044dc600b609522812cd)))) (P 0x3018) (Q 0x2407b4945601295ed1bd85 0xc00663e353875500a6b2d424887048) (P 0xa00cc1088392) (P 0x2004) (B2 31 1 (B2 30 11 (Q 0x203cc09 0xa2880216854eeb04) (P 0x3b8820c09711004195)) (B2 30 11 (P 0x3043ba824c09701982019) (B2 31 2 (Q 0x496cbc5619c12 0x775049802e425860beb5a8a9139850) (B2 33 0 (P 0x1f62c054a779052743025c86a89b2341453) (P 0x31050b9)))))) z4 (Q 0x9014638ad0184 0xeb201292238693e35a0a712105d) z5
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+open Fj Fj.O9

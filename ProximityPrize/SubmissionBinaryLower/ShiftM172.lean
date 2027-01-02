@@ -3,113 +3,113 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-open Polynomial ubl ubY ucB ubQ
+open Polynomial ubl lY Fl ubQ
 noncomputable section
-open ube ufC BetaKernel.Table
+open jZ ufC BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-attribute [local irreducible] Ndom
+attribute [local irreducible] jF
 set_option maxHeartbeats 1600000
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:ubN}{s:ubh D}{p q r:K[X]}{R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-private theorem uCc8(x:L){a b c P Q Z₀ J₀:EL}
- (an:a≠0)(qn:Q≠0)(jn:J₀≠0)(ha:ord x a=3)(hb:1<=ord x b)
- (hc:c=0\/3<=ord x c)(hq:ord x Q=7)(hj:ord x J₀=8)
- (rel:a*Z₀^2=b*P^2+c*Q^2)(det:P^2+J₀^2=Q*Z₀):
+variable {D:kA}{s:pX D}{p q r:K[X]}{R T:E}
+variable {A:CQ s p q R T}
+variable {B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q}
+private lemma l7c(x:L){a b c P Q Z₀ d:EL}
+ (l:a≠0)(k:Q≠0)(o:d≠0)(q:ord x a=3)(y:1<=ord x b)
+ (r:c=0\/3<=ord x c)(n:ord x Q=7)(s:ord x d=8)
+ (f:a*Z₀^2=b*P^2+c*Q^2)(j:P^2+d^2=Q*Z₀):
  P=0\/6<=ord x P:=by
- by_cases pn:P=0
- ·exact .inl pn
+ by_cases e:P=0
+ ·exact .inl e
  right
- by_contra! hh
- obtain⟨nz,od⟩:=uiJ x (pow_ne_zero 2 pn) (pow_ne_zero 2 jn)
-  (by rw[ord_pow x pn,ord_pow x jn,hj];norm_num;omega)
- rw[det] at nz od
- have zn:=right_ne_zero_of_mul nz
- rw[ord_mul x qn zn,ord_pow x pn,hq] at od
- have ne:b*P^2+c*Q^2≠0:=rel ▸ mul_ne_zero an (pow_ne_zero 2 zn)
- have lo:=uhn x ne (u:=1+2*ord x P) (v:=17)
+ by_contra! z
+ obtain⟨nz,od⟩:=uiJ x (pow_ne_zero 2 e) (pow_ne_zero 2 o)
+  (by rw[tI x e,tI x o,s];norm_num;omega)
+ rw[j] at nz od
+ have g:=right_ne_zero_of_mul nz
+ rw[sC x k g,tI x e,n] at od
+ have t:b*P^2+c*Q^2≠0:=f ▸ mul_ne_zero l (pow_ne_zero 2 g)
+ have p:=uhn x t (u:=1+2*ord x P) (v:=17)
   (by
-   by_cases bn:b=0
-   ·left;rw[bn,zero_mul]
-   right;rw[ord_mul x bn (pow_ne_zero 2 pn),ord_pow x pn];norm_num;omega)
+   by_cases m:b=0
+   ·left;rw[m,zero_mul]
+   right;rw[sC x m (pow_ne_zero 2 e),tI x e];norm_num;omega)
   (by
-   by_cases cn:c=0
-   ·left;rw[cn,zero_mul]
-   have cl:=hc.resolve_left cn
-   right;rw[ord_mul x cn (pow_ne_zero 2 qn),ord_pow x qn,hq];norm_num;omega)
- rw[<-rel,ord_mul x an (pow_ne_zero 2 zn),ord_pow x zn,ha] at lo
- norm_num at lo od
+   by_cases h:c=0
+   ·left;rw[h,zero_mul]
+   have w:=r.resolve_left h
+   right;rw[sC x h (pow_ne_zero 2 k),tI x k,n];norm_num;omega)
+ rw[<-f,sC x l (pow_ne_zero 2 g),tI x g,q] at p
+ norm_num at p od
  omega
-theorem uDLP(data:A.TerminalData B r)(input:NativeInputs A r)
- (i:BinaryIRSProfile.Index)(two:D.k i=2)(x:L)(atNode:x=(algebraMap K L) (BinaryIRSProfile.domain i))
- (ha:ord x (ext (planeMap (D.gj 2)))=3)
- (hb:1<=ord x (ext (planeMap (D.gj 1))))
- (hq:ord x (ext (planeMap q))=7)
- (hk:ord x (ext A.terminalK)=7) :
- let M:=ext (planeMap Ndom)
- let V:=ext (planeValue s+planeMap (C (D.y i)))
- let a:=ext (planeMap (D.gj 2))
- let Q:=ext (planeMap q)
- let R0:=ext R
- let c:=ext (planeMap (C A.gamma))
- let rem:=a*V+(M/Q)*(c*a*R0)^2
- rem=0\/2<=ord x rem:=by
- intro M V a Q R0 c rem
+lemma mmL(data:A.OR B r)(b:aeF A r)
+ (i:BinaryIRSProfile.Index)(wb:D.k i=2)(x:L)(g:x=(algebraMap K L) (BinaryIRSProfile.domain i))
+ (N:ord x (ext (ji (D.gj 2)))=3)
+ (U:1<=ord x (ext (ji (D.gj 1))))
+ (O:ord x (ext (ji q))=7)
+ (F:ord x (ext A.adO)=7):
+ let M:=ext (ji jF)
+ let V:=ext (Ec s+ji (C (D.y i)))
+ let a:=ext (ji (D.gj 2))
+ let Q:=ext (ji q)
+ let m:=ext R
+ let c:=ext (ji (C A.gamma))
+ let j:=a*V+(M/Q)*(c*a*m)^2
+ j=0\/2<=ord x j:=by
+ intro M V a Q m c j
  let y:=C (D.y i)
- let P:=ext (planeMap (p+q*y))
- let Z₀:=ext (planeMap (r+q*y^2))
+ let P:=ext (ji (p+q*y))
+ let Z₀:=ext (ji (r+q*y^2))
  let d:=D.f1.eval y
- let J₀:=M*(ext A.terminalK)
- have nz (f:K[X])(fn:f≠0):ext (planeMap f)≠0:=by
+ let e:=M*(ext A.adO)
+ have G (f:K[X])(fn:f≠0):ext (ji f)≠0:=by
   apply(_root_.map_ne_zero _).mpr
-  exact fun h=>fn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using h))
- have an:=nz _ D.ucc
- have qn:Q≠0:=nz _ input.qn
- have mn:M≠0:=nz _ (fun h=>by have t:=ucP.udu;rw[h,natDegree_zero] at t;omega)
- have kn:ext A.terminalK≠0:=(_root_.map_ne_zero _).mpr data.root_ne
- have jn:J₀≠0:=mul_ne_zero mn kn
- have hj:ord x J₀=8:=by
-  rw[ord_mul x mn kn,hk,ulo x ⟨i,atNode⟩];decide
- have dc:ext (planeMap d)=0\/3<=ord x (ext (planeMap d)):=by
-  by_cases dn:d=0
-  ·left;rw[dn,map_zero,map_zero]
+  exact fun h=>fn ((IsFractionRing.injective K[X] E) (by simpa [ji] using h))
+ have u:=G _ D.GV
+ have qn:Q≠0:=G _ b.qn
+ have z:M≠0:=G _ (fun h=>by have t:=Hv.UZ;rw[h,natDegree_zero] at t;omega)
+ have S:ext A.adO≠0:=(_root_.map_ne_zero _).mpr data.root_ne
+ have jn:e≠0:=mul_ne_zero z S
+ have W:ord x e=8:=by
+  rw[sC x z S,F,ulo x ⟨i,g⟩];decide
+ have T:ext (ji d)=0\/3<=ord x (ext (ji d)):=by
+  by_cases I:d=0
+  ·left;rw[I,map_zero,map_zero]
   right
-  have low:2*D.k i-1<=d.rootMultiplicity (BinaryIRSProfile.domain i):=
-   (le_rootMultiplicity_iff dn).mpr (uqS i)
-  rw[atNode,ucj,<-eq_rootMultiplicity_map (algebraMap K L).injective]
+  have wa:2*D.k i-1<=d.rootMultiplicity (BinaryIRSProfile.domain i):=
+   (le_rootMultiplicity_iff I).mpr (uqS i)
+  rw[g,LD,<-eq_rootMultiplicity_map (algebraMap K L).injective]
   omega
- obtain⟨ps,rs⟩:=urZ p q r y input.p2 input.q2 input.r2
- have eq:=uAWM (D.gj 2) (D.gj 1) d (p+q*y) q (r+q*y^2) ps input.q2 rs
- rw[add_assoc,CharTwo.add_eq_zero] at eq
- have rel:=congrArg (fun v:K[X]=>ext (planeMap v)) eq
- simp only[map_add,map_mul,map_pow] at rel
- have det:P^2+J₀^2=Q*Z₀:=by
-  have dd:=congrArg (fun v:E=>ext v) data.det
-  simp only[udG,map_div₀,map_add,map_pow,map_mul] at dd
-  rw[div_eq_iff (pow_ne_zero 2 mn)] at dd
-  unfold P J₀ Z₀ Q M
-  rw[mul_pow,mul_comm _ ((ext A.terminalK)^2),<-dd]
+ obtain⟨ps,rs⟩:=urZ p q r y b.p2 b.q2 b.r2
+ have J:=uAWM (D.gj 2) (D.gj 1) d (p+q*y) q (r+q*y^2) ps b.q2 rs
+ rw[add_assoc,CharTwo.add_eq_zero] at J
+ have n:=congrArg (fun v:K[X]=>ext (ji v)) J
+ simp only[map_add,map_mul,map_pow] at n
+ have det:P^2+e^2=Q*Z₀:=by
+  have w:=congrArg (fun v:E=>ext v) data.det
+  simp only[PE,map_div₀,map_add,map_pow,map_mul] at w
+  rw[div_eq_iff (pow_ne_zero 2 z)] at w
+  unfold P e Z₀ Q M
+  rw[mul_pow,mul_comm _ ((ext A.adO)^2),<-w]
   simp only[map_add,map_mul,map_pow,add_pow_char _ _ 2]
-  linear_combination (ext (planeMap p))^2*CharTwo.two_eq_zero (R:=EL)
- have pay:=uCc8 x (P:=P) (Z₀:=Z₀) an qn jn ha hb dc hq hj (by simpa only[P,Z₀,Q,map_add,map_mul,map_pow] using rel) det
- have remeq:rem=a*P/Q:=by
-  unfold rem V P
+  linear_combination (ext (ji p))^2*CharTwo.two_eq_zero (R:=EL)
+ have H:=l7c x (P:=P) (Z₀:=Z₀) u qn jn N U T O W (by simpa only[P,Z₀,Q,map_add,map_mul,map_pow] using n) det
+ have l:j=a*P/Q:=by
+  unfold j V P
   rw[A.line]
   simp only[map_add,map_mul,map_div₀,map_pow]
-  change a*(ext (planeMap p)/Q+c^2*M*a*R0^2/Q+ext (planeMap y))+
-   M/Q*(c*a*R0)^2=a*(ext (planeMap p)+Q*ext (planeMap y))/Q
+  change a*(ext (ji p)/Q+c^2*M*a*m^2/Q+ext (ji y))+
+   M/Q*(c*a*m)^2=a*(ext (ji p)+Q*ext (ji y))/Q
   field_simp[qn]
-  linear_combination M*(c*a*R0)^2*CharTwo.two_eq_zero (R:=EL)
- rw[remeq]
- by_cases pn:P=0
- ·left;rw[pn,mul_zero,zero_div]
+  linear_combination M*(c*a*m)^2*CharTwo.two_eq_zero (R:=EL)
+ rw[l]
+ by_cases o:P=0
+ ·left;rw[o,mul_zero,zero_div]
  right
- rw[ord_div x (mul_ne_zero an pn) qn,ord_mul x an pn,ha,hq]
- have:=pay.resolve_left pn
+ rw[Xq x (mul_ne_zero u o) qn,sC x u o,N,O]
+ have:=H.resolve_left o
  omega

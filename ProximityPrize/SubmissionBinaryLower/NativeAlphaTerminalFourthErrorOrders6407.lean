@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrors6407
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
-open Polynomial ubl ubY ucB
+open Polynomial ubl lY Fl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 45000
@@ -14,74 +14,74 @@ local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
 local notation (priority:=high) "X" => Polynomial.X
-private theorem nz(f:K[X])(h:f≠0):planeMap f≠0:=
+private lemma nz(f:K[X])(h:f≠0):ji f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-namespace NativeAlphaData
-variable {D:ubN}{s:ubh D}{p q r:K[X]}{R T:E}
-variable {A:NativeAlphaData s p q R T}
-variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-theorem TerminalData.fourth_error_orders(data:TerminalData A B r)(z:L):
-  let d:=ord z (ext (A.terminalD B))
-  let g:=ord z (ext (planeMap (A.secondG B)))
-  let v:=ord z (ext (A.terminalV B))
-  let sc:=ord z (ext data.S)
-  let a:=ord z (ext (planeMap (D.gj 2)))
-  let zd:=ord z (ext (planeMap B.den))
-  let yd:=ord z (ext (planeMap A.layer.den))
-  let y:=ord z (ext (A.terminalY B))
+namespace CQ
+variable {D:kA}{s:pX D}{p q r:K[X]}{R T:E}
+variable {A:CQ s p q R T}
+variable {B:PG (C A.eta) (C A.gamma) A.nu jF A.lU.next A.Q}
+lemma OR.fAh(data:OR A B r)(z:L):
+  let d:=ord z (ext (A.aeo B))
+  let g:=ord z (ext (ji (A.tA B)))
+  let v:=ord z (ext (A.apl B))
+  let Q:=ord z (ext data.S)
+  let a:=ord z (ext (ji (D.gj 2)))
+  let U:=ord z (ext (ji B.den))
+  let T:=ord z (ext (ji A.lU.den))
+  let y:=ord z (ext (A.Rq B))
   let f:=ord z (ext B.next)
-  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v /\
-   ord z (ext data.fourthErrB)=g-d+sc+y+yd+f+v:=by
- let D₀:=ext (A.terminalD B)
- let vVal:=ext (A.terminalV B)
- let sVal:=ext data.S
- let yVal:=ext (A.terminalY B)
- let gVal:=ext (planeMap (A.secondG B))
- let Z₀:=ext (A.terminalZ B)
- let zdVal:=ext (planeMap B.den)
- let ydVal:=ext (planeMap A.layer.den)
- let F₂:=ext B.next
- let γ:=ext (planeMap (C A.gamma))
- let a:=ext (planeMap (D.gj 2))
- have lift (u:E)(un:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr un
- have dn:D₀≠0:=lift _ data.den_ne
- have vn:vVal≠0:=lift _ data.terminalV_ne
- have sn:sVal≠0:=lift _ data.S_ne
- have yn:yVal≠0:=lift _ (A.ulL B)
- have gn:gVal≠0:=lift _ (nz _ data.secondG_ne)
- have zn:Z₀≠0:=lift _ data.terminalZ_ne
- have zdn:zdVal≠0:=lift _ (nz _ B.den_ne)
- have ydn:ydVal≠0:=lift _ (nz _ A.layer.den_ne)
- have fn:F₂≠0:=lift _ B.next_ne
- have γn:γ≠0:=lift _ (nz _ (C_ne_zero.mpr A.gamma_ne))
- have an:a≠0:=lift _ (nz _ D.ucc)
+  ord z (ext data.bcM)=U+a+2*(g-3*d)+2*Q-v /\
+   ord z (ext data.bF2)=g-d+Q+y+T+f+v:=by
+ let e:=ext (A.aeo B)
+ let k:=ext (A.apl B)
+ let j:=ext data.S
+ let o:=ext (A.Rq B)
+ let h:=ext (ji (A.tA B))
+ let l:=ext (A.bcW B)
+ let c:=ext (ji B.den)
+ let m:=ext (ji A.lU.den)
+ let n:=ext B.next
+ let γ:=ext (ji (C A.gamma))
+ let a:=ext (ji (D.gj 2))
+ have b (u:E)(un:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr un
+ have s:e≠0:=b _ data.abU
+ have R:k≠0:=b _ data.aMX
+ have t:j≠0:=b _ data.aL9
+ have J:o≠0:=b _ (A.ulL B)
+ have w:h≠0:=b _ (nz _ data.secondG_ne)
+ have M:l≠0:=b _ data.bYG
+ have I:c≠0:=b _ (nz _ B.abU)
+ have G:m≠0:=b _ (nz _ A.lU.abU)
+ have P:n≠0:=b _ B.next_ne
+ have γn:γ≠0:=b _ (nz _ (C_ne_zero.mpr A.gamma_ne))
+ have N:a≠0:=b _ (nz _ D.GV)
  have γ0:ord z γ=0:=uiZ z _
- have ratio:Z₀=gVal/D₀^3:=by simp only[Z₀,gVal,D₀,terminalZ,map_div₀,map_pow]
- have Zord:ord z Z₀=ord z gVal-3*ord z D₀:=by
-  rw[ratio,ord_div z gn (pow_ne_zero 3 dn),ord_pow z dn]<;>rfl
- have left:ext data.fourthErrA=zdVal*(γ^2*a)*Z₀^2*sVal^2/vVal:=by
-  simp only[TerminalData.fourthErrA,zdVal,γ,a,Z₀,sVal,vVal,map_mul,map_pow,map_div₀]
- have right:ext data.fourthErrB=(gVal/D₀)*sVal*yVal*ydVal*F₂*vVal:=by
-  simp only[TerminalData.fourthErrB,gVal,D₀,sVal,yVal,ydVal,F₂,vVal,map_mul,map_div₀]
- change ord z (ext data.fourthErrA)=ord z zdVal+ord z a+
-   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal /\
-  ord z (ext data.fourthErrB)=ord z gVal-ord z D₀+ord z sVal+ord z yVal+
-   ord z ydVal+ord z F₂+ord z vVal
+ have x:l=h/e^3:=by simp only[l,h,e,bcW,map_div₀,map_pow]
+ have H:ord z l=ord z h-3*ord z e:=by
+  rw[x,Xq z w (pow_ne_zero 3 s),tI z s]<;>rfl
+ have left:ext data.bcM=c*(γ^2*a)*l^2*j^2/k:=by
+  simp only[OR.bcM,c,γ,a,l,j,k,map_mul,map_pow,map_div₀]
+ have right:ext data.bF2=(h/e)*j*o*m*n*k:=by
+  simp only[OR.bF2,h,e,j,o,m,n,k,map_mul,map_div₀]
+ change ord z (ext data.bcM)=ord z c+ord z a+
+   2*(ord z h-3*ord z e)+2*ord z j-ord z k /\
+  ord z (ext data.bF2)=ord z h-ord z e+ord z j+ord z o+
+   ord z m+ord z n+ord z k
  constructor
- ·let part:=zdVal*(γ^2*a)
-  have pn:part≠0:=mul_ne_zero zdn (mul_ne_zero (pow_ne_zero 2 γn) an)
-  have partOrd:ord z part=ord z zdVal+ord z a:=by
-   unfold part
-   rw[ord_mul z zdn (mul_ne_zero (pow_ne_zero 2 γn) an),
-    ord_mul z (pow_ne_zero 2 γn) an,ord_pow z γn,γ0,mul_zero,zero_add]
-  rw[left,ord_div z (mul_ne_zero (mul_ne_zero pn (pow_ne_zero 2 zn)) (pow_ne_zero 2 sn)) vn,
-   ord_mul z (mul_ne_zero pn (pow_ne_zero 2 zn)) (pow_ne_zero 2 sn),
-   ord_mul z pn (pow_ne_zero 2 zn),ord_pow z zn,ord_pow z sn,Zord,partOrd]
+ ·let p:=c*(γ^2*a)
+  have O:p≠0:=mul_ne_zero I (mul_ne_zero (pow_ne_zero 2 γn) N)
+  have q:ord z p=ord z c+ord z a:=by
+   unfold p
+   rw[sC z I (mul_ne_zero (pow_ne_zero 2 γn) N),
+    sC z (pow_ne_zero 2 γn) N,tI z γn,γ0,mul_zero,zero_add]
+  rw[left,Xq z (mul_ne_zero (mul_ne_zero O (pow_ne_zero 2 M)) (pow_ne_zero 2 t)) R,
+   sC z (mul_ne_zero O (pow_ne_zero 2 M)) (pow_ne_zero 2 t),
+   sC z O (pow_ne_zero 2 M),tI z M,tI z t,H,q]
   push_cast
   ring
- ·rw[right,ord_mul z (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
-   (div_ne_zero gn dn) sn) yn) ydn) fn) vn,
-   ord_mul z (mul_ne_zero (mul_ne_zero (mul_ne_zero (div_ne_zero gn dn) sn) yn) ydn) fn,
-   ord_mul z (mul_ne_zero (mul_ne_zero (div_ne_zero gn dn) sn) yn) ydn,
-   ord_mul z (mul_ne_zero (div_ne_zero gn dn) sn) yn,
-   ord_mul z (div_ne_zero gn dn) sn,ord_div z gn dn]
+ ·rw[right,sC z (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
+   (div_ne_zero w s) t) J) G) P) R,
+   sC z (mul_ne_zero (mul_ne_zero (mul_ne_zero (div_ne_zero w s) t) J) G) P,
+   sC z (mul_ne_zero (mul_ne_zero (div_ne_zero w s) t) J) G,
+   sC z (mul_ne_zero (div_ne_zero w s) t) J,
+   sC z (div_ne_zero w s) t,Xq z w s]
