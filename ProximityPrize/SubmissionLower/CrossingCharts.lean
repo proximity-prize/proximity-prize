@@ -16,14 +16,14 @@ section
 section Merged_R6960RetainedCrossingBasis
 noncomputable section
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.RetainedCrossingBasis
+namespace fAU.fA3
 open Algebra Module
 open scoped TensorProduct BigOperators
 variable{A F E:Type*} [CommRing A]
  [Field F][Algebra A F][IsFractionRing A F][Field E]
  [Algebra A E][Algebra F E][IsScalarTower A F E]
 abbrev Order(A E:Type*) [CommRing A] [Field E] [Algebra A E]:=integralClosure A E
-theorem normal_frame(A F E:Type*)[CommRing A][IsDomain A][IsIntegrallyClosed A]
+theorem fBU(A F E:Type*)[CommRing A][IsDomain A][IsIntegrallyClosed A]
   [Field F][Algebra A F][IsFractionRing A F][Field E][Algebra A E][Algebra F E]
   [IsScalarTower A F E][FiniteDimensional F E][Algebra.IsSeparable F E]:
   ∃b:Basis (Fin (finrank F E)) F E,(∀i,IsIntegral A (b i)) ∧
@@ -43,7 +43,7 @@ theorem normal_frame(A F E:Type*)[CommRing A][IsDomain A][IsIntegrallyClosed A]
   rw[smul_mul_assoc,←IsScalarTower.algebraMap_smul F,map_smul,smul_eq_mul,mul_comm (B.traceDual i),←co]
  exact IsIntegrallyClosed.isIntegral_iff.mp (eq ▸ it)
 variable{ι:Type*} [Fintype ι][DecidableEq ι]
-theorem frame_maps (b : Basis ι F E) (ib : ∀ i,IsIntegral A (b i)) (d : A)
+theorem fBE (b : Basis ι F E) (ib : ∀ i,IsIntegral A (b i)) (d : A)
     (coords : ∀ x : Order A E, ∀ i, ∃ c : A,
         algebraMap A F c=algebraMap A F d*b.repr (x:E) i) :
     ∃ toOrder : (ι→A) →ₗ[A] Order A E, ∃ back : Order A E →ₗ[A] (ι→A),
@@ -93,12 +93,12 @@ theorem frame_maps (b : Basis ι F E) (ib : ∀ i,IsIntegral A (b i)) (d : A)
            intro i _
            rw [←IsScalarTower.algebraMap_smul F, hc]
          _ = _ := by simp only [mul_smul,←Finset.smul_sum,b.sum_repr]
-theorem specialized_basis(b:Basis ι F E)(ib:∀i,IsIntegral A (b i))(d:A)
+theorem fCg(b:Basis ι F E)(ib:∀i,IsIntegral A (b i))(d:A)
   (coords:∀x:Order A E, ∀i, ∃c:A,
     algebraMap A F c=algebraMap A F d*b.repr (x:E) i)
   (k:Type*)[Field k][Algebra A k](unit:algebraMap A k d≠0):
   ∃B:Basis ι k (k ⊗[A] Order A E), ∀i,B i=1 ⊗ₜ[A] (⟨b i,ib i⟩:Order A E):=by
- obtain⟨front,back,standard,left,right⟩:=frame_maps b ib d coords
+ obtain⟨front,back,standard,left,right⟩:=fBE b ib d coords
  let f:=front.baseChange k
  let g:=back.baseChange k
  have l (x):g (f x)=algebraMap A k d•x:=by
@@ -119,19 +119,19 @@ theorem specialized_basis(b:Basis ι F E)(ib:∀i,IsIntegral A (b i))(d:A)
  rw[Basis.baseChange_apply,Pi.basisFun_apply]
  change 1 ⊗ₜ[A] front (Pi.single i 1)=_
  rw[standard]
-end Lower6960.RetainedCrossingBasis
+end fAU.fA3
 end
 end Merged_R6960RetainedCrossingBasis
 section Merged_R6960RetainedCrossingTrace
 noncomputable section
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.RetainedCrossingBasis
+namespace fAU.fA3
 open Algebra Module Matrix
 open scoped TensorProduct BigOperators
 variable{A F E k ι:Type*} [CommRing A][Field F][Field E][Field k]
  [Algebra A F][Algebra F E][Algebra A E][IsScalarTower A F E][Algebra A k]
  [Fintype ι][DecidableEq ι]
-private theorem specialized_coordinates(b:Basis ι F E)(ib:∀i,IsIntegral A (b i))
+private theorem fCh(b:Basis ι F E)(ib:∀i,IsIntegral A (b i))
   (B:Basis ι k (k ⊗[A] Order A E))(val:∀i,B i=1 ⊗ₜ[A] (⟨b i,ib i⟩:Order A E))
   (d:A)(x:Order A E)(c:ι→A)
   (coord:∀i,algebraMap A F (c i)=algebraMap A F d*b.repr (x:E) i)(i:ι):
@@ -154,7 +154,7 @@ private theorem specialized_coordinates(b:Basis ι F E)(ib:∀i,IsIntegral A (b 
  simpa only[B.repr_self,map_sum,map_smul,Finsupp.finsetSum_apply,Finsupp.smul_apply,
   Finsupp.single_apply,smul_eq_mul,mul_ite,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,
   ite_true] using congrArg (fun y=>B.repr y i) after
-theorem specialize_trace[IsDomain A][IsFractionRing A F]
+theorem fCf[IsDomain A][IsFractionRing A F]
   (b:Basis ι F E)(ib:∀i,IsIntegral A (b i))
   (B:Basis ι k (k ⊗[A] Order A E))(val:∀i,B i=1 ⊗ₜ[A] (⟨b i,ib i⟩:Order A E))
   (d:A)(dn:algebraMap A k d≠0)
@@ -176,17 +176,17 @@ theorem specialize_trace[IsDomain A][IsFractionRing A F]
  simp only[Matrix.diag,Algebra.leftMulMatrix_eq_repr_mul]
  change algebraMap A k (C i i)=algebraMap A k d*B.repr ((1 ⊗ₜ[A] x)*B i) i
  rw[val,Algebra.TensorProduct.tmul_mul_tmul,one_mul]
- exact(specialized_coordinates b ib B val d (x*v i) (C i) (hc i) i).symm
-end Lower6960.RetainedCrossingBasis
+ exact(fCh b ib B val d (x*v i) (C i) (hc i) i).symm
+end fAU.fA3
 end
 end Merged_R6960RetainedCrossingTrace
 section Merged_R6960RetainedGoodCrossing
 noncomputable section
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.RetainedCrossingBasis
+namespace fAU.fA3
 open Module Algebra Matrix Polynomial
 open scoped TensorProduct BigOperators Polynomial
-private theorem reduced_of_discriminant{k S ι:Type*} [Field k][CommRing S][Algebra k S]
+private theorem fCa{k S ι:Type*} [Field k][CommRing S][Algebra k S]
   [Fintype ι][DecidableEq ι](b:Basis ι k S)(nz:discr k b≠0):IsReduced S:=by
  have inj:Function.Injective (traceMatrix k b).mulVec:=
   Matrix.mulVec_injective_iff_isUnit.mpr ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr nz))
@@ -197,105 +197,105 @@ private theorem reduced_of_discriminant{k S ι:Type*} [Field k][CommRing S][Alge
  rw[map_zero,Matrix.mulVec_zero,traceMatrix_of_basis_mulVec]
  ext i
  exact(Algebra.isNilpotent_trace_of_isNilpotent (R:=k) ((Commute.all x (b i)).isNilpotent_mul_right nil)).eq_zero
-theorem good_open(A F E:Type*)[CommRing A][IsDomain A][IsIntegrallyClosed A]
+theorem fBF(A F E:Type*)[CommRing A][IsDomain A][IsIntegrallyClosed A]
   [Field F][Algebra A F][IsFractionRing A F][Field E][Algebra A E][Algebra F E]
   [IsScalarTower A F E][FiniteDimensional F E][Algebra.IsSeparable F E]:
   ∃guard:A,guard≠0∧ ∀(k:Type) [Field k] (φ:A →+* k),φ guard≠0 →
    letI:=φ.toAlgebra
    Nonempty (Basis (Fin (finrank F E)) k (k ⊗[A] Order A E))∧IsReduced (k ⊗[A] Order A E):=by
  classical
- obtain⟨b,ib,d,dn,coords⟩:=normal_frame A F E
+ obtain⟨b,ib,d,dn,coords⟩:=fBU A F E
  have tr (i j):∃t:A,algebraMap A F t=trace F E (b i*b j):=
   IsIntegrallyClosed.isIntegral_iff.mp (isIntegral_trace ((ib i).mul (ib j)))
  choose entries spec using tr
  let G:Matrix (Fin (finrank F E)) (Fin (finrank F E)) A:=entries
- have generic:G.map (algebraMap A F)=traceMatrix F b:=by
+ have dIt:G.map (algebraMap A F)=traceMatrix F b:=by
   ext i j;exact spec i j
- have disc:G.det≠0:=by
+ have ddW:G.det≠0:=by
   intro eq
   apply discr_not_zero_of_basis F b
-  rw[discr_def,←generic]
+  rw[discr_def,←dIt]
   exact((algebraMap A F).map_det G).symm.trans (eq ▸ map_zero _)
- refine⟨d*G.det,mul_ne_zero dn disc,fun k _ φ good=> ?_⟩
+ refine⟨d*G.det,mul_ne_zero dn ddW,fun k _ φ good=> ?_⟩
  let:=φ.toAlgebra
  rw[map_mul] at good
  have ud:algebraMap A k d≠0:=left_ne_zero_of_mul good
- obtain⟨B,specB⟩:=specialized_basis b ib d coords k ud
- refine⟨⟨B⟩,reduced_of_discriminant B ?_⟩
+ obtain⟨B,specB⟩:=fCg b ib d coords k ud
+ refine⟨⟨B⟩,fCa B ?_⟩
  have eq:G.map φ=traceMatrix k B:=by
   ext i j
   rw[Matrix.map_apply,traceMatrix_apply,traceForm_apply,specB,specB,Algebra.TensorProduct.tmul_mul_tmul,one_mul]
-  exact specialize_trace b ib B specB d ud coords
+  exact fCf b ib B specB d ud coords
    (⟨b i,ib i⟩*⟨b j,ib j⟩) (entries i j) (spec i j)
  rw[discr_def,←eq]
  exact(φ.map_det G) ▸ right_ne_zero_of_mul good
-open K1_14 (L)
-open MonicChart (ChartField Scalar)
-open MonicFourChartDescent (baseChart)
-open MonicChartProbes (planeEquiv)
-open scoped Lower6960.MonicChartProbes
-open RetainedCompression (Curve ordinate view)
-open Lower6960.MonicChart (root_finrank)
-end Lower6960.RetainedCrossingBasis
+open a6C (L)
+open fAW (fAK Scalar)
+open fAZ (fBf)
+open fAY (fB0)
+open scoped fAU.fAY
+open fA2 (Curve ordinate view)
+open fAU.fAW (fCb)
+end fAU.fA3
 end
 end Merged_R6960RetainedGoodCrossing
 section Merged_R6960RetainedAxisResidues
 noncomputable section
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.RetainedRestrictionTorus
-open K1_14 (L)
-open ChartSections (Chart)
-open MonicChart (ChartField)
-open MonicFourChartDescent MonicChartProbes ChartOverlapTests MonicChartLaurent
+namespace fAU.fA6
+open a6C (L)
+open fAN (Chart)
+open fAW (fAK)
+open fAZ fAY fAM fAX
 open Polynomial
-open Lower6960.RetainedRestrictionTorus (linear)
+open fAU.fA6 (linear)
 open scoped Polynomial
-def coordinate(zAxis:Bool):ChartField:=if zAxis then scalarCoordinate else RatFunc.X
-def axisBit(s:Chart)(zAxis:Bool):Bool:=if zAxis then s.2 else s.1
-def localFrame(s:Chart)(zAxis:Bool):ChartField:=
- if axisBit s zAxis then coordinate zAxis else 1
-def divisor(zAxis:Bool)(c:L):ChartField:=coordinate zAxis-constants c
-theorem coord_ne(j:Bool):coordinate j≠0:=by cases j<;>simp[coordinate,scalar_ne,RatFunc.X_ne_zero]
-theorem localFrame_ne(s:Chart)(j:Bool):localFrame s j≠0:=by
- unfold localFrame;split<;>first | exact one_ne_zero | exact coord_ne _
-theorem divisor_ne(j:Bool)(c:L):divisor j c≠0:=by
- have nz:RetainedLineRestriction.lines c c≠0:=by
-  have:=MonicChartProbes.planeMap_injective (false,false)
-  let a:PlaneConstants.Plane L:=Polynomial.X-C (C c)
-  let b:PlaneConstants.Plane L:=C (Polynomial.X-C c)
+def coordinate(zAxis:Bool):fAK:=if zAxis then fCc else RatFunc.X
+def fBc(s:Chart)(zAxis:Bool):Bool:=if zAxis then s.2 else s.1
+def localFrame(s:Chart)(zAxis:Bool):fAK:=
+ if fBc s zAxis then coordinate zAxis else 1
+def divisor(zAxis:Bool)(c:L):fAK:=coordinate zAxis-constants c
+theorem fBt(j:Bool):coordinate j≠0:=by cases j<;>simp[coordinate,fCd,RatFunc.X_ne_zero]
+theorem fBO(s:Chart)(j:Bool):localFrame s j≠0:=by
+ unfold localFrame;split<;>first | exact one_ne_zero | exact fBt _
+theorem fBw(j:Bool)(c:L):divisor j c≠0:=by
+ have nz:fA4.lines c c≠0:=by
+  have:=fAY.fB4 (false,false)
+  let a:fA1.Plane L:=Polynomial.X-C (C c)
+  let b:fA1.Plane L:=C (Polynomial.X-C c)
   have h:= (map_ne_zero_iff _ this).mpr (mul_ne_zero (X_sub_C_ne_zero (C c))
    (C_ne_zero.mpr (X_sub_C_ne_zero c)))
-  simpa[RetainedLineRestriction.lines,chartCoordinate] using h
+  simpa[fA4.lines,fBh] using h
  cases j
  · exact left_ne_zero_of_mul nz
  · exact right_ne_zero_of_mul nz
-theorem xcut_value(s:Chart)(c:L):(xcut s c:ChartField)=divisor false c/localFrame s false:=by
- change planeMap s ((Lower6960.RetainedRestrictionTorus.linear s.1 c).map C)=_
- unfold Lower6960.RetainedRestrictionTorus.linear
- by_cases h:s.1=true<;>simp[h,map_sub,map_mul,divisor,localFrame,coordinate,axisBit,
-  chartCoordinate,sub_mul,RatFunc.X_ne_zero,div_eq_mul_inv]
-theorem zcut_value(s:Chart)(c:L):(zcut s c:ChartField)=divisor true c/localFrame s true:=by
- change planeMap s (C (Lower6960.RetainedRestrictionTorus.linear s.2 c))=_
- unfold Lower6960.RetainedRestrictionTorus.linear
- by_cases h:s.2=true<;>simp[h,map_sub,map_mul,divisor,localFrame,coordinate,axisBit,
-  chartCoordinate,sub_mul,scalar_ne,div_eq_mul_inv]
-theorem base_torus(s:Chart):baseChart s≤torus:=
- (into_cleared _ (edge s s)).trans (to_torus s s)
-theorem torus_coordinate(j:Bool)(b:Bool):chartCoordinate b (coordinate j)∈torus:=by
- apply base_torus (b,b)
+theorem fCq(s:Chart)(c:L):(fCp s c:fAK)=divisor false c/localFrame s false:=by
+ change fB1 s ((fAU.fA6.linear s.1 c).map C)=_
+ unfold fAU.fA6.linear
+ by_cases h:s.1=true<;>simp[h,map_sub,map_mul,divisor,localFrame,coordinate,fBc,
+  fBh,sub_mul,RatFunc.X_ne_zero,div_eq_mul_inv]
+theorem fCs(s:Chart)(c:L):(fCr s c:fAK)=divisor true c/localFrame s true:=by
+ change fB1 s (C (fAU.fA6.linear s.2 c))=_
+ unfold fAU.fA6.linear
+ by_cases h:s.2=true<;>simp[h,map_sub,map_mul,divisor,localFrame,coordinate,fBc,
+  fBh,sub_mul,fCd,div_eq_mul_inv]
+theorem fBg(s:Chart):fBf s≤fCk:=
+ (fBK _ (edge s s)).trans (fCi s s)
+theorem fCl(j:Bool)(b:Bool):fBh b (coordinate j)∈fCk:=by
+ apply fBg (b,b)
  cases j<;>apply Subring.subset_closure<;>simp[coordinate]
-theorem torus_frame(s:Chart)(j:Bool):localFrame s j∈torus∧(localFrame s j)⁻¹∈torus:=by
+theorem fCm(s:Chart)(j:Bool):localFrame s j∈fCk∧(localFrame s j)⁻¹∈fCk:=by
  unfold localFrame
  split
- · exact⟨torus_coordinate j false,torus_coordinate j true⟩
+ · exact⟨fCl j false,fCl j true⟩
  · simp
-theorem chart_constant(s:Chart)(c:L):constants c∈baseChart s:=
+theorem fBm(s:Chart)(c:L):constants c∈fBf s:=
  Subring.subset_closure (Or.inl ⟨c,rfl⟩)
-variable{E:Type*} [Field E][Algebra ChartField E]
-local notation "ι" => algebraMap ChartField E
+variable{E:Type*} [Field E][Algebra fAK E]
+local notation "ι" => algebraMap fAK E
 def Congruent(j:Bool)(c:L)(u v:E):Prop:=
- ∃r:E,IsIntegral torus r∧u-v=ι (divisor j c)*r
+ ∃r:E,IsIntegral fCk r∧u-v=ι (divisor j c)*r
 theorem Congruent.refl(j:Bool)(c:L)(u:E):Congruent j c u u:=⟨0,isIntegral_zero,by simp⟩
 theorem Congruent.symm{j c}{u v:E}(h:Congruent j c u v):Congruent j c v u:=by
  obtain⟨r,hr,eq⟩:=h;exact⟨-r,hr.neg,by rw[mul_neg,←eq,neg_sub]⟩
@@ -307,84 +307,84 @@ theorem Congruent.sub{j c}{u v w h:E}(a:Congruent j c u v)(b:Congruent j c w h):
   Congruent j c (u-w) (v-h):=by
  obtain⟨r,ir,ea⟩:=a;obtain⟨q,iq,eb⟩:=b
  exact⟨r-q,ir.sub iq,by rw[mul_sub,←ea,←eb];abel⟩
-private theorem local_int {s : Chart} {a : ChartField} (ha:a∈baseChart s) : IsIntegral (baseChart s) (ι a : E) :=
-  isIntegral_algebraMap (x:=(⟨a,ha⟩:baseChart s))
-private theorem torus_int{a:ChartField}(ha:a∈torus):IsIntegral torus (ι a:E):=
- isIntegral_algebraMap (x:=(⟨a,ha⟩:torus))
-theorem line_representative(j:Bool)(c:L)(nc:c≠0)(s t:Chart)
-  (parallel:axisBit s (!j)=axisBit t (!j))(y:E)(regular:IsIntegral (overlapRing s t) y):
-  ∃v:E,IsIntegral (baseChart s) v∧Congruent j c y v:=by
- let A:=baseChart s
+private theorem fBP {s : Chart} {a : fAK} (ha:a∈fBf s) : IsIntegral (fBf s) (ι a : E) :=
+  isIntegral_algebraMap (x:=(⟨a,ha⟩:fBf s))
+private theorem fCn{a:fAK}(ha:a∈fCk):IsIntegral fCk (ι a:E):=
+ isIntegral_algebraMap (x:=(⟨a,ha⟩:fCk))
+theorem fBN(j:Bool)(c:L)(nc:c≠0)(s t:Chart)
+  (parallel:fBc s (!j)=fBc t (!j))(y:E)(regular:IsIntegral (fBZ s t) y):
+  ∃v:E,IsIntegral (fBf s) v∧Congruent j c y v:=by
+ let A:=fBf s
  let g:=edge s t
- let val:L:=if axisBit s j=axisBit t j then 1 else if axisBit s j then c⁻¹ else c
+ let val:L:=if fBc s j=fBc t j then 1 else if fBc s j then c⁻¹ else c
  have vn:val≠0:=by dsimp only[val];split<;>first | exact one_ne_zero | split<;>simp[nc]
- have valMem:=chart_constant s val
+ have valMem:=fBm s val
  let cv:A:=⟨constants val,valMem⟩
- obtain⟨n,cleared⟩:=localize_integral A _ g (edge_ne s t) le_rfl y regular
+ obtain⟨n,asp⟩:=fBQ A _ g (fBx s t) le_rfl y regular
  obtain⟨q,factor⟩: g-cv∣g^n-cv^n:=sub_dvd_pow_sub_pow _ _ _
  have unitval:ι (constants val)≠(0:E):=
-  (map_ne_zero_iff _ (algebraMap ChartField E).injective).mpr ((map_ne_zero_iff _ constants.injective).mpr vn)
- have step:∃r:ChartField,r∈torus∧boundary s t-constants val=divisor j c*r:=by
-  by_cases same:axisBit s j=axisBit t j
-  · refine⟨0,torus.zero_mem,?_⟩
-    cases j<;>simp_all[boundary,axisBit,val]
-  · have eq:boundary s t=chartCoordinate (axisBit s j) (coordinate j):=by
-     cases j<;>simp_all[axisBit,boundary,coordinate]
+  (map_ne_zero_iff _ (algebraMap fAK E).injective).mpr ((map_ne_zero_iff _ constants.injective).mpr vn)
+ have step:∃r:fAK,r∈fCk∧boundary s t-constants val=divisor j c*r:=by
+  by_cases auP:fBc s j=fBc t j
+  · refine⟨0,fCk.zero_mem,?_⟩
+    cases j<;>simp_all[boundary,fBc,val]
+  · have eq:boundary s t=fBh (fBc s j) (coordinate j):=by
+     cases j<;>simp_all[fBc,boundary,coordinate]
     rw[eq]
-    have vv:val=if axisBit s j then c⁻¹ else c:=by simp only[val,same,ite_false]
+    have vv:val=if fBc s j then c⁻¹ else c:=by simp only[val,auP,ite_false]
     rw[vv]
-    by_cases neg:axisBit s j=true
-    · refine⟨-(coordinate j)⁻¹*constants c⁻¹,torus.mul_mem (torus.neg_mem (torus_coordinate j true))
-       (base_torus s (chart_constant s c⁻¹)),?_⟩
-      simp only[neg,ite_true,chartCoordinate,map_inv₀,divisor]
-      field_simp [coord_ne j,(map_ne_zero_iff _ constants.injective).mpr nc]
+    by_cases neg:fBc s j=true
+    · refine⟨-(coordinate j)⁻¹*constants c⁻¹,fCk.mul_mem (fCk.neg_mem (fCl j true))
+       (fBg s (fBm s c⁻¹)),?_⟩
+      simp only[neg,ite_true,fBh,map_inv₀,divisor]
+      field_simp [fBt j,(map_ne_zero_iff _ constants.injective).mpr nc]
      <;>ring
-    · exact⟨1,torus.one_mem,by simp[neg,chartCoordinate,divisor]⟩
+    · exact⟨1,fCk.one_mem,by simp[neg,fBh,divisor]⟩
  obtain⟨r,ir,eq⟩:=step
  let b:=ι (constants val)
  let G:=ι (boundary s t)
  have inv:IsIntegral A (b⁻¹):=by
-  have h:IsIntegral A (ι (constants val⁻¹)):=local_int (chart_constant s val⁻¹)
+  have h:IsIntegral A (ι (constants val⁻¹)):=fBP (fBm s val⁻¹)
   simpa[b] using h
- refine⟨b⁻¹^n*(G^n*y),(inv.pow n).mul cleared,?_⟩
- have it:= order_mono (to_torus s t) regular
- have iq:IsIntegral torus (ι (q:ChartField)):=torus_int (base_torus s q.property)
- refine⟨-(b⁻¹^n*(ι r*ι (q:ChartField))*y),
-  (((order_mono (base_torus s) (inv.pow n)).mul ((torus_int ir).mul iq)).mul it).neg,?_⟩
+ refine⟨b⁻¹^n*(G^n*y),(inv.pow n).mul asp,?_⟩
+ have it:= fBV (fCi s t) regular
+ have iq:IsIntegral fCk (ι (q:fAK)):=fCn (fBg s q.property)
+ refine⟨-(b⁻¹^n*(ι r*ι (q:fAK))*y),
+  (((fBV (fBg s) (inv.pow n)).mul ((fCn ir).mul iq)).mul it).neg,?_⟩
  have eq':G-b=ι (divisor j c)*ι r:=by simpa only[map_sub,map_mul,G,b] using congrArg ι eq
- have powers:G^n-b^n=(G-b)*ι (q:ChartField):=by
-  have mapped:=congrArg (fun v:A=>ι (v:ChartField)) factor
-  change ι ((boundary s t)^n-(constants val)^n)=ι ((boundary s t-constants val)*(q:ChartField)) at mapped
-  simpa only[map_pow,map_sub,map_mul,G,b] using mapped
+ have powers:G^n-b^n=(G-b)*ι (q:fAK):=by
+  have auA:=congrArg (fun v:A=>ι (v:fAK)) factor
+  change ι ((boundary s t)^n-(constants val)^n)=ι ((boundary s t-constants val)*(q:fAK)) at auA
+  simpa only[map_pow,map_sub,map_mul,G,b] using auA
  have cancel:b⁻¹^n*b^n=1:=by rw[←mul_pow,inv_mul_cancel₀ unitval,one_pow]
  calc y-b⁻¹^n*(G^n*y)= -(b⁻¹^n*((G^n-b^n)*y)):=by linear_combination -y*cancel
     _=_:=by rw[powers,eq'];ring
-end Lower6960.RetainedRestrictionTorus
+end fAU.fA6
 end
 end Merged_R6960RetainedAxisResidues
 section Merged_R6960RetainedPairedResidues
 noncomputable section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1600000
-namespace Lower6960.RetainedRestrictionTorus
-open MonicChart (ChartField)
-open K1_14 (L)
-open MonicFourChartDescent ChartSections MonicChartLaurent ChartOverlapTests Polynomial
-open RetainedCompression (Curve ordinate view height)
+namespace fAU.fA6
+open fAW (fAK)
+open a6C (L)
+open fAZ fAN fAX fAM Polynomial
+open fA2 (Curve ordinate view height)
 open scoped Polynomial
-variable{E:Type*} [Field E][Algebra ChartField E]
-local notation "ι" => algebraMap ChartField E
-def Matched(x z:L)(u v:E):Prop:= ∃a b:E,IsIntegral torus a∧IsIntegral torus b ∧
+variable{E:Type*} [Field E][Algebra fAK E]
+local notation "ι" => algebraMap fAK E
+def fAV(x z:L)(u v:E):Prop:= ∃a b:E,IsIntegral fCk a∧IsIntegral fCk b ∧
  u-v=ι (divisor false x)*a+ι (divisor true z)*b
-theorem frame_integral(s:Chart)(j:Bool):
-  IsIntegral torus (ι (localFrame s j):E)∧IsIntegral torus (ι (localFrame s j)⁻¹:E):=by
- have p:=torus_frame s j
- exact⟨isIntegral_algebraMap (x:=(⟨_,p.1⟩:torus)),isIntegral_algebraMap (x:=(⟨_,p.2⟩:torus))⟩
+theorem fBD(s:Chart)(j:Bool):
+  IsIntegral fCk (ι (localFrame s j):E)∧IsIntegral fCk (ι (localFrame s j)⁻¹:E):=by
+ have p:=fCm s j
+ exact⟨isIntegral_algebraMap (x:=(⟨_,p.1⟩:fCk)),isIntegral_algebraMap (x:=(⟨_,p.2⟩:fCk))⟩
 def reference(j bit:Bool):Chart:=if j then (bit,false) else (false,bit)
-def LineData(j:Bool)(c:L)(u:Chart→E)(v:Bool→E):Prop:=
- (∀b,IsIntegral (baseChart (reference j b)) (v b)) ∧
+def fAQ(j:Bool)(c:L)(u:Chart→E)(v:Bool→E):Prop:=
+ (∀b,IsIntegral (fBf (reference j b)) (v b)) ∧
  Congruent j c (u (false,false)-u (reference j true)) (v false-v true)
-end Lower6960.RetainedRestrictionTorus
+end fAU.fA6
 end
 end Merged_R6960RetainedPairedResidues
 end
@@ -396,7 +396,7 @@ set_option synthInstance.maxHeartbeats 180000
 section
 section Merged_R6960RetainedNodalIndex
 noncomputable section
-namespace Lower6960.RetainedNodalIndex
+namespace fAU.fA5
 open Module LinearMap Submodule
 variable{k M N U V C:Type*} [Field k][AddCommGroup M][Module k M]
  [AddCommGroup N][Module k N][AddCommGroup U][Module k U]
@@ -461,7 +461,7 @@ theorem dimension(d₁:M→ₗ[k]U)(d₂:N→ₗ[k]V)(x:M→ₗ[k]C)(z:N→ₗ[k
  change finrank k ((U×V) ⧸ B)+finrank k W≤_
  have eq:=W.finrank_quotient_add_finrank
  omega
-end Lower6960.RetainedNodalIndex
+end fAU.fA5
 end
 end Merged_R6960RetainedNodalIndex
 section Merged_R6960RetainedSurfaceClass
@@ -469,63 +469,63 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3000000
 set_option backward.isDefEq.respectTransparency.types false
-namespace Lower6960.RetainedSurfaceClass
-open ChartSections (Chart)
-open K1_14 (L)
-open MonicChart (ChartField)
-open MonicFourChartDescent MonicChartLaurent RetainedRestrictionTorus ChartOverlapTests
+namespace fAU.fA7
+open fAN (Chart)
+open a6C (L)
+open fAW (fAK)
+open fAZ fAX fA6 fAM
 open Module Submodule LinearMap Polynomial
-open scoped Polynomial Lower6960.MonicChartLaurent
-variable(E:Type)[Field E][Algebra ChartField E]
-abbrev Tor:=integralClosure torus E
-private def constantsTor:L →+* Tor E:=
- ((algebraMap (↥torus) (Tor E)).comp (constants.codRestrict torus
-  (fun c=>base_torus (false,false) (chart_constant _ c))))
-scoped instance constantAlgebra : Algebra L (Tor E) := (constantsTor E).toAlgebra
-open scoped Lower6960.RetainedSurfaceClass
-private def scalar(a:ChartField)(reg:a∈torus):Tor E:=
- algebraMap (↥torus) (Tor E) ⟨a,reg⟩
-def cut(j:Bool)(c:L):Tor E:=scalar E (divisor j c) (torus.sub_mem
- (torus_coordinate j false) (base_torus (false,false) (chart_constant _ c)))
-def axisIdeal(j:Bool)(c:L):Ideal (Tor E):=Ideal.span {cut E j c}
-abbrev Axis(j:Bool) (c:L):=(Tor E) ⧸ axisIdeal E j c
-abbrev Crossing(x z:L):=Tor E ⧸ (axisIdeal E false x⊔axisIdeal E true z)
-abbrev red(j:Bool) (c:L):Tor E →ₗ[L] Axis E j c:=
- (Ideal.Quotient.mkₐ L (axisIdeal E j c)).toLinearMap
-def crossingX(x z:L):Axis E false x →ₗ[L] Crossing E x z:=
- (Ideal.Quotient.factorₐ L (show axisIdeal E false x≤axisIdeal E false x⊔axisIdeal E true z from le_sup_left)).toLinearMap
-def crossingZ(x z:L):Axis E true z →ₗ[L] Crossing E x z:=
- (Ideal.Quotient.factorₐ L (show axisIdeal E true z≤axisIdeal E false x⊔axisIdeal E true z from le_sup_right)).toLinearMap
-def chartSpace(s:Chart):Submodule L (Tor E) where
- carrier:={u | IsIntegral (baseChart s) (u:E)}
+open scoped Polynomial fAU.fAX
+variable(E:Type)[Field E][Algebra fAK E]
+abbrev Tor:=integralClosure fCk E
+private def fBs:L →+* Tor E:=
+ ((algebraMap (↥fCk) (Tor E)).comp (constants.codRestrict fCk
+  (fun c=>fBg (false,false) (fBm _ c))))
+scoped instance fBr : Algebra L (Tor E) := (fBs E).toAlgebra
+open scoped fAU.fA7
+private def scalar(a:fAK)(reg:a∈fCk):Tor E:=
+ algebraMap (↥fCk) (Tor E) ⟨a,reg⟩
+def cut(j:Bool)(c:L):Tor E:=scalar E (divisor j c) (fCk.sub_mem
+ (fCl j false) (fBg (false,false) (fBm _ c)))
+def fBd(j:Bool)(c:L):Ideal (Tor E):=Ideal.span {cut E j c}
+abbrev ajz(j:Bool) (c:L):=(Tor E) ⧸ fBd E j c
+abbrev fAO(x z:L):=Tor E ⧸ (fBd E false x⊔fBd E true z)
+abbrev red(j:Bool) (c:L):Tor E →ₗ[L] ajz E j c:=
+ (Ideal.Quotient.mkₐ L (fBd E j c)).toLinearMap
+def fBu(x z:L):ajz E false x →ₗ[L] fAO E x z:=
+ (Ideal.Quotient.factorₐ L (show fBd E false x≤fBd E false x⊔fBd E true z from le_sup_left)).toLinearMap
+def fBv(x z:L):ajz E true z →ₗ[L] fAO E x z:=
+ (Ideal.Quotient.factorₐ L (show fBd E true z≤fBd E false x⊔fBd E true z from le_sup_right)).toLinearMap
+def fBl(s:Chart):Submodule L (Tor E) where
+ carrier:={u | IsIntegral (fBf s) (u:E)}
  zero_mem':=isIntegral_zero
  add_mem' a b:=a.add b
  smul_mem' r _ hu:=
-  (isIntegral_algebraMap (A:=E) (x:=(⟨_,chart_constant s r⟩:baseChart s))).mul hu
-def chartImage(j:Bool)(c:L)(bit:Bool):=
- (chartSpace E (reference j bit)).map (red E j c)
+  (isIntegral_algebraMap (A:=E) (x:=(⟨_,fBm s r⟩:fBf s))).mul hu
+def fBj(j:Bool)(c:L)(bit:Bool):=
+ (fBl E (reference j bit)).map (red E j c)
 def difference(j:Bool)(c:L):
-  (chartImage E j c false×chartImage E j c true) →ₗ[L] Axis E j c:=
- (chartImage E j c false).subtype.coprod (-(chartImage E j c true).subtype)
-def evalX(x z:L):=(crossingX E x z).comp
- ((chartImage E false x false).subtype.comp (LinearMap.fst L (chartImage E false x false) (chartImage E false x true)))
-def evalZ(x z:L):=(crossingZ E x z).comp
- ((chartImage E true z false).subtype.comp (LinearMap.fst L (chartImage E true z false) (chartImage E true z true)))
-abbrev Paired(x z:L):=(Axis E false x×Axis E true z) ⧸
- RetainedNodalIndex.boundaries (difference E false x) (difference E true z) (evalX E x z) (evalZ E x z)
-def potentials:Submodule L (Chart→Tor E) where
- carrier:={u | ∀s t,IsIntegral (overlapRing s t) ((u s:E)-(u t:E))}
- zero_mem':=fun s t=>by simpa using (isIntegral_zero (B:=E) (R:=overlapRing s t))
+  (fBj E j c false×fBj E j c true) →ₗ[L] ajz E j c:=
+ (fBj E j c false).subtype.coprod (-(fBj E j c true).subtype)
+def evalX(x z:L):=(fBu E x z).comp
+ ((fBj E false x false).subtype.comp (LinearMap.fst L (fBj E false x false) (fBj E false x true)))
+def fBz(x z:L):=(fBv E x z).comp
+ ((fBj E true z false).subtype.comp (LinearMap.fst L (fBj E true z false) (fBj E true z true)))
+abbrev aHA(x z:L):=(ajz E false x×ajz E true z) ⧸
+ fA5.boundaries (difference E false x) (difference E true z) (evalX E x z) (fBz E x z)
+def fB8:Submodule L (Chart→Tor E) where
+ carrier:={u | ∀s t,IsIntegral (fBZ s t) ((u s:E)-(u t:E))}
+ zero_mem':=fun s t=>by simpa using (isIntegral_zero (B:=E) (R:=fBZ s t))
  add_mem' {u v} hu hv s t:=by
   change IsIntegral _ (((u s:E)+v s)-((u t:E)+v t))
   convert (hu s t).add (hv s t) using 1<;>abel
  smul_mem' r u hu s t:=by
-  change IsIntegral _ ((algebraMap ChartField E (constants r))*(u s:E)-(algebraMap ChartField E (constants r))*(u t:E))
+  change IsIntegral _ ((algebraMap fAK E (constants r))*(u s:E)-(algebraMap fAK E (constants r))*(u t:E))
   rw[←mul_sub]
-  exact(isIntegral_algebraMap (A:=E) (x:=(⟨constants r,into_cleared _ (edge s t) (chart_constant s r)⟩:overlapRing s t))).mul (hu s t)
-def coboundaries:Submodule L (potentials E) where
- carrier:={u | ∃c:E, ∀s,IsIntegral (baseChart s) ((u.1 s:E)-c)}
- zero_mem':=⟨0,fun s=>by simpa using (isIntegral_zero (B:=E) (R:=baseChart s))⟩
+  exact(isIntegral_algebraMap (A:=E) (x:=(⟨constants r,fBK _ (edge s t) (fBm s r)⟩:fBZ s t))).mul (hu s t)
+def coboundaries:Submodule L (fB8 E) where
+ carrier:={u | ∃c:E, ∀s,IsIntegral (fBf s) ((u.1 s:E)-c)}
+ zero_mem':=⟨0,fun s=>by simpa using (isIntegral_zero (B:=E) (R:=fBf s))⟩
  add_mem' {u v} hu hv:=by
   obtain⟨c,hc⟩:=hu;obtain⟨d,hd⟩:=hv
   refine⟨c+d,fun s=>?_⟩
@@ -533,23 +533,23 @@ def coboundaries:Submodule L (potentials E) where
   convert (hc s).add (hd s) using 1<;>abel
  smul_mem' r u hu:=by
   obtain⟨c,hc⟩:=hu
-  let scalar:=algebraMap ChartField E (constants r)
+  let scalar:=algebraMap fAK E (constants r)
   refine⟨scalar*c,fun s=>?_⟩
   change IsIntegral _ (scalar*(u.1 s:E)-scalar*c)
   rw[←mul_sub]
-  exact(isIntegral_algebraMap (A:=E) (x:=(⟨_,chart_constant s r⟩:baseChart s))).mul (hc s)
-private def atChart(s:Chart):potentials E→ₗ[L]Tor E:=
- (LinearMap.proj s).comp (potentials E).subtype
-def rawMap(x z:L):potentials E →ₗ[L] Paired E x z:=
- let lines:=(red E false x ∘ₗ (atChart E (false,false)-atChart E (reference false true))).prod
-  (red E true z ∘ₗ (atChart E (false,false)-atChart E (reference true true)))
- (RetainedNodalIndex.boundaries (difference E false x) (difference E true z) (evalX E x z) (evalZ E x z)).mkQ.comp lines
-theorem congr_of_eq(j c)(a b:Tor E)(eq:red E j c a=red E j c b):
+  exact(isIntegral_algebraMap (A:=E) (x:=(⟨_,fBm s r⟩:fBf s))).mul (hc s)
+private def fBa(s:Chart):fB8 E→ₗ[L]Tor E:=
+ (LinearMap.proj s).comp (fB8 E).subtype
+def fB9(x z:L):fB8 E →ₗ[L] aHA E x z:=
+ let lines:=(red E false x ∘ₗ (fBa E (false,false)-fBa E (reference false true))).prod
+  (red E true z ∘ₗ (fBa E (false,false)-fBa E (reference true true)))
+ (fA5.boundaries (difference E false x) (difference E true z) (evalX E x z) (fBz E x z)).mkQ.comp lines
+theorem fBq(j c)(a b:Tor E)(eq:red E j c a=red E j c b):
   Congruent j c (a:E) (b:E):=by
  obtain⟨r,hr⟩:=Ideal.mem_span_singleton.mp (Ideal.Quotient.eq.mp eq)
  exact⟨r,r.property,congrArg Subtype.val hr⟩
-open RetainedCompression (Curve ordinate view height)
-end Lower6960.RetainedSurfaceClass
+open fA2 (Curve ordinate view height)
+end fAU.fA7
 end
 end Merged_R6960RetainedSurfaceClass
 end
@@ -565,113 +565,113 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1800000
-namespace Lower6960.RetainedSurfaceClass
-open K1_14 (L)
-open MonicChart (ChartField)
-open MonicFourChartDescent ChartSections MonicChartLaurent MonicChartProbes RetainedRestrictionTorus ChartOverlapTests
+namespace fAU.fA7
+open a6C (L)
+open fAW (fAK)
+open fAZ fAN fAX fAY fA6 fAM
 open Module Submodule LinearMap Algebra Polynomial
-open scoped Polynomial Lower6960.RetainedSurfaceClass
-open Lower6960.RetainedSurfaceClass (chartSpace)
-variable(E:Type)[Field E][Algebra ChartField E]
-def oriented(j b:Bool):PlaneConstants.Plane L ≃+*baseChart (reference j b):=
- if j then Bivariate.swap.toRingEquiv.trans (planeEquiv _) else planeEquiv _
-theorem oriented_var(j b:Bool):
-  ((oriented j b Polynomial.X):ChartField)=coordinate j:=by
- cases j<;>change planeMap _ _=_
- · simp[reference,coordinate,chartCoordinate]
- · change planeMap _ (Bivariate.swap Polynomial.X)=_
-   rw[Bivariate.swap_Y,planeMap_scalar];rfl
-theorem oriented_line(j b:Bool):
-  ((oriented j b (C Polynomial.X)):ChartField)=chartCoordinate b (coordinate (!j)):=by
- cases j<;>change planeMap _ _=_
- · rw[planeMap_scalar];rfl
- · change planeMap _ (Bivariate.swap (C Polynomial.X))=_
-   rw[Bivariate.swap_X,planeMap_abscissa];rfl
-theorem oriented_const(j b:Bool)(r:L):
-  ((oriented j b (C (C r))):ChartField)=constants r:=by
- cases j<;>change planeMap _ _=_
- · exact planeMap_constants ..
- · change planeMap _ (Bivariate.swap (C (C r)))=_
-   rw[Bivariate.swap_C_C,planeMap_constants]
-def along(j b:Bool):(Polynomial L)→+* Tor E:=
- let x:=chartCoordinate b (coordinate (!j))
- let t:Tor E:=⟨algebraMap ChartField E x,
-  isIntegral_algebraMap (x:=(⟨x,torus_coordinate (!j) b⟩:torus))⟩
+open scoped Polynomial fAU.fA7
+open fAU.fA7 (fBl)
+variable(E:Type)[Field E][Algebra fAK E]
+def oriented(j b:Bool):fA1.Plane L ≃+*fBf (reference j b):=
+ if j then Bivariate.swap.toRingEquiv.trans (fB0 _) else fB0 _
+theorem fBY(j b:Bool):
+  ((oriented j b Polynomial.X):fAK)=coordinate j:=by
+ cases j<;>change fB1 _ _=_
+ · simp[reference,coordinate,fBh]
+ · change fB1 _ (Bivariate.swap Polynomial.X)=_
+   rw[Bivariate.swap_Y,fB5];rfl
+theorem fBX(j b:Bool):
+  ((oriented j b (C Polynomial.X)):fAK)=fBh b (coordinate (!j)):=by
+ cases j<;>change fB1 _ _=_
+ · rw[fB5];rfl
+ · change fB1 _ (Bivariate.swap (C Polynomial.X))=_
+   rw[Bivariate.swap_X,fB2];rfl
+theorem fBW(j b:Bool)(r:L):
+  ((oriented j b (C (C r))):fAK)=constants r:=by
+ cases j<;>change fB1 _ _=_
+ · exact fB3 ..
+ · change fB1 _ (Bivariate.swap (C (C r)))=_
+   rw[Bivariate.swap_C_C,fB3]
+def a6O(j b:Bool):(Polynomial L)→+* Tor E:=
+ let x:=fBh b (coordinate (!j))
+ let t:Tor E:=⟨algebraMap fAK E x,
+  isIntegral_algebraMap (x:=(⟨x,fCl (!j) b⟩:fCk))⟩
  eval₂RingHom (algebraMap L (Tor E)) t
-def intoTorus(s:Chart):integralClosure (baseChart s) E →+* Tor E:=
- Subring.inclusion (show(integralClosure (baseChart s) E).toSubring≤(Tor E).toSubring
-  from fun _ h=>order_mono (base_torus s) h)
-def embedBase(s:Chart):baseChart s→+*Tor E:=
- (intoTorus E s).comp (algebraMap (baseChart s) (integralClosure (baseChart s) E))
-theorem finite_along(j b:Bool)(P:(Polynomial L)):
-  embedBase E (reference j b) (oriented j b (C P))=along E j b P:=by
- let h:=(embedBase E (reference j b)).comp ((oriented j b).toRingHom.comp C)
- have eq:h=along E j b:=Polynomial.ringHom_ext
+def fBJ(s:Chart):integralClosure (fBf s) E →+* Tor E:=
+ Subring.inclusion (show(integralClosure (fBf s) E).toSubring≤(Tor E).toSubring
+  from fun _ h=>fBV (fBg s) h)
+def fBy(s:Chart):fBf s→+*Tor E:=
+ (fBJ E s).comp (algebraMap (fBf s) (integralClosure (fBf s) E))
+theorem fBB(j b:Bool)(P:(Polynomial L)):
+  fBy E (reference j b) (oriented j b (C P))=a6O E j b P:=by
+ let h:=(fBy E (reference j b)).comp ((oriented j b).toRingHom.comp C)
+ have eq:h=a6O E j b:=Polynomial.ringHom_ext
   (fun r=>by
    apply Subtype.ext
-   change algebraMap ChartField E ((oriented j b (C (C r))):ChartField)=_
-   rw[oriented_const]
-   simp[along,eval₂RingHom];rfl)
+   change algebraMap fAK E ((oriented j b (C (C r))):fAK)=_
+   rw[fBW]
+   simp[a6O,eval₂RingHom];rfl)
   (by
    apply Subtype.ext
-   change algebraMap ChartField E ((oriented j b (C Polynomial.X)):ChartField)=_
-   rw[oriented_line]
-   simp[along,eval₂RingHom])
+   change algebraMap fAK E ((oriented j b (C Polynomial.X)):fAK)=_
+   rw[fBX]
+   simp[a6O,eval₂RingHom])
  exact DFunLike.congr_fun eq P
-def polyMap(j:Bool)(c:L)(b:Bool):(Polynomial L)→+*Axis E j c:=
- (Ideal.Quotient.mk (axisIdeal E j c)).comp (along E j b)
-private theorem eval_fixed(j:Bool)(c:L)(b:Bool)(P:PlaneConstants.Plane L):
-  red E j c (embedBase E (reference j b) (oriented j b P))=polyMap E j c b (P.eval (C c)):=by
+def fB7(j:Bool)(c:L)(b:Bool):(Polynomial L)→+*ajz E j c:=
+ (Ideal.Quotient.mk (fBd E j c)).comp (a6O E j b)
+private theorem fBA(j:Bool)(c:L)(b:Bool)(P:fA1.Plane L):
+  red E j c (fBy E (reference j b) (oriented j b P))=fB7 E j c b (P.eval (C c)):=by
  let s:=reference j b
- let π:=Ideal.Quotient.mk (axisIdeal E j c)
- let F:=π.comp ((embedBase E s).comp (oriented j b).toRingHom)
- let G:=(polyMap E j c b).comp (evalRingHom (C c))
+ let π:=Ideal.Quotient.mk (fBd E j c)
+ let F:=π.comp ((fBy E s).comp (oriented j b).toRingHom)
+ let G:=(fB7 E j c b).comp (evalRingHom (C c))
  have eq:F=G:=by
   apply Polynomial.ringHom_ext
   · intro q
-    change π (embedBase E s (oriented j b (C q)))=polyMap E j c b ((C q).eval (C c))
-    rw[finite_along,eval_C];rfl
-  · change π (embedBase E s (oriented j b Polynomial.X))=polyMap E j c b (Polynomial.X.eval (C c))
+    change π (fBy E s (oriented j b (C q)))=fB7 E j c b ((C q).eval (C c))
+    rw[fBB,eval_C];rfl
+  · change π (fBy E s (oriented j b Polynomial.X))=fB7 E j c b (Polynomial.X.eval (C c))
     rw[eval_X]
-    change π (embedBase E s (oriented j b Polynomial.X))=π (along E j b (C c))
+    change π (fBy E s (oriented j b Polynomial.X))=π (a6O E j b (C c))
     apply Ideal.Quotient.eq.mpr
-    have diff:embedBase E s (oriented j b Polynomial.X)-along E j b (C c)=cut E j c:=by
-     rw[←finite_along]
+    have diff:fBy E s (oriented j b Polynomial.X)-a6O E j b (C c)=cut E j c:=by
+     rw[←fBB]
      apply Subtype.ext
-     change algebraMap ChartField E ((oriented j b Polynomial.X):ChartField) -
-      algebraMap ChartField E ((oriented j b (C (C c))):ChartField)=_
-     rw[oriented_var,oriented_const]
-     exact(map_sub (algebraMap ChartField E) _ _).symm
+     change algebraMap fAK E ((oriented j b Polynomial.X):fAK) -
+      algebraMap fAK E ((oriented j b (C (C c))):fAK)=_
+     rw[fBY,fBW]
+     exact(map_sub (algebraMap fAK E) _ _).symm
     rw[diff];exact Ideal.subset_span (Set.mem_singleton _)
  exact DFunLike.congr_fun eq P
-def polyImage (j:Bool) (c:L) (b:Bool) :
-    letI : Module (Polynomial L) (Axis E j c) := Module.compHom _ (polyMap E j c b)
-    Submodule (Polynomial L) (Axis E j c) := by
-  letI : Module (Polynomial L) (Axis E j c) := Module.compHom _ (polyMap E j c b)
-  refine { carrier := (chartImage E j c b : Set _)
-           zero_mem' := (chartImage E j c b).zero_mem
-           add_mem' := (chartImage E j c b).add_mem
+def fB6 (j:Bool) (c:L) (b:Bool) :
+    letI : Module (Polynomial L) (ajz E j c) := Module.compHom _ (fB7 E j c b)
+    Submodule (Polynomial L) (ajz E j c) := by
+  letI : Module (Polynomial L) (ajz E j c) := Module.compHom _ (fB7 E j c b)
+  refine { carrier := (fBj E j c b : Set _)
+           zero_mem' := (fBj E j c b).zero_mem
+           add_mem' := (fBj E j c b).add_mem
            smul_mem' := ?_ }
   rintro p _ ⟨u,hu,rfl⟩
   let s:=reference j b
-  have inChart:IsIntegral (baseChart s) ((along E j b p):E) := by
-    rw [←finite_along]; exact isIntegral_algebraMap
-  refine ⟨along E j b p*u,inChart.mul hu,?_⟩
-  exact map_mul (Ideal.Quotient.mk (axisIdeal E j c)) _ _
-theorem chart_finite[FiniteDimensional ChartField E][Algebra.IsSeparable ChartField E]
+  have inChart:IsIntegral (fBf s) ((a6O E j b p):E) := by
+    rw [←fBB]; exact isIntegral_algebraMap
+  refine ⟨a6O E j b p*u,inChart.mul hu,?_⟩
+  exact map_mul (Ideal.Quotient.mk (fBd E j c)) _ _
+theorem fBn[FiniteDimensional fAK E][Algebra.IsSeparable fAK E]
   (j:Bool)(c:L)(b:Bool):
-  letI:Module (Polynomial L) (Axis E j c):=Module.compHom _ (polyMap E j c b)
-  Module.Finite (Polynomial L) (polyImage E j c b):=by
+  letI:Module (Polynomial L) (ajz E j c):=Module.compHom _ (fB7 E j c b)
+  Module.Finite (Polynomial L) (fB6 E j c b):=by
  classical
- letI:Module (Polynomial L) (Axis E j c):=Module.compHom _ (polyMap E j c b)
+ letI:Module (Polynomial L) (ajz E j c):=Module.compHom _ (fB7 E j c b)
  let s:=reference j b
- let A:=baseChart s
+ let A:=fBf s
  let O:=integralClosure A E
- have fin:=IsIntegralClosure.finite A ChartField E O
+ have fin:=IsIntegralClosure.finite A fAK E O
  obtain⟨G,gen⟩:=fin.1
- let V:Submodule (Polynomial L) (Axis E j c):=polyImage E j c b
+ let V:Submodule (Polynomial L) (ajz E j c):=fB6 E j c b
  let:Module (Polynomial L) V:=V.module
- let f (a:O):V:=⟨red E j c (intoTorus E s a),⟨_,a.property,rfl⟩⟩
+ let f (a:O):V:=⟨red E j c (fBJ E s a),⟨_,a.property,rfl⟩⟩
  let h: Submodule (Polynomial L) V:=Submodule.span (Polynomial L) ((G.image f:Finset V):Set V)
  refine⟨⟨G.image f,top_unique (fun v _=> ?_)⟩⟩
  suffices covers:∀w:O,w∈Submodule.span A (G:Set O)→f w∈h by
@@ -689,13 +689,13 @@ theorem chart_finite[FiniteDimensional ChartField E][Algebra.IsSeparable ChartFi
   convert h.smul_mem (p.eval (C c)) ih using 1
   apply Subtype.ext
   rw[Submodule.coe_smul (p:=V),Algebra.smul_def r u]
-  change Ideal.Quotient.mk _ (intoTorus E s (algebraMap A O r*u)) =
-   polyMap E j c b (p.eval (C c))*Ideal.Quotient.mk _ (intoTorus E s u)
+  change Ideal.Quotient.mk _ (fBJ E s (algebraMap A O r*u)) =
+   fB7 E j c b (p.eval (C c))*Ideal.Quotient.mk _ (fBJ E s u)
   rw[map_mul,map_mul]
-  have scalar:=eval_fixed E j c b p
+  have scalar:=fBA E j c b p
   rw[show oriented j b p=r from (oriented j b).apply_symm_apply r] at scalar
   exact congrArg (·*_) scalar
-end Lower6960.RetainedSurfaceClass
+end fAU.fA7
 end
 end Merged_R6960RetainedAxisCharts
 section Merged_R6960RetainedAxisFree
@@ -703,59 +703,59 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1300000
-namespace Lower6960.RetainedSurfaceClass
-open K1_14 (L)
-open MonicChart (ChartField)
-open MonicFourChartDescent ChartSections MonicChartLaurent MonicChartProbes RetainedRestrictionTorus ChartOverlapTests
+namespace fAU.fA7
+open a6C (L)
+open fAW (fAK)
+open fAZ fAN fAX fAY fA6 fAM
 open Module Submodule LinearMap Algebra Polynomial
-open scoped Polynomial Lower6960.RetainedSurfaceClass Lower6960.MonicChartProbes
-open Lower6960.RetainedSurfaceClass (oriented_var oriented_const finite_along embedBase)
-open Lower6960.RetainedRestrictionTorus (rel_equiv)
-variable(E:Type)[Field E][Algebra ChartField E][FiniteDimensional ChartField E]
-local notation "ι" => algebraMap ChartField E
-theorem no_axis_torsion(j:Bool)(c:L)(b:Bool)(p:(Polynomial L))(pn:p≠0)(u:Tor E)
-  (zero:polyMap E j c b p*red E j c u=0):red E j c u=0:=by
+open scoped Polynomial fAU.fA7 fAU.fAY
+open fAU.fA7 (fBY fBW fBB fBy)
+open fAU.fA6 (rel_equiv)
+variable(E:Type)[Field E][Algebra fAK E][FiniteDimensional fAK E]
+local notation "ι" => algebraMap fAK E
+theorem fBT(j:Bool)(c:L)(b:Bool)(p:(Polynomial L))(pn:p≠0)(u:Tor E)
+  (zero:fB7 E j c b p*red E j c u=0):red E j c u=0:=by
  let s:=reference j b
- let A:=baseChart s
- let:UniqueFactorizationMonoid A:=(planeEquiv s).toMulEquiv.uniqueFactorizationMonoid inferInstance
+ let A:=fBf s
+ let:UniqueFactorizationMonoid A:=(fB0 s).toMulEquiv.uniqueFactorizationMonoid inferInstance
  let i:=algebraMap A E
  let h:=oriented j b (Polynomial.X-C (C c))
  let a:=oriented j b (C p)
  have hn:h≠0:=(map_ne_zero_iff _ (oriented j b).injective).mpr (X_sub_C_ne_zero _)
  have an:a≠0:=(map_ne_zero_iff _ (oriented j b).injective).mpr (C_ne_zero.mpr pn)
  have cop:IsRelPrime a h:=by
-  apply Lower6960.RetainedRestrictionTorus.rel_equiv (oriented j b)
-  simpa using TwoRulings.independent_denominators p (Polynomial.X-C c) pn (X_sub_C_ne_zero _)
- have hf:(h:ChartField)=divisor j c:=by
-  change ((oriented j b (Polynomial.X-C (C c))):ChartField)=_
+  apply fAU.fA6.rel_equiv (oriented j b)
+  simpa using fA8.fBG p (Polynomial.X-C c) pn (X_sub_C_ne_zero _)
+ have hf:(h:fAK)=divisor j c:=by
+  change ((oriented j b (Polynomial.X-C (C c))):fAK)=_
   rw[map_sub]
-  change ((oriented j b Polynomial.X):ChartField)-((oriented j b (C (C c))):ChartField)=_
-  rw[Lower6960.RetainedSurfaceClass.oriented_var,Lower6960.RetainedSurfaceClass.oriented_const];rfl
- have cp:(along E j b p:E)=i a:=by
-  rw[←Lower6960.RetainedSurfaceClass.finite_along];rfl
+  change ((oriented j b Polynomial.X):fAK)-((oriented j b (C (C c))):fAK)=_
+  rw[fAU.fA7.fBY,fAU.fA7.fBW];rfl
+ have cp:(a6O E j b p:E)=i a:=by
+  rw[←fAU.fA7.fBB];rfl
  let D:=ι (divisor j c)
- have dn:D≠0:=(map_ne_zero_iff _ (algebraMap ChartField E).injective).mpr (divisor_ne j c)
+ have dn:D≠0:=(map_ne_zero_iff _ (algebraMap fAK E).injective).mpr (fBw j c)
  obtain⟨v,hv⟩:=Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp
-  (show Ideal.Quotient.mk (axisIdeal E j c) (along E j b p*u)=0 from (map_mul ..).trans zero))
+  (show Ideal.Quotient.mk (fBd E j c) (a6O E j b p*u)=0 from (map_mul ..).trans zero))
  let y:=(u:E)/D
  have uy:i h*y=u:=by
-  change ι (h:ChartField)*((u:E)/D)=_
+  change ι (h:fAK)*((u:E)/D)=_
   rw[hf];change D*((u:E)/D)=_
   field_simp
  have vy:i a*y=v:=by
   have eq:=congrArg (fun r:Tor E=>(r:E)) hv
-  change (along E j b p:E)*(u:E)=D*(v:E) at eq
+  change (a6O E j b p:E)*(u:E)=D*(v:E) at eq
   rw[cp] at eq
   change i a*((u:E)/D)=_
   rw[←mul_div_assoc,eq,mul_div_cancel_left₀ _ dn]
- obtain⟨m,hm⟩:=clear_torus s _ u.property
- obtain⟨n,hn'⟩:=clear_torus s _ v.property
+ obtain⟨m,hm⟩:=fBp s _ u.property
+ obtain⟨n,hn'⟩:=fBp s _ v.property
  let G:=edge s (opposite s)
  change IsIntegral A (i G^m*(u:E)) at hm
  change IsIntegral A (i G^n*(v:E)) at hn'
  have extra (q:A) (v:E) (iv:IsIntegral A v):IsIntegral A (i q*v):=isIntegral_algebraMap.mul iv
  have whole:IsIntegral A (i G^(m+n)*y):=by
-  apply NormalizedFiber.integral_of_coprime_clearings ChartField hn an cop.symm _
+  apply fA0.fBI fAK hn an cop.symm _
   · change IsIntegral A (i h*(i G^(m+n)*y))
     have hh:= extra (G^n) _ hm
     rw[←uy,map_pow] at hh
@@ -764,27 +764,27 @@ theorem no_axis_torsion(j:Bool)(c:L)(b:Bool)(p:(Polynomial L))(pn:p≠0)(u:Tor E
     have hh:= extra (G^m) _ hn'
     rw[←vy,map_pow] at hh
     convert hh using 1<;>rw[pow_add]<;>ring
- have gn:i G≠0:=(map_ne_zero_iff _ (algebraMap ChartField E).injective).mpr (edge_ne s (opposite s))
- have inv:(boundary s (opposite s))⁻¹∈torus:=by
-  rw[all_charts s]
-  exact⟨1,by simp[edge_ne]⟩
- have torInv:IsIntegral torus (i G)⁻¹:=by
-  have t:IsIntegral torus (ι ((boundary s (opposite s))⁻¹)):=isIntegral_algebraMap (x:=(⟨_,inv⟩:torus))
-  change IsIntegral torus (ι (boundary s (opposite s)))⁻¹
+ have gn:i G≠0:=(map_ne_zero_iff _ (algebraMap fAK E).injective).mpr (fBx s (opposite s))
+ have inv:(boundary s (opposite s))⁻¹∈fCk:=by
+  rw[fA9 s]
+  exact⟨1,by simp[fBx]⟩
+ have torInv:IsIntegral fCk (i G)⁻¹:=by
+  have t:IsIntegral fCk (ι ((boundary s (opposite s))⁻¹)):=isIntegral_algebraMap (x:=(⟨_,inv⟩:fCk))
+  change IsIntegral fCk (ι (boundary s (opposite s)))⁻¹
   simpa only[map_inv₀] using t
- have iy:=(torInv.pow (m+n)).mul (order_mono (base_torus s) whole)
+ have iy:=(torInv.pow (m+n)).mul (fBV (fBg s) whole)
  rw[←mul_assoc,←mul_pow,inv_mul_cancel₀ gn,one_pow,one_mul] at iy
  apply Ideal.Quotient.eq_zero_iff_mem.mpr
  refine Ideal.mem_span_singleton.mpr ⟨⟨y,iy⟩,Subtype.ext ?_⟩
  change (u:E)=D*y
  change (u:E)=ι (divisor j c)*y
  rw[←hf];exact uy.symm
-theorem chart_free[Algebra.IsSeparable ChartField E](j:Bool)(c:L)(b:Bool):
-  letI:Module (Polynomial L) (Axis E j c):=Module.compHom _ (polyMap E j c b)
-  Module.Free (Polynomial L) (polyImage E j c b):=by
- letI:Module (Polynomial L) (Axis E j c):=Module.compHom _ (polyMap E j c b)
- have :=chart_finite E j c b
- have:Module.IsTorsionFree (Polynomial L) (polyImage E j c b):=by
+theorem fBo[Algebra.IsSeparable fAK E](j:Bool)(c:L)(b:Bool):
+  letI:Module (Polynomial L) (ajz E j c):=Module.compHom _ (fB7 E j c b)
+  Module.Free (Polynomial L) (fB6 E j c b):=by
+ letI:Module (Polynomial L) (ajz E j c):=Module.compHom _ (fB7 E j c b)
+ have :=fBn E j c b
+ have:Module.IsTorsionFree (Polynomial L) (fB6 E j c b):=by
   apply Module.IsTorsionFree.of_smul_eq_zero
   intro p u hz
   by_cases pn:p=0
@@ -793,11 +793,11 @@ theorem chart_free[Algebra.IsSeparable ChartField E](j:Bool)(c:L)(b:Bool):
   obtain⟨w,_,ew⟩:=u.property
   apply Subtype.ext
   rw[←ew]
-  apply no_axis_torsion E j c b p pn
+  apply fBT E j c b p pn
   rw[ew]
   exact congrArg Subtype.val hz
  infer_instance
-end Lower6960.RetainedSurfaceClass
+end fAU.fA7
 end
 end Merged_R6960RetainedAxisFree
 section Merged_R6960RetainedAxisTransition
@@ -805,93 +805,93 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1500000
-namespace Lower6960.RetainedSurfaceClass
-open K1_14 (L)
-open MonicChart (ChartField)
-open MonicFourChartDescent ChartSections RetainedRestrictionTorus ChartOverlapTests
-open Module Submodule Algebra Polynomial LineEuler LaurentPolynomial
-open scoped Polynomial Lower6960.RetainedSurfaceClass
-variable(E:Type)[Field E][Algebra ChartField E]
-local notation "ι" => algebraMap ChartField E
-def torVar(j b:Bool):Tor E:=⟨ι (chartCoordinate b (coordinate j)),
- isIntegral_algebraMap (x:=(⟨_,torus_coordinate j b⟩:torus))⟩
-def varUnit(j:Bool):(Tor E)ˣ:=⟨torVar E j false,torVar E j true,by
+namespace fAU.fA7
+open a6C (L)
+open fAW (fAK)
+open fAZ fAN fA6 fAM
+open Module Submodule Algebra Polynomial fAR LaurentPolynomial
+open scoped Polynomial fAU.fA7
+variable(E:Type)[Field E][Algebra fAK E]
+local notation "ι" => algebraMap fAK E
+def fCj(j b:Bool):Tor E:=⟨ι (fBh b (coordinate j)),
+ isIntegral_algebraMap (x:=(⟨_,fCl j b⟩:fCk))⟩
+def fCo(j:Bool):(Tor E)ˣ:=⟨fCj E j false,fCj E j true,by
  apply Subtype.ext;change ι (coordinate j)*ι ((coordinate j)⁻¹)=1
- rw[←map_mul,mul_inv_cancel₀ (coord_ne j),map_one],by
+ rw[←map_mul,mul_inv_cancel₀ (fBt j),map_one],by
  apply Subtype.ext;change ι ((coordinate j)⁻¹)*ι (coordinate j)=1
- rw[←map_mul,inv_mul_cancel₀ (coord_ne j),map_one]⟩
-def axisLaurent(j:Bool)(c:L):Laurent L→+*Axis E j c:=
- (Ideal.Quotient.mk _).comp (LaurentPolynomial.eval₂ (algebraMap L (Tor E)) (varUnit E (!j)))
-scoped instance axisAlgebra (j:Bool) (c:L) : Algebra (Laurent L) (Axis E j c) :=
- @RingHom.toAlgebra (Laurent L) (Axis E j c) _ (Ideal.Quotient.commSemiring (axisIdeal E j c)) (axisLaurent E j c)
-scoped instance chartModule (j:Bool) (c:L) (b:Bool) : Module (Polynomial L) (chartImage E j c b) :=
- letI:Module (Polynomial L) (Axis E j c):=Module.compHom _ (polyMap E j c b)
- (polyImage E j c b).module
-theorem signed_chart(j:Bool)(c:L)(b:Bool):
-  (axisLaurent E j c).comp (chartEmbedding b).toRingHom=polyMap E j c b:=by
- let π:=Ideal.Quotient.mk (axisIdeal E j c)
+ rw[←map_mul,inv_mul_cancel₀ (fBt j),map_one]⟩
+def fBe(j:Bool)(c:L):Laurent L→+*ajz E j c:=
+ (Ideal.Quotient.mk _).comp (LaurentPolynomial.eval₂ (algebraMap L (Tor E)) (fCo E (!j)))
+scoped instance fBb (j:Bool) (c:L) : Algebra (Laurent L) (ajz E j c) :=
+ @RingHom.toAlgebra (Laurent L) (ajz E j c) _ (Ideal.Quotient.commSemiring (fBd E j c)) (fBe E j c)
+scoped instance fBk (j:Bool) (c:L) (b:Bool) : Module (Polynomial L) (fBj E j c b) :=
+ letI:Module (Polynomial L) (ajz E j c):=Module.compHom _ (fB7 E j c b)
+ (fB6 E j c b).module
+theorem fCe(j:Bool)(c:L)(b:Bool):
+  (fBe E j c).comp (fBi b).toRingHom=fB7 E j c b:=by
+ let π:=Ideal.Quotient.mk (fBd E j c)
  apply Polynomial.ringHom_ext
  · intro r
-   change π (LaurentPolynomial.eval₂ _ _ (chartEmbedding b (Polynomial.C r)))=π (along E j b (Polynomial.C r))
-   have co:chartEmbedding b (Polynomial.C r)=LaurentPolynomial.C r:=by
-    cases b<;>simp[chartEmbedding,infinityEmbedding_apply]
-   have eq:along E j b (Polynomial.C r)=algebraMap L (Tor E) r:=eval₂_C _ _
+   change π (LaurentPolynomial.eval₂ _ _ (fBi b (Polynomial.C r)))=π (a6O E j b (Polynomial.C r))
+   have co:fBi b (Polynomial.C r)=LaurentPolynomial.C r:=by
+    cases b<;>simp[fBi,fBH]
+   have eq:a6O E j b (Polynomial.C r)=algebraMap L (Tor E) r:=eval₂_C _ _
    rw[co,LaurentPolynomial.eval₂_C,eq]
- · have v:chartEmbedding b (Polynomial.X:(Polynomial L))=T (if b then (-1:ℤ) else 1):=by
-    cases b<;>simp[chartEmbedding,infinityEmbedding_apply]
-   change π (LaurentPolynomial.eval₂ _ _ (chartEmbedding b Polynomial.X))=π (along E j b Polynomial.X)
+ · have v:fBi b (Polynomial.X:(Polynomial L))=T (if b then (-1:ℤ) else 1):=by
+    cases b<;>simp[fBi,fBH]
+   change π (LaurentPolynomial.eval₂ _ _ (fBi b Polynomial.X))=π (a6O E j b Polynomial.X)
    rw[v,LaurentPolynomial.eval₂_T]
-   have alongX:along E j b Polynomial.X=torVar E (!j) b:=eval₂_X _ _
+   have alongX:a6O E j b Polynomial.X=fCj E (!j) b:=eval₂_X _ _
    rw[alongX]
-   cases b<;>simp[varUnit]
-theorem laurent_scalar_tower(j:Bool)(c:L):IsScalarTower L (Laurent L) (Axis E j c):=by
+   cases b<;>simp[fCo]
+theorem fBM(j:Bool)(c:L):IsScalarTower L (Laurent L) (ajz E j c):=by
  apply IsScalarTower.of_algebraMap_eq
  intro r
  rw[LaurentPolynomial.algebraMap_apply,Algebra.algebraMap_self_apply]
- change algebraMap L (Axis E j c) r=axisLaurent E j c (LaurentPolynomial.C r)
- simp[axisLaurent]
-def nativeMap(j:Bool)(c:L)(b:Bool):ChartMap (k:=L) b (chartImage E j c b) (Axis E j c):=
- letI:Module (Polynomial L) (Axis E j c):=Module.compHom _ (chartEmbedding (k:=L) b).toRingHom
+ change algebraMap L (ajz E j c) r=fBe E j c (LaurentPolynomial.C r)
+ simp[fBe]
+def fBR(j:Bool)(c:L)(b:Bool):fAL (k:=L) b (fBj E j c b) (ajz E j c):=
+ letI:Module (Polynomial L) (ajz E j c):=Module.compHom _ (fBi (k:=L) b).toRingHom
  { toFun:=fun u=>u.val
    map_add':=fun _ _=>rfl
    map_smul':=fun p u=>by
-    change polyMap E j c b p*u.val=axisLaurent E j c (chartEmbedding b p)*u.val
-    exact congrArg (·*u.val) (DFunLike.congr_fun (signed_chart E j c b) p).symm }
-theorem fixed_value(j:Bool)(c:L):red E j c (torVar E j false)=algebraMap L (Axis E j c) c:=by
+    change fB7 E j c b p*u.val=fBe E j c (fBi b p)*u.val
+    exact congrArg (·*u.val) (DFunLike.congr_fun (fCe E j c b) p).symm }
+theorem fBC(j:Bool)(c:L):red E j c (fCj E j false)=algebraMap L (ajz E j c) c:=by
  apply Ideal.Quotient.eq.mpr
- have eq:torVar E j false-algebraMap L (Tor E) c=cut E j c:=by
-  apply Subtype.ext;exact(map_sub (algebraMap ChartField E) _ _).symm
+ have eq:fCj E j false-algebraMap L (Tor E) c=cut E j c:=by
+  apply Subtype.ext;exact(map_sub (algebraMap fAK E) _ _).symm
  rw[eq];exact Ideal.subset_span (Set.mem_singleton _)
-theorem native_localization(j:Bool)(c:L)(nc:c≠0)(b:Bool):IsChartLocalization b (nativeMap E j c b):=by
- apply isChartLocalization_of_clearing b _ (fun _ _ h=>Subtype.ext h)
+theorem fBS(j:Bool)(c:L)(nc:c≠0)(b:Bool):fAP b (fBR E j c b):=by
+ apply fBL b _ (fun _ _ h=>Subtype.ext h)
  intro v
  obtain⟨u,rfl⟩:=Ideal.Quotient.mk_surjective v
  let s:=reference j b
- obtain⟨n,h⟩:=clear_torus s (u:E) u.property
- let V:=torVar E (!j) b
- let W:=torVar E j false
- have bw:boundary s (opposite s)=chartCoordinate b (coordinate (!j))*coordinate j:=by
-  cases j<;>cases b<;>simp[s,reference,boundary,opposite,coordinate,chartCoordinate,mul_comm]
+ obtain⟨n,h⟩:=fBp s (u:E) u.property
+ let V:=fCj E (!j) b
+ let W:=fCj E j false
+ have bw:boundary s (opposite s)=fBh b (coordinate (!j))*coordinate j:=by
+  cases j<;>cases b<;>simp[s,reference,boundary,opposite,coordinate,fBh,mul_comm]
  let y:Tor E:=(V*W)^n*u
- have yi:IsIntegral (baseChart s) (y:E):=by
+ have yi:IsIntegral (fBf s) (y:E):=by
   rw[bw,map_mul] at h
   exact h
- let w:chartImage E j c b:=⟨red E j c y,⟨y,yi,rfl⟩⟩
+ let w:fBj E j c b:=⟨red E j c y,⟨y,yi,rfl⟩⟩
  refine⟨n,(c⁻¹^n)•w,?_⟩
- let π:=Ideal.Quotient.mk (axisIdeal E j c)
- change (axisLaurent E j c ((chartEmbedding b Polynomial.X)^n))*π u=algebraMap L (Axis E j c) (c⁻¹^n)*π y
- have xe:axisLaurent E j c (chartEmbedding b Polynomial.X)=π V:=by
-  exact(DFunLike.congr_fun (signed_chart E j c b) Polynomial.X).trans
-   (congrArg π (show along E j b Polynomial.X=V from eval₂_X (algebraMap L (Tor E)) V))
- have we:π W=algebraMap L (Axis E j c) c:=fixed_value E j c
+ let π:=Ideal.Quotient.mk (fBd E j c)
+ change (fBe E j c ((fBi b Polynomial.X)^n))*π u=algebraMap L (ajz E j c) (c⁻¹^n)*π y
+ have xe:fBe E j c (fBi b Polynomial.X)=π V:=by
+  exact(DFunLike.congr_fun (fCe E j c b) Polynomial.X).trans
+   (congrArg π (show a6O E j b Polynomial.X=V from eval₂_X (algebraMap L (Tor E)) V))
+ have we:π W=algebraMap L (ajz E j c) c:=fBC E j c
  rw[map_pow,xe,show π y= (π V*π W)^n*π u by simp[y,π],we,
-  mul_pow (π V) ((algebraMap L (Axis E j c)) c) n,map_pow]
- have cancel:(algebraMap L (Axis E j c) c⁻¹)^n*(algebraMap L (Axis E j c) c)^n=1:=by
+  mul_pow (π V) ((algebraMap L (ajz E j c)) c) n,map_pow]
+ have cancel:(algebraMap L (ajz E j c) c⁻¹)^n*(algebraMap L (ajz E j c) c)^n=1:=by
   have scalar:c⁻¹^n*c^n=1:=by rw[←mul_pow,inv_mul_cancel₀ nc,one_pow]
-  simpa only[map_mul,map_pow,map_one] using congrArg (algebraMap L (Axis E j c)) scalar
+  simpa only[map_mul,map_pow,map_one] using congrArg (algebraMap L (ajz E j c)) scalar
  calc _=1*((π V)^n*π u):=(one_mul _).symm
     _=_:=by rw[←cancel];ring
-end Lower6960.RetainedSurfaceClass
+end fAU.fA7
 end
 end Merged_R6960RetainedAxisTransition
 end ZMerged_R6960RetainedAxisTransition
@@ -903,14 +903,14 @@ noncomputable section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1600000
-namespace Lower6960.RetainedSurfaceClass
-open K1_14 (L)
-open MonicChart (ChartField)
-open RetainedRestrictionTorus Module Submodule LinearMap LineEuler Polynomial
-open scoped Lower6960.RetainedSurfaceClass Polynomial
-variable(E:Type)[Field E][Algebra ChartField E]
-abbrev LineGlobals(j:Bool) (c:L):= ↥(chartImage E j c false⊓chartImage E j c true)
-abbrev LineObstructions(j:Bool) (c:L):=(Axis E j c) ⧸ (chartImage E j c false⊔chartImage E j c true)
-end Lower6960.RetainedSurfaceClass
+namespace fAU.fA7
+open a6C (L)
+open fAW (fAK)
+open fA6 Module Submodule LinearMap fAR Polynomial
+open scoped fAU.fA7 Polynomial
+variable(E:Type)[Field E][Algebra fAK E]
+abbrev fAS(j:Bool) (c:L):= ↥(fBj E j c false⊓fBj E j c true)
+abbrev fAT(j:Bool) (c:L):=(ajz E j c) ⧸ (fBj E j c false⊔fBj E j c true)
+end fAU.fA7
 end
 end Merged_R6960RetainedNativeEuler

@@ -11,26 +11,26 @@ set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
-namespace Koala6971.Order2.Seal83
+namespace dZX.dZY.kbM
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 24000
 noncomputable section
 open K1 (I K p)
-open K1_14 (L FX Seeds Equation Jet triangle)
-open K1_14_1 (PoleData CRTLift SeedPoly)
-open K1_14_2_2_2_1 (jetDegree seedDegree jetDegree_le seedDegree_le)
+open a6C (L FX Seeds Equation Jet triangle)
+open dZW (dZ0 dZR ftJ)
+open lNM (jetDegree a8L jetDegree_le lPv)
 open scoped Polynomial BigOperators Differential nonZeroDivisors
-structure RingDeriv(R:Type*) [CommRing R] where
+structure kbL(R:Type*) [CommRing R] where
  toFun:R→R
  map_add':∀x y,toFun (x+y)=toFun x+toFun y
  map_mul':∀x y,toFun (x*y)=x*toFun y+y*toFun x
-instance {R:Type*} [CommRing R]:FunLike (RingDeriv R) R R where
- coe:=RingDeriv.toFun
+instance {R:Type*} [CommRing R]:FunLike (kbL R) R R where
+ coe:=kbL.toFun
  coe_injective f g h:=by cases f;cases g;congr
-namespace RingDeriv
-variable{R:Type*} [CommRing R](δ:RingDeriv R)
+namespace kbL
+variable{R:Type*} [CommRing R](δ:kbL R)
 @[simp] theorem map_add (x y:R):δ (x+y)=δ x+δ y:=δ.map_add' x y
 theorem leibniz(x y:R):δ (x*y)=x*δ y+y*δ x:=δ.map_mul' x y
 @[simp] theorem map_zero:δ 0=0:=by
@@ -53,8 +53,8 @@ theorem map_pow(x:R)(n:ℕ):δ (x^n)=(n:R)*x^(n-1)*δ x:=by
   cases n with
   | zero=>simp
   | succ m=>simp only[Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one];rw[pow_succ];ring
-end RingDeriv
-private def liftDerivFracJet{R:Type*} [CommRing R][IsDomain R](δ:RingDeriv R):
+end kbL
+private def mA5{R:Type*} [CommRing R][IsDomain R](δ:kbL R):
   FractionRing R →+* TrivSqZeroExt (FractionRing R) (FractionRing R):=
  let inc:=algebraMap R (FractionRing R)
  let jetR:R →+* TrivSqZeroExt (FractionRing R) (FractionRing R):=
@@ -75,32 +75,32 @@ private def liftDerivFracJet{R:Type*} [CommRing R][IsDomain R](δ:RingDeriv R):
   TrivSqZeroExt.isUnit_iff_isUnit_fst.mpr (show IsUnit (inc d.val) from
    ((map_ne_zero_iff inc (IsFractionRing.injective R (FractionRing R))).mpr
     (nonZeroDivisors.ne_zero d.property)).isUnit)
-def liftDerivFrac{R:Type*} [CommRing R][IsDomain R]
-  (δ:RingDeriv R):RingDeriv (FractionRing R):=by
- let jetF:=liftDerivFracJet δ
- have hfst:∀x:FractionRing R,(jetF x).fst=x:=by
+def keb{R:Type*} [CommRing R][IsDomain R]
+  (δ:kbL R):kbL (FractionRing R):=by
+ let fsQ:=mA5 δ
+ have hfst:∀x:FractionRing R,(fsQ x).fst=x:=by
   let fst:TrivSqZeroExt (FractionRing R) (FractionRing R) →+* FractionRing R:=
    (TrivSqZeroExt.fstHom (FractionRing R) (FractionRing R) (FractionRing R)).toRingHom
-  have heq:fst.comp jetF=RingHom.id _:=by
+  have heq:fst.comp fsQ=RingHom.id _:=by
    apply IsLocalization.ringHom_ext (nonZeroDivisors R)
    apply RingHom.ext;intro a
-   change (liftDerivFracJet δ (algebraMap R (FractionRing R) a)).fst=algebraMap R (FractionRing R) a
-   rw[liftDerivFracJet,IsLocalization.lift_eq];rfl
+   change (mA5 δ (algebraMap R (FractionRing R) a)).fst=algebraMap R (FractionRing R) a
+   rw[mA5,IsLocalization.lift_eq];rfl
   exact RingHom.congr_fun heq
  exact
-  { toFun:=fun x=>(jetF x).snd
+  { toFun:=fun x=>(fsQ x).snd
     map_add':=fun x y=>by rw[map_add];rfl
     map_mul':=fun x y=>by
      rw[map_mul]
-     change (jetF x).fst*(jetF y).snd+(jetF x).snd*(jetF y).fst=_
-     rw[hfst x,hfst y,mul_comm (jetF x).snd y] }
-theorem liftDerivFrac_alg{R:Type*} [CommRing R][IsDomain R]
-  (δ:RingDeriv R)(a:R):
-  liftDerivFrac δ (algebraMap R (FractionRing R) a)=algebraMap R (FractionRing R) (δ a):=by
- change (liftDerivFracJet δ (algebraMap R (FractionRing R) a)).snd=_
- rw[liftDerivFracJet,IsLocalization.lift_eq]
+     change (fsQ x).fst*(fsQ y).snd+(fsQ x).snd*(fsQ y).fst=_
+     rw[hfst x,hfst y,mul_comm (fsQ x).snd y] }
+theorem kec{R:Type*} [CommRing R][IsDomain R]
+  (δ:kbL R)(a:R):
+  keb δ (algebraMap R (FractionRing R) a)=algebraMap R (FractionRing R) (δ a):=by
+ change (mA5 δ (algebraMap R (FractionRing R) a)).snd=_
+ rw[mA5,IsLocalization.lift_eq]
  rfl
-def polyCoeffDeriv{R:Type*} [CommRing R](δ:RingDeriv R):RingDeriv (Polynomial R) where
+def kfm{R:Type*} [CommRing R](δ:kbL R):kbL (Polynomial R) where
  toFun P:=P.sum fun n c=>Polynomial.monomial n (δ c)
  map_add' P Q:=by
   apply Polynomial.ext;intro n
@@ -138,8 +138,8 @@ def polyCoeffDeriv{R:Type*} [CommRing R](δ:RingDeriv R):RingDeriv (Polynomial R
   apply Finset.sum_congr rfl;intro uv _
   simp only[hS,δ.leibniz]
   ring
-theorem polyCoeffDeriv_coeff{R:Type*} [CommRing R](δ:RingDeriv R)
-  (P:Polynomial R)(n:ℕ):(polyCoeffDeriv δ P).coeff n=δ (P.coeff n):=by
+theorem kfn{R:Type*} [CommRing R](δ:kbL R)
+  (P:Polynomial R)(n:ℕ):(kfm δ P).coeff n=δ (P.coeff n):=by
  change (P.sum fun m c=>Polynomial.monomial m (δ c)).coeff n=_
  rw[Polynomial.sum_def,Polynomial.finsetSum_coeff]
  by_cases hn:n∈P.support
@@ -152,33 +152,33 @@ theorem polyCoeffDeriv_coeff{R:Type*} [CommRing R](δ:RingDeriv R)
    have hne:b≠n:=fun h=>hn (h ▸ hb)
    simp[Polynomial.coeff_monomial,hne]
 end
-end Koala6971.Order2.Seal83
-namespace Koala7054.Contact
+end dZX.dZY.kbM
+namespace dRp.adI
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 section
 set_option maxHeartbeats 480000
 set_option maxRecDepth 14000
 noncomputable section
-open Koala6971.Order2.Seal83 (RingDeriv liftDerivFrac liftDerivFrac_alg polyCoeffDeriv polyCoeffDeriv_coeff)
+open dZX.dZY.kbM (kbL keb kec kfm kfn)
 open MvPolynomial Polynomial Finset
 open K1 (I K p node)
-open K1_14 (L liftPoly)
-open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
-open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
-open Koala7000.Plucker
+open a6C (L a7X)
+open dZW (ftJ SeedField dZ0 dZR kfk d0b kfX kbG kfL ke9 kfW)
+open dZX.dZY (dZ1 fuu kbT ftH hasse2 kdH kdI kdJ kdL kdK ftU ft0 ftM ftL ft7 kc7 kc6 kgc kco kfT kb1 kdn)
+open dRo.dRr (ftm ftI ftK ftx fup fuq fur khc)
+open dRo.dRq
 open scoped Classical Polynomial BigOperators
 variable{R:Type} [CommRing R]{ι:Type}
 section
-variable(δ:RingDeriv R)
+variable(δ:kbL R)
 section
-def vary(f:MvPolynomial ι R):MvPolynomial ι R:=
+def acw(f:MvPolynomial ι R):MvPolynomial ι R:=
  ∑a∈f.support,MvPolynomial.monomial a (δ (f.coeff a))
-lemma vary_coeff(f:MvPolynomial ι R)(a:ι →₀ ℕ):
-  (vary δ f).coeff a=δ (f.coeff a):=by
+lemma acy(f:MvPolynomial ι R)(a:ι →₀ ℕ):
+  (acw δ f).coeff a=δ (f.coeff a):=by
  classical
- rw[vary,MvPolynomial.coeff_sum]
+ rw[acw,MvPolynomial.coeff_sum]
  by_cases ha:a∈f.support
  · rw[Finset.sum_eq_single_of_mem a ha]
    · simp
@@ -188,59 +188,59 @@ lemma vary_coeff(f:MvPolynomial ι R)(a:ι →₀ ℕ):
    refine Finset.sum_eq_zero fun b hb=> ?_
    have hne:b≠a:=fun e=>ha (e ▸ hb)
    simp[MvPolynomial.coeff_monomial,hne,Ne.symm hne]
-def varyD(δ:RingDeriv R):RingDeriv (MvPolynomial ι R) where
- toFun:=vary δ
+def mBl(δ:kbL R):kbL (MvPolynomial ι R) where
+ toFun:=acw δ
  map_add' f g:=by
   ext a
-  rw[MvPolynomial.coeff_add,vary_coeff,vary_coeff,vary_coeff,MvPolynomial.coeff_add,δ.map_add]
+  rw[MvPolynomial.coeff_add,acy,acy,acy,MvPolynomial.coeff_add,δ.map_add]
  map_mul' f g:=by
   classical
   ext a
-  rw[MvPolynomial.coeff_add,vary_coeff,MvPolynomial.coeff_mul,
+  rw[MvPolynomial.coeff_add,acy,MvPolynomial.coeff_mul,
    δ.map_sum,MvPolynomial.coeff_mul,mul_comm g,MvPolynomial.coeff_mul,←Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun e _=> ?_
-  rw[δ.leibniz,vary_coeff,vary_coeff,mul_comm (g.coeff e.2)]
+  rw[δ.leibniz,acy,acy,mul_comm (g.coeff e.2)]
 end
 section
-lemma varyD_coeff(f:MvPolynomial ι R)(a:ι →₀ ℕ):
-  (varyD δ f).coeff a=δ (f.coeff a):=vary_coeff _ _ _
-lemma varyD_C(x:R):
-  varyD δ (MvPolynomial.C x:MvPolynomial ι R)=MvPolynomial.C (δ x):=by
+lemma mBn(f:MvPolynomial ι R)(a:ι →₀ ℕ):
+  (mBl δ f).coeff a=δ (f.coeff a):=acy _ _ _
+lemma mBm(x:R):
+  mBl δ (MvPolynomial.C x:MvPolynomial ι R)=MvPolynomial.C (δ x):=by
  classical
  ext a
- rw[varyD_coeff,MvPolynomial.coeff_C,MvPolynomial.coeff_C]
+ rw[mBn,MvPolynomial.coeff_C,MvPolynomial.coeff_C]
  split_ifs<;>simp
-def partialD(i:ι):RingDeriv (MvPolynomial ι R) where
+def mBa(i:ι):kbL (MvPolynomial ι R) where
  toFun:=MvPolynomial.pderiv i
  map_add':=fun a b=>map_add _ _ _
  map_mul' a b:=by rw[Derivation.leibniz];rfl
-abbrev seedD(i:Fin 2):RingDeriv SeedPoly:=partialD i
-abbrev src(i:Fin 2):RingDeriv Source2:=varyD (polyCoeffDeriv (seedD i))
-abbrev outD(i:Fin 2):RingDeriv RawSource2:=
- varyD (polyCoeffDeriv (liftDerivFrac (seedD i)))
-lemma varyD_map{R':Type} [CommRing R']{δ':RingDeriv R'}
+abbrev mBg(i:Fin 2):kbL ftJ:=mBa i
+abbrev src(i:Fin 2):kbL dZ1:=mBl (kfm (mBg i))
+abbrev mA8(i:Fin 2):kbL fuu:=
+ mBl (kfm (keb (mBg i)))
+lemma mBo{R':Type} [CommRing R']{δ':kbL R'}
   (φ:R →+* R')(h:∀a,δ' (φ a)=φ (δ a))(f:Polynomial R):
-  polyCoeffDeriv δ' (Polynomial.map φ f)=Polynomial.map φ (polyCoeffDeriv δ f):=by
+  kfm δ' (Polynomial.map φ f)=Polynomial.map φ (kfm δ f):=by
  ext a
- rw[polyCoeffDeriv_coeff,Polynomial.coeff_map,Polynomial.coeff_map,polyCoeffDeriv_coeff,h]
-lemma seedD_const(i:Fin 2)(x:L):seedD i (MvPolynomial.C x)=0:=by
+ rw[kfn,Polynomial.coeff_map,Polynomial.coeff_map,kfn,h]
+lemma mBh(i:Fin 2)(x:L):mBg i (MvPolynomial.C x)=0:=by
  exact MvPolynomial.pderiv_C
 end
 end
 section
 variable{B:Type} [CommRing B]
-def linD(a:R)(D:RingDeriv R):RingDeriv R where
+def mA6(a:R)(D:kbL R):kbL R where
  toFun x:=a*D x
  map_add' x y:=by rw[D.map_add,mul_add]
  map_mul' x y:=by rw[D.leibniz];ring
-def plusD(D E:RingDeriv R):RingDeriv R where
+def mBc(D E:kbL R):kbL R where
  toFun x:=D x+E x
  map_add' x y:=by rw[D.map_add,E.map_add];ring
  map_mul' x y:=by rw[D.leibniz,E.leibniz];ring
-lemma linD_eq(a:R)(D:RingDeriv R)(x:R):linD a D x=a*D x:=rfl
-lemma plusD_eq(D E:RingDeriv R)(x:R):plusD D E x=D x+E x:=rfl
+lemma mA7(a:R)(D:kbL R)(x:R):mA6 a D x=a*D x:=rfl
+lemma mBd(D E:kbL R)(x:R):mBc D E x=D x+E x:=rfl
 theorem transfer(φ:MvPolynomial ι R →+* B)
-  (D:RingDeriv (MvPolynomial ι R))(E:RingDeriv B)(a:B)
+  (D:kbL (MvPolynomial ι R))(E:kbL B)(a:B)
   (hC:∀c,a*φ (D (MvPolynomial.C c))=E (φ (MvPolynomial.C c)))
   (hX:∀i,a*φ (D (MvPolynomial.X i))=E (φ (MvPolynomial.X i)))
   (P:MvPolynomial ι R):
@@ -252,13 +252,13 @@ theorem transfer(φ:MvPolynomial ι R →+* B)
  | mul_X x i hx=>
   rw[D.leibniz,map_add,map_mul,map_mul,map_mul,E.leibniz,←hx,←hX]
   ring
-lemma dvd_diff(D:RingDeriv R){H f:R}{n:ℕ}
+lemma mA3(D:kbL R){H f:R}{n:ℕ}
   (hz:D H=0)(h:H^n∣f):H^n∣D f:=by
  obtain⟨g,rfl⟩:=h
  rw[D.leibniz,D.map_pow,hz,mul_zero,mul_zero,add_zero]
  exact dvd_mul_right _ _
-lemma dvd_transfer(φ:MvPolynomial ι R →+* B)
-  (D:RingDeriv (MvPolynomial ι R))(E:RingDeriv B){H:B}
+lemma mA4(φ:MvPolynomial ι R →+* B)
+  (D:kbL (MvPolynomial ι R))(E:kbL B){H:B}
   (hD:∀P,H^3*φ (D P)=E (φ P))
   (hz:E H=0)(hne:H≠0)[IsDomain B]
   {P:MvPolynomial ι R}{n:ℕ}(h:H^n∣φ P):
@@ -266,64 +266,64 @@ lemma dvd_transfer(φ:MvPolynomial ι R →+* B)
  by_cases ht:3≤n
  · rw[←mul_dvd_mul_iff_left (pow_ne_zero 3 hne)]
    rw[hD,←pow_add,Nat.add_sub_of_le ht]
-   exact dvd_diff E hz h
+   exact mA3 E hz h
  · simp[Nat.sub_eq_zero_of_le (le_of_not_ge ht)]
 end
 section
 abbrev Triple(R:Type) [CommRing R]:=MvPolynomial (Fin 3) R
-def corner(a b c:Triple R)(i:Fin 3):RingDeriv (Triple R):=
- ![plusD (linD (a^2) (partialD 0))
-   (plusD (linD (-(a*b)) (partialD 1)) (linD (b^2-a*c) (partialD 2))),
-  plusD (linD (a^2) (partialD 1)) (linD (-(a*b)) (partialD 2)),
-  linD (a^2) (partialD 2)] i
-lemma partialD_val(i:ι)(f:MvPolynomial ι R):partialD i f=pderiv i f:=rfl
-lemma corner_C(a b c:Triple R)(i:Fin 3)(x:R):
+def corner(a b c:Triple R)(i:Fin 3):kbL (Triple R):=
+ ![mBc (mA6 (a^2) (mBa 0))
+   (mBc (mA6 (-(a*b)) (mBa 1)) (mA6 (b^2-a*c) (mBa 2))),
+  mBc (mA6 (a^2) (mBa 1)) (mA6 (-(a*b)) (mBa 2)),
+  mA6 (a^2) (mBa 2)] i
+lemma mBb(i:ι)(f:MvPolynomial ι R):mBa i f=pderiv i f:=rfl
+lemma mA1(a b c:Triple R)(i:Fin 3)(x:R):
   corner a b c i (MvPolynomial.C x)=0:=by
- fin_cases i<;>simp[corner,plusD_eq,linD_eq,partialD_val]
-def triMap(a b c l m n:R)(j:Fin 3):Triple R:=
+ fin_cases i<;>simp[corner,mBd,mA7,mBb]
+def mBj(a b c l m n:R)(j:Fin 3):Triple R:=
  ![MvPolynomial.C a*MvPolynomial.X 0+MvPolynomial.C l,
   MvPolynomial.C a*MvPolynomial.X 1+MvPolynomial.C b*MvPolynomial.X 0+MvPolynomial.C m,
   MvPolynomial.C a*MvPolynomial.X 2+MvPolynomial.C b*MvPolynomial.X 1 +
    MvPolynomial.C c*MvPolynomial.X 0+MvPolynomial.C n] j
-lemma corner_X(a b c l m n:R)(i j:Fin 3):
+lemma mA2(a b c l m n:R)(i j:Fin 3):
   corner (MvPolynomial.C a) (MvPolynomial.C b) (MvPolynomial.C c) i
-   (triMap a b c l m n j)=if j=i then MvPolynomial.C a^3 else 0:=by
+   (mBj a b c l m n j)=if j=i then MvPolynomial.C a^3 else 0:=by
  fin_cases i<;>fin_cases j <;>
-  simp[corner,plusD_eq,linD_eq,partialD_val,triMap,Derivation.leibniz,
+  simp[corner,mBd,mA7,mBb,mBj,Derivation.leibniz,
    smul_eq_mul,MvPolynomial.pderiv_X,Pi.single_apply]<;>ring
 end
 section
-def repair(a b c:R)(t:Fin 3→Triple R):RingDeriv (Triple R):=
+def repair(a b c:R)(t:Fin 3→Triple R):kbL (Triple R):=
  let D:=corner (MvPolynomial.C a) (MvPolynomial.C b) (MvPolynomial.C c)
- plusD (linD (t 0) (D 0)) (plusD (linD (t 1) (D 1)) (linD (t 2) (D 2)))
-lemma repair_C(a b c:R)(t:Fin 3→Triple R)(x:R):
-  repair a b c t (MvPolynomial.C x)=0:=by simp[repair,plusD_eq,linD_eq,corner_C]
-lemma repair_X(a b c l m n:R)(t:Fin 3→Triple R)(j:Fin 3):
-  repair a b c t (triMap a b c l m n j)=MvPolynomial.C a^3*t j:=by
- fin_cases j<;>simp[repair,plusD_eq,linD_eq,corner_X,mul_comm]
+ mBc (mA6 (t 0) (D 0)) (mBc (mA6 (t 1) (D 1)) (mA6 (t 2) (D 2)))
+lemma mBe(a b c:R)(t:Fin 3→Triple R)(x:R):
+  repair a b c t (MvPolynomial.C x)=0:=by simp[repair,mBd,mA7,mA1]
+lemma mBf(a b c l m n:R)(t:Fin 3→Triple R)(j:Fin 3):
+  repair a b c t (mBj a b c l m n j)=MvPolynomial.C a^3*t j:=by
+ fin_cases j<;>simp[repair,mBd,mA7,mA2,mul_comm]
 variable{B:Type} [CommRing B][IsDomain R]
-lemma tri_dvd(φ:Triple B →+* Triple R)
-  (D:RingDeriv (Triple B))(E:RingDeriv (Triple R))(a b c l m n:R)
+lemma mBk(φ:Triple B →+* Triple R)
+  (D:kbL (Triple B))(E:kbL (Triple R))(a b c l m n:R)
   (ha:a≠0)(hz:E (MvPolynomial.C a)=0)
   (hC:∀x,φ (D (MvPolynomial.C x))=E (φ (MvPolynomial.C x)))
   (hφ:∀x, ∃r,φ (MvPolynomial.C x)=MvPolynomial.C r)
-  (hX:∀j,φ (MvPolynomial.X j)=triMap a b c l m n j)
+  (hX:∀j,φ (MvPolynomial.X j)=mBj a b c l m n j)
   {P:Triple B}{s:ℕ}(hp:MvPolynomial.C a^s∣φ P):
   MvPolynomial.C a^(s-3)∣φ (D P):=by
  let t:Fin 3→Triple R:=fun j=>φ (D (MvPolynomial.X j))-E (φ (MvPolynomial.X j))
- let V:=plusD (linD (MvPolynomial.C a^3) E) (repair a b c t)
- refine dvd_transfer φ D V (transfer φ D V _ ?_ ?_) ?_
+ let V:=mBc (mA6 (MvPolynomial.C a^3) E) (repair a b c t)
+ refine mA4 φ D V (transfer φ D V _ ?_ ?_) ?_
   (MvPolynomial.C_ne_zero.mpr ha) hp
  · intro x
    obtain⟨r,hr⟩:=hφ x
    rw[hC,hr]
-   simp[V,plusD_eq,linD_eq,repair_C]
+   simp[V,mBd,mA7,mBe]
  · intro j
-   rw[plusD_eq,linD_eq,hX,repair_X]
+   rw[mBd,mA7,hX,mBf]
    dsimp[t]
    rw[hX]
    ring
- · simp[V,plusD_eq,linD_eq,hz,repair_C]
+ · simp[V,mBd,mA7,hz,mBe]
 end
 end
 end
@@ -331,118 +331,118 @@ section
 set_option maxHeartbeats 390000
 set_option maxRecDepth 14000
 noncomputable section
-open Koala6971.Order2.Seal83 (RingDeriv liftDerivFrac liftDerivFrac_alg polyCoeffDeriv polyCoeffDeriv_coeff)
+open dZX.dZY.kbM (kbL keb kec kfm kfn)
 open MvPolynomial Polynomial Finset
 open K1 (I K p node)
-open K1_14 (L liftPoly)
-open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
-open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
-open Koala7000.Plucker
+open a6C (L a7X)
+open dZW (ftJ SeedField dZ0 dZR kfk d0b kfX kbG kfL ke9 kfW)
+open dZX.dZY (dZ1 fuu kbT ftH hasse2 kdH kdI kdJ kdL kdK ftU ft0 ftM ftL ft7 kc7 kc6 kgc kco kfT kb1 kdn)
+open dRo.dRr (ftm ftI ftK ftx fup fuq fur khc)
+open dRo.dRq
 open scoped Classical Polynomial BigOperators
 variable{R:Type} [CommRing R]{ι:Type}
-variable{H:Polynomial L}{l:Polynomial SeedField}{P:Source2}{n:ℕ}
+variable{H:Polynomial L}{l:Polynomial SeedField}{P:dZ1}{n:ℕ}
 abbrev block(H:Polynomial L):=H.map (algebraMap L SeedField)
-abbrev shift(H:Polynomial L) (l:Polynomial SeedField):Source2 →+* RawSource2:=
- (forward2Gen H l).toRingHom
-lemma shift_C(H:Polynomial L)(l:Polynomial SeedField)(x:Polynomial SeedPoly):
-  shift H l (MvPolynomial.C x)=MvPolynomial.C (x.map (algebraMap SeedPoly SeedField)):=by
- unfold shift forward2Gen;exact MvPolynomial.eval₂Hom_C _ _ x
-lemma shift_X(H:Polynomial L)(l:Polynomial SeedField)(j:Fin 3):
+abbrev shift(H:Polynomial L) (l:Polynomial SeedField):dZ1 →+* fuu:=
+ (fuv H l).toRingHom
+lemma aoz(H:Polynomial L)(l:Polynomial SeedField)(x:Polynomial ftJ):
+  shift H l (MvPolynomial.C x)=MvPolynomial.C (x.map (algebraMap ftJ SeedField)):=by
+ unfold shift fuv;exact MvPolynomial.eval₂Hom_C _ _ x
+lemma aoA(H:Polynomial L)(l:Polynomial SeedField)(j:Fin 3):
   shift H l (MvPolynomial.X j) =
-   triMap (block H) (block H).derivative (hasse2 (block H)) l l.derivative (hasse2 l) j:=by
- unfold shift forward2Gen;exact MvPolynomial.eval₂Hom_X' _ _ j
-lemma block_ne(ha:H≠0):block H≠0:=
+   mBj (block H) (block H).derivative (hasse2 (block H)) l l.derivative (hasse2 l) j:=by
+ unfold shift fuv;exact MvPolynomial.eval₂Hom_X' _ _ j
+lemma mA0(ha:H≠0):block H≠0:=
  Polynomial.map_ne_zero ha
-lemma outD_block(i:Fin 2)(H:Polynomial L):
-  outD i (MvPolynomial.C (block H))=0:=by
- rw[outD,varyD_C]
- suffices polyCoeffDeriv (liftDerivFrac (seedD i)) (block H)=0 by rw[this,map_zero]
+lemma mA9(i:Fin 2)(H:Polynomial L):
+  mA8 i (MvPolynomial.C (block H))=0:=by
+ rw[mA8,mBm]
+ suffices kfm (keb (mBg i)) (block H)=0 by rw[this,map_zero]
  ext a
- rw[polyCoeffDeriv_coeff,block,Polynomial.coeff_map,Polynomial.coeff_zero,
-  IsScalarTower.algebraMap_apply L SeedPoly SeedField,liftDerivFrac_alg,
-  MvPolynomial.algebraMap_eq,seedD_const,map_zero]
-def validAt(H:Polynomial L)(l:Polynomial SeedField)(n:ℕ)(P:Source2):=
+ rw[kfn,block,Polynomial.coeff_map,Polynomial.coeff_zero,
+  IsScalarTower.algebraMap_apply L ftJ SeedField,kec,
+  MvPolynomial.algebraMap_eq,mBh,map_zero]
+def khl(H:Polynomial L)(l:Polynomial SeedField)(n:ℕ)(P:dZ1):=
  MvPolynomial.C (block H)^n∣shift H l P
-theorem validAt.seed(h:validAt H l n P)(ha:H≠0)(i:Fin 2):
-  validAt H l (n-3) (src i P):=by
- apply tri_dvd (shift H l) (src i) (outD i) _ _ _ _ _ _ (block_ne ha)
-  (outD_block i H) _ _ (shift_X H l) h
+theorem khl.seed(h:khl H l n P)(ha:H≠0)(i:Fin 2):
+  khl H l (n-3) (src i P):=by
+ apply mBk (shift H l) (src i) (mA8 i) _ _ _ _ _ _ (mA0 ha)
+  (mA9 i H) _ _ (aoA H l) h
  · intro x
-   rw[src,varyD_C,shift_C,shift_C,outD,varyD_C,
-    varyD_map (seedD i) _ (liftDerivFrac_alg (seedD i))]
- · exact fun x=>⟨_,shift_C H l x⟩
+   rw[src,mBm,aoz,aoz,mA8,mBm,
+    mBo (mBg i) _ (kec (mBg i))]
+ · exact fun x=>⟨_,aoz H l x⟩
 end
 end
 section
 set_option maxHeartbeats 340000
 set_option maxRecDepth 14000
 noncomputable section
-open Koala6971.Order2.Seal83 (RingDeriv liftDerivFrac liftDerivFrac_alg polyCoeffDeriv polyCoeffDeriv_coeff)
+open dZX.dZY.kbM (kbL keb kec kfm kfn)
 open MvPolynomial Polynomial Finset
 open K1 (I K p node)
-open K1_14 (L liftPoly)
-open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
-open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
-open Koala7000.Plucker
+open a6C (L a7X)
+open dZW (ftJ SeedField dZ0 dZR kfk d0b kfX kbG kfL ke9 kfW)
+open dZX.dZY (dZ1 fuu kbT ftH hasse2 kdH kdI kdJ kdL kdK ftU ft0 ftM ftL ft7 kc7 kc6 kgc kco kfT kb1 kdn)
+open dRo.dRr (ftm ftI ftK ftx fup fuq fur khc)
+open dRo.dRq
 open scoped Classical Polynomial BigOperators
 variable{R:Type} [CommRing R]{ι:Type}
-variable{H:Polynomial L}{l:Polynomial SeedField}{P:Source2}{n:ℕ}
-variable{h g:ℕ}{D:PoleData h}{Crt:CRTLift D}{i:Fin 2}
-lemma hasse_seed(i:Fin 2)(P:Source2):
-  sourceHasse2 i 1 P=src i P:=by
+variable{H:Polynomial L}{l:Polynomial SeedField}{P:dZ1}{n:ℕ}
+variable{h g:ℕ}{D:dZ0 h}{Crt:dZR D}{i:Fin 2}
+lemma kdO(i:Fin 2)(P:dZ1):
+  kgc i 1 P=src i P:=by
  apply MvPolynomial.ext;intro e
  apply Polynomial.ext;intro a
- rw[src,varyD_coeff,polyCoeffDeriv_coeff]
+ rw[src,mBn,kfn]
  apply MvPolynomial.ext;intro s
- change coeffAt2 (sourceHasse2 i 1 P) e a s=(MvPolynomial.pderiv i ((P.coeff e).coeff a)).coeff s
- rw[nam8,seedCoeff_coeff_eq,MvPolynomial.coeff_pderiv,Nat.choose_one_right,
+ change ftM (kgc i 1 P) e a s=(MvPolynomial.pderiv i ((P.coeff e).coeff a)).coeff s
+ rw[kco,kfT,MvPolynomial.coeff_pderiv,Nat.choose_one_right,
   Nat.cast_add,Nat.cast_one,mul_comm]
-lemma hasse_id(i:Fin 2)(P:Source2):
-  sourceHasse2 i 0 P=P:=by
+lemma fux(i:Fin 2)(P:dZ1):
+  kgc i 0 P=P:=by
  apply MvPolynomial.ext;intro e
  apply Polynomial.ext;intro a
  apply MvPolynomial.ext;intro s
- change coeffAt2 (sourceHasse2 i 0 P) e a s=_
- rw[nam8,seedCoeff_coeff_eq]
+ change ftM (kgc i 0 P) e a s=_
+ rw[kco,kfT]
  simp
-lemma keep_slice(hv:P∈singleBlockPoleSliceSpace Crt i n g)(a:ℕ):
-  (src (otherBlock i))^[a] P∈singleBlockPoleSliceSpace Crt i n g:=by
+lemma kd3(hv:P∈ful Crt i n g)(a:ℕ):
+  (src (ke9 i))^[a] P∈ful Crt i n g:=by
  induction a with
  | zero=>exact hv
  | succ k ih=>
-  rw[Function.iterate_succ_apply', ←hasse_seed]
-  exact sourceHasse2_other_mem_singleBlockPoleSliceSpace Crt i n g 1 ih
-lemma seed_comm(i j:Fin 2):Function.Commute (src i) (src j):=by
+  rw[Function.iterate_succ_apply', ←kdO]
+  exact mvv Crt i n g 1 ih
+lemma kfZ(i j:Fin 2):Function.Commute (src i) (src j):=by
  intro P
- simpa only[hasse_seed] using sourceHasse2_comm i j 1 1 P
+ simpa only[kdO] using mvt i j 1 1 P
 end
 end
 section
 set_option maxHeartbeats 490000
 set_option maxRecDepth 14000
 noncomputable section
-open Koala6971.Order2.Seal83 (RingDeriv liftDerivFrac liftDerivFrac_alg polyCoeffDeriv polyCoeffDeriv_coeff)
+open dZX.dZY.kbM (kbL keb kec kfm kfn)
 open MvPolynomial Polynomial Finset
 open K1 (I K p node)
-open K1_14 (L liftPoly)
-open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues residueAt otherBlock seedInField)
-open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X hasse2_add hasse2_mul hasse2_map grade2 jetOrder2 coeffAt2 atPhysical2 physical2 evalSeedAt evalAt2 sourceHasse2 nam8 seedCoeff_coeff_eq naE7 forward2Raw)
-open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triRank triCount triDegreeSum triIndexSum triPhysical_codim_le)
-open Koala7000.Plucker
+open a6C (L a7X)
+open dZW (ftJ SeedField dZ0 dZR kfk d0b kfX kbG kfL ke9 kfW)
+open dZX.dZY (dZ1 fuu kbT ftH hasse2 kdH kdI kdJ kdL kdK ftU ft0 ftM ftL ft7 kc7 kc6 kgc kco kfT kb1 kdn)
+open dRo.dRr (ftm ftI ftK ftx fup fuq fur khc)
+open dRo.dRq
 open scoped Classical Polynomial BigOperators
 variable{R:Type} [CommRing R]{ι:Type}
-variable{H:Polynomial L}{l:Polynomial SeedField}{P:Source2}{n:ℕ}
-variable{h g:ℕ}{D:PoleData h}{Crt:CRTLift D}{i:Fin 2}
-lemma validAt.seed_pow(hv:validAt H l n P)(ha:H≠0)(i:Fin 2)(a:ℕ):
-  validAt H l (n-3*a) ((src i)^[a] P):=by
+variable{H:Polynomial L}{l:Polynomial SeedField}{P:dZ1}{n:ℕ}
+variable{h g:ℕ}{D:dZ0 h}{Crt:dZR D}{i:Fin 2}
+lemma khl.mBi(hv:khl H l n P)(ha:H≠0)(i:Fin 2)(a:ℕ):
+  khl H l (n-3*a) ((src i)^[a] P):=by
  induction a with
  | zero=>simpa only[mul_zero,Nat.sub_zero,Function.iterate_zero_apply] using hv
  | succ a ih=>
   rw[Function.iterate_succ_apply',Nat.mul_succ,←Nat.sub_sub]
   exact ih.seed ha i
-abbrev mixed(a b:ℕ) (P:Source2):=(src 1)^[b] ((src 0)^[a] P)
+abbrev mixed(a b:ℕ) (P:dZ1):=(src 1)^[b] ((src 0)^[a] P)
 end
 end
-end Koala7054.Contact
+end dRp.adI
